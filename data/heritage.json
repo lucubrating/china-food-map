@@ -1992,8 +1992,13 @@
     ],
     "since": 2008,
     "areas": [
-      "cn:500000"
-    ]
+      "cn:500118"
+    ],
+    "coord": [
+      105.873,
+      29.29
+    ],
+    "approx": true
   },
   {
     "id": "heritage:VIII-156:510722",
@@ -2340,8 +2345,13 @@
     ],
     "since": 2021,
     "areas": [
-      "cn:610000"
-    ]
+      "cn:610100"
+    ],
+    "coord": [
+      108.797,
+      34.107
+    ],
+    "approx": true
   },
   {
     "id": "heritage:VIII-160:620100",
@@ -4277,6 +4287,70 @@
     "approx": true
   },
   {
+    "id": "heritage:X-141:440403",
+    "title": "装泥鱼习俗",
+    "kind": "farming",
+    "level": "national",
+    "region": "cn:440000",
+    "place": "广东省珠海市斗门区",
+    "refs": [
+      {
+        "w": "ich-national",
+        "loc": "Ⅹ-141"
+      }
+    ],
+    "since": 2011,
+    "areas": [
+      "cn:440403"
+    ],
+    "coord": [
+      113.25,
+      22.227
+    ],
+    "approx": true
+  },
+  {
+    "id": "heritage:X-145:540000",
+    "title": "望果节",
+    "kind": "farming",
+    "level": "national",
+    "region": "cn:540000",
+    "place": "西藏自治区",
+    "refs": [
+      {
+        "w": "ich-national",
+        "loc": "Ⅹ-145"
+      }
+    ],
+    "since": 2014,
+    "areas": [
+      "cn:540000"
+    ]
+  },
+  {
+    "id": "heritage:X-149:361129",
+    "title": "稻作习俗",
+    "kind": "farming",
+    "level": "national",
+    "region": "cn:360000",
+    "place": "江西省万年县",
+    "refs": [
+      {
+        "w": "ich-national",
+        "loc": "Ⅹ-149"
+      }
+    ],
+    "since": 2014,
+    "areas": [
+      "cn:361129"
+    ],
+    "coord": [
+      117.008,
+      28.699
+    ],
+    "approx": true
+  },
+  {
     "id": "heritage:X-150:520325",
     "title": "仡佬族三幺台习俗",
     "kind": "cuisine",
@@ -4392,6 +4466,121 @@
     "approx": true
   },
   {
+    "id": "heritage:X-72:330225",
+    "title": "渔民开洋、谢洋节",
+    "kind": "farming",
+    "level": "national",
+    "region": "cn:330000",
+    "place": "浙江省象山县",
+    "refs": [
+      {
+        "w": "ich-national",
+        "loc": "Ⅹ-72"
+      }
+    ],
+    "since": 2008,
+    "areas": [
+      "cn:330225"
+    ],
+    "coord": [
+      121.845,
+      29.385
+    ],
+    "approx": true
+  },
+  {
+    "id": "heritage:X-72:330921",
+    "title": "渔民开洋、谢洋节",
+    "kind": "farming",
+    "level": "national",
+    "region": "cn:330000",
+    "place": "浙江省岱山县",
+    "refs": [
+      {
+        "w": "ich-national",
+        "loc": "Ⅹ-72"
+      }
+    ],
+    "since": 2008,
+    "areas": [
+      "cn:330921"
+    ],
+    "coord": [
+      122.172,
+      30.172
+    ],
+    "approx": true
+  },
+  {
+    "id": "heritage:X-72:370282",
+    "title": "渔民开洋、谢洋节",
+    "kind": "farming",
+    "level": "national",
+    "region": "cn:370000",
+    "place": "山东省即墨市",
+    "refs": [
+      {
+        "w": "ich-national",
+        "loc": "Ⅹ-72"
+      }
+    ],
+    "since": 2008,
+    "areas": [
+      "cn:370215"
+    ],
+    "coord": [
+      120.525,
+      36.482
+    ],
+    "approx": true
+  },
+  {
+    "id": "heritage:X-72:371082",
+    "title": "渔民开洋、谢洋节",
+    "kind": "farming",
+    "level": "national",
+    "region": "cn:370000",
+    "place": "山东省荣成市",
+    "refs": [
+      {
+        "w": "ich-national",
+        "loc": "Ⅹ-72"
+      }
+    ],
+    "since": 2008,
+    "areas": [
+      "cn:371082"
+    ],
+    "coord": [
+      122.405,
+      37.116
+    ],
+    "approx": true
+  },
+  {
+    "id": "heritage:X-72:371100",
+    "title": "渔民开洋、谢洋节",
+    "kind": "farming",
+    "level": "national",
+    "region": "cn:370000",
+    "place": "山东省日照市",
+    "refs": [
+      {
+        "w": "ich-national",
+        "loc": "Ⅹ-72"
+      }
+    ],
+    "since": 2008,
+    "areas": [
+      "cn:371100"
+    ],
+    "coord": [
+      119.147,
+      35.579
+    ],
+    "approx": true
+  },
+  {
     "id": "heritage:X-84:330727",
     "title": "庙会（赶茶场）",
     "kind": "tea",
@@ -4411,6 +4600,52 @@
     "coord": [
       120.56,
       29.038
+    ],
+    "approx": true
+  },
+  {
+    "id": "heritage:X-93:220621",
+    "title": "长白山采参习俗",
+    "kind": "farming",
+    "level": "national",
+    "region": "cn:220000",
+    "place": "吉林省抚松县",
+    "refs": [
+      {
+        "w": "ich-national",
+        "loc": "Ⅹ-93"
+      }
+    ],
+    "since": 2008,
+    "areas": [
+      "cn:220621"
+    ],
+    "coord": [
+      127.617,
+      42.272
+    ],
+    "approx": true
+  },
+  {
+    "id": "heritage:X-94:220721",
+    "title": "查干淖尔冬捕习俗",
+    "kind": "farming",
+    "level": "national",
+    "region": "cn:220000",
+    "place": "吉林省前郭尔罗斯蒙古族自治县",
+    "refs": [
+      {
+        "w": "ich-national",
+        "loc": "Ⅹ-94"
+      }
+    ],
+    "since": 2008,
+    "areas": [
+      "cn:220721"
+    ],
+    "coord": [
+      124.469,
+      44.863
     ],
     "approx": true
   }

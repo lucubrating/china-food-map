@@ -214,8 +214,17 @@
       "zh": "收起"
     },
     "legend.shown": {
-      "en": "{shown} of {total} shown as full dots",
-      "zh": "共 {total} 个，其中 {shown} 个以完整圆点显示"
+      "en": "{shown} of {total} on the map as clickable dots",
+      "zh": "共 {total} 个，其中 {shown} 个在地图上显示为可点击的圆点",
+      "zh-hant": "共 {total} 個，其中 {shown} 個在地圖上顯示為可點選的圓點"
+    },
+    "legend.hollow": {
+      "en": "Placed only at its province or region",
+      "zh": "只定位到省级行政区"
+    },
+    "legend.rings": {
+      "en": "Entries listed in the panel",
+      "zh": "面板中列出的条目"
     },
     "legend.label": {
       "en": "Legend",
@@ -456,10 +465,6 @@
       "en": "Show on the map",
       "zh": "在地图上显示"
     },
-    "record.show.unplaced": {
-      "en": "Mark this entry. It has no position of its own on the map.",
-      "zh": "标出此项。此项在地图上没有单独的位置。"
-    },
     "where.more": {
       "en": "{list} and {n} more",
       "zh": "{list}等{total}地",
@@ -524,6 +529,10 @@
       "en": "Place",
       "zh": "所在地区"
     },
+    "item.places": {
+      "en": "Places",
+      "zh": "所在地区"
+    },
     "item.filed": {
       "en": "Filed under",
       "zh": "申报地区或单位"
@@ -556,6 +565,26 @@
       "en": "Name in the source",
       "zh": "来源所用名称"
     },
+    "item.english": {
+      "en": "English name",
+      "zh": "英文名称"
+    },
+    "item.english.official": {
+      "en": "Official",
+      "zh": "官方名称"
+    },
+    "item.english.partial": {
+      "en": "Partly official, built on “{part}”",
+      "zh": "部分官方，基于“{part}”"
+    },
+    "item.english.translated": {
+      "en": "Unofficial translation",
+      "zh": "非官方译名"
+    },
+    "item.english.officialName": {
+      "en": "Official English name",
+      "zh": "官方英文名称"
+    },
     "item.loc": {
       "en": "Where in the source",
       "zh": "出处"
@@ -563,6 +592,15 @@
     "item.dot.centre": {
       "en": "The dot marks the centre of the place, because the source gives no coordinates.",
       "zh": "来源未给出坐标，圆点标在所在地区的中心。"
+    },
+    "item.dot.parts": {
+      "en": "Each place has a dot of its own, at the centre of the place, because the source gives no coordinates.",
+      "zh": "来源未给出坐标，每个地区各有一个圆点，标在该地区的中心。"
+    },
+    "item.dot.lines": {
+      "en": "Each line under “{label}” has a dot of its own, at the centre of its places, because the source gives no coordinates.",
+      "zh": "来源未给出坐标，“{label}”中的每一行各有一个圆点，标在该行所列地区的中心。",
+      "zh-hant": "來源未給出座標，「{label}」中的每一行各有一個圓點，標在該行所列地區的中心。"
     },
     "item.dot.unused": {
       "en": "The dot marks the centre of the place. The coordinates in the notice fall far outside it and are not used.",
@@ -576,9 +614,96 @@
       "en": "The dot sits in {place}, which the entry is named after; the entry covers more than that.",
       "zh": "圆点标在名称所指的{place}，产品范围不止于此。"
     },
-    "item.dot.none": {
-      "en": "This entry has no dot of its own: the source places it no more closely than {place}.",
-      "zh": "此项在地图上没有单独的圆点：来源只将其列在{place}名下。"
+    "item.dot.wide": {
+      "en": "The source places this entry no more closely than {place}, so its dot is hollow and stands under the place's name.",
+      "zh": "来源只将此项列在{place}名下，因此圆点为空心，标在该地名称之下。"
+    },
+    "recognition.title": {
+      "en": "International recognition",
+      "zh": "国际认可"
+    },
+    "recognition.part": {
+      "en": "Part of “{name}” ({year})",
+      "zh": "属于“{name}”（{year}年列入）",
+      "zh-hant": "屬於「{name}」（{year}年列入）"
+    },
+    "collection.year": {
+      "en": "Inscribed",
+      "zh": "列入年份"
+    },
+    "collection.decision": {
+      "en": "Decision",
+      "zh": "决定"
+    },
+    "collection.by": {
+      "en": "Submitted by",
+      "zh": "申报国"
+    },
+    "collection.onmap": {
+      "en": "On the map",
+      "zh": "地图上"
+    },
+    "collection.onmap.value": {
+      "en": "{items} register items, as {n} entries in {provinces} provinces and regions",
+      "zh": "{items}个名录项目，共{n}个条目，分属{provinces}个省级行政区"
+    },
+    "collection.hint": {
+      "en": "Each entry below is on the national register, under one of the register items that the element names as its parts. None is inscribed on its own.",
+      "zh": "以下各条目均列入国家级名录，所属名录项目是该遗产项目的组成部分；各条目并非单独列入。"
+    },
+    "collection.members": {
+      "en": "Entries on the map",
+      "zh": "地图上的条目"
+    },
+    "collection.absent": {
+      "en": "Also part of it, not on the map",
+      "zh": "同属该项目，未标在地图上"
+    },
+    "collection.absent.hint": {
+      "en": "Listed under a national body, with no place, so it cannot be put on the map.",
+      "zh": "由全国性机构申报，没有所在地区，无法标在地图上。"
+    },
+    "recognition.home.line": {
+      "en": "{year} · {n} entries",
+      "zh": "{year}年 · {n}个条目"
+    },
+    "recognition.home.sites": {
+      "en": "{from} to {to} · {sites} sites, {n} entries",
+      "zh": "{from}至{to}年 · {sites}处遗产地，{n}个条目"
+    },
+    "recognition.site": {
+      "en": "Designated in {year} as one of {name}",
+      "zh": "{year}年认定，为{name}之一"
+    },
+    "recognition.siteNamed": {
+      "en": "Designated in {year} under the name “{site}”, as one of {name}",
+      "zh": "{year}年以“{site}”之名认定，为{name}之一",
+      "zh-hant": "{year}年以「{site}」之名認定，為{name}之一"
+    },
+    "recognition.sitePart": {
+      "en": "Designated in {year} as one of {name}, together with {others} as “{site}”",
+      "zh": "{year}年认定，为{name}之一，与{others}合为“{site}”",
+      "zh-hant": "{year}年認定，為{name}之一，與{others}合為「{site}」"
+    },
+    "collection.designatedIn": {
+      "en": "designated {year}",
+      "zh": "{year}年认定"
+    },
+    "collection.designated": {
+      "en": "Designated",
+      "zh": "认定年份"
+    },
+    "collection.years": {
+      "en": "{from} to {to}",
+      "zh": "{from}至{to}年"
+    },
+    "collection.onmap.sites": {
+      "en": "{sites} sites, as {n} entries in {provinces} provinces and regions",
+      "zh": "{sites}处遗产地，共{n}个条目，分属{provinces}个省级行政区"
+    },
+    "collection.hint.sites": {
+      "en": "Each entry below is on China's national list of agricultural heritage systems and is a designated site, or part of one. FAO designates each site on its own.",
+      "zh": "以下各条目均列入中国重要农业文化遗产名录，各为一处遗产地或其一部分。各遗产地由联合国粮农组织分别认定。"
     },
     "item.near": {
       "en": "Also in {place}",

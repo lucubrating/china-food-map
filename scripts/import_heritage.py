@@ -9,8 +9,8 @@ Output: data/heritage.json
 The register has no food category, so the food and drink items are listed here by item number
 (FOOD_ITEMS), chosen by reading the names of all 289 items in the category. Every entry of a
 listed item is kept. The names of every item in the other nine categories were read as well, and
-the few entries there that are food or drink are listed one by one (OTHER_ENTRIES), by item number
-and a word of the title. The register's descriptive prose is not kept.
+the few entries there that are food or drink, or customs of catching, growing or harvesting food,
+are listed one by one (OTHER_ENTRIES), by item number and a word of the title. The register's descriptive prose is not kept.
 
 Usage: python3 scripts/import_heritage.py
 """
@@ -43,8 +43,9 @@ ROMAN = {"Ⅰ": "I", "Ⅱ": "II", "Ⅲ": "III", "Ⅳ": "IV", "Ⅴ": "V", "Ⅵ": 
 
 
 # Entries outside category Ⅷ: (item number, a word the title must hold or "" for every entry of
-# the item, kind). In three groups: food and drink customs
-# (Ⅹ), edible things listed as fine art (Ⅶ), and food-like things listed as medicine (Ⅸ).
+# the item, kind). In four groups: food and drink customs (Ⅹ), customs of catching, growing or
+# harvesting food (Ⅹ), edible things listed as fine art (Ⅶ), and food-like things listed as
+# medicine (Ⅸ).
 OTHER_ENTRIES = [
     ("Ⅹ-107", "", "tea"),            # 潮州工夫茶艺, 白族三道茶, 瑶族油茶习俗
     ("Ⅹ-140", "", "tea"),            # 径山茶宴
@@ -54,6 +55,12 @@ OTHER_ENTRIES = [
     ("Ⅹ-180", "", "cuisine"),        # 德都蒙古全席
     ("Ⅹ-181", "", "cuisine"),        # 尖扎达顿宴
     ("Ⅹ-71", "敛巧饭", "cuisine"),
+    ("Ⅹ-72", "", "farming"),        # 渔民开洋、谢洋节
+    ("Ⅹ-93", "", "farming"),        # 长白山采参习俗
+    ("Ⅹ-94", "", "farming"),        # 查干淖尔冬捕习俗
+    ("Ⅹ-141", "", "farming"),       # 装泥鱼习俗
+    ("Ⅹ-145", "", "farming"),       # 望果节
+    ("Ⅹ-149", "", "farming"),       # 稻作习俗
     ("Ⅶ-53", "", "staple"),          # 面花, ritual breads
     ("Ⅶ-88", "", "staple"),          # 糖塑, sugar figures
     ("Ⅸ-10", "药膳八珍汤", "cuisine"),
@@ -63,7 +70,15 @@ OTHER_ENTRIES = [
     ("Ⅸ-21", "和田药茶", "tea"),
     ("Ⅸ-15", "九节茶药", "tea"),
 ]
-OTHER_COUNT = 27  # how many entries the list above should find; the run stops if it differs
+OTHER_COUNT = 37  # how many entries the list above should find; the run stops if it differs
+
+# Entries the register files under a province alone, though their title names a place inside it:
+# (item number, a word the title must hold, the units they belong to). Only the place the title
+# names is used, never what is known about the maker from elsewhere.
+PLACES = [
+    ("Ⅷ-156", "永川豆豉", ["cn:500118"]),  # 永川区
+    ("Ⅷ-160", "西安贾三", ["cn:610100"]),  # 西安市
+]
 
 
 def item_number(num):
@@ -102,6 +117,7 @@ def main():
     province_codes = {code for code, _full, _short, _en in PROVINCES}
     records, seen, national = [], set(), []
     placed_by = {}
+    by_hand = set()
     for row in rows:
         title = re.sub(r"\s+", "", row.get("title") or "")
         kind = kind_of(title, row.get("num"))
@@ -141,7 +157,15 @@ def main():
         # of the year of listing, so some are no longer in use; names catch most of those.
         region = record["region"]
         areas, how = [], "province"
-        for key, label in (("area", "district code"), ("unit", "name"), ("city", "city code")):
+        hand = [(item, word, units) for item, word, units in PLACES if num == item and word in title]
+        if hand:
+            item, word, units = hand[0]
+            if not all(divisions.get(u) and divisions.inside(u, region) for u in units):
+                sys.exit("hand placement of %s %s: not inside %s" % (item, word, region))
+            areas, how = list(units), "hand"
+            by_hand.add((item, word))
+        searches = () if hand else (("area", "district code"), ("unit", "name"), ("city", "city code"))
+        for key, label in searches:
             if key == "unit":
                 found = divisions.locate(record["place"], region)
             else:
@@ -158,6 +182,9 @@ def main():
             record["approx"] = True  # a unit's centre, not a stated position
         records.append(record)
 
+    unused = [word for item, word, _units in PLACES if (item, word) not in by_hand]
+    if unused:
+        sys.exit("hand placements that match no entry: %s" % "、".join(unused))
     others = sum(1 for r in records if not r["refs"][0]["loc"].startswith("Ⅷ"))
     if others != OTHER_COUNT:
         sys.exit("entries from the other categories: %d found, %d expected" % (others, OTHER_COUNT))

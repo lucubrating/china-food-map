@@ -370,6 +370,12 @@ button:focus-visible,
   background: var(--hover);
 }
 
+/* An entry's English name, under its name in a search result it matched. */
+.hit-en {
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+
 .hit-sub,
 .search-results .empty {
   color: var(--text-2);
@@ -480,6 +486,21 @@ button:focus-visible,
 }
 
 .swatch-farm {
+  background: var(--series-3);
+}
+
+/* The legend's marks: a hollow dot, and a dot of the collection's category in its ring. */
+.swatch-hollow {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2.5px var(--text-2), 0 0 0 1.5px var(--surface), 0 0 0 2.5px var(--ring);
+}
+
+.swatch-ring {
+  background: var(--series-2);
+  box-shadow: 0 0 0 1.5px var(--surface), 0 0 0 3px var(--text);
+}
+
+.swatch-ring-farm {
   background: var(--series-3);
 }
 
@@ -782,7 +803,18 @@ button:focus-visible,
   stroke-width: 9px;
 }
 
+/* An entry placed at its province alone (js/app.js, "points"): the dot is hollow. */
+.pt-hole {
+  stroke: var(--surface);
+  stroke-width: 3.5px;
+  pointer-events: none;
+}
+
 /* Zoomed far out, dots shrink a little so they crowd the map less. */
+#map.is-far .pt-hole {
+  stroke-width: 2.5px;
+}
+
 #map.is-far .pt-ring {
   stroke-width: 8.5px;
 }
@@ -798,6 +830,35 @@ button:focus-visible,
 
 #map.is-far .pt.is-focus .pt-dot {
   stroke-width: 8px;
+}
+
+/* The entries of a collection whose page is open (js/app.js, "rings"): dots of their category with a ring
+   in the text colour around them. Hovered, the ring grows; the gap inside it stays. */
+.member-ring {
+  stroke: var(--text);
+  stroke-width: 15px;
+  pointer-events: none;
+}
+
+.member:hover .member-ring {
+  stroke-width: 18px;
+}
+
+.member:hover .pt-ring {
+  stroke: var(--surface);
+  stroke-width: 11px;
+}
+
+#map.is-far .member-ring {
+  stroke-width: 12px;
+}
+
+#map.is-far .member:hover .member-ring {
+  stroke-width: 15px;
+}
+
+#map.is-far .member:hover .pt-ring {
+  stroke-width: 8.5px;
 }
 
 /* ---------- map overlays ---------- */
@@ -865,15 +926,23 @@ button:focus-visible,
   list-style: none;
 }
 
-.legend-layers li {
+.legend-layers li,
+.legend-marks li {
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 2px 0;
 }
 
-.legend-layers li.is-off {
+.legend-layers li.is-off,
+.legend-marks li.is-off {
   opacity: 0.45;
+}
+
+.legend .legend-marks {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--hairline);
 }
 
 .legend-name {
@@ -949,8 +1018,14 @@ button:focus-visible,
   font-weight: 650;
 }
 
-.tooltip span {
+.tooltip span,
+.tooltip .tag {
   color: var(--on-strong-2);
+}
+
+.tooltip .tag {
+  border-color: var(--on-strong-2);
+  font-weight: 500;
 }
 
 .timeline {
@@ -1372,6 +1447,89 @@ button:focus-visible,
   font-size: 12.5px;
 }
 
+/* The short tag of an international list after an entry's name (js/app.js, worldTags): a quiet
+   outlined pill that follows the name like a word, never breaks inside, and is not underlined
+   with the name it follows. Its hover tip is the list's full name. */
+.tag {
+  display: inline-block;
+  margin-inline-start: 6px;
+  padding: 0 5px;
+  border: 1px solid var(--axis);
+  border-radius: 4px;
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-decoration: none;
+  vertical-align: 0.1em;
+  cursor: inherit;
+}
+
+/* After an entry's heading, raised so the tag's middle meets the middle of the heading's
+   characters, as 0.1em does for the smaller text of lists. */
+.panel h2 .tag {
+  vertical-align: 3.8px;
+}
+
+/* An entry's international lists (js/app.js, recognitionSection), also on the home panel
+   (recognitionHome): the list's name on a line of its own, and its collections under it, so long
+   names wrap without a column of labels. */
+.recognition p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* The list's name in bold, a little farther from what is on it than its collections are from
+   each other, so every collection reads as the list's, not only the first. */
+.recognition .recognition-list {
+  margin-bottom: 7px;
+  font-weight: 600;
+}
+
+.recognition a {
+  text-decoration: none;
+}
+
+.recognition a:hover {
+  text-decoration: underline;
+}
+
+/* Groups inside a section, such as the provinces of a collection's entries. */
+.panel-section h4 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 16px 0 2px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.panel-section h3 + h4 {
+  margin-top: 4px;
+}
+
+.panel-section h4 .count {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* An entry named in a list without a page of its own. */
+.records .name {
+  font-size: 14px;
+}
+
+.recognition + .recognition {
+  margin-top: 14px;
+}
+
+.recognition-item + .recognition-item {
+  padding-top: 4px;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -1694,8 +1852,19 @@ th {
     max-width: min(300px, calc(100% - 32px));
   }
 
-  .legend:not(.has-metric),
+  .legend:not(.has-metric):not(.has-marks),
   .legend .legend-layers {
+    display: none;
+  }
+
+  /* The marks are the first lines on a phone, with no rule above them. */
+  .legend .legend-marks {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .legend.is-folded .legend-marks {
     display: none;
   }
 
@@ -2252,6 +2421,13 @@ th {
   overflow-wrap: anywhere;
 }
 
+/* How an entry's English name stands, under the name (js/app.js, renderItem). */
+.facts .english-kind {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .facts .places {
   display: flex;
   flex-wrap: wrap;
@@ -2262,6 +2438,18 @@ th {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* An entry with several places: a line for each, its place and what differs (js/app.js, renderItem). */
+.facts .parts li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+}
+
+.facts .parts li + li {
+  margin-top: 2px;
 }
 
 .chips li .rec {

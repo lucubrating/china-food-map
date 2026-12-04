@@ -315,8 +315,16 @@
     "en": "pinyin-data, readings of Chinese characters",
     "kind": "names",
     "url": "https://github.com/mozillazg/pinyin-data",
-    "note": "Readings used to find places by the pinyin of their names.",
-    "noteZh": "用于以拼音查找地名的汉字读音。"
+    "note": "Readings used to find places and entries by the pinyin of their names.",
+    "noteZh": "用于以拼音查找地名和条目的汉字读音。"
+  },
+  "phrase-pinyin-data": {
+    "zh": "phrase-pinyin-data 词语拼音数据",
+    "en": "phrase-pinyin-data, readings of Chinese words",
+    "kind": "names",
+    "url": "https://github.com/mozillazg/phrase-pinyin-data",
+    "note": "Readings of words, used to find entries by the pinyin of their names.",
+    "noteZh": "用于以拼音查找条目的词语读音。"
   },
   "tipo-origin-marks": {
     "zh": "台湾智慧财产局产地标章注册资讯",
@@ -367,5 +375,40 @@
     "url": "https://agrstat.moa.gov.tw/moasdweb/book/Book.aspx",
     "note": "Net food supply per person per year, in kilograms, from the sheet for 2025. Used with attribution, as the ministry's open-data declaration allows; the same table is also published as open data under the Open Government Data License, version 1.",
     "noteZh": "取2025年平衡表的每人每年纯粮食供给量（千克）。依农业部网站资料开放宣告注明出处使用；同一表格亦依政府资料开放授权条款第1版公开。"
+  },
+  "unesco-01884": {
+    "zh": "联合国教科文组织第01884号申报文件《中国传统制茶技艺及其相关习俗》",
+    "en": "UNESCO, nomination file no. 01884: Traditional tea processing techniques and associated social practices in China",
+    "kind": "register",
+    "year": 2021,
+    "url": "https://ich.unesco.org/en/RL/traditional-tea-processing-techniques-and-associated-social-practices-in-china-01884",
+    "note": "Inscribed on the Representative List in 2022 (decision 17.COM 7.B.2). The nomination form and its inventory extract name the national register items that are parts of the element.",
+    "noteZh": "2022年列入人类非物质文化遗产代表作名录（第17.COM 7.B.2号决定）。申报表及其名录摘录列出了属于该项目的国家级名录项目。"
+  },
+  "unesco-02444": {
+    "zh": "联合国教科文组织第02444号申报文件《中餐——中国人关于食物烹饪及享用的知识和实践》",
+    "en": "UNESCO, nomination file no. 02444: Chinese cuisine: knowledge and practices of the Chinese people regarding the preparation and enjoyment of food",
+    "kind": "register",
+    "year": 2025,
+    "url": "https://ich.unesco.org/en/RL/chinese-cuisine-knowledge-and-practices-of-the-chinese-people-regarding-the-preparation-and-enjoyment-of-food-02444",
+    "note": "Inscribed on the Representative List in 2026 (decision 21.COM 7.b.47). The nomination form and its inventory extract name the national register items that are parts of the element.",
+    "noteZh": "2026年列入人类非物质文化遗产代表作名录（第21.COM 7.b.47号决定）。申报表及其名录摘录列出了属于该项目的国家级名录项目。"
+  },
+  "eu-china-gi-agreement": {
+    "zh": "中华人民共和国政府与欧洲联盟地理标志保护与合作协定",
+    "en": "Agreement between the European Union and the Government of the People's Republic of China on cooperation on, and protection of, geographical indications",
+    "kind": "names",
+    "year": 2020,
+    "url": "https://eur-lex.europa.eu/eli/agree_internation/2020/1832/oj/eng",
+    "note": "Annexes III and V list the protected geographical indications of China with their English names: the official English names of those products, and of the foods some heritage entries and dishes are about.",
+    "noteZh": "附件三和附件五列出受保护的中国地理标志及其英文名称：即这些产品的官方英文名称，以及部分非遗项目和名菜所涉食品的官方英文名称。"
+  },
+  "fao-giahs": {
+    "zh": "联合国粮食及农业组织（FAO）全球重要农业文化遗产（GIAHS）：亚洲及太平洋地区",
+    "en": "FAO, Globally Important Agricultural Heritage Systems (GIAHS): Asia and the Pacific",
+    "kind": "register",
+    "url": "https://www.fao.org/giahs/regions/asia-pacific/en",
+    "note": "The 25 designated sites in China, each with its own page giving its official English name and the year of its designation (2005 to 2025). The site \"Rice Terraces in Southern Mountainous and Hilly areas\" is four systems of China's national list, each named on its page. The Chinese names of the sites are from the Chinese version of this page.",
+    "noteZh": "中国的25处入选遗产地，各有专页，载明其官方英文名称及认定年份（2005至2025年）；遗产地的中文名称取自本页中文版。其中“中国南方稻作梯田”一处包含中国重要农业文化遗产名录中的四处梯田（尤溪联合、崇义客家、新化紫鹊界、龙胜龙脊），其页面分别列出。"
   }
 }

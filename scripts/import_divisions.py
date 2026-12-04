@@ -19,7 +19,7 @@ Hand-made corrections are read from data/overrides/divisions.json and are never 
 English names for mainland places below the first level, and a pinyin reading of every place for
 searching, are worked out by scripts/place_names.py just before the table is written, from two
 more downloads (wikidata-names/names.csv and pinyin-data/pinyin.txt) and the corrections in
-data/overrides/pinyin.json. Old romanizations and old names for searching (`old`) come from
+data/overrides/pinyin.json, which may also give a place other readings to search by (`also`). Old romanizations and old names for searching (`old`) come from
 data/overrides/old-names.json. An English name the table already has (Taiwan's, Hong Kong's,
 Macau's, the provinces') is kept.
 
@@ -187,7 +187,7 @@ def main():
             unit["was"] = unit.get("was", []) + [name for name in extra if name not in unit.get("was", [])]
 
     # English names and pinyin readings (see scripts/place_names.py).
-    english, pinyin, old, former, former_pinyin, name_report, name_problems = find_names(units)
+    english, pinyin, also, old, former, former_pinyin, name_report, name_problems = find_names(units)
     problems += name_problems
     for i, unit in enumerate(units):
         ordered = {}
@@ -197,12 +197,14 @@ def main():
                 ordered["en"] = english[unit["id"]]
         if unit["id"] in pinyin:
             ordered["pinyin"] = pinyin[unit["id"]]
+        if unit["id"] in also:
+            ordered["also"] = also[unit["id"]]
         # Former Chinese names join the names the place went by, which the importers match in
         # texts; their readings join the old names, matched by search only.
         extra = [name for name in former.get(unit["id"], []) if name not in ordered.get("was", [])]
         if extra:
             ordered["was"] = ordered.get("was", []) + extra
-        search_only = list(old.get(unit["id"], [])) + [r for r in former_pinyin.get(unit["id"], []) if r != ordered.get("pinyin")]
+        search_only = list(old.get(unit["id"], [])) + [r for r in former_pinyin.get(unit["id"], []) if r != ordered.get("pinyin") and r not in ordered.get("also", [])]
         if search_only:
             ordered["old"] = list(dict.fromkeys(search_only))
         units[i] = ordered

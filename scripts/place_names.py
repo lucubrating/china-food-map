@@ -35,6 +35,10 @@ weak or missing, are listed so they can be read through. A name is settled for g
 its reading in the corrections file, under "names" with a reason, or under "checked" when the
 reading found was right.
 
+Other readings. A place may also be found by another reading of its name, given under "also" in
+the corrections file with a reason (乐陵 is read lao ling, and searched also as le ling). Its
+reading stays one.
+
 Old names. For searching only, never shown: old romanizations of a place's name and a few
 well-known old names (Pe-king and Peiping for Beijing, Amoy for Xiamen, Canton for Guangzhou),
 chosen by hand from Wikidata's English aliases and listed in data/overrides/old-names.json. Each is
@@ -245,13 +249,13 @@ def find_names(units):
     """English names, pinyin and old names for `units`, the rows of the divisions table about to
     be written.
 
-    Returns ({id: English name}, {id: pinyin}, {id: [old names]}, {id: [former Chinese names]},
-    {id: [readings of those]}, report lines, problems). The English names are only those taken
+    Returns ({id: English name}, {id: pinyin}, {id: [other readings]}, {id: [old names]},
+    {id: [former Chinese names]}, {id: [readings of those]}, report lines, problems). The English names are only those taken
     from Wikidata; names already in a row are left to it.
     """
     missing = [os.path.relpath(path, os.path.dirname(DATA_DIR)) for path in (NAMES_CSV, PINYIN_TXT) if not os.path.exists(path)]
     if missing:
-        return {}, {}, {}, {}, {}, [], ["place names: missing download %s" % path for path in missing]
+        return {}, {}, {}, {}, {}, {}, [], ["place names: missing download %s" % path for path in missing]
     readings = read_readings()
     fixes = read_json(OVERRIDES)
     by_id = {unit["id"]: unit for unit in units}
@@ -351,6 +355,17 @@ def find_names(units):
 
     for uid in sorted(set(fixed_names) - {u["id"] for u in units}):
         problems.append("pinyin corrections name %s, which is not in the divisions table" % uid)
+
+    # Other readings, searched as well as the reading. Their form is checked by the build, on the
+    # table; here, only what the table does not show: the place exists, and the reason is given.
+    also = {}
+    for uid, others in fixes.get("also", {}).items():
+        if uid not in by_id:
+            problems.append("pinyin corrections: other readings for %s, which is not in the divisions table" % uid)
+        elif uid not in fixes.get("why", {}):
+            problems.append("pinyin corrections: other readings for %s have no reason under \"why\"" % uid)
+        else:
+            also[uid] = others
     report = ["place names: English names from Wikidata %d | readings settled by an English name %d | "
               "corrected %d | checked %d" % (len(english), len(settled), len(fixes.get("names", {})),
                                              len(fixes.get("checked", {})))]
@@ -379,4 +394,4 @@ def find_names(units):
     report.append("former names: %d for %d places | readings to read through: %d" % (
         sum(len(v) for v in former.values()), len(former), len(former_doubtful)))
     report += ["    " + line for line in former_doubtful]
-    return english, pinyin, old, former, former_pinyin, report, problems
+    return english, pinyin, also, old, former, former_pinyin, report, problems

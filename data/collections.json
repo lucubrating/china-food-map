@@ -1,0 +1,336 @@
+{
+  "note": "Collections of entries that have a page of their own, such as an element on an international list. A collection names its parts either by register item (every record of a listed item is a member; items that are parts but have no record on the map are listed under absent, with the reason) or by site (each site with its year and the ids of its records, keyed by the site's address on the list's own pages; with its English and Chinese names as the list's pages write them). The build checks the number of members, so a new entry under a listed item is noticed. A collection with a list is named on its entries' pages and carries the list's short tag.",
+  "lists": {
+    "unesco-ich": {
+      "en": "UNESCO Representative List of the Intangible Cultural Heritage of Humanity",
+      "zh": "联合国教科文组织人类非物质文化遗产代表作名录",
+      "tag": {
+        "en": "UNESCO",
+        "zh": "人类非遗"
+      }
+    },
+    "fao-giahs": {
+      "en": "FAO Globally Important Agricultural Heritage Systems (GIAHS)",
+      "zh": "联合国粮农组织全球重要农业文化遗产",
+      "tag": {
+        "en": "FAO",
+        "zh": "全球农遗"
+      }
+    }
+  },
+  "collections": {
+    "unesco-01884": {
+      "list": "unesco-ich",
+      "en": "Traditional tea processing techniques and associated social practices in China",
+      "zh": "中国传统制茶技艺及其相关习俗",
+      "year": 2022,
+      "decision": "17.COM 7.B.2",
+      "by": {
+        "en": "China",
+        "zh": "中国"
+      },
+      "work": "unesco-01884",
+      "register": "ich-national",
+      "items": [
+        "Ⅷ-63",
+        "Ⅷ-147",
+        "Ⅷ-148",
+        "Ⅷ-149",
+        "Ⅷ-150",
+        "Ⅷ-151",
+        "Ⅷ-152",
+        "Ⅷ-161",
+        "Ⅷ-203",
+        "Ⅷ-267",
+        "Ⅷ-268",
+        "Ⅹ-84",
+        "Ⅹ-107",
+        "Ⅹ-140"
+      ],
+      "members": 44
+    },
+    "unesco-02444": {
+      "list": "unesco-ich",
+      "en": "Chinese cuisine: knowledge and practices of the Chinese people regarding the preparation and enjoyment of food",
+      "zh": "中餐——中国人关于食物烹饪及享用的知识和实践",
+      "year": 2026,
+      "decision": "21.COM 7.b.47",
+      "by": {
+        "en": "China",
+        "zh": "中国"
+      },
+      "work": "unesco-02444",
+      "register": "ich-national",
+      "items": [
+        "Ⅷ-269",
+        "Ⅷ-205",
+        "Ⅷ-206",
+        "Ⅷ-227",
+        "Ⅷ-230",
+        "Ⅷ-270",
+        "Ⅷ-271",
+        "Ⅷ-272",
+        "Ⅷ-155",
+        "Ⅷ-156",
+        "Ⅷ-157",
+        "Ⅷ-158",
+        "Ⅷ-159",
+        "Ⅷ-160",
+        "Ⅷ-162",
+        "Ⅷ-163",
+        "Ⅷ-164",
+        "Ⅷ-165",
+        "Ⅷ-166",
+        "Ⅷ-167",
+        "Ⅷ-168",
+        "Ⅷ-169",
+        "Ⅷ-170",
+        "Ⅷ-171",
+        "Ⅷ-172",
+        "Ⅷ-173",
+        "Ⅷ-204",
+        "Ⅷ-207",
+        "Ⅷ-226",
+        "Ⅷ-228",
+        "Ⅷ-232",
+        "Ⅷ-233",
+        "Ⅷ-234",
+        "Ⅷ-235",
+        "Ⅷ-276",
+        "Ⅷ-277",
+        "Ⅷ-279",
+        "Ⅷ-280",
+        "Ⅹ-72",
+        "Ⅹ-94",
+        "Ⅹ-141",
+        "Ⅹ-149",
+        "Ⅹ-150",
+        "Ⅹ-179",
+        "Ⅹ-180"
+      ],
+      "members": 81,
+      "absent": {
+        "Ⅷ-269": {
+          "title": "中餐烹饪技艺与食俗",
+          "body": "中国烹饪协会"
+        }
+      }
+    },
+    "fao-giahs-china": {
+      "list": "fao-giahs",
+      "en": "China's GIAHS sites",
+      "zh": "中国的全球重要农业文化遗产地",
+      "by": {
+        "en": "China",
+        "zh": "中国"
+      },
+      "work": "fao-giahs",
+      "sites": {
+        "china-rice-fish-culture": {
+          "en": "Rice Fish Culture",
+          "zh": "稻鱼共生系统",
+          "year": 2005,
+          "members": [
+            "farm:1-14"
+          ]
+        },
+        "china-hani-rice-terraces": {
+          "en": "Hani Rice Terraces",
+          "zh": "哈尼梯田",
+          "year": 2010,
+          "members": [
+            "farm:1-8"
+          ]
+        },
+        "china-wannian-traditional-rice-culture": {
+          "en": "Wannian Traditional Rice Culture",
+          "zh": "万年稻作文化",
+          "year": 2010,
+          "members": [
+            "farm:1-10"
+          ]
+        },
+        "china-dong-rice-fish-duck-system": {
+          "en": "Dong's Rice Fish Duck System",
+          "zh": "侗乡稻鱼鸭系统",
+          "year": 2011,
+          "members": [
+            "farm:1-5"
+          ]
+        },
+        "china-aohan-dryland-farming-system": {
+          "en": "Aohan Dryland Farming System",
+          "zh": "敖汉旱作农业系统",
+          "year": 2012,
+          "members": [
+            "farm:1-18"
+          ]
+        },
+        "china-puer-traditional-tea-agrosystem": {
+          "en": "Pu'er Traditional Tea Agrosystem",
+          "zh": "普洱古茶园农业系统",
+          "year": 2012,
+          "members": [
+            "farm:1-7"
+          ]
+        },
+        "china-kuaijishan": {
+          "en": "Kuaijishan Ancient Chinese Torreya",
+          "zh": "会稽山古香榧群",
+          "year": 2013,
+          "members": [
+            "farm:1-13"
+          ]
+        },
+        "china-xuanhua-urban-agricultural": {
+          "en": "Urban Agricultural Heritage – Xuanhua Grape Garden",
+          "zh": "城市农业遗产—宣化城市传统葡萄园",
+          "year": 2013,
+          "members": [
+            "farm:1-19"
+          ]
+        },
+        "china-fuzhou-jasmine-tea": {
+          "en": "Jasmine and Tea Culture System of Fuzhou City",
+          "zh": "福州茉莉花种植与茶文化系统",
+          "year": 2014,
+          "members": [
+            "farm:1-12"
+          ]
+        },
+        "china-jiaxian-chinese-date-gardens": {
+          "en": "Jiaxian Traditional Chinese Date Gardens",
+          "zh": "佳县古枣园",
+          "year": 2014,
+          "members": [
+            "farm:1-4"
+          ]
+        },
+        "china-xinghua": {
+          "en": "Xinghua Duotian Agrosystem",
+          "zh": "兴化垛田农业系统",
+          "year": 2014,
+          "members": [
+            "farm:1-15"
+          ]
+        },
+        "china-zhagana-system": {
+          "en": "Zhagana Agriculture-Forestry-Animal Husbandry Composite System",
+          "zh": "迭部扎尕那农林牧复合系统",
+          "year": 2017,
+          "members": [
+            "farm:1-2"
+          ]
+        },
+        "china-zhejiang-huzhou-system": {
+          "en": "Zhejiang Huzhou Mulberry-dyke & Fish-pond System",
+          "zh": "浙江湖州桑基鱼塘系统",
+          "year": 2017,
+          "members": [
+            "farm:2-6"
+          ]
+        },
+        "china-rice-terraces-mountainous": {
+          "en": "Rice Terraces in Southern Mountainous and Hilly areas",
+          "zh": "中国南方稻作梯田",
+          "year": 2018,
+          "members": [
+            "farm:1-11",
+            "farm:1-9",
+            "farm:2-14",
+            "farm:2-9"
+          ]
+        },
+        "china-xiajin-mulberry-system": {
+          "en": "Traditional Mulberry System in Xiajin's Ancient Yellow River Course",
+          "zh": "夏津黄河故道古桑树群",
+          "year": 2018,
+          "members": [
+            "farm:2-10"
+          ]
+        },
+        "china-anxi-tea-culture-system": {
+          "en": "Anxi Tieguanyin Tea Culture System",
+          "zh": "福建安溪铁观音茶文化系统",
+          "year": 2022,
+          "members": [
+            "farm:2-8"
+          ]
+        },
+        "china-ar-horqin-mongolia-nomadic-system": {
+          "en": "Ar Horqin Grassland Nomadic System in Inner Mongolia",
+          "zh": "内蒙古阿鲁科尔沁草原游牧系统",
+          "year": 2022,
+          "members": [
+            "farm:2-4"
+          ]
+        },
+        "china-shexian-stone-terraced-system": {
+          "en": "Shexian Dryland Stone Terraced System",
+          "zh": "涉县旱作石堰梯田系统",
+          "year": 2022,
+          "members": [
+            "farm:2-3"
+          ]
+        },
+        "china-zhejiang-forest-mushroom-system": {
+          "en": "Qingyuan Forest-Mushroom Co-culture System in Zhejiang Province",
+          "zh": "浙江庆元林—菇共育系统",
+          "year": 2022,
+          "members": [
+            "farm:2-7"
+          ]
+        },
+        "china-kuancheng-chestnut-system": {
+          "en": "Kuancheng Traditional Chestnut Eco-Planting System in Hebei Province",
+          "zh": "河北宽城传统板栗栽培系统",
+          "year": 2023,
+          "members": [
+            "farm:2-2"
+          ]
+        },
+        "china-tongling-ginger-system": {
+          "en": "Tongling White Ginger Plantation System in Anhui Province",
+          "zh": "安徽铜陵白姜种植系统",
+          "year": 2023,
+          "members": [
+            "farm:4-19"
+          ]
+        },
+        "china-xianju-waxberry-system": {
+          "en": "Xianju Ancient Chinese Waxberry Composite System in Zhejiang Province",
+          "zh": "浙江仙居古杨梅群复合种养系统",
+          "year": 2023,
+          "members": [
+            "farm:3-12"
+          ]
+        },
+        "china-fuding-white-tea": {
+          "en": "Fuding White Tea Culture System in Fujian Province",
+          "zh": "中国福建福鼎白茶文化系统",
+          "year": 2025,
+          "members": [
+            "farm:4-21"
+          ]
+        },
+        "china-pear-system-gansu": {
+          "en": "Gaolan Shichuan Ancient Pear Orchard System in Gansu Province",
+          "zh": "甘肃皋兰什川古梨园系统",
+          "year": 2025,
+          "members": [
+            "farm:1-3"
+          ]
+        },
+        "china-pearl-system": {
+          "en": "Deqing Freshwater Pearl Mussels Composite Fishery System in Zhejiang Province",
+          "zh": "浙江德清淡水珍珠复合养殖系统",
+          "year": 2025,
+          "members": [
+            "farm:4-18"
+          ]
+        }
+      },
+      "members": 28
+    }
+  }
+}

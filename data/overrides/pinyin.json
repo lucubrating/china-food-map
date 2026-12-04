@@ -1,5 +1,5 @@
 {
-  "note": "Corrections to the readings and English names found by scripts/place_names.py, which scripts/import_divisions.py calls. \"chars\" gives the reading a character has in place names. \"names\" gives a place's whole reading, without its kind, in toneless syllables. \"checked\" holds readings that were found automatically from weak evidence, read through and found right. \"former\" gives the reading of a former name (see former-names.json), read through or corrected. \"en\" gives an English name where Wikidata has none that fits. Corrections have their reason under \"why\".",
+  "note": "Corrections to the readings and English names found by scripts/place_names.py, which scripts/import_divisions.py calls. \"chars\" gives the reading a character has in place names. \"names\" gives a place's whole reading, without its kind, in toneless syllables. \"checked\" holds readings that were found automatically from weak evidence, read through and found right. \"former\" gives the reading of a former name (see former-names.json), read through or corrected. \"also\" gives a place's other readings, searched as well as its reading. \"en\" gives an English name where Wikidata has none that fits. Corrections have their reason under \"why\".",
   "chars": {
     "扎": "zha",
     "藏": "zang"
@@ -11,7 +11,9 @@
     "cn:632723": "chen duo",
     "cn:650400": "tu lu fan",
     "cn:653129": "jia shi",
-    "cn:150783": "zha lan tun"
+    "cn:150783": "zha lan tun",
+    "cn:371481": "lao ling",
+    "cn:130225": "lao ting"
   },
   "checked": {
     "cn:130426": "she xian",
@@ -130,6 +132,179 @@
     "阿泰县": "a tai",
     "阿里专区": "a li"
   },
+  "also": {
+    "cn:371481": [
+      "le ling"
+    ],
+    "cn:130225": [
+      "le ting"
+    ],
+    "cn:330382": [
+      "le qing"
+    ],
+    "cn:341500": [
+      "liu an"
+    ],
+    "cn:320116": [
+      "liu he"
+    ],
+    "cn:340300": [
+      "bang bu"
+    ],
+    "cn:340303": [
+      "bang shan"
+    ],
+    "cn:440113": [
+      "fan yu"
+    ],
+    "cn:371722": [
+      "dan xian"
+    ],
+    "cn:130726": [
+      "wei xian"
+    ],
+    "cn:371522": [
+      "xin xian"
+    ],
+    "cn:410621": [
+      "jun xian"
+    ],
+    "cn:341021": [
+      "xi xian"
+    ],
+    "cn:140428": [
+      "chang zi"
+    ],
+    "cn:141024": [
+      "hong dong"
+    ],
+    "cn:371524": [
+      "dong a"
+    ],
+    "cn:652823": [
+      "wei li"
+    ],
+    "cn:411726": [
+      "mi yang"
+    ],
+    "cn:341621": [
+      "wo yang"
+    ],
+    "cn:340722": [
+      "cong yang"
+    ],
+    "cn:361124": [
+      "qian shan"
+    ],
+    "cn:511123": [
+      "jian wei"
+    ],
+    "cn:511527": [
+      "yun lian"
+    ],
+    "cn:321183": [
+      "gou rong"
+    ],
+    "cn:611026": [
+      "zuo shui"
+    ],
+    "cn:140924": [
+      "fan zhi"
+    ],
+    "cn:330683": [
+      "cheng zhou"
+    ],
+    "cn:510682": [
+      "shen fang"
+    ],
+    "cn:411104": [
+      "zhao ling"
+    ],
+    "cn:370612": [
+      "mou ping"
+    ],
+    "cn:410122": [
+      "zhong mou"
+    ],
+    "cn:511822": [
+      "xing jing"
+    ],
+    "cn:410182": [
+      "ying yang"
+    ],
+    "cn:130524": [
+      "bo xiang"
+    ],
+    "cn:130981": [
+      "po tou"
+    ],
+    "cn:120115": [
+      "bao chi"
+    ],
+    "cn:420116": [
+      "huang po"
+    ],
+    "cn:610829": [
+      "wu bao"
+    ],
+    "cn:640303": [
+      "hong si bao"
+    ],
+    "cn:620802": [
+      "kong dong"
+    ],
+    "cn:231085": [
+      "mu leng"
+    ],
+    "cn:231226": [
+      "sui leng"
+    ],
+    "cn:511424": [
+      "dan leng"
+    ],
+    "cn:222404": [
+      "hui chun"
+    ],
+    "cn:632723": [
+      "cheng duo"
+    ],
+    "cn:450804": [
+      "tan tang"
+    ],
+    "cn:310112": [
+      "min xing"
+    ],
+    "cn:450406": [
+      "long wei"
+    ],
+    "cn:441422": [
+      "da pu"
+    ],
+    "tw:10009080": [
+      "da pi"
+    ],
+    "tw:64000260": [
+      "jia ding"
+    ],
+    "cn:341600": [
+      "hao zhou"
+    ],
+    "cn:320830": [
+      "yu tai"
+    ],
+    "cn:430681": [
+      "gu luo"
+    ],
+    "cn:411422": [
+      "ju xian"
+    ],
+    "cn:320324": [
+      "ju ning"
+    ],
+    "cn:411100": [
+      "lei he"
+    ]
+  },
   "en": {
     "cn:460301": "Xisha District",
     "cn:460302": "Nansha District"
@@ -137,14 +312,67 @@
   "why": {
     "扎": "In place names 扎 is zha (扎鲁特, 扎赉诺尔, 尖扎, 申扎); the readings learned from English names were split.",
     "藏": "As the name of the people and the region, 藏 is zang (西藏); the table's first reading is cang.",
-    "cn:130726": "蔚县 is read Yu, not Wei.",
+    "cn:130726": "蔚县 is read Yu, not Wei. Often misread wei xian, the usual reading of a character in it.",
     "cn:150783": "扎兰屯's official English name is Zalantun, but its pinyin is Zhalantun; both find it, since the English name is searched too.",
-    "cn:371722": "单 as a place name and surname is Shan.",
-    "cn:410621": "浚县 is read Xun.",
+    "cn:371722": "单 as a place name and surname is Shan. Often misread dan xian, the usual reading of a character in it.",
+    "cn:410621": "浚县 is read Xun. Often misread jun xian, the usual reading of a character in it.",
     "cn:460301, cn:460302": "Wikidata files its Xisha District under 460302, which is 南沙区's code, and has no item for 460301.",
-    "cn:632723": "称多 is read Chenduo.",
+    "cn:632723": "称多 is read Chenduo. Often misread cheng duo, the usual reading of a character in it.",
     "cn:650400": "吐鲁番 is Tulufan; 番 is pan only in a few names such as 番禺.",
     "cn:653129": "伽师 is read Jiashi.",
-    "吐鲁番县": "吐鲁番 is Tulufan, as for 吐鲁番市."
+    "吐鲁番县": "吐鲁番 is Tulufan, as for 吐鲁番市.",
+    "cn:371481": "乐陵 is read Laoling, as its English name is. Often misread le ling, the usual reading of 乐.",
+    "cn:130225": "乐亭 is read Laoting, as its English name is. Often misread le ting, the usual reading of 乐.",
+    "cn:330382": "乐清 is read Yueqing. Often misread le qing, the usual reading of a character in it.",
+    "cn:341500": "六安 is read Lu'an. Often misread liu an, the usual reading of a character in it.",
+    "cn:320116": "六合 is read Luhe. Often misread liu he, the usual reading of a character in it.",
+    "cn:340300": "蚌埠 is read Bengbu. Often misread bang bu, the usual reading of a character in it.",
+    "cn:340303": "蚌山 is read Bengshan. Often misread bang shan, the usual reading of a character in it.",
+    "cn:440113": "番禺 is read Panyu. Often misread fan yu, the usual reading of a character in it.",
+    "cn:371522": "莘县 is read Shen. Often misread xin xian, the usual reading of a character in it.",
+    "cn:341021": "歙县 is read She. Often misread xi xian, the usual reading of a character in it.",
+    "cn:140428": "长子 is read Zhangzi. Often misread chang zi, the usual reading of a character in it.",
+    "cn:141024": "洪洞 is read Hongtong. Often misread hong dong, the usual reading of a character in it.",
+    "cn:371524": "东阿 is read Dong'e. Often misread dong a, the usual reading of a character in it.",
+    "cn:652823": "尉犁 is read Yuli. Often misread wei li, the usual reading of a character in it.",
+    "cn:411726": "泌阳 is read Biyang. Often misread mi yang, the usual reading of a character in it.",
+    "cn:341621": "涡阳 is read Guoyang. Often misread wo yang, the usual reading of a character in it.",
+    "cn:340722": "枞阳 is read Zongyang. Often misread cong yang, the usual reading of a character in it.",
+    "cn:361124": "铅山 is read Yanshan. Often misread qian shan, the usual reading of a character in it.",
+    "cn:511123": "犍为 is read Qianwei. Often misread jian wei, the usual reading of a character in it.",
+    "cn:511527": "筠连 is read Junlian. Often misread yun lian, the usual reading of a character in it.",
+    "cn:321183": "句容 is read Jurong. Often misread gou rong, the usual reading of a character in it.",
+    "cn:611026": "柞水 is read Zhashui. Often misread zuo shui, the usual reading of a character in it.",
+    "cn:140924": "繁峙 is read Fanshi. Often misread fan zhi, the usual reading of a character in it.",
+    "cn:330683": "嵊州 is read Shengzhou. Often misread cheng zhou, the usual reading of a character in it.",
+    "cn:510682": "什邡 is read Shifang. Often misread shen fang, the usual reading of a character in it.",
+    "cn:411104": "召陵 is read Shaoling. Often misread zhao ling, the usual reading of a character in it.",
+    "cn:370612": "牟平 is read Muping. Often misread mou ping, the usual reading of a character in it.",
+    "cn:410122": "中牟 is read Zhongmu. Often misread zhong mou, the usual reading of a character in it.",
+    "cn:511822": "荥经 is read Yingjing. Often misread xing jing, the usual reading of a character in it.",
+    "cn:410182": "荥阳 is read Xingyang. Often misread ying yang, the usual reading of a character in it.",
+    "cn:130524": "柏乡 is read Baixiang. Often misread bo xiang, the usual reading of a character in it.",
+    "cn:130981": "泊头 is read Botou. Often misread po tou, the usual reading of a character in it.",
+    "cn:120115": "宝坻 is read Baodi. Often misread bao chi, the usual reading of a character in it.",
+    "cn:420116": "黄陂 is read Huangpi. Often misread huang po, the usual reading of a character in it.",
+    "cn:610829": "吴堡 is read Wubu. Often misread wu bao, the usual reading of a character in it.",
+    "cn:640303": "红寺堡 is read Hongsibu. Often misread hong si bao, the usual reading of a character in it.",
+    "cn:620802": "崆峒 is read Kongtong. Often misread kong dong, the usual reading of a character in it.",
+    "cn:231085": "穆棱 is read Muling. Often misread mu leng, the usual reading of a character in it.",
+    "cn:231226": "绥棱 is read Suiling. Often misread sui leng, the usual reading of a character in it.",
+    "cn:511424": "丹棱 is read Danling. Often misread dan leng, the usual reading of a character in it.",
+    "cn:222404": "珲春 is read Hunchun. Often misread hui chun, the usual reading of a character in it.",
+    "cn:450804": "覃塘 is read Qintang. Often misread tan tang, the usual reading of a character in it.",
+    "cn:310112": "闵行 is read Minhang. Often misread min xing, the usual reading of a character in it.",
+    "cn:450406": "龙圩 is read Longxu. Often misread long wei, the usual reading of a character in it.",
+    "cn:441422": "大埔 is read Dabu. Often misread da pu, the usual reading of a character in it.",
+    "tw:10009080": "大埤 is read Dabi. Often misread da pi, the usual reading of a character in it.",
+    "tw:64000260": "茄萣 is read Qieding. Often misread jia ding, the usual reading of a character in it.",
+    "cn:341600": "亳州 is read Bozhou. Often misread hao zhou, from the character 毫 that looks alike.",
+    "cn:320830": "盱眙 is read Xuyi. Often misread yu tai, from the characters 于 and 台 that look alike.",
+    "cn:430681": "汨罗 is read Miluo. Often misread gu luo, from the character 汩 that looks alike.",
+    "cn:411422": "睢县 is read Sui. Often misread ju xian, from the character 雎 that looks alike.",
+    "cn:320324": "睢宁 is read Suining. Often misread ju ning, from the character 雎 that looks alike.",
+    "cn:411100": "漯河 is read Luohe. Often misread lei he, from the character 累 that looks alike."
   }
 }
