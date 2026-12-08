@@ -1,0 +1,400 @@
+[
+  {
+    "id": "gi:2005-29-1",
+    "title": "蠡县麻山药",
+    "kind": "vegetable",
+    "region": "cn:130000",
+    "areas": [
+      "cn:130635"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "河北省蠡县曲堤乡、鲍墟乡、留史镇、南庄镇、蠡吾镇、百尺镇、郭丹镇等7个乡（镇）现辖行政区域。",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2005年第29号公告"
+      }
+    ],
+    "coord": [
+      115.663,
+      38.524
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2005-51-1",
+    "title": "山庄老酒",
+    "kind": "drink",
+    "region": "cn:130000",
+    "areas": [
+      "cn:130800"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "河北省承德市现辖行政区域。",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2005年第51号公告"
+      }
+    ],
+    "coord": [
+      117.552,
+      41.356
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2005-19-1",
+    "title": "鞍山南果梨",
+    "kind": "fruit",
+    "region": "cn:210000",
+    "areas": [
+      "cn:210311",
+      "cn:210381",
+      "cn:211021",
+      "cn:211005"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "辽宁省鞍山市千山区、海城市，以及辽阳市辽阳县、弓长岭区共26个乡镇现辖行政区域。",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2005年第19号公告"
+      }
+    ],
+    "coord": [
+      123.129,
+      40.978
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2005-50-1",
+    "title": "方正大米",
+    "kind": "grain",
+    "region": "cn:230000",
+    "areas": [
+      "cn:230124"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "黑龙江省方正县现辖行政区域。",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2005年第50号公告"
+      }
+    ],
+    "coord": [
+      128.943,
+      45.814
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2005-13-1",
+    "title": "南汇水蜜桃",
+    "kind": "fruit",
+    "region": "cn:310000",
+    "areas": [
+      "cn:310115"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "上海市南汇区现辖行政区域。",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2005年第13号公告"
+      }
+    ],
+    "coord": [
+      121.742,
+      31.084
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2005-49-1",
+    "title": "万年贡米",
+    "kind": "grain",
+    "region": "cn:360000",
+    "areas": [
+      "cn:361129"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "江西省万年县现辖行政区域内。",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2005年第49号公告"
+      }
+    ],
+    "coord": [
+      117.008,
+      28.699
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2005-30-1",
+    "title": "灵宝大枣",
+    "kind": "fruit",
+    "region": "cn:410000",
+    "areas": [
+      "cn:411282"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "河南省灵宝市现辖行政区域。",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2005年第30号公告"
+      }
+    ],
+    "coord": [
+      110.773,
+      34.431
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2005-62-1",
+    "title": "偃师银条",
+    "kind": "vegetable",
+    "region": "cn:410000",
+    "areas": [
+      "cn:410307"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "偃师市城关、首阳山、山化、岳滩、顾县、佃庄、翟镇等七个乡镇。",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2005年第62号公告"
+      }
+    ],
+    "coord": [
+      112.78,
+      34.638
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2005-25-1",
+    "title": "隆回金银花",
+    "kind": "herb",
+    "region": "cn:430000",
+    "areas": [
+      "cn:430524"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "湖南省隆回县小沙江镇、司门前镇、金石桥镇、鸭田镇、虎形山瑶族乡、麻塘山乡、大水田乡、羊古坳乡等8个乡镇现辖行政区域。",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2005年第25号公告"
+      }
+    ],
+    "coord": [
+      110.965,
+      27.346
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2005-14-1",
+    "title": "汉源花椒",
+    "kind": "condiment",
+    "region": "cn:510000",
+    "areas": [
+      "cn:511823"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "四川省汉源县现辖行政区域。",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2005年第14号公告"
+      }
+    ],
+    "coord": [
+      102.617,
+      29.426
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2005-78-1",
+    "title": "南江翡翠米",
+    "kind": "grain",
+    "region": "cn:510000",
+    "areas": [
+      "cn:511922"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "四川省南江县现辖行政区域。",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2005年第78号公告"
+      }
+    ],
+    "coord": [
+      106.83,
+      32.333
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2005-59-1",
+    "title": "太白酒",
+    "kind": "drink",
+    "region": "cn:610000",
+    "areas": [
+      "cn:610326"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "陕西省眉县现辖行政区域。",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2005年第59号公告"
+      }
+    ],
+    "coord": [
+      107.826,
+      34.145
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2005-185-1",
+    "title": "吉林梅花鹿",
+    "kind": "herb",
+    "region": "cn:220000",
+    "areas": [
+      "cn:220281",
+      "cn:220282",
+      "cn:220284",
+      "cn:220283",
+      "cn:220203",
+      "cn:220211",
+      "cn:220221",
+      "cn:220421",
+      "cn:220422",
+      "cn:220322",
+      "cn:220323",
+      "cn:220621",
+      "cn:220622",
+      "cn:220623",
+      "cn:220681",
+      "cn:220581",
+      "cn:220523",
+      "cn:220524",
+      "cn:220582",
+      "cn:220521",
+      "cn:222400",
+      "cn:220112",
+      "cn:220113"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "吉林省蛟河市、桦甸市、磐石市、舒兰市、龙潭区、丰满区、永吉县、东丰县、东辽县、梨树县、伊通县、抚松县、靖宇县、长白县、临江市、梅河口市、辉南县、柳河县、集安县、通化县、延吉市、龙井县、汪清县、安图县、敦化市、珲春市、图们市、和龙县、双阳区和九台市等30个县（市）现辖行政区域。",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2005年第185号公告"
+      }
+    ],
+    "coord": [
+      126.405,
+      42.92
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-188-1",
+    "title": "阳春砂仁",
+    "kind": "herb",
+    "region": "cn:440000",
+    "areas": [
+      "cn:441781"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "广东省阳春市现辖行政区域。",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2005年第188号公告"
+      }
+    ],
+    "coord": [
+      111.688,
+      22.218
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-41-1",
+    "title": "宁德大黄鱼",
+    "kind": "aquatic",
+    "region": "cn:350000",
+    "areas": [
+      "cn:350900"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "宁德市行政区域北路域界点、沙埕口、星仔列岛外等7个拐点与岸线围成海域。",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2005年第41号公告"
+      }
+    ],
+    "coord": [
+      119.489,
+      26.972
+    ],
+    "approx": true,
+    "scheme": "mark"
+  }
+]

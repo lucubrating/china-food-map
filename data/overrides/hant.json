@@ -52,14 +52,23 @@
     "博落回": "博落迴",
     "公布": "公布",
     "发布": "發布",
-    "焙面面塑": "焙麵麵塑"
+    "焙面面塑": "焙麵麵塑",
+    "红岩": "紅岩",
+    "竹溪": "竹溪",
+    "钟山": "鍾山",
+    "覃斗": "覃斗",
+    "南阳谷尖": "南陽谷尖",
+    "岩脚面": "岩腳麵",
+    "发绣": "髮繡",
+    "曹范": "曹范",
+    "姜湖": "姜湖",
+    "个中国": "個中國"
   },
   "why_phrases": {
     "传统": "Stops 传统制作 from being read as 传 + 统制 + 作, which gave 傳統制作.",
     "绞股蓝": "Stops 绞股蓝发展中心 from being read as 绞股 + 蓝发 + 展, which gave 藍髮.",
     "塔什库尔干, 莫干": "A sound, not dried.",
     "新干": "The county in Jiangxi, renamed from 新淦 with the character 干. The tables give 新幹.",
-    "龙岩, 黄岩, 云岩": "The tables have phrases that turn these into 巖. See 岩 under chars.",
     "姜堰, 姜家, 姜格庄": "The surname, not ginger.",
     "湖里": "The district of Xiamen. The tables give 湖裡, in the lake.",
     "里脊": "The tables give 裡脊 for 里脊 but 里脊 for 糖醋里脊. One form for both.",
@@ -73,7 +82,17 @@
     "大伙房": "The reservoir in Liaoning. The tables give 大夥.",
     "博落回": "The herb is written 博落迴.",
     "公布, 发布": "Taiwan's official usage is 公布 and 發布. The tables give 公佈 and 發佈.",
-    "焙面面塑": "Baked dough and dough figures. The tables read 面面 as in 面面俱到 and leave it."
+    "焙面面塑": "Baked dough and dough figures. The tables read 面面 as in 面面俱到 and leave it.",
+    "龙岩, 黄岩, 云岩, 红岩": "The tables have phrases that turn these into 巖. See 岩 under chars.",
+    "竹溪": "The county in Hubei, 竹溪縣 in Taiwan's usage. The tables give 竹谿.",
+    "钟山": "The county in Guangxi, written 鍾山縣. The tables give 鐘山.",
+    "覃斗": "The town in Leizhou. The tables read 斗 as fighting.",
+    "南阳谷尖": "Tea from Nanyang; the tables read 阳谷 as the county 陽穀.",
+    "岩脚面": "Noodles from 岩脚镇. The tables read 脚面 as the instep.",
+    "发绣": "Hair embroidery, as in 东台发绣, named in a notice's title: hair is 髮, not 發.",
+    "曹范": "The town in Zhangqiu. The tables read 范 as 範, a pattern.",
+    "姜湖": "The place in Tancheng. The tables read 姜 as ginger.",
+    "个中国": "A count followed by 中国 (100个中国地理标志): the tables read 个中 as 箇中 (therein)."
   },
   "texts": {}
 }

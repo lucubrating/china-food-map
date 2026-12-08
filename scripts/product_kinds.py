@@ -1,4 +1,4 @@
-"""Sort protected regional products into kinds of food by the last words of their names.
+"""Sort geographical indication products into kinds of food by the last words of their names.
 
 A product name is a place followed by a product word: 五常大米, 洛川苹果, 西湖龙井. The place
 comes first, so the kind is read from the end of the name. Each kind below lists name endings;

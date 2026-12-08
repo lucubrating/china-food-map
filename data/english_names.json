@@ -2487,6 +2487,123 @@
       "en": "Shanxi Gaoping Yellow Pear Cultivation System",
       "kind": "translated"
     },
+    "gi:277-1": {
+      "en": "Bikeqi Chinese Onion",
+      "kind": "translated"
+    },
+    "gi:277-10": {
+      "en": "Chongyi Chinese Hog Plum Cake",
+      "kind": "translated"
+    },
+    "gi:277-11": {
+      "en": "Hukou Fermented Black Beans",
+      "kind": "translated"
+    },
+    "gi:277-12": {
+      "en": "Yichun Fengcheng Partridge Duck",
+      "kind": "translated"
+    },
+    "gi:277-13": {
+      "en": "Luxi Ponkan",
+      "kind": "translated"
+    },
+    "gi:277-14": {
+      "en": "Beihai Oyster",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:277-15": {
+      "en": "Guanyang Sweet Potato Starch Noodles",
+      "kind": "translated"
+    },
+    "gi:277-16": {
+      "en": "Lubi Grape",
+      "kind": "translated"
+    },
+    "gi:277-17": {
+      "en": "Huilong Rakkyo",
+      "kind": "translated"
+    },
+    "gi:277-18": {
+      "en": "Azang Plum",
+      "kind": "translated"
+    },
+    "gi:277-19": {
+      "en": "Dafang Dried Tofu",
+      "kind": "translated"
+    },
+    "gi:277-2": {
+      "en": "Tieling Rice",
+      "kind": "translated"
+    },
+    "gi:277-20": {
+      "en": "Yongshou Black Locust Honey",
+      "kind": "translated"
+    },
+    "gi:277-3": {
+      "en": "Nanfen Rainbow Trout",
+      "kind": "translated"
+    },
+    "gi:277-4": {
+      "en": "Jianchang Red Nanguo Pear",
+      "kind": "translated"
+    },
+    "gi:277-5": {
+      "en": "Changbai False Sea Onion",
+      "kind": "translated"
+    },
+    "gi:277-6": {
+      "en": "Tanquan Black Soybean",
+      "kind": "translated"
+    },
+    "gi:277-7": {
+      "en": "Songyuan Qian'an Mutton",
+      "kind": "translated"
+    },
+    "gi:331-1": {
+      "en": "Lianjiang Kelp",
+      "kind": "translated"
+    },
+    "gi:331-2": {
+      "en": "Tangyin Mugwort",
+      "kind": "translated"
+    },
+    "gi:331-3": {
+      "en": "Xupu Yao Tea",
+      "kind": "translated"
+    },
+    "gi:331-4": {
+      "en": "Miluo Zongzi",
+      "kind": "translated"
+    },
+    "gi:331-5": {
+      "en": "Xincheng Waxy Maize",
+      "kind": "translated"
+    },
+    "gi:380-1": {
+      "en": "Dongning Icewine",
+      "kind": "translated"
+    },
+    "gi:390-1": {
+      "en": "Longgang Gorgon Nut",
+      "kind": "translated"
+    },
+    "gi:390-3": {
+      "en": "Zijin Spring Sweet Mandarin",
+      "kind": "translated"
+    },
+    "gi:390-4": {
+      "en": "Shuicheng Red Garlic",
+      "kind": "translated"
+    },
+    "gi:401-1": {
+      "en": "Jize Chilli",
+      "kind": "translated"
+    },
+    "gi:401-3": {
+      "en": "Deyuan Garlic",
+      "kind": "translated"
+    },
     "gi:414-1": {
       "en": "Guantoushan Liquor",
       "kind": "translated"
@@ -13843,6 +13960,6321 @@
       "en": "Genhe Swede",
       "kind": "translated"
     },
+    "gi:2005-112-1": {
+      "en": "Enshi Ziyou Magnolia Bark",
+      "kind": "translated"
+    },
+    "gi:2005-113-1": {
+      "en": "Lingyun Baihao Tea",
+      "kind": "translated"
+    },
+    "gi:2005-114-1": {
+      "en": "Liusha Pearl",
+      "kind": "translated"
+    },
+    "gi:2005-115-1": {
+      "en": "Queshan Chestnut",
+      "kind": "translated"
+    },
+    "gi:2005-116-1": {
+      "en": "Shangluo Danshen",
+      "kind": "translated"
+    },
+    "gi:2005-117-1": {
+      "en": "Yugonglou Pineapple",
+      "kind": "translated"
+    },
+    "gi:2005-118-1": {
+      "en": "Tandou Mango",
+      "kind": "translated"
+    },
+    "gi:2005-119-1": {
+      "en": "Handan Shexian Walnut",
+      "kind": "translated"
+    },
+    "gi:2005-120-1": {
+      "en": "Yuqing Kuding Tea",
+      "kind": "translated"
+    },
+    "gi:2005-121-1": {
+      "en": "Fuliji Roast Chicken",
+      "kind": "translated"
+    },
+    "gi:2005-122-1": {
+      "en": "Xizhou Vine Tea",
+      "kind": "translated"
+    },
+    "gi:2005-123-1": {
+      "en": "Handan Shexian Sichuan Pepper",
+      "kind": "translated"
+    },
+    "gi:2005-124-1": {
+      "en": "Bama Xiang Pig",
+      "kind": "translated"
+    },
+    "gi:2005-165-1": {
+      "en": "Yongchun Ponkan",
+      "kind": "translated"
+    },
+    "gi:2005-166-1": {
+      "en": "Zanhuang Jujube",
+      "kind": "translated"
+    },
+    "gi:2005-167-1": {
+      "en": "Dalian Sea Cucumber",
+      "kind": "translated"
+    },
+    "gi:2005-168-1": {
+      "en": "Dalian Abalone",
+      "kind": "translated"
+    },
+    "gi:2005-175-1": {
+      "en": "Mount Fanjing Cuifeng Tea",
+      "kind": "translated"
+    },
+    "gi:2005-178-1": {
+      "en": "Tieli Northern Schisandra",
+      "kind": "translated"
+    },
+    "gi:2005-179-1": {
+      "en": "Jiedong Putian Bamboo Shoots",
+      "kind": "translated"
+    },
+    "gi:2005-180-1": {
+      "en": "Puning Tankan Mandarin",
+      "kind": "translated"
+    },
+    "gi:2005-181-1": {
+      "en": "Shanwei Luhe Green Plum",
+      "kind": "translated"
+    },
+    "gi:2005-182-1": {
+      "en": "Chengcun Oyster",
+      "kind": "translated"
+    },
+    "gi:2005-186-1": {
+      "en": "Tonghua Amur Grape Wine",
+      "kind": "translated"
+    },
+    "gi:2005-187-1": {
+      "en": "Tieli Pingbei Fritillary",
+      "kind": "translated"
+    },
+    "gi:2005-190-1": {
+      "en": "Tieli Forest Frog Oil",
+      "kind": "translated"
+    },
+    "gi:2005-191-1": {
+      "en": "Baoqing Adzuki Bean",
+      "kind": "translated"
+    },
+    "gi:2005-194-1": {
+      "en": "Shuangliu Winter Strawberry",
+      "kind": "translated"
+    },
+    "gi:2005-195-1": {
+      "en": "Jiamusi Fuyuan Amur Chum Salmon Roe",
+      "kind": "translated"
+    },
+    "gi:2005-196-1": {
+      "en": "Jiamusi Fuyuan Amur Sturgeon Roe",
+      "kind": "translated"
+    },
+    "gi:2005-204-1": {
+      "en": "Tang Gardenia",
+      "kind": "translated"
+    },
+    "gi:2005-205-1": {
+      "en": "Tang Pinellia",
+      "kind": "translated"
+    },
+    "gi:2005-207-1": {
+      "en": "Lushi Black Fungus",
+      "kind": "translated"
+    },
+    "gi:2005-208-1": {
+      "en": "Taoyuan Yechawang Tea",
+      "kind": "translated"
+    },
+    "gi:2005-209-1": {
+      "en": "Yan'an Sour Jujube",
+      "kind": "translated"
+    },
+    "gi:2005-212-1": {
+      "en": "Pixian Bean Paste",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2005-71-1": {
+      "en": "Yangcheng Lake Crab",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2005-77-1": {
+      "en": "Nanjiang Honeysuckle",
+      "kind": "translated"
+    },
+    "gi:2005-80-1": {
+      "en": "Tiantai Lindera Root",
+      "kind": "translated"
+    },
+    "gi:2006-10-1": {
+      "en": "Fenggang Zinc- and Se-Enriched Tea",
+      "kind": "translated"
+    },
+    "gi:2006-100-1": {
+      "en": "Hengxian Jasmine",
+      "kind": "translated"
+    },
+    "gi:2006-104-1": {
+      "en": "Jinyang White Konjac",
+      "kind": "translated"
+    },
+    "gi:2006-11-1": {
+      "en": "Dongbei Cured Meats",
+      "kind": "translated"
+    },
+    "gi:2006-112-1": {
+      "en": "Pingyuan Navel Orange",
+      "kind": "translated"
+    },
+    "gi:2006-117-1": {
+      "en": "Xuwen Galangal",
+      "kind": "translated"
+    },
+    "gi:2006-119-1": {
+      "en": "Dongshan Abalone",
+      "kind": "translated"
+    },
+    "gi:2006-12-1": {
+      "en": "Lingbao Eucommia",
+      "kind": "translated"
+    },
+    "gi:2006-121-1": {
+      "en": "Dengcun Green Tea",
+      "kind": "translated"
+    },
+    "gi:2006-122-1": {
+      "en": "Qingzhou Honey Peach",
+      "kind": "translated"
+    },
+    "gi:2006-123-1": {
+      "en": "Gushi Chicken",
+      "kind": "translated"
+    },
+    "gi:2006-125-1": {
+      "en": "Jingning Apple",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2006-126-1": {
+      "en": "Weifang Weixian Radish",
+      "kind": "translated"
+    },
+    "gi:2006-127-1": {
+      "en": "Anqiu Ginger",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2006-128-1": {
+      "en": "Chuanxiong",
+      "kind": "translated"
+    },
+    "gi:2006-140-1": {
+      "en": "Huanren Rice",
+      "kind": "translated"
+    },
+    "gi:2006-141-1": {
+      "en": "Zhongshan Huangpu Cured Meats",
+      "kind": "translated"
+    },
+    "gi:2006-142-1": {
+      "en": "Yilong Dashan Fragrant Rice",
+      "kind": "translated"
+    },
+    "gi:2006-143-1": {
+      "en": "Heheng Rice",
+      "kind": "translated"
+    },
+    "gi:2006-155-1": {
+      "en": "Changping Apple",
+      "kind": "translated"
+    },
+    "gi:2006-157-1": {
+      "en": "Xinhui Mandarin",
+      "kind": "translated"
+    },
+    "gi:2006-158-1": {
+      "en": "Ningbo Kumquat",
+      "kind": "translated"
+    },
+    "gi:2006-159-1": {
+      "en": "Xinhui Orange Peel",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2006-160-1": {
+      "en": "Nanshan Lychee",
+      "kind": "translated"
+    },
+    "gi:2006-161-1": {
+      "en": "Laoshan Green Tea",
+      "kind": "translated"
+    },
+    "gi:2006-162-1": {
+      "en": "Baicheng Oats",
+      "kind": "translated"
+    },
+    "gi:2006-169-1": {
+      "en": "Xunwu Orange",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2006-170-1": {
+      "en": "Youyang Sweet Wormwood",
+      "kind": "translated"
+    },
+    "gi:2006-172-1": {
+      "en": "Jinxi Gardenia",
+      "kind": "translated"
+    },
+    "gi:2006-173-1": {
+      "en": "Meizhou Golden Pomelo",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2006-176-1": {
+      "en": "Longfeng Tea",
+      "kind": "translated"
+    },
+    "gi:2006-188-1": {
+      "en": "Ou Mandarin",
+      "kind": "translated"
+    },
+    "gi:2006-189-1": {
+      "en": "Qingyang Daylily",
+      "kind": "translated"
+    },
+    "gi:2006-191-1": {
+      "en": "Meihe Rice",
+      "kind": "translated"
+    },
+    "gi:2006-194-1": {
+      "en": "Xinghua Chive",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2006-195-1": {
+      "en": "Changshan Camellia Oil",
+      "kind": "translated"
+    },
+    "gi:2006-196-1": {
+      "en": "Qilihai Chinese Mitten Crab",
+      "kind": "translated"
+    },
+    "gi:2006-197-1": {
+      "en": "Longshen Tea",
+      "kind": "translated"
+    },
+    "gi:2006-198-1": {
+      "en": "Banzifang Watermelon",
+      "kind": "translated"
+    },
+    "gi:2006-200-1": {
+      "en": "Yangshuo Kumquat",
+      "kind": "translated"
+    },
+    "gi:2006-203-1": {
+      "en": "Yongchun Buddha's Hand",
+      "kind": "translated"
+    },
+    "gi:2006-204-1": {
+      "en": "Yu Angelica Root",
+      "kind": "translated"
+    },
+    "gi:2006-205-1": {
+      "en": "Xianju Chicken",
+      "kind": "translated"
+    },
+    "gi:2006-206-1": {
+      "en": "Meilisi Onion",
+      "kind": "translated"
+    },
+    "gi:2006-207-1": {
+      "en": "Baoqing Large White Pumpkin Seeds",
+      "kind": "translated"
+    },
+    "gi:2006-208-1": {
+      "en": "Pingliang Jinguo Apple",
+      "kind": "translated"
+    },
+    "gi:2006-209-1": {
+      "en": "Yu Typhonium Root",
+      "kind": "translated"
+    },
+    "gi:2006-210-1": {
+      "en": "Shangrao Yiyang Rice Cake",
+      "kind": "translated"
+    },
+    "gi:2006-211-1": {
+      "en": "Fangshan Mopan Persimmon",
+      "kind": "translated"
+    },
+    "gi:2006-212-1": {
+      "en": "Yu Arisaema",
+      "kind": "translated"
+    },
+    "gi:2006-213-1": {
+      "en": "Naoli River Shallot",
+      "kind": "translated"
+    },
+    "gi:2006-218-1": {
+      "en": "Wenjiang Garlic",
+      "kind": "translated"
+    },
+    "gi:2006-219-1": {
+      "en": "Hua Reddish Orange",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2006-22-1": {
+      "en": "Wudi Jinsi Jujube",
+      "kind": "translated"
+    },
+    "gi:2006-220-1": {
+      "en": "Yanbian Rice",
+      "kind": "translated"
+    },
+    "gi:2006-221-1": {
+      "en": "Huanren Icewine",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2006-222-1": {
+      "en": "Jingdong Chestnut",
+      "kind": "translated"
+    },
+    "gi:2006-223-1": {
+      "en": "Dandong Chestnut",
+      "kind": "translated"
+    },
+    "gi:2006-224-1": {
+      "en": "Yandongguan Acanthopanax Liquor",
+      "kind": "translated"
+    },
+    "gi:2006-225-1": {
+      "en": "Yingde Black Tea",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2006-39-1": {
+      "en": "Chishui Jinchai Dendrobium",
+      "kind": "translated"
+    },
+    "gi:2006-40-1": {
+      "en": "Nanjiang Hickory Nut",
+      "kind": "translated"
+    },
+    "gi:2006-41-1": {
+      "en": "Jiangyou Aconite Root",
+      "kind": "translated"
+    },
+    "gi:2006-52-1": {
+      "en": "Pinggu Peach",
+      "kind": "translated"
+    },
+    "gi:2006-54-1": {
+      "en": "Jiyuan Rabdosia",
+      "kind": "translated"
+    },
+    "gi:2006-56-1": {
+      "en": "Heshui Kudzu Root",
+      "kind": "translated"
+    },
+    "gi:2006-60-1": {
+      "en": "Ji'an Shangzhou Bitter Orange",
+      "kind": "translated"
+    },
+    "gi:2006-61-1": {
+      "en": "Dêrong Tree Chilli",
+      "kind": "translated"
+    },
+    "gi:2006-62-1": {
+      "en": "Lushi Chicken",
+      "kind": "translated"
+    },
+    "gi:2006-63-1": {
+      "en": "Tong Platycodon",
+      "kind": "translated"
+    },
+    "gi:2006-64-1": {
+      "en": "Wuying Black Fungus",
+      "kind": "translated"
+    },
+    "gi:2006-65-1": {
+      "en": "Wuying Korean Pine Nut",
+      "kind": "translated"
+    },
+    "gi:2006-66-1": {
+      "en": "Banqiao Codonopsis",
+      "kind": "translated"
+    },
+    "gi:2006-73-1": {
+      "en": "Fucheng Ophiopogon japonicus",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2006-76-1": {
+      "en": "Chiping Yuanling Jujube",
+      "kind": "translated"
+    },
+    "gi:2006-8-1": {
+      "en": "Luzhou Liquor",
+      "kind": "translated"
+    },
+    "gi:2006-80-1": {
+      "en": "Yanchuan Red Jujube",
+      "kind": "translated"
+    },
+    "gi:2006-83-1": {
+      "en": "Chengmai Kuding Tea",
+      "kind": "translated"
+    },
+    "gi:2006-85-1": {
+      "en": "Yichang Zhijiang Liquor",
+      "kind": "translated"
+    },
+    "gi:2006-9-1": {
+      "en": "Xiangyin Rakkyo",
+      "kind": "translated"
+    },
+    "gi:2006-94-1": {
+      "en": "Jinyang Green Sichuan Pepper",
+      "kind": "translated"
+    },
+    "gi:2006-95-1": {
+      "en": "Shazi Hollow Plum",
+      "kind": "translated"
+    },
+    "gi:2006-96-1": {
+      "en": "Xiangyang Yicheng Salted Duck",
+      "kind": "translated"
+    },
+    "gi:2006-97-1": {
+      "en": "Biyang Flower Shiitake",
+      "kind": "translated"
+    },
+    "gi:2006-98-1": {
+      "en": "Changbai Mountains Rhodiola",
+      "kind": "translated"
+    },
+    "gi:2006-99-1": {
+      "en": "Changbai Mountains Epimedium",
+      "kind": "translated"
+    },
+    "gi:2007-100-1": {
+      "en": "Xuanhua Milk Grape",
+      "kind": "translated"
+    },
+    "gi:2007-102-1": {
+      "en": "Ningjin Ya Pear",
+      "kind": "translated"
+    },
+    "gi:2007-103-1": {
+      "en": "Yaozhuang Mushroom",
+      "kind": "translated"
+    },
+    "gi:2007-110-1": {
+      "en": "Weihai Kelp",
+      "kind": "translated"
+    },
+    "gi:2007-118-1": {
+      "en": "Guangling Millet",
+      "kind": "translated"
+    },
+    "gi:2007-124-1": {
+      "en": "Yuquan Liquor",
+      "kind": "translated"
+    },
+    "gi:2007-125-1": {
+      "en": "Luotian Chestnut",
+      "kind": "translated"
+    },
+    "gi:2007-126-1": {
+      "en": "Huoshan Dendrobe",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2007-127-1": {
+      "en": "Yingjia Gongjiu Liquor",
+      "kind": "translated"
+    },
+    "gi:2007-128-1": {
+      "en": "Wangcang Eucommia",
+      "kind": "translated"
+    },
+    "gi:2007-129-1": {
+      "en": "Jiuzihe Poria",
+      "kind": "translated"
+    },
+    "gi:2007-133-1": {
+      "en": "Xiangyang Root Mustard",
+      "kind": "translated"
+    },
+    "gi:2007-134-1": {
+      "en": "Wangdian Sanyuan Chicken",
+      "kind": "translated"
+    },
+    "gi:2007-136-1": {
+      "en": "Nanri Abalone",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2007-137-1": {
+      "en": "Xiangshan Gravel-Mulched Watermelon",
+      "kind": "translated"
+    },
+    "gi:2007-138-1": {
+      "en": "Pingyi Honeysuckle",
+      "kind": "translated"
+    },
+    "gi:2007-140-1": {
+      "en": "Enshi Lichuan Chinese Yam",
+      "kind": "translated"
+    },
+    "gi:2007-153-1": {
+      "en": "Chongming Chinese Mitten Crab",
+      "kind": "translated"
+    },
+    "gi:2007-155-1": {
+      "en": "Yengisar Saimaiti Apricot",
+      "kind": "translated"
+    },
+    "gi:2007-158-1": {
+      "en": "Handan Weixian Ya Pear",
+      "kind": "translated"
+    },
+    "gi:2007-16-1": {
+      "en": "Sunwu Large-Fruit Sea Buckthorn",
+      "kind": "translated"
+    },
+    "gi:2007-165-1": {
+      "en": "Xuwen Goat",
+      "kind": "translated"
+    },
+    "gi:2007-166-1": {
+      "en": "Xiling Yaowan Sweet Orange",
+      "kind": "translated"
+    },
+    "gi:2007-167-1": {
+      "en": "Fushun Forest Frog",
+      "kind": "translated"
+    },
+    "gi:2007-168-1": {
+      "en": "Huaniu Apple",
+      "kind": "translated"
+    },
+    "gi:2007-169-1": {
+      "en": "Longmen Nianju Mandarin",
+      "kind": "translated"
+    },
+    "gi:2007-176-1": {
+      "en": "Shuidong Mustard Greens",
+      "kind": "translated"
+    },
+    "gi:2007-177-1": {
+      "en": "Honghe Erigeron",
+      "kind": "translated"
+    },
+    "gi:2007-178-1": {
+      "en": "Hanzhong Xianhao Tea",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2007-180-1": {
+      "en": "Linwu Duck",
+      "kind": "translated"
+    },
+    "gi:2007-182-1": {
+      "en": "Yongfeng Chili Sauce",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2007-183-1": {
+      "en": "Fushun Qingyuan Red Deer Antler Velvet",
+      "kind": "translated"
+    },
+    "gi:2007-185-1": {
+      "en": "Yantai Sweet Cherry",
+      "kind": "translated"
+    },
+    "gi:2007-190-1": {
+      "en": "Qingyuan Wuzong Goose",
+      "kind": "translated"
+    },
+    "gi:2007-191-1": {
+      "en": "Xiangxi Kiwifruit",
+      "kind": "translated"
+    },
+    "gi:2007-192-1": {
+      "en": "Xindian Seven-Star Chilli",
+      "kind": "translated"
+    },
+    "gi:2007-193-1": {
+      "en": "Gucheng Lake Crab",
+      "kind": "translated"
+    },
+    "gi:2007-194-1": {
+      "en": "Baicheng Mung Bean",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2007-195-1": {
+      "en": "Taishan Mountain Chilin Fish",
+      "kind": "translated"
+    },
+    "gi:2007-199-1": {
+      "en": "Chenghai Spirulina",
+      "kind": "translated"
+    },
+    "gi:2007-200-1": {
+      "en": "Qingliu Tofu Skin",
+      "kind": "translated"
+    },
+    "gi:2007-201-1": {
+      "en": "Xingzi Red Shallot",
+      "kind": "translated"
+    },
+    "gi:2007-202-1": {
+      "en": "Baicheng Oil Sunflower",
+      "kind": "translated"
+    },
+    "gi:2007-203-1": {
+      "en": "Shuangliu Loquat",
+      "kind": "translated"
+    },
+    "gi:2007-205-1": {
+      "en": "Hele Crab",
+      "kind": "translated"
+    },
+    "gi:2007-207-1": {
+      "en": "Guzhang Maojian Tea",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2007-208-1": {
+      "en": "Yongtai Dried Plum",
+      "kind": "translated"
+    },
+    "gi:2007-210-1": {
+      "en": "Liancheng Red-Flesh Dried Sweet Potato",
+      "kind": "translated"
+    },
+    "gi:2007-212-1": {
+      "en": "Dujiangyan Kiwifruit",
+      "kind": "translated"
+    },
+    "gi:2007-213-1": {
+      "en": "Huilai Lychee",
+      "kind": "translated"
+    },
+    "gi:2007-214-1": {
+      "en": "Heishan Peanut",
+      "kind": "translated"
+    },
+    "gi:2007-215-1": {
+      "en": "Laifeng Fengtou Ginger",
+      "kind": "translated"
+    },
+    "gi:2007-216-1": {
+      "en": "Eryuan Green Plum",
+      "kind": "translated"
+    },
+    "gi:2007-217-1": {
+      "en": "Xiniu Ma Bamboo Leaves",
+      "kind": "translated"
+    },
+    "gi:2007-218-1": {
+      "en": "Sonid Mutton",
+      "kind": "translated"
+    },
+    "gi:2007-219-1": {
+      "en": "Liannan Yaoshan Camellia Oil",
+      "kind": "translated"
+    },
+    "gi:2007-220-1": {
+      "en": "Lianzhou Xihuangcao",
+      "kind": "translated"
+    },
+    "gi:2007-222-1": {
+      "en": "Lu'an Melon-Seed-Shaped Tea",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2007-28-1": {
+      "en": "Songyuan Fuyu Silihong Peanut",
+      "kind": "translated"
+    },
+    "gi:2007-29-1": {
+      "en": "Nantong Yangtze Pufferfish (Farmed)",
+      "kind": "translated"
+    },
+    "gi:2007-3-1": {
+      "en": "Gao'an Dried Tofu Sticks",
+      "kind": "translated"
+    },
+    "gi:2007-30-1": {
+      "en": "Tanyang Gongfu Black Tea",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2007-31-1": {
+      "en": "Dingma Soft-Shelled Turtle",
+      "kind": "translated"
+    },
+    "gi:2007-33-1": {
+      "en": "Fujian Oolong Tea",
+      "kind": "translated"
+    },
+    "gi:2007-34-1": {
+      "en": "Tiandeng Bird's Eye Chilli",
+      "kind": "translated"
+    },
+    "gi:2007-35-1": {
+      "en": "Shiyan Yunyang Black-Boned Chicken",
+      "kind": "translated"
+    },
+    "gi:2007-42-1": {
+      "en": "Huzhou Deqing Zaoyuan Bamboo Shoots",
+      "kind": "translated"
+    },
+    "gi:2007-43-1": {
+      "en": "Caidian Lotus Root",
+      "kind": "translated"
+    },
+    "gi:2007-45-1": {
+      "en": "Zherong Pseudostellaria Root",
+      "kind": "translated"
+    },
+    "gi:2007-46-1": {
+      "en": "Haiyan Root Mustard",
+      "kind": "translated"
+    },
+    "gi:2007-48-1": {
+      "en": "Enshi Yulu Tea",
+      "kind": "translated"
+    },
+    "gi:2007-49-1": {
+      "en": "Daxing Watermelon",
+      "kind": "translated"
+    },
+    "gi:2007-5-1": {
+      "en": "Longyou Steamed Rice Cake",
+      "kind": "translated"
+    },
+    "gi:2007-50-1": {
+      "en": "Zhongmu Large White Garlic",
+      "kind": "translated"
+    },
+    "gi:2007-53-1": {
+      "en": "Yulin Fragrant Garlic",
+      "kind": "translated"
+    },
+    "gi:2007-54-1": {
+      "en": "Xincheng Honeysuckle",
+      "kind": "translated"
+    },
+    "gi:2007-55-1": {
+      "en": "Zhenghe White Tea",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2007-57-1": {
+      "en": "Kaihua Eucommia Tea",
+      "kind": "translated"
+    },
+    "gi:2007-6-1": {
+      "en": "Hengfeng Kudzu",
+      "kind": "translated"
+    },
+    "gi:2007-60-1": {
+      "en": "Youxi Kumquat",
+      "kind": "translated"
+    },
+    "gi:2007-61-1": {
+      "en": "Yong'an Asparagus Lettuce",
+      "kind": "translated"
+    },
+    "gi:2007-62-1": {
+      "en": "Tianbao Banana",
+      "kind": "translated"
+    },
+    "gi:2007-66-1": {
+      "en": "Ding'ao Chinese Bayberry",
+      "kind": "translated"
+    },
+    "gi:2007-67-1": {
+      "en": "Panjin Chinese Mitten Crab",
+      "kind": "translated"
+    },
+    "gi:2007-76-1": {
+      "en": "Wuzhou Guilinggao",
+      "kind": "translated"
+    },
+    "gi:2007-77-1": {
+      "en": "Ningling Zhanggong Liquor",
+      "kind": "translated"
+    },
+    "gi:2007-78-1": {
+      "en": "Heyin Pomegranate",
+      "kind": "translated"
+    },
+    "gi:2007-79-1": {
+      "en": "Xianfeng Atractylodes macrocephala",
+      "kind": "translated"
+    },
+    "gi:2007-80-1": {
+      "en": "Wuying Bog Bilberry Wine",
+      "kind": "translated"
+    },
+    "gi:2007-81-1": {
+      "en": "Dejiang Gastrodia",
+      "kind": "translated"
+    },
+    "gi:2007-97-1": {
+      "en": "Huili Pomegranate",
+      "kind": "translated"
+    },
+    "gi:2007-98-1": {
+      "en": "Chongming Laobai Rice Wine",
+      "kind": "translated"
+    },
+    "gi:2008-103-1": {
+      "en": "Dachuan Pingbei Fritillary",
+      "kind": "translated"
+    },
+    "gi:2008-103-3": {
+      "en": "Huangzhou Radish",
+      "kind": "translated"
+    },
+    "gi:2008-103-4": {
+      "en": "Fugu Haihong Crabapple",
+      "kind": "translated"
+    },
+    "gi:2008-104-1": {
+      "en": "Nanyang Xixia Kiwifruit",
+      "kind": "translated"
+    },
+    "gi:2008-104-2": {
+      "en": "Luotian Sweet Persimmon",
+      "kind": "translated"
+    },
+    "gi:2008-104-3": {
+      "en": "Ya Coptis",
+      "kind": "translated"
+    },
+    "gi:2008-104-4": {
+      "en": "Guangxi Cassia",
+      "kind": "translated"
+    },
+    "gi:2008-119-1": {
+      "en": "Horqin Marbled Beef",
+      "kind": "translated"
+    },
+    "gi:2008-119-2": {
+      "en": "Liantang Water Bamboo",
+      "kind": "translated"
+    },
+    "gi:2008-119-3": {
+      "en": "Cangxi Snow Pear",
+      "kind": "translated"
+    },
+    "gi:2008-119-4": {
+      "en": "Yanjiang Honey Mandarin",
+      "kind": "translated"
+    },
+    "gi:2008-119-5": {
+      "en": "Pujiang Que She Tea",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2008-122-1": {
+      "en": "Baoding Rongcheng Green Asparagus",
+      "kind": "translated"
+    },
+    "gi:2008-122-3": {
+      "en": "Dafang Gastrodia",
+      "kind": "translated"
+    },
+    "gi:2008-122-4": {
+      "en": "Liannan Seedless Lemon",
+      "kind": "translated"
+    },
+    "gi:2008-122-5": {
+      "en": "Zhangxi Taro",
+      "kind": "translated"
+    },
+    "gi:2008-13-1": {
+      "en": "Huaiyang Daylily",
+      "kind": "translated"
+    },
+    "gi:2008-132-1": {
+      "en": "Donghai Rice",
+      "kind": "translated"
+    },
+    "gi:2008-132-2": {
+      "en": "Danjiangkou Topmouth Culter",
+      "kind": "translated"
+    },
+    "gi:2008-132-3": {
+      "en": "Putian Longan",
+      "kind": "translated"
+    },
+    "gi:2008-132-4": {
+      "en": "Putian Loquat",
+      "kind": "translated"
+    },
+    "gi:2008-132-5": {
+      "en": "Zhongshan Crisp Grass Carp",
+      "kind": "translated"
+    },
+    "gi:2008-133-1": {
+      "en": "Tianmushan Dendrobium officinale",
+      "kind": "translated"
+    },
+    "gi:2008-133-3": {
+      "en": "Jinyu Sannian Chinese Olive",
+      "kind": "translated"
+    },
+    "gi:2008-133-4": {
+      "en": "Puning Green Plum",
+      "kind": "translated"
+    },
+    "gi:2008-133-5": {
+      "en": "Zhongjiang Danshen",
+      "kind": "translated"
+    },
+    "gi:2008-136-1": {
+      "en": "Fushun Qingyuan Gentian",
+      "kind": "translated"
+    },
+    "gi:2008-136-2": {
+      "en": "Guosheng Tea",
+      "kind": "translated"
+    },
+    "gi:2008-136-3": {
+      "en": "Hanzhong Aconite Root",
+      "kind": "translated"
+    },
+    "gi:2008-136-4": {
+      "en": "Aksu Red Jujube",
+      "kind": "translated"
+    },
+    "gi:2008-136-5": {
+      "en": "Aksu Walnut",
+      "kind": "translated"
+    },
+    "gi:2008-138-1": {
+      "en": "Sheyang Rice",
+      "kind": "translated"
+    },
+    "gi:2008-138-3": {
+      "en": "Xuchang Dried Tofu Sticks",
+      "kind": "translated"
+    },
+    "gi:2008-138-4": {
+      "en": "Yujiang Xiatianwu",
+      "kind": "translated"
+    },
+    "gi:2008-138-5": {
+      "en": "Lueyang Eucommia",
+      "kind": "translated"
+    },
+    "gi:2008-14-1": {
+      "en": "Yuncheng Yongji Asparagus",
+      "kind": "translated"
+    },
+    "gi:2008-140-1": {
+      "en": "Changxing Snake Gourd Seeds",
+      "kind": "translated"
+    },
+    "gi:2008-140-2": {
+      "en": "Nanping Pucheng Coix Seed",
+      "kind": "translated"
+    },
+    "gi:2008-140-3": {
+      "en": "Xixia Mushroom",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2008-140-4": {
+      "en": "Liangdang Elsholtzia Honey",
+      "kind": "translated"
+    },
+    "gi:2008-140-5": {
+      "en": "Hami Melon",
+      "kind": "translated"
+    },
+    "gi:2008-141-1": {
+      "en": "Yangshao Liquor",
+      "kind": "translated"
+    },
+    "gi:2008-141-2": {
+      "en": "Chuan Angelica Root",
+      "kind": "translated"
+    },
+    "gi:2008-141-3": {
+      "en": "Dingtan Sichuan Pepper",
+      "kind": "translated"
+    },
+    "gi:2008-141-4": {
+      "en": "Lianhuan Amomum villosum",
+      "kind": "translated"
+    },
+    "gi:2008-141-5": {
+      "en": "Qingjian Red Jujube",
+      "kind": "translated"
+    },
+    "gi:2008-145-1": {
+      "en": "Panshan Mopan Persimmon",
+      "kind": "translated"
+    },
+    "gi:2008-145-4": {
+      "en": "Guang'an Long'an Pomelo",
+      "kind": "translated"
+    },
+    "gi:2008-145-5": {
+      "en": "Dujiangyan Magnolia Bark",
+      "kind": "translated"
+    },
+    "gi:2008-146-1": {
+      "en": "Fushun Schisandra",
+      "kind": "translated"
+    },
+    "gi:2008-146-2": {
+      "en": "Chenji Yam",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2008-146-3": {
+      "en": "Yellow River Delta Hard Clam",
+      "kind": "translated"
+    },
+    "gi:2008-146-4": {
+      "en": "Shaoyang Wugang Braised Tofu",
+      "kind": "translated"
+    },
+    "gi:2008-146-5": {
+      "en": "Shaoyang Wugang Braised Tong Goose",
+      "kind": "translated"
+    },
+    "gi:2008-147-4": {
+      "en": "Honghu Chinese Mitten Crab",
+      "kind": "translated"
+    },
+    "gi:2008-147-5": {
+      "en": "Kangxian Black Fungus",
+      "kind": "translated"
+    },
+    "gi:2008-24-1": {
+      "en": "Jiangjiadian Rice",
+      "kind": "translated"
+    },
+    "gi:2008-25-1": {
+      "en": "Zhenbaodao Rice",
+      "kind": "translated"
+    },
+    "gi:2008-26-1": {
+      "en": "Songyang Tea",
+      "kind": "translated"
+    },
+    "gi:2008-27-1": {
+      "en": "Tonghua Ji'an Chestnut",
+      "kind": "translated"
+    },
+    "gi:2008-28-1": {
+      "en": "Beijing Yanshan Chestnut",
+      "kind": "translated"
+    },
+    "gi:2008-31-1": {
+      "en": "Mingxi Meat Jerky",
+      "kind": "translated"
+    },
+    "gi:2008-32-1": {
+      "en": "Min Dried Bamboo Shoots",
+      "kind": "translated"
+    },
+    "gi:2008-49-1": {
+      "en": "Zizhou Astragalus",
+      "kind": "translated"
+    },
+    "gi:2008-50-1": {
+      "en": "Yunfu Yunan Seedless Shatang Mandarin",
+      "kind": "translated"
+    },
+    "gi:2008-51-1": {
+      "en": "Zizhong Dongjian Pickled Mustard",
+      "kind": "translated"
+    },
+    "gi:2008-52-1": {
+      "en": "Qifo Tribute Tea",
+      "kind": "translated"
+    },
+    "gi:2008-53-1": {
+      "en": "Xiang Ophiopogon",
+      "kind": "translated"
+    },
+    "gi:2008-54-1": {
+      "en": "Wen Curcuma Root",
+      "kind": "translated"
+    },
+    "gi:2008-55-1": {
+      "en": "Qingxin Bingtang Mandarin",
+      "kind": "translated"
+    },
+    "gi:2008-58-1": {
+      "en": "Luoding Cassia",
+      "kind": "translated"
+    },
+    "gi:2008-60-1": {
+      "en": "Pu'er Tea",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2008-64-1": {
+      "en": "Longyan Salted Crisp Peanuts",
+      "kind": "translated"
+    },
+    "gi:2008-64-2": {
+      "en": "Yunfu Xinxing Xiangli Lychee",
+      "kind": "translated"
+    },
+    "gi:2008-64-3": {
+      "en": "Xiniu Ma Bamboo Shoots",
+      "kind": "translated"
+    },
+    "gi:2008-64-4": {
+      "en": "Pengzhou Garlic",
+      "kind": "translated"
+    },
+    "gi:2008-64-5": {
+      "en": "Linze Small Jujube",
+      "kind": "translated"
+    },
+    "gi:2008-65-1": {
+      "en": "Huanren Mountain Ginseng",
+      "kind": "translated"
+    },
+    "gi:2008-65-2": {
+      "en": "Huanren Forest Frog Oil",
+      "kind": "translated"
+    },
+    "gi:2008-65-3": {
+      "en": "Yanbian Yellow Cattle Beef",
+      "kind": "translated"
+    },
+    "gi:2008-65-5": {
+      "en": "Lintong Huojing Persimmon",
+      "kind": "translated"
+    },
+    "gi:2008-77-1": {
+      "en": "Yaoli Nenrui Tea",
+      "kind": "translated"
+    },
+    "gi:2008-77-2": {
+      "en": "Jingzhi Shenniang Liquor",
+      "kind": "translated"
+    },
+    "gi:2008-77-3": {
+      "en": "Zuoquan Soft-Shell Walnut",
+      "kind": "translated"
+    },
+    "gi:2008-77-4": {
+      "en": "Jiu Gui Liquor",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2008-77-5": {
+      "en": "Qin'an Honey Peach",
+      "kind": "translated"
+    },
+    "gi:2008-80-1": {
+      "en": "Jinzhong Qixian Su Pear",
+      "kind": "translated"
+    },
+    "gi:2008-80-4": {
+      "en": "Ansai Millet",
+      "kind": "translated"
+    },
+    "gi:2008-80-5": {
+      "en": "Longnan Wenxian Wendang Codonopsis",
+      "kind": "translated"
+    },
+    "gi:2008-92-1": {
+      "en": "Fujia Peanut",
+      "kind": "translated"
+    },
+    "gi:2008-92-3": {
+      "en": "Wuzhou Chinese Sausage",
+      "kind": "translated"
+    },
+    "gi:2008-92-4": {
+      "en": "Rongshui Nuomi Pomelo",
+      "kind": "translated"
+    },
+    "gi:2008-92-5": {
+      "en": "Fuping Dried Persimmon",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2008-97-1": {
+      "en": "Bagongshan Mountain Tofu",
+      "kind": "translated"
+    },
+    "gi:2008-97-2": {
+      "en": "Fenzhou Walnut",
+      "kind": "translated"
+    },
+    "gi:2008-97-3": {
+      "en": "Harqin Left Wing Mature Vinegar",
+      "kind": "translated"
+    },
+    "gi:2008-97-4": {
+      "en": "Zhengyang Peanut",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2008-97-5": {
+      "en": "Nanxi Dried Tofu",
+      "kind": "translated"
+    },
+    "gi:2009-103-1": {
+      "en": "Tonghua Ji'an Yalu River Salted Duck Egg",
+      "kind": "translated"
+    },
+    "gi:2009-103-3": {
+      "en": "Nanping Jianyang Tangelo",
+      "kind": "translated"
+    },
+    "gi:2009-103-4": {
+      "en": "Tuanfeng Water Chestnut",
+      "kind": "translated"
+    },
+    "gi:2009-103-5": {
+      "en": "Ngawa Jinchuan Large-Leaf Gentian",
+      "kind": "translated"
+    },
+    "gi:2009-104-1": {
+      "en": "Weichang Potato",
+      "kind": "translated"
+    },
+    "gi:2009-104-2": {
+      "en": "Qichun Zhenmi Rice",
+      "kind": "translated"
+    },
+    "gi:2009-104-3": {
+      "en": "Guangji Buddha's Hand Yam",
+      "kind": "translated"
+    },
+    "gi:2009-104-4": {
+      "en": "Chengmai Fushan Coffee",
+      "kind": "translated"
+    },
+    "gi:2009-104-5": {
+      "en": "Qumalong Mineral Water",
+      "kind": "translated"
+    },
+    "gi:2009-107-1": {
+      "en": "Hutou Rice Noodles",
+      "kind": "translated"
+    },
+    "gi:2009-107-2": {
+      "en": "Yichun Fengcheng Dongmi Candy",
+      "kind": "translated"
+    },
+    "gi:2009-107-3": {
+      "en": "Laizhou Swimming Crab",
+      "kind": "translated"
+    },
+    "gi:2009-107-4": {
+      "en": "Beichuan Taizi Tea",
+      "kind": "translated"
+    },
+    "gi:2009-107-5": {
+      "en": "Dao Codonopsis",
+      "kind": "translated"
+    },
+    "gi:2009-108-1": {
+      "en": "Yongnian Garlic",
+      "kind": "translated"
+    },
+    "gi:2009-108-2": {
+      "en": "Panjin Pufferfish",
+      "kind": "translated"
+    },
+    "gi:2009-108-3": {
+      "en": "Laiyang Pear",
+      "kind": "translated"
+    },
+    "gi:2009-108-4": {
+      "en": "Shuangliu Erjingtiao Chilli",
+      "kind": "translated"
+    },
+    "gi:2009-108-5": {
+      "en": "Quxian Daylily",
+      "kind": "translated"
+    },
+    "gi:2009-126-1": {
+      "en": "Lulong Shimen Walnut",
+      "kind": "translated"
+    },
+    "gi:2009-126-2": {
+      "en": "Songyuan Qian'an Yellow Millet",
+      "kind": "translated"
+    },
+    "gi:2009-126-3": {
+      "en": "Beidacang Liquor",
+      "kind": "translated"
+    },
+    "gi:2009-126-4": {
+      "en": "Yichun Jing'an Ponkan",
+      "kind": "translated"
+    },
+    "gi:2009-126-5": {
+      "en": "Zhuxi Tribute Rice",
+      "kind": "translated"
+    },
+    "gi:2009-127-1": {
+      "en": "Huanren Korean Pine Nut",
+      "kind": "translated"
+    },
+    "gi:2009-127-2": {
+      "en": "Huanren Large Hazelnut",
+      "kind": "translated"
+    },
+    "gi:2009-127-3": {
+      "en": "Xiuyan Schisandra",
+      "kind": "translated"
+    },
+    "gi:2009-127-4": {
+      "en": "Xinhuang Yellow Cattle Beef",
+      "kind": "translated"
+    },
+    "gi:2009-127-5": {
+      "en": "Zhuhu Glutinous Rice",
+      "kind": "translated"
+    },
+    "gi:2009-128-1": {
+      "en": "Xiaogang Chive",
+      "kind": "translated"
+    },
+    "gi:2009-128-2": {
+      "en": "Taizi Rice",
+      "kind": "translated"
+    },
+    "gi:2009-128-3": {
+      "en": "Yingshan Cloud and Mist Tea",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2009-128-4": {
+      "en": "Qingzhen Huangba Rice Cake",
+      "kind": "translated"
+    },
+    "gi:2009-128-5": {
+      "en": "Liping Fragrant Glutinous Rice",
+      "kind": "translated"
+    },
+    "gi:2009-131-1": {
+      "en": "Xinken Lotus Root",
+      "kind": "translated"
+    },
+    "gi:2009-131-2": {
+      "en": "Xiazi Chilli",
+      "kind": "translated"
+    },
+    "gi:2009-131-3": {
+      "en": "Liuqu Qiongguo Candy",
+      "kind": "translated"
+    },
+    "gi:2009-131-4": {
+      "en": "Tuohu Lake Crab",
+      "kind": "translated"
+    },
+    "gi:2009-131-5": {
+      "en": "Chaka Salt",
+      "kind": "translated"
+    },
+    "gi:2009-141-1": {
+      "en": "Liuhe Amur Grape",
+      "kind": "translated"
+    },
+    "gi:2009-141-2": {
+      "en": "Tieling Xifeng Deer Antler Velvet",
+      "kind": "translated"
+    },
+    "gi:2009-141-3": {
+      "en": "Tieling Xifeng Deer Pizzle",
+      "kind": "translated"
+    },
+    "gi:2009-141-4": {
+      "en": "Dongpo Pickled Vegetable",
+      "kind": "translated"
+    },
+    "gi:2009-141-5": {
+      "en": "Mount Emei Tea",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2009-26-1": {
+      "en": "Youxi Green Bamboo Shoots",
+      "kind": "translated"
+    },
+    "gi:2009-26-2": {
+      "en": "Yantai Abalone",
+      "kind": "translated"
+    },
+    "gi:2009-26-3": {
+      "en": "Huantai Xincheng Ximao Chinese Yam",
+      "kind": "translated"
+    },
+    "gi:2009-32-1": {
+      "en": "Fuding White Tea",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2009-32-2": {
+      "en": "Yong'an Jizhao Chilli",
+      "kind": "translated"
+    },
+    "gi:2009-32-3": {
+      "en": "Yantai Sea Cucumber",
+      "kind": "translated"
+    },
+    "gi:2009-32-4": {
+      "en": "Jianshi Jingyang Chicken",
+      "kind": "translated"
+    },
+    "gi:2009-32-5": {
+      "en": "Micangshan Tea",
+      "kind": "translated"
+    },
+    "gi:2009-41-1": {
+      "en": "Nehe Potato",
+      "kind": "translated"
+    },
+    "gi:2009-41-2": {
+      "en": "China Arctic Blueberry",
+      "kind": "translated"
+    },
+    "gi:2009-41-3": {
+      "en": "Nankang Sweet Pomelo",
+      "kind": "translated"
+    },
+    "gi:2009-41-4": {
+      "en": "Huanglong Walnut",
+      "kind": "translated"
+    },
+    "gi:2009-41-5": {
+      "en": "Qin'an Sichuan Pepper",
+      "kind": "translated"
+    },
+    "gi:2009-51-1": {
+      "en": "Qingliu Stream Fish",
+      "kind": "translated"
+    },
+    "gi:2009-51-3": {
+      "en": "Nanxiong Salted Duck",
+      "kind": "translated"
+    },
+    "gi:2009-51-4": {
+      "en": "Hechuan Peach Slices",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2009-60-3": {
+      "en": "Yanxishan Baimaojian Tea",
+      "kind": "translated"
+    },
+    "gi:2009-60-4": {
+      "en": "Beixiang Water Chestnut",
+      "kind": "translated"
+    },
+    "gi:2009-60-5": {
+      "en": "Jinkouhe Black Gastrodia",
+      "kind": "translated"
+    },
+    "gi:2009-66-1": {
+      "en": "Qiangang Nuomici Lychee",
+      "kind": "translated"
+    },
+    "gi:2009-66-2": {
+      "en": "Tangyuan Yellow Chives",
+      "kind": "translated"
+    },
+    "gi:2009-66-3": {
+      "en": "Minle Purple Garlic",
+      "kind": "translated"
+    },
+    "gi:2009-66-5": {
+      "en": "Yengisar Dried Saimaiti Apricot",
+      "kind": "translated"
+    },
+    "gi:2009-68-2": {
+      "en": "Neihuang Jujube",
+      "kind": "translated"
+    },
+    "gi:2009-68-3": {
+      "en": "Hengxian Root Mustard",
+      "kind": "translated"
+    },
+    "gi:2009-68-4": {
+      "en": "Nanshan Baimao Tea",
+      "kind": "translated"
+    },
+    "gi:2009-68-5": {
+      "en": "Dingbian Potato",
+      "kind": "translated"
+    },
+    "gi:2009-81-1": {
+      "en": "Xinghua Rice",
+      "kind": "translated"
+    },
+    "gi:2009-81-2": {
+      "en": "Xinghua Red Wheat",
+      "kind": "translated"
+    },
+    "gi:2009-81-3": {
+      "en": "Yongchun Aged Vinegar",
+      "kind": "translated"
+    },
+    "gi:2009-81-4": {
+      "en": "Badong Angelica biserrata",
+      "kind": "translated"
+    },
+    "gi:2009-81-5": {
+      "en": "Zizhong Catfish",
+      "kind": "translated"
+    },
+    "gi:2009-87-1": {
+      "en": "Yancheng Funing Dagao Cake",
+      "kind": "translated"
+    },
+    "gi:2009-87-2": {
+      "en": "Langshan Chicken",
+      "kind": "translated"
+    },
+    "gi:2009-87-4": {
+      "en": "Hong'an Sweet Potato",
+      "kind": "translated"
+    },
+    "gi:2009-87-5": {
+      "en": "Huangyuan Mature Vinegar",
+      "kind": "translated"
+    },
+    "gi:2009-88-1": {
+      "en": "Linhai Chinese Bayberry",
+      "kind": "translated"
+    },
+    "gi:2009-88-2": {
+      "en": "Hejiang Lychee",
+      "kind": "translated"
+    },
+    "gi:2009-88-4": {
+      "en": "Lueyang Gastrodia",
+      "kind": "translated"
+    },
+    "gi:2009-88-5": {
+      "en": "Lueyang Polyporus",
+      "kind": "translated"
+    },
+    "gi:2009-89-1": {
+      "en": "Nanhu Lake Water Caltrop",
+      "kind": "translated"
+    },
+    "gi:2009-89-2": {
+      "en": "Donghai Huai Pork",
+      "kind": "translated"
+    },
+    "gi:2009-89-3": {
+      "en": "Sanshui Leping Xueli Melon",
+      "kind": "translated"
+    },
+    "gi:2009-89-4": {
+      "en": "Baijiao Sea Bass",
+      "kind": "translated"
+    },
+    "gi:2009-89-5": {
+      "en": "Garzê Xiangcheng Matsutake",
+      "kind": "translated"
+    },
+    "gi:2010-104-1": {
+      "en": "Hongxing Fiddlehead Fern",
+      "kind": "translated"
+    },
+    "gi:2010-104-2": {
+      "en": "Hongxing Pingbei Fritillary",
+      "kind": "translated"
+    },
+    "gi:2010-104-3": {
+      "en": "Tanggou Liquor",
+      "kind": "translated"
+    },
+    "gi:2010-104-4": {
+      "en": "Yulin Tofu",
+      "kind": "translated"
+    },
+    "gi:2010-108-1": {
+      "en": "Bancheng Shaoguo Liquor",
+      "kind": "translated"
+    },
+    "gi:2010-108-4": {
+      "en": "Ban Dao Jing Liquor",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2010-108-5": {
+      "en": "Yanyuan Apple",
+      "kind": "translated"
+    },
+    "gi:2010-109-1": {
+      "en": "Fushun Forest-Grown Ginseng",
+      "kind": "translated"
+    },
+    "gi:2010-109-2": {
+      "en": "Sankuaishi Large-Fruit Hazelnut",
+      "kind": "translated"
+    },
+    "gi:2010-109-4": {
+      "en": "Chengdu Pujiang Kiwifruit",
+      "kind": "translated"
+    },
+    "gi:2010-109-5": {
+      "en": "Xinjin Yellow Catfish",
+      "kind": "translated"
+    },
+    "gi:2010-110-1": {
+      "en": "Zhijin Bamboo Fungus",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2010-110-2": {
+      "en": "Zhenning Bobo Candy",
+      "kind": "translated"
+    },
+    "gi:2010-110-4": {
+      "en": "Minqin Liquorice",
+      "kind": "translated"
+    },
+    "gi:2010-110-5": {
+      "en": "Huanxian Buckwheat",
+      "kind": "translated"
+    },
+    "gi:2010-111-1": {
+      "en": "Zuoyun Tartary Buckwheat",
+      "kind": "translated"
+    },
+    "gi:2010-111-3": {
+      "en": "Ansha Chinese Yam",
+      "kind": "translated"
+    },
+    "gi:2010-112-1": {
+      "en": "Jiangkouchun Liquor",
+      "kind": "translated"
+    },
+    "gi:2010-112-2": {
+      "en": "Qingchuan Gastrodia",
+      "kind": "translated"
+    },
+    "gi:2010-112-3": {
+      "en": "Micheng Rice",
+      "kind": "translated"
+    },
+    "gi:2010-112-4": {
+      "en": "Zigong Fushun Spicy Chilli Sauce",
+      "kind": "translated"
+    },
+    "gi:2010-112-5": {
+      "en": "Luhuo Ese Tea",
+      "kind": "translated"
+    },
+    "gi:2010-133-1": {
+      "en": "Zengcheng Late Choy Sum",
+      "kind": "translated"
+    },
+    "gi:2010-133-2": {
+      "en": "Paitan Mesona",
+      "kind": "translated"
+    },
+    "gi:2010-133-3": {
+      "en": "Zhongxian Citrus",
+      "kind": "translated"
+    },
+    "gi:2010-133-5": {
+      "en": "Ruoqiang Red Jujube",
+      "kind": "translated"
+    },
+    "gi:2010-134-1": {
+      "en": "Neijiang Yong'an White Snakehead",
+      "kind": "translated"
+    },
+    "gi:2010-134-2": {
+      "en": "Xichang Onion",
+      "kind": "translated"
+    },
+    "gi:2010-134-3": {
+      "en": "Dazhu Chinese Toon",
+      "kind": "translated"
+    },
+    "gi:2010-134-4": {
+      "en": "Leibo Navel Orange",
+      "kind": "translated"
+    },
+    "gi:2010-134-5": {
+      "en": "Daocheng Tibetan Pig",
+      "kind": "translated"
+    },
+    "gi:2010-135-1": {
+      "en": "Changgou Grape",
+      "kind": "translated"
+    },
+    "gi:2010-135-2": {
+      "en": "Mao Tribute Rice",
+      "kind": "translated"
+    },
+    "gi:2010-135-3": {
+      "en": "Weinan Huaxian Chinese Onion",
+      "kind": "translated"
+    },
+    "gi:2010-135-4": {
+      "en": "Zhenba Cured Pork",
+      "kind": "translated"
+    },
+    "gi:2010-135-5": {
+      "en": "Luntai White Apricot",
+      "kind": "translated"
+    },
+    "gi:2010-138-1": {
+      "en": "Yongle Grape",
+      "kind": "translated"
+    },
+    "gi:2010-138-2": {
+      "en": "Caohekou Korean Pine Nut",
+      "kind": "translated"
+    },
+    "gi:2010-138-3": {
+      "en": "Wuzhi Rice",
+      "kind": "translated"
+    },
+    "gi:2010-138-4": {
+      "en": "Bobai Dried Longan Pulp",
+      "kind": "translated"
+    },
+    "gi:2010-138-5": {
+      "en": "Xiayan Chicken",
+      "kind": "translated"
+    },
+    "gi:2010-14-1": {
+      "en": "Tailai Rice",
+      "kind": "translated"
+    },
+    "gi:2010-14-3": {
+      "en": "Xingyi Erkuai Rice Cake",
+      "kind": "translated"
+    },
+    "gi:2010-14-4": {
+      "en": "Yumen Hops",
+      "kind": "translated"
+    },
+    "gi:2010-14-5": {
+      "en": "Hami Jujube",
+      "kind": "translated"
+    },
+    "gi:2010-142-1": {
+      "en": "Shenchi Flaxseed Oil",
+      "kind": "translated"
+    },
+    "gi:2010-142-3": {
+      "en": "Weihai Sea Cucumber",
+      "kind": "translated"
+    },
+    "gi:2010-142-4": {
+      "en": "Jiuxian Peach",
+      "kind": "translated"
+    },
+    "gi:2010-142-5": {
+      "en": "Shaoguan Xinfeng Chayote",
+      "kind": "translated"
+    },
+    "gi:2010-144-1": {
+      "en": "Qingshui Rice",
+      "kind": "translated"
+    },
+    "gi:2010-144-2": {
+      "en": "Zhangjiajie Chinese Giant Salamander",
+      "kind": "translated"
+    },
+    "gi:2010-144-3": {
+      "en": "Tianchi Lotus Root Starch",
+      "kind": "translated"
+    },
+    "gi:2010-144-5": {
+      "en": "Yibin Liquor",
+      "kind": "translated"
+    },
+    "gi:2010-145-1": {
+      "en": "Shunping Peach",
+      "kind": "translated"
+    },
+    "gi:2010-145-2": {
+      "en": "Longtan Mung Bean Vermicelli",
+      "kind": "translated"
+    },
+    "gi:2010-145-3": {
+      "en": "Qianwei Jasmine Tea",
+      "kind": "translated"
+    },
+    "gi:2010-145-4": {
+      "en": "Huili Black Goat",
+      "kind": "translated"
+    },
+    "gi:2010-145-5": {
+      "en": "Zizhong Blood Orange",
+      "kind": "translated"
+    },
+    "gi:2010-146-1": {
+      "en": "Weizhou Tribute Millet",
+      "kind": "translated"
+    },
+    "gi:2010-146-2": {
+      "en": "Shijiu Lake Crab",
+      "kind": "translated"
+    },
+    "gi:2010-146-4": {
+      "en": "Fasi Rice",
+      "kind": "translated"
+    },
+    "gi:2010-15-1": {
+      "en": "Daquanyuan Liquor",
+      "kind": "translated"
+    },
+    "gi:2010-15-3": {
+      "en": "Xiuning Wucheng Dried Tofu",
+      "kind": "translated"
+    },
+    "gi:2010-15-4": {
+      "en": "Zhangshu Evodia",
+      "kind": "translated"
+    },
+    "gi:2010-15-5": {
+      "en": "Luoding Zhousha Fish Puffs",
+      "kind": "translated"
+    },
+    "gi:2010-155-1": {
+      "en": "Wudalianchi Mineral Water",
+      "kind": "translated"
+    },
+    "gi:2010-155-2": {
+      "en": "Ganyu Swimming Crab",
+      "kind": "translated"
+    },
+    "gi:2010-155-4": {
+      "en": "Zhanggang Sea Clam",
+      "kind": "translated"
+    },
+    "gi:2010-155-5": {
+      "en": "Wanzhou Red Tangerine",
+      "kind": "translated"
+    },
+    "gi:2010-159-1": {
+      "en": "Ningde Pingnan Aged Rice Wine",
+      "kind": "translated"
+    },
+    "gi:2010-159-3": {
+      "en": "Wuxue Crisp Candy",
+      "kind": "translated"
+    },
+    "gi:2010-159-4": {
+      "en": "Yongzhou Litsea Oil",
+      "kind": "translated"
+    },
+    "gi:2010-159-5": {
+      "en": "Longnan Lixian Apple",
+      "kind": "translated"
+    },
+    "gi:2010-162-1": {
+      "en": "Wangdu Chilli",
+      "kind": "translated"
+    },
+    "gi:2010-162-3": {
+      "en": "Manshuihe Lily",
+      "kind": "translated"
+    },
+    "gi:2010-162-5": {
+      "en": "Baoshan Arabica Coffee",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2010-163-1": {
+      "en": "Taitou Watermelon",
+      "kind": "translated"
+    },
+    "gi:2010-163-2": {
+      "en": "Yanling Chinese Onion",
+      "kind": "translated"
+    },
+    "gi:2010-163-3": {
+      "en": "Xilu Wusu Chinese Bayberry",
+      "kind": "translated"
+    },
+    "gi:2010-163-4": {
+      "en": "Wucuo Chinese Yam",
+      "kind": "translated"
+    },
+    "gi:2010-163-5": {
+      "en": "Guilin Dried Tofu Sticks",
+      "kind": "translated"
+    },
+    "gi:2010-165-1": {
+      "en": "Dachang Marbled Beef",
+      "kind": "translated"
+    },
+    "gi:2010-165-2": {
+      "en": "Gaoqiao Mature Vinegar",
+      "kind": "translated"
+    },
+    "gi:2010-165-3": {
+      "en": "Pizhou Ginkgo",
+      "kind": "translated"
+    },
+    "gi:2010-165-4": {
+      "en": "Yunmeng Fish Noodles",
+      "kind": "translated"
+    },
+    "gi:2010-165-5": {
+      "en": "Yunya Rabbit",
+      "kind": "translated"
+    },
+    "gi:2010-166-1": {
+      "en": "Lüsi Jellyfish",
+      "kind": "translated"
+    },
+    "gi:2010-166-2": {
+      "en": "Haimen Goat Meat",
+      "kind": "translated"
+    },
+    "gi:2010-166-3": {
+      "en": "Chengwu Soy-Pickled Turnip",
+      "kind": "translated"
+    },
+    "gi:2010-166-4": {
+      "en": "Huangshi Fuchuan Camellia Oil",
+      "kind": "translated"
+    },
+    "gi:2010-166-5": {
+      "en": "Xiangwo Tea",
+      "kind": "translated"
+    },
+    "gi:2010-167-3": {
+      "en": "Daba Sharp-Leaf Galangal",
+      "kind": "translated"
+    },
+    "gi:2010-167-4": {
+      "en": "Xiangshan Liquor",
+      "kind": "translated"
+    },
+    "gi:2010-167-5": {
+      "en": "Ili Liquor",
+      "kind": "translated"
+    },
+    "gi:2010-169-2": {
+      "en": "Datian Meat Rabbit",
+      "kind": "translated"
+    },
+    "gi:2010-169-3": {
+      "en": "Shangrao Wuyuan Hebao Red Carp",
+      "kind": "translated"
+    },
+    "gi:2010-169-4": {
+      "en": "Wudang Langmei Apricot",
+      "kind": "translated"
+    },
+    "gi:2010-17-1": {
+      "en": "Tianjin Chestnut",
+      "kind": "translated"
+    },
+    "gi:2010-17-2": {
+      "en": "Kailu Dried Red Chilli",
+      "kind": "translated"
+    },
+    "gi:2010-17-4": {
+      "en": "Wudang Sweet Orange",
+      "kind": "translated"
+    },
+    "gi:2010-17-5": {
+      "en": "Sanhua Plum",
+      "kind": "translated"
+    },
+    "gi:2010-170-1": {
+      "en": "Maoxian Sichuan Pepper",
+      "kind": "translated"
+    },
+    "gi:2010-170-2": {
+      "en": "Xichong Erjingtiao Chilli",
+      "kind": "translated"
+    },
+    "gi:2010-170-3": {
+      "en": "Daxian Smoked Plum",
+      "kind": "translated"
+    },
+    "gi:2010-170-4": {
+      "en": "Beichuan Konjac",
+      "kind": "translated"
+    },
+    "gi:2010-170-5": {
+      "en": "Junlian Kuding Tea",
+      "kind": "translated"
+    },
+    "gi:2010-28-1": {
+      "en": "Chagan Lake Bighead Carp",
+      "kind": "translated"
+    },
+    "gi:2010-28-2": {
+      "en": "Huangsongdian Black Fungus",
+      "kind": "translated"
+    },
+    "gi:2010-28-3": {
+      "en": "Wu'an Millet",
+      "kind": "translated"
+    },
+    "gi:2010-28-5": {
+      "en": "Pamir Glacier Mineral Water",
+      "kind": "translated"
+    },
+    "gi:2010-29-1": {
+      "en": "Chenhuadian Mineral Water",
+      "kind": "translated"
+    },
+    "gi:2010-29-2": {
+      "en": "Huangmei Oriental River Prawn",
+      "kind": "translated"
+    },
+    "gi:2010-29-3": {
+      "en": "Macheng Camellia Oil",
+      "kind": "translated"
+    },
+    "gi:2010-29-4": {
+      "en": "Anhua Dark Tea",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2010-29-5": {
+      "en": "Badu Bamboo Shoots",
+      "kind": "translated"
+    },
+    "gi:2010-30-2": {
+      "en": "Bahe Lotus Root",
+      "kind": "translated"
+    },
+    "gi:2010-30-3": {
+      "en": "Fenghuang Dancong Tea",
+      "kind": "translated"
+    },
+    "gi:2010-30-4": {
+      "en": "Huoshan Kudzu Root",
+      "kind": "translated"
+    },
+    "gi:2010-30-5": {
+      "en": "Nansheng Shatang Mandarin",
+      "kind": "translated"
+    },
+    "gi:2010-52-1": {
+      "en": "Huiming Tea",
+      "kind": "translated"
+    },
+    "gi:2010-52-3": {
+      "en": "Jiaohe Potato",
+      "kind": "translated"
+    },
+    "gi:2010-52-4": {
+      "en": "Changba Shatian Pomelo",
+      "kind": "translated"
+    },
+    "gi:2010-53-1": {
+      "en": "Tangxian Jujube",
+      "kind": "translated"
+    },
+    "gi:2010-53-4": {
+      "en": "Weihai Fig",
+      "kind": "translated"
+    },
+    "gi:2010-53-5": {
+      "en": "Xiaokou Jujube",
+      "kind": "translated"
+    },
+    "gi:2010-54-1": {
+      "en": "Longquan Lingzhi",
+      "kind": "translated"
+    },
+    "gi:2010-54-4": {
+      "en": "Qinghai Cordyceps",
+      "kind": "translated"
+    },
+    "gi:2010-54-5": {
+      "en": "Tongxin Round Jujube",
+      "kind": "translated"
+    },
+    "gi:2010-70-2": {
+      "en": "Zhengyang Three-Yellow Chicken",
+      "kind": "translated"
+    },
+    "gi:2010-70-3": {
+      "en": "Shiyan Yunyang Chinese Quince",
+      "kind": "translated"
+    },
+    "gi:2010-70-4": {
+      "en": "Jintang Mingshen",
+      "kind": "translated"
+    },
+    "gi:2010-70-5": {
+      "en": "Danzhai Se- and Zinc-Enriched Rice",
+      "kind": "translated"
+    },
+    "gi:2010-71-1": {
+      "en": "Jinzhou Pear",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2010-71-2": {
+      "en": "Jiansanjiang Rice",
+      "kind": "translated"
+    },
+    "gi:2010-71-3": {
+      "en": "Yunhe Black Fungus",
+      "kind": "translated"
+    },
+    "gi:2010-71-4": {
+      "en": "Guangwu Chinese Onion",
+      "kind": "translated"
+    },
+    "gi:2010-93-1": {
+      "en": "Xiqi Mutton",
+      "kind": "translated"
+    },
+    "gi:2010-93-3": {
+      "en": "Qingzhen Crisp Plum",
+      "kind": "translated"
+    },
+    "gi:2010-93-5": {
+      "en": "Weinan Dali Daylily",
+      "kind": "translated"
+    },
+    "gi:2010-94-1": {
+      "en": "Taigu Cake",
+      "kind": "translated"
+    },
+    "gi:2010-94-2": {
+      "en": "Qiqihar Fuyu Laojiao Liquor",
+      "kind": "translated"
+    },
+    "gi:2010-94-3": {
+      "en": "Nanping Pucheng Osmanthus",
+      "kind": "translated"
+    },
+    "gi:2010-94-4": {
+      "en": "Dazhou Olive Oil",
+      "kind": "translated"
+    },
+    "gi:2010-94-5": {
+      "en": "Songpan Fritillary",
+      "kind": "translated"
+    },
+    "gi:2010-95-1": {
+      "en": "Hongyazi Peanut",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2010-95-2": {
+      "en": "Qingyuan Chicken",
+      "kind": "translated"
+    },
+    "gi:2010-95-4": {
+      "en": "Hengshan Mutton",
+      "kind": "translated"
+    },
+    "gi:2010-96-1": {
+      "en": "Chengde Guoguang Apple",
+      "kind": "translated"
+    },
+    "gi:2010-96-2": {
+      "en": "Longhai Fugong Chinese Bayberry",
+      "kind": "translated"
+    },
+    "gi:2010-96-3": {
+      "en": "Qinghua Rice Noodles",
+      "kind": "translated"
+    },
+    "gi:2011-100-1": {
+      "en": "Huanren Hickory Nut Oil",
+      "kind": "translated"
+    },
+    "gi:2011-100-2": {
+      "en": "Yushu Qian Liquor",
+      "kind": "translated"
+    },
+    "gi:2011-100-3": {
+      "en": "Gongshui White Pomelo",
+      "kind": "translated"
+    },
+    "gi:2011-100-5": {
+      "en": "Bazhou Chuanminshen",
+      "kind": "translated"
+    },
+    "gi:2011-103-1": {
+      "en": "Tongyu Chinese Red Steppe Beef",
+      "kind": "translated"
+    },
+    "gi:2011-103-2": {
+      "en": "Jiyang Garlic",
+      "kind": "translated"
+    },
+    "gi:2011-103-3": {
+      "en": "Yulin Niuba Beef Jerky",
+      "kind": "translated"
+    },
+    "gi:2011-103-4": {
+      "en": "Gangu Chilli",
+      "kind": "translated"
+    },
+    "gi:2011-121-1": {
+      "en": "Changbai Mountains Schisandra",
+      "kind": "translated"
+    },
+    "gi:2011-121-2": {
+      "en": "Tonghe Rice",
+      "kind": "translated"
+    },
+    "gi:2011-121-3": {
+      "en": "Bama Mineral Water",
+      "kind": "translated"
+    },
+    "gi:2011-121-4": {
+      "en": "Weining Codonopsis",
+      "kind": "translated"
+    },
+    "gi:2011-136-1": {
+      "en": "Pingwu Walnut",
+      "kind": "translated"
+    },
+    "gi:2011-136-2": {
+      "en": "Danling Dongba Rice Cake",
+      "kind": "translated"
+    },
+    "gi:2011-136-3": {
+      "en": "Emeishan Snow Konjac",
+      "kind": "translated"
+    },
+    "gi:2011-136-4": {
+      "en": "Fuhong Apricot",
+      "kind": "translated"
+    },
+    "gi:2011-136-5": {
+      "en": "Liangshan Huidong Pine Nut",
+      "kind": "translated"
+    },
+    "gi:2011-137-1": {
+      "en": "Bahaxibo Mung Bean",
+      "kind": "translated"
+    },
+    "gi:2011-137-2": {
+      "en": "Mi Honeysuckle",
+      "kind": "translated"
+    },
+    "gi:2011-137-3": {
+      "en": "Longquan Lingzhi Spore Powder",
+      "kind": "translated"
+    },
+    "gi:2011-137-4": {
+      "en": "Jiuyuan Black Chicken Egg",
+      "kind": "translated"
+    },
+    "gi:2011-137-5": {
+      "en": "Xizhi Goose",
+      "kind": "translated"
+    },
+    "gi:2011-138-2": {
+      "en": "Yangshao Large Apricot",
+      "kind": "translated"
+    },
+    "gi:2011-138-3": {
+      "en": "Yangshao Dried Persimmon",
+      "kind": "translated"
+    },
+    "gi:2011-138-4": {
+      "en": "Fangcheng Golden Camellia Tea",
+      "kind": "translated"
+    },
+    "gi:2011-138-5": {
+      "en": "Dingbian Buckwheat",
+      "kind": "translated"
+    },
+    "gi:2011-14-1": {
+      "en": "Huaitu Camellia Oil",
+      "kind": "translated"
+    },
+    "gi:2011-14-3": {
+      "en": "Hudan Daylily",
+      "kind": "translated"
+    },
+    "gi:2011-14-4": {
+      "en": "Chengdu Jianyang Mutton",
+      "kind": "translated"
+    },
+    "gi:2011-14-5": {
+      "en": "Wine in Helan Mountain East Region",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2011-172-1": {
+      "en": "Jiuzhai Polyporus",
+      "kind": "translated"
+    },
+    "gi:2011-172-2": {
+      "en": "Zhongjiang Dried Noodles",
+      "kind": "translated"
+    },
+    "gi:2011-172-4": {
+      "en": "Bailong Lake Icefish",
+      "kind": "translated"
+    },
+    "gi:2011-172-5": {
+      "en": "Guangyuan Olive Oil",
+      "kind": "translated"
+    },
+    "gi:2011-173-1": {
+      "en": "Tangshan Yutian Chinese Cabbage",
+      "kind": "translated"
+    },
+    "gi:2011-173-2": {
+      "en": "Anqing Yuexi Water Bamboo",
+      "kind": "translated"
+    },
+    "gi:2011-173-3": {
+      "en": "Jintang Purple Sweet Potato",
+      "kind": "translated"
+    },
+    "gi:2011-173-4": {
+      "en": "Zhaohua Yellow Chives",
+      "kind": "translated"
+    },
+    "gi:2011-173-5": {
+      "en": "Deyang Soy Sauce",
+      "kind": "translated"
+    },
+    "gi:2011-174-1": {
+      "en": "Liaozhong Hanfu Apple",
+      "kind": "translated"
+    },
+    "gi:2011-174-2": {
+      "en": "Liaozhong Crucian Carp",
+      "kind": "translated"
+    },
+    "gi:2011-174-3": {
+      "en": "Luotian Atractylodes",
+      "kind": "translated"
+    },
+    "gi:2011-174-4": {
+      "en": "Luotian Honeysuckle",
+      "kind": "translated"
+    },
+    "gi:2011-174-5": {
+      "en": "Qichun Sour Rice Noodles",
+      "kind": "translated"
+    },
+    "gi:2011-175-1": {
+      "en": "Yong'an Anoectochilus",
+      "kind": "translated"
+    },
+    "gi:2011-175-2": {
+      "en": "Danjiangkou Yellowcheek",
+      "kind": "translated"
+    },
+    "gi:2011-175-3": {
+      "en": "Jiangmen Taishan Eel",
+      "kind": "translated"
+    },
+    "gi:2011-175-4": {
+      "en": "Luogang Nuomici Lychee",
+      "kind": "translated"
+    },
+    "gi:2011-175-5": {
+      "en": "Chongzhou Chongyang Liquor",
+      "kind": "translated"
+    },
+    "gi:2011-177-1": {
+      "en": "Neijiang Dongxing Chilli",
+      "kind": "translated"
+    },
+    "gi:2011-177-3": {
+      "en": "Nanchong Dongcai Preserved Vegetable",
+      "kind": "translated"
+    },
+    "gi:2011-177-4": {
+      "en": "Tianjia Purple Garlic",
+      "kind": "translated"
+    },
+    "gi:2011-177-5": {
+      "en": "Dongliu Fermented Glutinous Rice",
+      "kind": "translated"
+    },
+    "gi:2011-178-1": {
+      "en": "Lutaichun Liquor",
+      "kind": "translated"
+    },
+    "gi:2011-178-2": {
+      "en": "Weizhou Apricot Kernels",
+      "kind": "translated"
+    },
+    "gi:2011-178-3": {
+      "en": "Tuanfeng Belamcanda",
+      "kind": "translated"
+    },
+    "gi:2011-178-5": {
+      "en": "Jinhui Liquor",
+      "kind": "translated"
+    },
+    "gi:2011-194-2": {
+      "en": "Xinning Navel Orange",
+      "kind": "translated"
+    },
+    "gi:2011-194-4": {
+      "en": "Wutongqiao Fermented Tofu",
+      "kind": "translated"
+    },
+    "gi:2011-194-5": {
+      "en": "Zhouli Starch Noodles",
+      "kind": "translated"
+    },
+    "gi:2011-195-1": {
+      "en": "Yanbian Spicy Pickled Cabbage",
+      "kind": "translated"
+    },
+    "gi:2011-195-2": {
+      "en": "Bijia Fish Maw",
+      "kind": "translated"
+    },
+    "gi:2011-195-3": {
+      "en": "Huangpi Vitex Honey",
+      "kind": "translated"
+    },
+    "gi:2011-195-4": {
+      "en": "Chibi Kiwifruit",
+      "kind": "translated"
+    },
+    "gi:2011-195-5": {
+      "en": "Tongguan Soy-Pickled Bamboo Shoots",
+      "kind": "translated"
+    },
+    "gi:2011-196-3": {
+      "en": "Tongxian Pomelo",
+      "kind": "translated"
+    },
+    "gi:2011-196-5": {
+      "en": "Zitong Crisp Pastry",
+      "kind": "translated"
+    },
+    "gi:2011-197-2": {
+      "en": "Nan'ao Oyster",
+      "kind": "translated"
+    },
+    "gi:2011-197-3": {
+      "en": "Ya Fish",
+      "kind": "translated"
+    },
+    "gi:2011-197-4": {
+      "en": "Jianmenguan Tofu",
+      "kind": "translated"
+    },
+    "gi:2011-197-5": {
+      "en": "Xichang Chive",
+      "kind": "translated"
+    },
+    "gi:2011-22-3": {
+      "en": "Cangqiao Crystal Pear",
+      "kind": "translated"
+    },
+    "gi:2011-22-5": {
+      "en": "Changde Lixian Grape",
+      "kind": "translated"
+    },
+    "gi:2011-33-2": {
+      "en": "Fugang Apple",
+      "kind": "translated"
+    },
+    "gi:2011-33-4": {
+      "en": "Conghua Lychee Honey",
+      "kind": "translated"
+    },
+    "gi:2011-33-5": {
+      "en": "Liu Pao Tea",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2011-38-1": {
+      "en": "Honghu Lotus Seed",
+      "kind": "translated"
+    },
+    "gi:2011-38-2": {
+      "en": "Xieshan Diecui Tea",
+      "kind": "translated"
+    },
+    "gi:2011-38-3": {
+      "en": "Jietan Tea",
+      "kind": "translated"
+    },
+    "gi:2011-38-5": {
+      "en": "Mashui Mandarin",
+      "kind": "translated"
+    },
+    "gi:2011-69-1": {
+      "en": "Dalian Pufferfish",
+      "kind": "translated"
+    },
+    "gi:2011-69-2": {
+      "en": "Shuanggou Liquor",
+      "kind": "translated"
+    },
+    "gi:2011-69-3": {
+      "en": "Dinghai Bay Anchovy",
+      "kind": "translated"
+    },
+    "gi:2011-69-4": {
+      "en": "Zheng'an Stauntonia",
+      "kind": "translated"
+    },
+    "gi:2011-69-5": {
+      "en": "Zheng'an White Tea",
+      "kind": "translated"
+    },
+    "gi:2011-70-1": {
+      "en": "Chaoyang Jujube",
+      "kind": "translated"
+    },
+    "gi:2011-70-2": {
+      "en": "Jianhe Uncaria",
+      "kind": "translated"
+    },
+    "gi:2011-70-3": {
+      "en": "Jiuquan Onion",
+      "kind": "translated"
+    },
+    "gi:2011-70-5": {
+      "en": "Hotan Thin-Shell Walnut",
+      "kind": "translated"
+    },
+    "gi:2011-93-1": {
+      "en": "Yangloudong Brick Tea",
+      "kind": "translated"
+    },
+    "gi:2011-93-2": {
+      "en": "Badong Scrophularia",
+      "kind": "translated"
+    },
+    "gi:2011-93-3": {
+      "en": "Tiandong Xiangmang Mango",
+      "kind": "translated"
+    },
+    "gi:2011-93-4": {
+      "en": "Liangting Chicken",
+      "kind": "translated"
+    },
+    "gi:2011-93-5": {
+      "en": "Bobai Water Spinach",
+      "kind": "translated"
+    },
+    "gi:2011-94-1": {
+      "en": "Heshun Beef Cattle",
+      "kind": "translated"
+    },
+    "gi:2011-94-2": {
+      "en": "Pingdu Beef",
+      "kind": "translated"
+    },
+    "gi:2011-94-3": {
+      "en": "Wuyishan Wuyi Black Tea",
+      "kind": "translated"
+    },
+    "gi:2011-94-4": {
+      "en": "Yuechi Huanglong Tribute Rice",
+      "kind": "translated"
+    },
+    "gi:2011-94-5": {
+      "en": "Bashan Native Chicken",
+      "kind": "translated"
+    },
+    "gi:2011-97-1": {
+      "en": "Dongling Red Raspberry",
+      "kind": "translated"
+    },
+    "gi:2011-97-2": {
+      "en": "Laolongkou Liquor",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2011-97-4": {
+      "en": "Jiuyuan Black Chicken",
+      "kind": "translated"
+    },
+    "gi:2011-97-5": {
+      "en": "Kashgar Pomegranate",
+      "kind": "translated"
+    },
+    "gi:2011-98-1": {
+      "en": "Huoqiu Linshui Liquor",
+      "kind": "translated"
+    },
+    "gi:2011-98-2": {
+      "en": "Mengtaiyan Liquor",
+      "kind": "translated"
+    },
+    "gi:2011-98-3": {
+      "en": "Gao Zhou Longan Pulp",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2011-98-4": {
+      "en": "Baishi Pomelo",
+      "kind": "translated"
+    },
+    "gi:2011-99-1": {
+      "en": "Baiyangdian Salted Duck Egg",
+      "kind": "translated"
+    },
+    "gi:2011-99-2": {
+      "en": "Baiyangdian Century Egg",
+      "kind": "translated"
+    },
+    "gi:2011-99-3": {
+      "en": "Changbai Mountains Blueberry",
+      "kind": "translated"
+    },
+    "gi:2011-99-4": {
+      "en": "Laojunmei Tea",
+      "kind": "translated"
+    },
+    "gi:2011-99-5": {
+      "en": "Muzidian Aged Rice Wine",
+      "kind": "translated"
+    },
+    "gi:2012-101-1": {
+      "en": "Xuan'en Ham",
+      "kind": "translated"
+    },
+    "gi:2012-101-2": {
+      "en": "Zhaoqing Guozheng Rice Dumpling",
+      "kind": "translated"
+    },
+    "gi:2012-101-3": {
+      "en": "Nanjiang Yellow Goat",
+      "kind": "translated"
+    },
+    "gi:2012-101-4": {
+      "en": "Hongya Rattan Pepper Oil",
+      "kind": "translated"
+    },
+    "gi:2012-101-5": {
+      "en": "Luocun Tea",
+      "kind": "translated"
+    },
+    "gi:2012-102-1": {
+      "en": "Miaonan Kudzu Root",
+      "kind": "translated"
+    },
+    "gi:2012-102-2": {
+      "en": "Luoquan Tofu",
+      "kind": "translated"
+    },
+    "gi:2012-102-3": {
+      "en": "Dafang Round Pinellia",
+      "kind": "translated"
+    },
+    "gi:2012-102-4": {
+      "en": "Longli Roxburgh Rose",
+      "kind": "translated"
+    },
+    "gi:2012-102-5": {
+      "en": "Yaxi Jiao Liquor",
+      "kind": "translated"
+    },
+    "gi:2012-111-1": {
+      "en": "Zizhong Loquat",
+      "kind": "translated"
+    },
+    "gi:2012-111-3": {
+      "en": "Nanjiang Eucommia",
+      "kind": "translated"
+    },
+    "gi:2012-111-4": {
+      "en": "Nanjiang Magnolia Bark",
+      "kind": "translated"
+    },
+    "gi:2012-111-5": {
+      "en": "Hexi Corridor Wine",
+      "kind": "translated"
+    },
+    "gi:2012-112-1": {
+      "en": "Hongze Lake Chinese Mitten Crab",
+      "kind": "translated"
+    },
+    "gi:2012-112-2": {
+      "en": "Chakou Rice Noodles",
+      "kind": "translated"
+    },
+    "gi:2012-112-4": {
+      "en": "Yangshao Millet",
+      "kind": "translated"
+    },
+    "gi:2012-118-1": {
+      "en": "Lianshanguan Eleuthero",
+      "kind": "translated"
+    },
+    "gi:2012-118-2": {
+      "en": "Liaozhong Rose",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2012-118-3": {
+      "en": "Faku Beef",
+      "kind": "translated"
+    },
+    "gi:2012-118-5": {
+      "en": "Huangchuan Soft-Shelled Turtle",
+      "kind": "translated"
+    },
+    "gi:2012-125-1": {
+      "en": "Lushi Walnut",
+      "kind": "translated"
+    },
+    "gi:2012-125-2": {
+      "en": "Zengcheng Litchi",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2012-125-3": {
+      "en": "Zengcheng Gualü Lychee",
+      "kind": "translated"
+    },
+    "gi:2012-125-4": {
+      "en": "Huishui Black Glutinous Rice Wine",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2012-125-5": {
+      "en": "Tongren Sweet Potato Vermicelli",
+      "kind": "translated"
+    },
+    "gi:2012-13-1": {
+      "en": "Songluo Tea",
+      "kind": "translated"
+    },
+    "gi:2012-13-3": {
+      "en": "Hannan Sweet Corn",
+      "kind": "translated"
+    },
+    "gi:2012-13-5": {
+      "en": "Baoji Chilli",
+      "kind": "translated"
+    },
+    "gi:2012-135-1": {
+      "en": "Qingliu Yellow Goat",
+      "kind": "translated"
+    },
+    "gi:2012-135-3": {
+      "en": "Linglong Tea",
+      "kind": "translated"
+    },
+    "gi:2012-135-4": {
+      "en": "Luogang Orange",
+      "kind": "translated"
+    },
+    "gi:2012-135-5": {
+      "en": "Panxian Ham",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2012-183-1": {
+      "en": "Sanqingshan Starch Noodles",
+      "kind": "translated"
+    },
+    "gi:2012-183-2": {
+      "en": "Sanjiang Tea",
+      "kind": "translated"
+    },
+    "gi:2012-183-3": {
+      "en": "Huangyao Fermented Black Beans",
+      "kind": "translated"
+    },
+    "gi:2012-183-4": {
+      "en": "Xilin Shatang Mandarin",
+      "kind": "translated"
+    },
+    "gi:2012-183-5": {
+      "en": "Pubei Banana",
+      "kind": "translated"
+    },
+    "gi:2012-184-3": {
+      "en": "Maoshan Crab",
+      "kind": "translated"
+    },
+    "gi:2012-184-4": {
+      "en": "Qi Celery",
+      "kind": "translated"
+    },
+    "gi:2012-184-5": {
+      "en": "Yingshan Platycodon",
+      "kind": "translated"
+    },
+    "gi:2012-185-1": {
+      "en": "Xuzhou Yaowan Mung Bean Liquor",
+      "kind": "translated"
+    },
+    "gi:2012-185-2": {
+      "en": "Weishan Lake Chinese Mitten Crab",
+      "kind": "translated"
+    },
+    "gi:2012-185-3": {
+      "en": "Weishan Lake Four-Barbel Carp",
+      "kind": "translated"
+    },
+    "gi:2012-185-4": {
+      "en": "Weishan Lake Snakehead",
+      "kind": "translated"
+    },
+    "gi:2012-185-5": {
+      "en": "Changyi Swimming Crab",
+      "kind": "translated"
+    },
+    "gi:2012-192-2": {
+      "en": "Wangsi Liquor",
+      "kind": "translated"
+    },
+    "gi:2012-192-3": {
+      "en": "Jiulong Sichuan Pepper",
+      "kind": "translated"
+    },
+    "gi:2012-192-4": {
+      "en": "Qiong Liquor",
+      "kind": "translated"
+    },
+    "gi:2012-192-5": {
+      "en": "Tangchang Fermented Tofu",
+      "kind": "translated"
+    },
+    "gi:2012-205-2": {
+      "en": "Longyan Yongding Wanying Tea",
+      "kind": "translated"
+    },
+    "gi:2012-205-3": {
+      "en": "Sanming Sanyuan Sarcandra",
+      "kind": "translated"
+    },
+    "gi:2012-205-4": {
+      "en": "Miyi Fleeceflower Root",
+      "kind": "translated"
+    },
+    "gi:2012-205-5": {
+      "en": "Hanwang Mountain Chinese Giant Salamander",
+      "kind": "translated"
+    },
+    "gi:2012-208-1": {
+      "en": "Hanshou Yubi Lotus Root",
+      "kind": "translated"
+    },
+    "gi:2012-208-2": {
+      "en": "Shimen Matou Goat",
+      "kind": "translated"
+    },
+    "gi:2012-208-3": {
+      "en": "Shunhuang Mountain Native Pig",
+      "kind": "translated"
+    },
+    "gi:2012-208-5": {
+      "en": "Weinan Pucheng Su Pear",
+      "kind": "translated"
+    },
+    "gi:2012-209-1": {
+      "en": "Enshi Yellow Cattle Beef",
+      "kind": "translated"
+    },
+    "gi:2012-209-2": {
+      "en": "Enshi Black Pork",
+      "kind": "translated"
+    },
+    "gi:2012-209-3": {
+      "en": "Xiehe Chilli",
+      "kind": "translated"
+    },
+    "gi:2012-209-4": {
+      "en": "Xiaogan Dawu Peanut",
+      "kind": "translated"
+    },
+    "gi:2012-209-5": {
+      "en": "Xiaogan Dawu Green Tea",
+      "kind": "translated"
+    },
+    "gi:2012-217-1": {
+      "en": "Shitai Se-Enriched Tea",
+      "kind": "translated"
+    },
+    "gi:2012-217-2": {
+      "en": "Zigong Huobianzi Beef",
+      "kind": "translated"
+    },
+    "gi:2012-217-3": {
+      "en": "Chongzhou Niuwei Bamboo Shoots",
+      "kind": "translated"
+    },
+    "gi:2012-217-4": {
+      "en": "Yilong Pickled Cucumber",
+      "kind": "translated"
+    },
+    "gi:2012-217-5": {
+      "en": "Jinkouhe Cyathula Root",
+      "kind": "translated"
+    },
+    "gi:2012-218-1": {
+      "en": "Longquanchun Liquor",
+      "kind": "translated"
+    },
+    "gi:2012-218-2": {
+      "en": "Gongzhuling Rice",
+      "kind": "translated"
+    },
+    "gi:2012-218-3": {
+      "en": "Hongshila Millet",
+      "kind": "translated"
+    },
+    "gi:2012-218-4": {
+      "en": "Shiping Tofu",
+      "kind": "translated"
+    },
+    "gi:2012-218-5": {
+      "en": "Shiping Tofu Skin",
+      "kind": "translated"
+    },
+    "gi:2012-219-1": {
+      "en": "Guyang Oats",
+      "kind": "translated"
+    },
+    "gi:2012-219-2": {
+      "en": "Panzhihua Dangdang Chicken",
+      "kind": "translated"
+    },
+    "gi:2012-219-3": {
+      "en": "Panzhihua Yanbian Youdi Pork",
+      "kind": "translated"
+    },
+    "gi:2012-219-4": {
+      "en": "Baoning Yajiu Liquor",
+      "kind": "translated"
+    },
+    "gi:2012-219-5": {
+      "en": "Tangma Cake",
+      "kind": "translated"
+    },
+    "gi:2012-220-1": {
+      "en": "Huanghuashan Walnut",
+      "kind": "translated"
+    },
+    "gi:2012-220-2": {
+      "en": "Quanshenghe Liquor",
+      "kind": "translated"
+    },
+    "gi:2012-220-3": {
+      "en": "Guannan Enoki Mushroom",
+      "kind": "translated"
+    },
+    "gi:2012-220-5": {
+      "en": "Jintan Queshe Tea",
+      "kind": "translated"
+    },
+    "gi:2012-221-2": {
+      "en": "Mulongguan Carrot",
+      "kind": "translated"
+    },
+    "gi:2012-221-3": {
+      "en": "Qingchuan Bamboo Fungus",
+      "kind": "translated"
+    },
+    "gi:2012-221-4": {
+      "en": "Turpan Game Chicken",
+      "kind": "translated"
+    },
+    "gi:2012-221-5": {
+      "en": "Turpan Black Sheep",
+      "kind": "translated"
+    },
+    "gi:2012-222-1": {
+      "en": "Lingta Liquor",
+      "kind": "translated"
+    },
+    "gi:2012-222-2": {
+      "en": "Shanglin Rice",
+      "kind": "translated"
+    },
+    "gi:2012-222-3": {
+      "en": "Dahejia Eggshell Walnut",
+      "kind": "translated"
+    },
+    "gi:2012-222-4": {
+      "en": "Baiyin Jingyuan Goji Berry",
+      "kind": "translated"
+    },
+    "gi:2012-223-1": {
+      "en": "Taihe Millet",
+      "kind": "translated"
+    },
+    "gi:2012-223-2": {
+      "en": "Hure Buckwheat",
+      "kind": "translated"
+    },
+    "gi:2012-223-3": {
+      "en": "Dazhu Qinwang Peach",
+      "kind": "translated"
+    },
+    "gi:2012-223-4": {
+      "en": "Altay Sheep",
+      "kind": "translated"
+    },
+    "gi:2012-224-1": {
+      "en": "Tashan Pomegranate",
+      "kind": "translated"
+    },
+    "gi:2012-224-2": {
+      "en": "Guishan Yanlü Tea",
+      "kind": "translated"
+    },
+    "gi:2012-224-3": {
+      "en": "Huangmei Zen Tea",
+      "kind": "translated"
+    },
+    "gi:2012-224-4": {
+      "en": "Shayang Jishan Longmi Rice",
+      "kind": "translated"
+    },
+    "gi:2012-37-1": {
+      "en": "Jingbai Pear",
+      "kind": "translated"
+    },
+    "gi:2012-37-2": {
+      "en": "Kedong Natural Soda Water",
+      "kind": "translated"
+    },
+    "gi:2012-37-4": {
+      "en": "Huangguoshu Maofeng Tea",
+      "kind": "translated"
+    },
+    "gi:2012-37-5": {
+      "en": "Luodian Blumea",
+      "kind": "translated"
+    },
+    "gi:2012-51-1": {
+      "en": "Zhongzhou Fermented Bean Curd",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2012-51-2": {
+      "en": "Baoshan Changning Walnut",
+      "kind": "translated"
+    },
+    "gi:2012-51-3": {
+      "en": "Yangbi Walnut",
+      "kind": "translated"
+    },
+    "gi:2012-51-4": {
+      "en": "Yangxian Red Rice",
+      "kind": "translated"
+    },
+    "gi:2012-88-3": {
+      "en": "Huoshaoping Cabbage",
+      "kind": "translated"
+    },
+    "gi:2012-88-4": {
+      "en": "Yunfu Xinxing Paimi Rice Noodles",
+      "kind": "translated"
+    },
+    "gi:2012-88-5": {
+      "en": "Lingshan Grass Jelly",
+      "kind": "translated"
+    },
+    "gi:2012-91-1": {
+      "en": "Maixi Carp",
+      "kind": "translated"
+    },
+    "gi:2012-91-2": {
+      "en": "Maixi Grass Carp",
+      "kind": "translated"
+    },
+    "gi:2012-91-3": {
+      "en": "Tuodong Dried Tofu Sticks",
+      "kind": "translated"
+    },
+    "gi:2012-97-1": {
+      "en": "Liulingzui Liquor",
+      "kind": "translated"
+    },
+    "gi:2012-97-2": {
+      "en": "Longquanyi Loquat",
+      "kind": "translated"
+    },
+    "gi:2012-97-3": {
+      "en": "Cangxi Chuanminshen",
+      "kind": "translated"
+    },
+    "gi:2012-97-4": {
+      "en": "Golden Triangle of Baijiu (Sichuan Liquor)",
+      "kind": "translated"
+    },
+    "gi:2012-97-5": {
+      "en": "Lezhi White Snakehead",
+      "kind": "translated"
+    },
+    "gi:2013-128-1": {
+      "en": "Shanwei Luhe Chinese Quince",
+      "kind": "translated"
+    },
+    "gi:2013-128-2": {
+      "en": "Lizhou Red Chestnut",
+      "kind": "translated"
+    },
+    "gi:2013-128-3": {
+      "en": "Lizhou Shiitake",
+      "kind": "translated"
+    },
+    "gi:2013-128-4": {
+      "en": "Xianshi Soy Sauce",
+      "kind": "translated"
+    },
+    "gi:2013-128-5": {
+      "en": "Longnan Wenxian Green Tea",
+      "kind": "translated"
+    },
+    "gi:2013-134-1": {
+      "en": "Kazi Walnut",
+      "kind": "translated"
+    },
+    "gi:2013-134-2": {
+      "en": "Linshui Navel Orange",
+      "kind": "translated"
+    },
+    "gi:2013-134-3": {
+      "en": "Panzhihua Truffle",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2013-134-4": {
+      "en": "Pengxi Green Sichuan Pepper",
+      "kind": "translated"
+    },
+    "gi:2013-134-5": {
+      "en": "Pingwu Gastrodia",
+      "kind": "translated"
+    },
+    "gi:2013-135-1": {
+      "en": "Zhongjiang White Peony Root",
+      "kind": "translated"
+    },
+    "gi:2013-135-2": {
+      "en": "Shehong Wild Xiang Pig",
+      "kind": "translated"
+    },
+    "gi:2013-135-3": {
+      "en": "Qibei Tea",
+      "kind": "translated"
+    },
+    "gi:2013-135-4": {
+      "en": "Garzê Xiangcheng Tibetan Chicken",
+      "kind": "translated"
+    },
+    "gi:2013-135-5": {
+      "en": "Garzê Xiangcheng Tibetan Chicken Egg",
+      "kind": "translated"
+    },
+    "gi:2013-136-1": {
+      "en": "Ngawa Honey",
+      "kind": "translated"
+    },
+    "gi:2013-136-2": {
+      "en": "Anju Sweet Potato",
+      "kind": "translated"
+    },
+    "gi:2013-136-3": {
+      "en": "Chuanshan Tofu Skin",
+      "kind": "translated"
+    },
+    "gi:2013-136-4": {
+      "en": "Zigong Fushun Douhua Dipping Sauce",
+      "kind": "translated"
+    },
+    "gi:2013-136-5": {
+      "en": "Jiajiang Dieqiao Dendrobium",
+      "kind": "translated"
+    },
+    "gi:2013-137-1": {
+      "en": "Yuncheng Salt Lake Salt",
+      "kind": "translated"
+    },
+    "gi:2013-137-3": {
+      "en": "Jingyang Brick Tea",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2013-137-4": {
+      "en": "Yijun Walnut",
+      "kind": "translated"
+    },
+    "gi:2013-137-5": {
+      "en": "Hongchuan Liquor",
+      "kind": "translated"
+    },
+    "gi:2013-15-1": {
+      "en": "Jianping Sophora Root",
+      "kind": "translated"
+    },
+    "gi:2013-15-2": {
+      "en": "Fularji Warm-Water Rice",
+      "kind": "translated"
+    },
+    "gi:2013-15-4": {
+      "en": "Jingzhou Fish Cake",
+      "kind": "translated"
+    },
+    "gi:2013-15-5": {
+      "en": "Liangshan Tartary Buckwheat Tea",
+      "kind": "translated"
+    },
+    "gi:2013-153-2": {
+      "en": "Baoxing Cyathula Root",
+      "kind": "translated"
+    },
+    "gi:2013-153-3": {
+      "en": "Hanyuan Tanzi Pork",
+      "kind": "translated"
+    },
+    "gi:2013-153-4": {
+      "en": "Xingwen Highland Silkie",
+      "kind": "translated"
+    },
+    "gi:2013-155-1": {
+      "en": "Zhouhe Carp",
+      "kind": "translated"
+    },
+    "gi:2013-155-2": {
+      "en": "Shouyang Dried Tofu",
+      "kind": "translated"
+    },
+    "gi:2013-155-3": {
+      "en": "Altay Pike",
+      "kind": "translated"
+    },
+    "gi:2013-155-4": {
+      "en": "Bosten Lake Carp",
+      "kind": "translated"
+    },
+    "gi:2013-155-5": {
+      "en": "Bosten Lake Grass Carp",
+      "kind": "translated"
+    },
+    "gi:2013-166-1": {
+      "en": "Jishan Aged Rice Wine",
+      "kind": "translated"
+    },
+    "gi:2013-166-3": {
+      "en": "Zhenghu Shuishi Persimmon",
+      "kind": "translated"
+    },
+    "gi:2013-166-4": {
+      "en": "Longyan Chengang Rice Wine",
+      "kind": "translated"
+    },
+    "gi:2013-166-5": {
+      "en": "Butuo Aconite Root",
+      "kind": "translated"
+    },
+    "gi:2013-166-6": {
+      "en": "Shilixiang Liquor",
+      "kind": "translated"
+    },
+    "gi:2013-166-7": {
+      "en": "Yangjiang Huangzong Goose",
+      "kind": "translated"
+    },
+    "gi:2013-166-8": {
+      "en": "Zhaoping Tea",
+      "kind": "translated"
+    },
+    "gi:2013-166-9": {
+      "en": "Hengxian Jasmine Tea",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2013-167-1": {
+      "en": "Du'an Amur Grape Wine",
+      "kind": "translated"
+    },
+    "gi:2013-167-10": {
+      "en": "Dushan Salted Pickled Greens",
+      "kind": "translated"
+    },
+    "gi:2013-167-2": {
+      "en": "Luodian Dragon Fruit",
+      "kind": "translated"
+    },
+    "gi:2013-167-4": {
+      "en": "Yanjiao Noodles",
+      "kind": "translated"
+    },
+    "gi:2013-167-5": {
+      "en": "Zunyi Suiyang Honeysuckle",
+      "kind": "translated"
+    },
+    "gi:2013-167-6": {
+      "en": "Kaiyang Se-Enriched Tea",
+      "kind": "translated"
+    },
+    "gi:2013-167-7": {
+      "en": "Zheng'an Chinese Giant Salamander",
+      "kind": "translated"
+    },
+    "gi:2013-167-8": {
+      "en": "Zheng'an Bletilla",
+      "kind": "translated"
+    },
+    "gi:2013-167-9": {
+      "en": "Kaili Red Sour Soup",
+      "kind": "translated"
+    },
+    "gi:2013-175-1": {
+      "en": "Chateau Rongzi Wine",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2013-175-10": {
+      "en": "Xinqiao Loquat",
+      "kind": "translated"
+    },
+    "gi:2013-175-11": {
+      "en": "Xichang Daxing Garlic Scapes",
+      "kind": "translated"
+    },
+    "gi:2013-175-12": {
+      "en": "Dongpo Pork Knuckle",
+      "kind": "translated"
+    },
+    "gi:2013-175-13": {
+      "en": "Qingzhu River Chinese Giant Salamander",
+      "kind": "translated"
+    },
+    "gi:2013-175-14": {
+      "en": "Heshu Tofu",
+      "kind": "translated"
+    },
+    "gi:2013-175-15": {
+      "en": "Taiyuanjing Sun-Brewed Vinegar",
+      "kind": "translated"
+    },
+    "gi:2013-175-16": {
+      "en": "Wubao Peanut",
+      "kind": "translated"
+    },
+    "gi:2013-175-17": {
+      "en": "Wenjiang Soy Sauce",
+      "kind": "translated"
+    },
+    "gi:2013-175-18": {
+      "en": "Renshou Sesame Cake",
+      "kind": "translated"
+    },
+    "gi:2013-175-19": {
+      "en": "Kongshan Walnut",
+      "kind": "translated"
+    },
+    "gi:2013-175-20": {
+      "en": "Zhouzhi Cornelian Cherry",
+      "kind": "translated"
+    },
+    "gi:2013-175-3": {
+      "en": "Yaolugou Millet",
+      "kind": "translated"
+    },
+    "gi:2013-175-4": {
+      "en": "Hongxing Sauerkraut",
+      "kind": "translated"
+    },
+    "gi:2013-175-6": {
+      "en": "Huangpi Lake Chinese Mitten Crab",
+      "kind": "translated"
+    },
+    "gi:2013-175-7": {
+      "en": "Gao Lu Jia Liquor/Gao Lu Liquor",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2013-175-9": {
+      "en": "Bama Hemp Seed",
+      "kind": "translated"
+    },
+    "gi:2013-184-1": {
+      "en": "Longhua Rice",
+      "kind": "translated"
+    },
+    "gi:2013-184-10": {
+      "en": "Chengdu Pujiang Puffed Rice Candy",
+      "kind": "translated"
+    },
+    "gi:2013-184-11": {
+      "en": "Liangshan Huidong Truffle",
+      "kind": "translated"
+    },
+    "gi:2013-184-12": {
+      "en": "Ebian Bamboo Shoots",
+      "kind": "translated"
+    },
+    "gi:2013-184-13": {
+      "en": "Dayi Hot Pickled Mustard Tuber",
+      "kind": "translated"
+    },
+    "gi:2013-184-14": {
+      "en": "Chujiang Green Plum Wine",
+      "kind": "translated"
+    },
+    "gi:2013-184-15": {
+      "en": "Anren Grape",
+      "kind": "translated"
+    },
+    "gi:2013-184-16": {
+      "en": "Jingbian Millet",
+      "kind": "translated"
+    },
+    "gi:2013-184-17": {
+      "en": "Jingbian Tartary Buckwheat",
+      "kind": "translated"
+    },
+    "gi:2013-184-18": {
+      "en": "Longnan Huixian Ginkgo",
+      "kind": "translated"
+    },
+    "gi:2013-184-19": {
+      "en": "Xining Datong Yak Meat",
+      "kind": "translated"
+    },
+    "gi:2013-184-2": {
+      "en": "Plain Blue Banner Milk Curd",
+      "kind": "translated"
+    },
+    "gi:2013-184-20": {
+      "en": "Guide Honey",
+      "kind": "translated"
+    },
+    "gi:2013-184-3": {
+      "en": "Plain Blue Banner Milk Skin",
+      "kind": "translated"
+    },
+    "gi:2013-184-4": {
+      "en": "Eti Starch Noodles",
+      "kind": "translated"
+    },
+    "gi:2013-184-5": {
+      "en": "Huoshan Lingzhi",
+      "kind": "translated"
+    },
+    "gi:2013-184-6": {
+      "en": "Bo White Peony Root",
+      "kind": "translated"
+    },
+    "gi:2013-184-7": {
+      "en": "Cengjiashan Cabbage",
+      "kind": "translated"
+    },
+    "gi:2013-184-8": {
+      "en": "Longchang Tofu Sticks",
+      "kind": "translated"
+    },
+    "gi:2013-184-9": {
+      "en": "Guang'an Honey Pear",
+      "kind": "translated"
+    },
+    "gi:2013-190-1": {
+      "en": "Leijiadian Thin-Shell Walnut",
+      "kind": "translated"
+    },
+    "gi:2013-190-10": {
+      "en": "Huaping Mango",
+      "kind": "translated"
+    },
+    "gi:2013-190-11": {
+      "en": "Longling Purple-Stem Dendrobium",
+      "kind": "translated"
+    },
+    "gi:2013-190-12": {
+      "en": "Guangnan Dendrobium officinale",
+      "kind": "translated"
+    },
+    "gi:2013-190-14": {
+      "en": "Zhefang Tribute Rice",
+      "kind": "translated"
+    },
+    "gi:2013-190-15": {
+      "en": "Mangshi Dendrobium",
+      "kind": "translated"
+    },
+    "gi:2013-190-16": {
+      "en": "Chenggong Baozhu Pear",
+      "kind": "translated"
+    },
+    "gi:2013-190-18": {
+      "en": "Tengchong Red-Flower Camellia Oil",
+      "kind": "translated"
+    },
+    "gi:2013-190-19": {
+      "en": "Ningqiang Asarum",
+      "kind": "translated"
+    },
+    "gi:2013-190-4": {
+      "en": "Ningguo Dried Bamboo Shoots",
+      "kind": "translated"
+    },
+    "gi:2013-190-5": {
+      "en": "Minglü Yujiu Liquor",
+      "kind": "translated"
+    },
+    "gi:2013-190-6": {
+      "en": "Panji Crisp Melon",
+      "kind": "translated"
+    },
+    "gi:2013-190-7": {
+      "en": "An Tea",
+      "kind": "translated"
+    },
+    "gi:2013-190-8": {
+      "en": "Baliying Melon",
+      "kind": "translated"
+    },
+    "gi:2013-190-9": {
+      "en": "Huangchuan Hollow Tribute Noodles",
+      "kind": "translated"
+    },
+    "gi:2013-26-1": {
+      "en": "Sansui Duck",
+      "kind": "translated"
+    },
+    "gi:2013-26-2": {
+      "en": "Xili Tribute Rice",
+      "kind": "translated"
+    },
+    "gi:2013-26-3": {
+      "en": "Hezhang Pinellia",
+      "kind": "translated"
+    },
+    "gi:2013-26-4": {
+      "en": "Hezhang Walnut",
+      "kind": "translated"
+    },
+    "gi:2013-26-5": {
+      "en": "Duobei Tea",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2013-41-1": {
+      "en": "Beipiao Jinsiwang Jujube",
+      "kind": "translated"
+    },
+    "gi:2013-41-2": {
+      "en": "Taonan Heishui Watermelon",
+      "kind": "translated"
+    },
+    "gi:2013-41-3": {
+      "en": "Jilin Sorghum Liquor",
+      "kind": "translated"
+    },
+    "gi:2013-41-4": {
+      "en": "Laifeng Vine Tea",
+      "kind": "translated"
+    },
+    "gi:2013-41-5": {
+      "en": "Chibi Bamboo Shoots",
+      "kind": "translated"
+    },
+    "gi:2013-55-1": {
+      "en": "Zhangjiawan Grape",
+      "kind": "translated"
+    },
+    "gi:2013-55-2": {
+      "en": "Heilongjiang Soybean",
+      "kind": "translated"
+    },
+    "gi:2013-55-3": {
+      "en": "Pizhou Dried Stem Lettuce",
+      "kind": "translated"
+    },
+    "gi:2013-55-5": {
+      "en": "Taibai Fritillary",
+      "kind": "translated"
+    },
+    "gi:2013-6-1": {
+      "en": "Xinle Watermelon",
+      "kind": "translated"
+    },
+    "gi:2013-6-3": {
+      "en": "Lidu Liquor",
+      "kind": "translated"
+    },
+    "gi:2013-6-4": {
+      "en": "Yichun Fengcheng Se-Enriched Rice",
+      "kind": "translated"
+    },
+    "gi:2013-6-5": {
+      "en": "Xinhuang Borneol",
+      "kind": "translated"
+    },
+    "gi:2013-73-1": {
+      "en": "Qahar Right Middle Banner Carrot",
+      "kind": "translated"
+    },
+    "gi:2013-73-2": {
+      "en": "Aohan Millet",
+      "kind": "translated"
+    },
+    "gi:2013-73-3": {
+      "en": "Nehe Sugar Beet",
+      "kind": "translated"
+    },
+    "gi:2013-73-4": {
+      "en": "Yangjiang Fermented Black Beans",
+      "kind": "translated"
+    },
+    "gi:2013-73-5": {
+      "en": "Yangjiang Ginger Fermented Black Beans",
+      "kind": "translated"
+    },
+    "gi:2013-81-1": {
+      "en": "Yuyao Century Egg",
+      "kind": "translated"
+    },
+    "gi:2013-81-2": {
+      "en": "Yuyao Salted Egg",
+      "kind": "translated"
+    },
+    "gi:2013-81-3": {
+      "en": "Fengkai Glossy Chestnut",
+      "kind": "translated"
+    },
+    "gi:2013-81-4": {
+      "en": "Xiyan Oolong Tea",
+      "kind": "translated"
+    },
+    "gi:2013-81-5": {
+      "en": "Wuchuan Mooncake",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2013-89-1": {
+      "en": "Kelan Cypress-Seed Mutton",
+      "kind": "translated"
+    },
+    "gi:2013-89-2": {
+      "en": "Kelan Red Kidney Bean",
+      "kind": "translated"
+    },
+    "gi:2013-89-3": {
+      "en": "Qiangshutang Liquor",
+      "kind": "translated"
+    },
+    "gi:2013-89-4": {
+      "en": "Changyi Prawn",
+      "kind": "translated"
+    },
+    "gi:2013-90-1": {
+      "en": "Changge Jujube Flower Honey",
+      "kind": "translated"
+    },
+    "gi:2013-90-2": {
+      "en": "Changge Propolis",
+      "kind": "translated"
+    },
+    "gi:2013-90-4": {
+      "en": "Fanxian Rice",
+      "kind": "translated"
+    },
+    "gi:2013-90-5": {
+      "en": "Yongcheng Flour",
+      "kind": "translated"
+    },
+    "gi:2013-91-1": {
+      "en": "Xiang Pearl Grape",
+      "kind": "translated"
+    },
+    "gi:2013-91-2": {
+      "en": "Changde Soy-Braised Duck",
+      "kind": "translated"
+    },
+    "gi:2013-91-3": {
+      "en": "Luodai Black Pig",
+      "kind": "translated"
+    },
+    "gi:2013-91-4": {
+      "en": "Hengyang Qidong Crisp Jujube",
+      "kind": "translated"
+    },
+    "gi:2013-91-5": {
+      "en": "Datong Lake Chinese Mitten Crab",
+      "kind": "translated"
+    },
+    "gi:2013-99-1": {
+      "en": "Boluopu Millet",
+      "kind": "translated"
+    },
+    "gi:2013-99-2": {
+      "en": "Kangping Sweet Potato",
+      "kind": "translated"
+    },
+    "gi:2013-99-3": {
+      "en": "Zhushan Kudzu Root",
+      "kind": "translated"
+    },
+    "gi:2013-99-4": {
+      "en": "Maoming Xinyi Huaixiang Chicken",
+      "kind": "translated"
+    },
+    "gi:2013-99-5": {
+      "en": "Songyuan Qian'an Waxy Maize",
+      "kind": "translated"
+    },
+    "gi:2014-109-1": {
+      "en": "Gong'an Beef",
+      "kind": "translated"
+    },
+    "gi:2014-109-11": {
+      "en": "Sangzhi Radish",
+      "kind": "translated"
+    },
+    "gi:2014-109-12": {
+      "en": "Sucun Sweet Potato",
+      "kind": "translated"
+    },
+    "gi:2014-109-13": {
+      "en": "Yangshan Chinese Yam",
+      "kind": "translated"
+    },
+    "gi:2014-109-14": {
+      "en": "Guliao Tea",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2014-109-15": {
+      "en": "Yachang Dendrobium officinale",
+      "kind": "translated"
+    },
+    "gi:2014-109-16": {
+      "en": "Minqin Mutton",
+      "kind": "translated"
+    },
+    "gi:2014-109-17": {
+      "en": "Chengxian Walnut",
+      "kind": "translated"
+    },
+    "gi:2014-109-18": {
+      "en": "Angsiduo Mineral Water",
+      "kind": "translated"
+    },
+    "gi:2014-109-3": {
+      "en": "Yezhu Lake Bighead Carp",
+      "kind": "translated"
+    },
+    "gi:2014-109-4": {
+      "en": "Haizi Lake Black Carp",
+      "kind": "translated"
+    },
+    "gi:2014-109-5": {
+      "en": "Suizhou Ginkgo",
+      "kind": "translated"
+    },
+    "gi:2014-109-6": {
+      "en": "Beizhai Red Apricot",
+      "kind": "translated"
+    },
+    "gi:2014-109-8": {
+      "en": "Ujimqin Mutton",
+      "kind": "translated"
+    },
+    "gi:2014-109-9": {
+      "en": "Huinan Rice",
+      "kind": "translated"
+    },
+    "gi:2014-129-1": {
+      "en": "Raoyang Grape",
+      "kind": "translated"
+    },
+    "gi:2014-129-10": {
+      "en": "Shennongjia Potato",
+      "kind": "translated"
+    },
+    "gi:2014-129-11": {
+      "en": "Taoling Sanwei Chilli",
+      "kind": "translated"
+    },
+    "gi:2014-129-12": {
+      "en": "Xupu Goose",
+      "kind": "translated"
+    },
+    "gi:2014-129-13": {
+      "en": "Dongjiang Fish",
+      "kind": "translated"
+    },
+    "gi:2014-129-14": {
+      "en": "Shanglin Star Anise",
+      "kind": "translated"
+    },
+    "gi:2014-129-15": {
+      "en": "Luzhai Honey Orange",
+      "kind": "translated"
+    },
+    "gi:2014-129-16": {
+      "en": "Pubei Red Russula",
+      "kind": "translated"
+    },
+    "gi:2014-129-17": {
+      "en": "Pingchang Jiangkou Bighead Carp",
+      "kind": "translated"
+    },
+    "gi:2014-129-18": {
+      "en": "Emei Cake",
+      "kind": "translated"
+    },
+    "gi:2014-129-19": {
+      "en": "Zhuotongjing Salt",
+      "kind": "translated"
+    },
+    "gi:2014-129-2": {
+      "en": "Raoyang Melon",
+      "kind": "translated"
+    },
+    "gi:2014-129-20": {
+      "en": "Garzê Dawu Chinese Onion",
+      "kind": "translated"
+    },
+    "gi:2014-129-21": {
+      "en": "Huangguoshu Jiao Liquor",
+      "kind": "translated"
+    },
+    "gi:2014-129-22": {
+      "en": "Huangguoshu Mineral Water",
+      "kind": "translated"
+    },
+    "gi:2014-129-23": {
+      "en": "Ceheng Camellia Oil",
+      "kind": "translated"
+    },
+    "gi:2014-129-24": {
+      "en": "Liupanshui Tartary Buckwheat Tea",
+      "kind": "translated"
+    },
+    "gi:2014-129-25": {
+      "en": "Liupanshui Tartary Buckwheat Rice",
+      "kind": "translated"
+    },
+    "gi:2014-129-3": {
+      "en": "Luanxian Peanut",
+      "kind": "translated"
+    },
+    "gi:2014-129-4": {
+      "en": "Wulongshan Grape",
+      "kind": "translated"
+    },
+    "gi:2014-129-7": {
+      "en": "Pizhou Chestnut",
+      "kind": "translated"
+    },
+    "gi:2014-129-9": {
+      "en": "Yancheng Sea Salt",
+      "kind": "translated"
+    },
+    "gi:2014-13-1": {
+      "en": "Anze Forsythia",
+      "kind": "translated"
+    },
+    "gi:2014-13-10": {
+      "en": "Wenhui Grass Carp",
+      "kind": "translated"
+    },
+    "gi:2014-13-11": {
+      "en": "Zigong Cold Spicy Rabbit",
+      "kind": "translated"
+    },
+    "gi:2014-13-12": {
+      "en": "Hanyuan Sichuan Pepper Oil",
+      "kind": "translated"
+    },
+    "gi:2014-13-13": {
+      "en": "Mahu Lake Water Shield",
+      "kind": "translated"
+    },
+    "gi:2014-13-16": {
+      "en": "Heqing Qian Liquor",
+      "kind": "translated"
+    },
+    "gi:2014-13-18": {
+      "en": "Shilianghe Grape",
+      "kind": "translated"
+    },
+    "gi:2014-13-2": {
+      "en": "Guiliuhe Liquor",
+      "kind": "translated"
+    },
+    "gi:2014-13-3": {
+      "en": "Lingyuan Blueberry",
+      "kind": "translated"
+    },
+    "gi:2014-13-4": {
+      "en": "Xijiang Rice",
+      "kind": "translated"
+    },
+    "gi:2014-13-5": {
+      "en": "Nüshan Lake Chinese Mitten Crab",
+      "kind": "translated"
+    },
+    "gi:2014-13-6": {
+      "en": "Ganzhou Xinfeng Radish",
+      "kind": "translated"
+    },
+    "gi:2014-13-7": {
+      "en": "Shicheng White Lotus Seed",
+      "kind": "translated"
+    },
+    "gi:2014-13-8": {
+      "en": "Zhangshu Gardenia",
+      "kind": "translated"
+    },
+    "gi:2014-13-9": {
+      "en": "Wenhui Carp",
+      "kind": "translated"
+    },
+    "gi:2014-136-1": {
+      "en": "Gurong Tsampa",
+      "kind": "translated"
+    },
+    "gi:2014-136-2": {
+      "en": "Yanjing Wine",
+      "kind": "translated"
+    },
+    "gi:2014-136-4": {
+      "en": "Nyingchi Lingzhi",
+      "kind": "translated"
+    },
+    "gi:2014-136-5": {
+      "en": "Nyingchi Gastrodia",
+      "kind": "translated"
+    },
+    "gi:2014-136-6": {
+      "en": "Suoduoxi Chilli Sauce",
+      "kind": "translated"
+    },
+    "gi:2014-139-1": {
+      "en": "Daming Stone-Ground Sesame Oil",
+      "kind": "translated"
+    },
+    "gi:2014-139-10": {
+      "en": "Ya'an Yucheng Kiwifruit",
+      "kind": "translated"
+    },
+    "gi:2014-139-11": {
+      "en": "Deyang Luojiang Peanut",
+      "kind": "translated"
+    },
+    "gi:2014-139-12": {
+      "en": "Leishan Wugan Gastrodia",
+      "kind": "translated"
+    },
+    "gi:2014-139-13": {
+      "en": "Xiuwen Kiwi",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2014-139-14": {
+      "en": "Mouding Fermented Tofu",
+      "kind": "translated"
+    },
+    "gi:2014-139-15": {
+      "en": "Xundian Dried Beef",
+      "kind": "translated"
+    },
+    "gi:2014-139-16": {
+      "en": "Ledu Tibetan Pig",
+      "kind": "translated"
+    },
+    "gi:2014-139-17": {
+      "en": "Ledu Crabapple",
+      "kind": "translated"
+    },
+    "gi:2014-139-2": {
+      "en": "Qingshuihe Fragrant Rice",
+      "kind": "translated"
+    },
+    "gi:2014-139-4": {
+      "en": "Songjiang Rice",
+      "kind": "translated"
+    },
+    "gi:2014-139-6": {
+      "en": "Xuan Liquor",
+      "kind": "translated"
+    },
+    "gi:2014-139-7": {
+      "en": "Hengyang Changning Camellia Oil",
+      "kind": "translated"
+    },
+    "gi:2014-139-9": {
+      "en": "Yunfu Xinxing Preserved Plum",
+      "kind": "translated"
+    },
+    "gi:2014-39-1": {
+      "en": "Honghuayu Mulberry",
+      "kind": "translated"
+    },
+    "gi:2014-39-10": {
+      "en": "Zhijin Dipsacus",
+      "kind": "translated"
+    },
+    "gi:2014-39-11": {
+      "en": "Hongyan Grape",
+      "kind": "translated"
+    },
+    "gi:2014-39-12": {
+      "en": "Daozhen Scrophularia",
+      "kind": "translated"
+    },
+    "gi:2014-39-13": {
+      "en": "Zhijin Polygonum capitatum",
+      "kind": "translated"
+    },
+    "gi:2014-39-14": {
+      "en": "Luo Codonopsis",
+      "kind": "translated"
+    },
+    "gi:2014-39-15": {
+      "en": "Xi Liquor",
+      "kind": "translated"
+    },
+    "gi:2014-39-16": {
+      "en": "Qingyang Apple",
+      "kind": "translated"
+    },
+    "gi:2014-39-2": {
+      "en": "Chaoyang Apricot Kernel Oil",
+      "kind": "translated"
+    },
+    "gi:2014-39-3": {
+      "en": "Guanxian Lingzhi",
+      "kind": "translated"
+    },
+    "gi:2014-39-4": {
+      "en": "Huangmei Fish Noodles",
+      "kind": "translated"
+    },
+    "gi:2014-39-6": {
+      "en": "Meizi Tribute Tea",
+      "kind": "translated"
+    },
+    "gi:2014-39-7": {
+      "en": "Huangmei Lotus Leaf Tea",
+      "kind": "translated"
+    },
+    "gi:2014-39-8": {
+      "en": "Zhushan Yunba Cattle",
+      "kind": "translated"
+    },
+    "gi:2014-41-10": {
+      "en": "Shimen Native Chicken",
+      "kind": "translated"
+    },
+    "gi:2014-41-11": {
+      "en": "Shanpo Lake Grass Carp",
+      "kind": "translated"
+    },
+    "gi:2014-41-12": {
+      "en": "Shanpo Lake Bighead Carp",
+      "kind": "translated"
+    },
+    "gi:2014-41-13": {
+      "en": "Shanpo Lake Black Crucian Carp",
+      "kind": "translated"
+    },
+    "gi:2014-41-14": {
+      "en": "Dongxi Qizimei Chilli",
+      "kind": "translated"
+    },
+    "gi:2014-41-15": {
+      "en": "Shaoyang Camellia Oil",
+      "kind": "translated"
+    },
+    "gi:2014-41-2": {
+      "en": "Balingshan Zhu Tangerine",
+      "kind": "translated"
+    },
+    "gi:2014-41-3": {
+      "en": "Xiulin Yuye Liquor",
+      "kind": "translated"
+    },
+    "gi:2014-41-4": {
+      "en": "Fangxian Rice Wine",
+      "kind": "translated"
+    },
+    "gi:2014-41-5": {
+      "en": "Hefeng Nostoc",
+      "kind": "translated"
+    },
+    "gi:2014-41-6": {
+      "en": "Yueyang Yellow Tea",
+      "kind": "translated"
+    },
+    "gi:2014-41-7": {
+      "en": "Yongxing Bingtang Orange",
+      "kind": "translated"
+    },
+    "gi:2014-41-8": {
+      "en": "Linli Huanghua Fish",
+      "kind": "translated"
+    },
+    "gi:2014-41-9": {
+      "en": "Xidu Huzhi Liquor",
+      "kind": "translated"
+    },
+    "gi:2014-44-1": {
+      "en": "Mount Heng Astragalus",
+      "kind": "translated"
+    },
+    "gi:2014-44-10": {
+      "en": "Xuan'en Tribute Rice",
+      "kind": "translated"
+    },
+    "gi:2014-44-11": {
+      "en": "Zhushan Yunyang Chicken",
+      "kind": "translated"
+    },
+    "gi:2014-44-12": {
+      "en": "Hanchuan Lotus Root",
+      "kind": "translated"
+    },
+    "gi:2014-44-13": {
+      "en": "Yangdian Honey Peach",
+      "kind": "translated"
+    },
+    "gi:2014-44-14": {
+      "en": "Jiayu Fish Balls",
+      "kind": "translated"
+    },
+    "gi:2014-44-2": {
+      "en": "Dafeng Dongsha Laver",
+      "kind": "translated"
+    },
+    "gi:2014-44-3": {
+      "en": "Qingzhou Changkou Hawthorn",
+      "kind": "translated"
+    },
+    "gi:2014-44-4": {
+      "en": "Qingzhou Dried Persimmon",
+      "kind": "translated"
+    },
+    "gi:2014-44-5": {
+      "en": "Shiyan Yunyang Sweet Potato Starch Noodles",
+      "kind": "translated"
+    },
+    "gi:2014-44-6": {
+      "en": "Danjiangkou Bighead Carp",
+      "kind": "translated"
+    },
+    "gi:2014-44-7": {
+      "en": "Shiyan Yunxi Matou Goat Meat",
+      "kind": "translated"
+    },
+    "gi:2014-44-9": {
+      "en": "Zhongxiang Kudzu Starch",
+      "kind": "translated"
+    },
+    "gi:2014-55-10": {
+      "en": "Qichun Prunella",
+      "kind": "translated"
+    },
+    "gi:2014-55-11": {
+      "en": "Qichun Coix Seed",
+      "kind": "translated"
+    },
+    "gi:2014-55-12": {
+      "en": "Shennongjia Wild Chestnut",
+      "kind": "translated"
+    },
+    "gi:2014-55-13": {
+      "en": "Danjiangkou Oriental River Prawn",
+      "kind": "translated"
+    },
+    "gi:2014-55-14": {
+      "en": "Qingyuan Lianshan Rice",
+      "kind": "translated"
+    },
+    "gi:2014-55-4": {
+      "en": "Putian Lychee",
+      "kind": "translated"
+    },
+    "gi:2014-55-5": {
+      "en": "Ninghua Coix Seed",
+      "kind": "translated"
+    },
+    "gi:2014-55-7": {
+      "en": "Zhuxi Coptis",
+      "kind": "translated"
+    },
+    "gi:2014-55-8": {
+      "en": "Fuzihe Fish Noodles",
+      "kind": "translated"
+    },
+    "gi:2014-55-9": {
+      "en": "Zhouxiang Fenghuang Tea",
+      "kind": "translated"
+    },
+    "gi:2014-77-1": {
+      "en": "Wanchang Rice",
+      "kind": "translated"
+    },
+    "gi:2014-77-10": {
+      "en": "Dandong Fengcheng Laojiao Liquor",
+      "kind": "translated"
+    },
+    "gi:2014-77-11": {
+      "en": "Anlu Ginkgo",
+      "kind": "translated"
+    },
+    "gi:2014-77-12": {
+      "en": "Shennong Wildflower Honey",
+      "kind": "translated"
+    },
+    "gi:2014-77-14": {
+      "en": "Wuxue Rapeseed Oil",
+      "kind": "translated"
+    },
+    "gi:2014-77-16": {
+      "en": "Suizhou Bud Tea",
+      "kind": "translated"
+    },
+    "gi:2014-77-17": {
+      "en": "Matu Green Tea",
+      "kind": "translated"
+    },
+    "gi:2014-77-18": {
+      "en": "Xindong Tea",
+      "kind": "translated"
+    },
+    "gi:2014-77-19": {
+      "en": "Luoding Rice",
+      "kind": "translated"
+    },
+    "gi:2014-77-2": {
+      "en": "Heitudi Liquor",
+      "kind": "translated"
+    },
+    "gi:2014-77-21": {
+      "en": "Huodao Kudzu Root",
+      "kind": "translated"
+    },
+    "gi:2014-77-3": {
+      "en": "Huanghu Lake Chinese Mitten Crab",
+      "kind": "translated"
+    },
+    "gi:2014-77-4": {
+      "en": "Xiuning Wucheng Rice Wine",
+      "kind": "translated"
+    },
+    "gi:2014-77-6": {
+      "en": "Feixi Sanhe Rice Wine",
+      "kind": "translated"
+    },
+    "gi:2014-77-7": {
+      "en": "Duanyuan Grape",
+      "kind": "translated"
+    },
+    "gi:2014-77-8": {
+      "en": "Hexian Golden Melon",
+      "kind": "translated"
+    },
+    "gi:2014-96-1": {
+      "en": "Shenzhou Honey Peach",
+      "kind": "translated"
+    },
+    "gi:2014-96-10": {
+      "en": "Longping Youmian Noodles",
+      "kind": "translated"
+    },
+    "gi:2014-96-12": {
+      "en": "Tuanfeng Kujing Tea",
+      "kind": "translated"
+    },
+    "gi:2014-96-13": {
+      "en": "Yingcheng Glutinous Rice",
+      "kind": "translated"
+    },
+    "gi:2014-96-14": {
+      "en": "Nanhai Jiujiang Double-Distilled Liquor",
+      "kind": "translated"
+    },
+    "gi:2014-96-15": {
+      "en": "Renhua Baimao Tea",
+      "kind": "translated"
+    },
+    "gi:2014-96-16": {
+      "en": "Panxian Candied Roxburgh Rose",
+      "kind": "translated"
+    },
+    "gi:2014-96-17": {
+      "en": "Sige Black Potato",
+      "kind": "translated"
+    },
+    "gi:2014-96-18": {
+      "en": "Kaiyang Loquat",
+      "kind": "translated"
+    },
+    "gi:2014-96-19": {
+      "en": "Baiqi Yellow Chives",
+      "kind": "translated"
+    },
+    "gi:2014-96-2": {
+      "en": "Wuhejiao Liquor",
+      "kind": "translated"
+    },
+    "gi:2014-96-20": {
+      "en": "Liping Poria",
+      "kind": "translated"
+    },
+    "gi:2014-96-21": {
+      "en": "Tongzi Square Bamboo Shoots",
+      "kind": "translated"
+    },
+    "gi:2014-96-23": {
+      "en": "Rongjiang Xiaoxiang Chicken",
+      "kind": "translated"
+    },
+    "gi:2014-96-24": {
+      "en": "Shuicheng Kiwifruit",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2014-96-25": {
+      "en": "Yuping Camellia Oil",
+      "kind": "translated"
+    },
+    "gi:2014-96-26": {
+      "en": "Jiangkou Luobo Pig",
+      "kind": "translated"
+    },
+    "gi:2014-96-27": {
+      "en": "Leishan Yinqiu Tea",
+      "kind": "translated"
+    },
+    "gi:2014-96-3": {
+      "en": "Liaozhong Rice",
+      "kind": "translated"
+    },
+    "gi:2014-96-4": {
+      "en": "Sujiatun Rice",
+      "kind": "translated"
+    },
+    "gi:2014-96-5": {
+      "en": "Liaozhong Grape",
+      "kind": "translated"
+    },
+    "gi:2015-143-1": {
+      "en": "Jincheng Gaoping Large Yellow Pear",
+      "kind": "translated"
+    },
+    "gi:2015-143-10": {
+      "en": "Guanyinge Peanut",
+      "kind": "translated"
+    },
+    "gi:2015-143-11": {
+      "en": "Wenlang Honey Pomelo",
+      "kind": "translated"
+    },
+    "gi:2015-143-12": {
+      "en": "Ding'an Rice",
+      "kind": "translated"
+    },
+    "gi:2015-143-14": {
+      "en": "Donglan Black Rice Wine",
+      "kind": "translated"
+    },
+    "gi:2015-143-15": {
+      "en": "Litang Lotus Root",
+      "kind": "translated"
+    },
+    "gi:2015-143-16": {
+      "en": "Xilin Ginger Crystals",
+      "kind": "translated"
+    },
+    "gi:2015-143-18": {
+      "en": "Altay Large-Fruit Sea Buckthorn",
+      "kind": "translated"
+    },
+    "gi:2015-143-19": {
+      "en": "Turpan Wine",
+      "kind": "translated"
+    },
+    "gi:2015-143-2": {
+      "en": "Dongliao Black Pig",
+      "kind": "translated"
+    },
+    "gi:2015-143-20": {
+      "en": "Hoxud Wine",
+      "kind": "translated"
+    },
+    "gi:2015-143-22": {
+      "en": "Tacheng Bashbay Sheep",
+      "kind": "translated"
+    },
+    "gi:2015-143-3": {
+      "en": "Tianhua Gujian Tea",
+      "kind": "translated"
+    },
+    "gi:2015-143-4": {
+      "en": "Xuancheng Wood-Pressed Oil",
+      "kind": "translated"
+    },
+    "gi:2015-143-5": {
+      "en": "Shixing Dendrobium",
+      "kind": "translated"
+    },
+    "gi:2015-143-6": {
+      "en": "Shiwan Yubingshao Liquor",
+      "kind": "translated"
+    },
+    "gi:2015-143-7": {
+      "en": "Gaoyao Morinda Root",
+      "kind": "translated"
+    },
+    "gi:2015-143-8": {
+      "en": "Mount Luofu Rice",
+      "kind": "translated"
+    },
+    "gi:2015-143-9": {
+      "en": "Baitang Mountain Tea",
+      "kind": "translated"
+    },
+    "gi:2015-162-1": {
+      "en": "Darhan Muminggan Potato",
+      "kind": "translated"
+    },
+    "gi:2015-162-12": {
+      "en": "Huangshan White Tea",
+      "kind": "translated"
+    },
+    "gi:2015-162-13": {
+      "en": "Huaining Tribute Cake",
+      "kind": "translated"
+    },
+    "gi:2015-162-18": {
+      "en": "Yunmen Chenniang Liquor",
+      "kind": "translated"
+    },
+    "gi:2015-162-19": {
+      "en": "Chongyang Lei Bamboo Shoots",
+      "kind": "translated"
+    },
+    "gi:2015-162-2": {
+      "en": "Inner Mongolia Cistanche",
+      "kind": "translated"
+    },
+    "gi:2015-162-20": {
+      "en": "Guanyinhu Green Tea",
+      "kind": "translated"
+    },
+    "gi:2015-162-21": {
+      "en": "Honghu Lotus Shoots",
+      "kind": "translated"
+    },
+    "gi:2015-162-22": {
+      "en": "Fangxian Bupleurum",
+      "kind": "translated"
+    },
+    "gi:2015-162-23": {
+      "en": "Guquan Qingjiu Liquor",
+      "kind": "translated"
+    },
+    "gi:2015-162-24": {
+      "en": "Wudang Liquor",
+      "kind": "translated"
+    },
+    "gi:2015-162-25": {
+      "en": "Huangmei Duihua Liquor",
+      "kind": "translated"
+    },
+    "gi:2015-162-26": {
+      "en": "Shiyan Yunyang Black Pig",
+      "kind": "translated"
+    },
+    "gi:2015-162-27": {
+      "en": "Rongshui Xiang Duck",
+      "kind": "translated"
+    },
+    "gi:2015-162-28": {
+      "en": "Wangjia Tribute Rice",
+      "kind": "translated"
+    },
+    "gi:2015-162-29": {
+      "en": "Hejiang Jinchai Dendrobium",
+      "kind": "translated"
+    },
+    "gi:2015-162-3": {
+      "en": "Xinmin Liangshan Watermelon",
+      "kind": "translated"
+    },
+    "gi:2015-162-30": {
+      "en": "Hongyuan Yak Milk",
+      "kind": "translated"
+    },
+    "gi:2015-162-31": {
+      "en": "Hongyuan Yak Milk Powder",
+      "kind": "translated"
+    },
+    "gi:2015-162-32": {
+      "en": "Huangjia Ma Goat",
+      "kind": "translated"
+    },
+    "gi:2015-162-33": {
+      "en": "Chengdu Pujiang Dekopon",
+      "kind": "translated"
+    },
+    "gi:2015-162-34": {
+      "en": "Neijiang Weiyuan Fig",
+      "kind": "translated"
+    },
+    "gi:2015-162-35": {
+      "en": "Miyi Brown Sugar",
+      "kind": "translated"
+    },
+    "gi:2015-162-36": {
+      "en": "Nyingchi Matsutake",
+      "kind": "translated"
+    },
+    "gi:2015-162-37": {
+      "en": "Nyingchi Tibetan Pig",
+      "kind": "translated"
+    },
+    "gi:2015-162-39": {
+      "en": "Mainling Tibetan Chicken",
+      "kind": "translated"
+    },
+    "gi:2015-162-4": {
+      "en": "Taonan Xiang Liquor",
+      "kind": "translated"
+    },
+    "gi:2015-162-42": {
+      "en": "Aima Potato",
+      "kind": "translated"
+    },
+    "gi:2015-162-46": {
+      "en": "Huxian Rice Wine",
+      "kind": "translated"
+    },
+    "gi:2015-162-5": {
+      "en": "Hailun Rice",
+      "kind": "translated"
+    },
+    "gi:2015-162-6": {
+      "en": "Hailun Soybean",
+      "kind": "translated"
+    },
+    "gi:2015-24-1": {
+      "en": "Lhünzê Black Highland Barley Tsampa",
+      "kind": "translated"
+    },
+    "gi:2015-24-10": {
+      "en": "Huichang Rice Noodle",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2015-24-11": {
+      "en": "Laomiao Beef",
+      "kind": "translated"
+    },
+    "gi:2015-24-12": {
+      "en": "Pingwu Magnolia Bark",
+      "kind": "translated"
+    },
+    "gi:2015-24-13": {
+      "en": "Suji Puffed Rice Candy",
+      "kind": "translated"
+    },
+    "gi:2015-24-14": {
+      "en": "Dazhou Tongchuan Dengying Beef",
+      "kind": "translated"
+    },
+    "gi:2015-24-15": {
+      "en": "Dechang Mulberry",
+      "kind": "translated"
+    },
+    "gi:2015-24-16": {
+      "en": "Dayi Jinmi Plum",
+      "kind": "translated"
+    },
+    "gi:2015-24-17": {
+      "en": "Anren Blueberry",
+      "kind": "translated"
+    },
+    "gi:2015-24-18": {
+      "en": "Qionglai Black Pig",
+      "kind": "translated"
+    },
+    "gi:2015-24-19": {
+      "en": "Qionglai Dark Tea",
+      "kind": "translated"
+    },
+    "gi:2015-24-20": {
+      "en": "Zitong Platycodon",
+      "kind": "translated"
+    },
+    "gi:2015-24-21": {
+      "en": "Pengshan Grape",
+      "kind": "translated"
+    },
+    "gi:2015-24-22": {
+      "en": "Jingbian Potato",
+      "kind": "translated"
+    },
+    "gi:2015-24-23": {
+      "en": "Huaxu Large Ginkgo Nut",
+      "kind": "translated"
+    },
+    "gi:2015-24-25": {
+      "en": "Ganjia Tibetan Sheep",
+      "kind": "translated"
+    },
+    "gi:2015-24-3": {
+      "en": "Duoma Mutton",
+      "kind": "translated"
+    },
+    "gi:2015-24-7": {
+      "en": "Songyuan Qian'an Red Chilli",
+      "kind": "translated"
+    },
+    "gi:2015-24-8": {
+      "en": "Longtou Bighead Carp",
+      "kind": "translated"
+    },
+    "gi:2015-24-9": {
+      "en": "Baoqing Apple",
+      "kind": "translated"
+    },
+    "gi:2015-44-1": {
+      "en": "Zhaodong Millet",
+      "kind": "translated"
+    },
+    "gi:2015-44-11": {
+      "en": "Xiangyang Eucommia",
+      "kind": "translated"
+    },
+    "gi:2015-44-12": {
+      "en": "Chaotian Walnut",
+      "kind": "translated"
+    },
+    "gi:2015-44-13": {
+      "en": "Dongjin Ximi Rice",
+      "kind": "translated"
+    },
+    "gi:2015-44-14": {
+      "en": "Daozhen Ash Tofu",
+      "kind": "translated"
+    },
+    "gi:2015-44-16": {
+      "en": "Shuicheng Spring Tea",
+      "kind": "translated"
+    },
+    "gi:2015-44-17": {
+      "en": "Shuicheng Small Yellow Ginger",
+      "kind": "translated"
+    },
+    "gi:2015-44-18": {
+      "en": "Zunyi Wuchuan White Goat",
+      "kind": "translated"
+    },
+    "gi:2015-44-19": {
+      "en": "Huishui Black Glutinous Rice",
+      "kind": "translated"
+    },
+    "gi:2015-44-20": {
+      "en": "Daozhen Green Tea",
+      "kind": "translated"
+    },
+    "gi:2015-44-21": {
+      "en": "Mojiang Purple Rice",
+      "kind": "translated"
+    },
+    "gi:2015-44-22": {
+      "en": "Weixi Wildflower Honey",
+      "kind": "translated"
+    },
+    "gi:2015-44-3": {
+      "en": "Huaguoshan Wind-Dried Goose",
+      "kind": "translated"
+    },
+    "gi:2015-44-5": {
+      "en": "Dazong Lake Chinese Mitten Crab",
+      "kind": "translated"
+    },
+    "gi:2015-44-7": {
+      "en": "Banpu Dicu Vinegar",
+      "kind": "translated"
+    },
+    "gi:2015-44-8": {
+      "en": "Jiaru Clam",
+      "kind": "translated"
+    },
+    "gi:2015-44-9": {
+      "en": "Yongtai Camellia Oil",
+      "kind": "translated"
+    },
+    "gi:2015-74-1": {
+      "en": "Laoting Melon",
+      "kind": "translated"
+    },
+    "gi:2015-74-12": {
+      "en": "Huai Goat Meat",
+      "kind": "translated"
+    },
+    "gi:2015-74-13": {
+      "en": "Tianbao Honey Pomelo",
+      "kind": "translated"
+    },
+    "gi:2015-74-14": {
+      "en": "Xuanhan Beef",
+      "kind": "translated"
+    },
+    "gi:2015-74-15": {
+      "en": "Zhenlongshan Grey Chicken",
+      "kind": "translated"
+    },
+    "gi:2015-74-16": {
+      "en": "Emeishan Mineral Water",
+      "kind": "translated"
+    },
+    "gi:2015-74-17": {
+      "en": "Jianchang Salted Duck",
+      "kind": "translated"
+    },
+    "gi:2015-74-18": {
+      "en": "Wengong Loquat",
+      "kind": "translated"
+    },
+    "gi:2015-74-19": {
+      "en": "Anju Golden Pear",
+      "kind": "translated"
+    },
+    "gi:2015-74-2": {
+      "en": "Qingxian Yangjiaocui Melon",
+      "kind": "translated"
+    },
+    "gi:2015-74-20": {
+      "en": "Baoshan Changning Black Tea",
+      "kind": "translated"
+    },
+    "gi:2015-74-21": {
+      "en": "Weinan Fuping Melon",
+      "kind": "translated"
+    },
+    "gi:2015-74-23": {
+      "en": "Jingbian Mutton",
+      "kind": "translated"
+    },
+    "gi:2015-74-3": {
+      "en": "Congtai Liquor",
+      "kind": "translated"
+    },
+    "gi:2015-74-4": {
+      "en": "Kailu Laobaigan Liquor",
+      "kind": "translated"
+    },
+    "gi:2015-74-5": {
+      "en": "Badarenggui Rice",
+      "kind": "translated"
+    },
+    "gi:2015-74-6": {
+      "en": "Chaoyang Mung Bean",
+      "kind": "translated"
+    },
+    "gi:2015-74-7": {
+      "en": "Chaoyang Millet",
+      "kind": "translated"
+    },
+    "gi:2015-74-8": {
+      "en": "Sanshijiazi Linbang Onion",
+      "kind": "translated"
+    },
+    "gi:2015-74-9": {
+      "en": "Shanxian Mutton Soup",
+      "kind": "translated"
+    },
+    "gi:2015-96-10": {
+      "en": "Lianping Eagle-Beak Peach",
+      "kind": "translated"
+    },
+    "gi:2015-96-12": {
+      "en": "Yilong Rouge Radish",
+      "kind": "translated"
+    },
+    "gi:2015-96-13": {
+      "en": "Maiwa Yak",
+      "kind": "translated"
+    },
+    "gi:2015-96-14": {
+      "en": "Longchang Soy Sauce",
+      "kind": "translated"
+    },
+    "gi:2015-96-15": {
+      "en": "Chishui Sun-Brewed Vinegar",
+      "kind": "translated"
+    },
+    "gi:2015-96-16": {
+      "en": "Suoshai Peach",
+      "kind": "translated"
+    },
+    "gi:2015-96-17": {
+      "en": "Luobie Cherry",
+      "kind": "translated"
+    },
+    "gi:2015-96-18": {
+      "en": "Guiding Yigancao Herbal Tea",
+      "kind": "translated"
+    },
+    "gi:2015-96-19": {
+      "en": "Liuzhi Gentian",
+      "kind": "translated"
+    },
+    "gi:2015-96-2": {
+      "en": "Lüyangqiao Fenggang Rice Wine",
+      "kind": "translated"
+    },
+    "gi:2015-96-21": {
+      "en": "Fumin Chinese Bayberry",
+      "kind": "translated"
+    },
+    "gi:2015-96-22": {
+      "en": "Dayao Walnut",
+      "kind": "translated"
+    },
+    "gi:2015-96-23": {
+      "en": "Saba Ham",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2015-96-24": {
+      "en": "Lufeng Aromatic Vinegar",
+      "kind": "translated"
+    },
+    "gi:2015-96-25": {
+      "en": "Guangnan Babao Rice",
+      "kind": "translated"
+    },
+    "gi:2015-96-26": {
+      "en": "Dongchuan Noodles",
+      "kind": "translated"
+    },
+    "gi:2015-96-27": {
+      "en": "Fugong Yunnan Coptis",
+      "kind": "translated"
+    },
+    "gi:2015-96-28": {
+      "en": "Xianyang Sanyuan Liaohua Candy",
+      "kind": "translated"
+    },
+    "gi:2015-96-29": {
+      "en": "Xianyang Sanyuan Stone-Ground Sesame Oil",
+      "kind": "translated"
+    },
+    "gi:2015-96-3": {
+      "en": "Longjiao Fermented Tofu",
+      "kind": "translated"
+    },
+    "gi:2015-96-30": {
+      "en": "Zizhou Soybean",
+      "kind": "translated"
+    },
+    "gi:2015-96-31": {
+      "en": "Baiyin Jingyuan Black Melon Seeds",
+      "kind": "translated"
+    },
+    "gi:2015-96-4": {
+      "en": "Longjiao Pickles",
+      "kind": "translated"
+    },
+    "gi:2015-96-5": {
+      "en": "Hengyang Qidong Daylily",
+      "kind": "translated"
+    },
+    "gi:2015-96-6": {
+      "en": "Linli Hybrid Citrus",
+      "kind": "translated"
+    },
+    "gi:2015-96-7": {
+      "en": "Wuqiangxi Fish",
+      "kind": "translated"
+    },
+    "gi:2015-96-9": {
+      "en": "Huaihua Zhijiang Duck",
+      "kind": "translated"
+    },
+    "gi:2016-112-1": {
+      "en": "Huairou Longshan Mineral Water",
+      "kind": "translated"
+    },
+    "gi:2016-112-10": {
+      "en": "Yingshan Chaxiang Chicken",
+      "kind": "translated"
+    },
+    "gi:2016-112-11": {
+      "en": "Gong'an Grape",
+      "kind": "translated"
+    },
+    "gi:2016-112-12": {
+      "en": "Miluo Changle Sweet Rice Wine",
+      "kind": "translated"
+    },
+    "gi:2016-112-13": {
+      "en": "Ningxiang Weishan Maojian Tea",
+      "kind": "translated"
+    },
+    "gi:2016-112-14": {
+      "en": "Dingcheng Camellia Oil",
+      "kind": "translated"
+    },
+    "gi:2016-112-16": {
+      "en": "Changle Shaojiu Liquor",
+      "kind": "translated"
+    },
+    "gi:2016-112-17": {
+      "en": "Xilin Huo Ginger",
+      "kind": "translated"
+    },
+    "gi:2016-112-2": {
+      "en": "Darhan Muminggan Mutton",
+      "kind": "translated"
+    },
+    "gi:2016-112-20": {
+      "en": "Leye Kiwifruit",
+      "kind": "translated"
+    },
+    "gi:2016-112-21": {
+      "en": "Debao Navel Orange",
+      "kind": "translated"
+    },
+    "gi:2016-112-22": {
+      "en": "Cenxi Gudian Chicken",
+      "kind": "translated"
+    },
+    "gi:2016-112-23": {
+      "en": "Huangyao Polygonatum Liquor",
+      "kind": "translated"
+    },
+    "gi:2016-112-24": {
+      "en": "Longzhou Oolong Tea",
+      "kind": "translated"
+    },
+    "gi:2016-112-25": {
+      "en": "Jinyang Silkie",
+      "kind": "translated"
+    },
+    "gi:2016-112-26": {
+      "en": "Hongbai Dried Tofu",
+      "kind": "translated"
+    },
+    "gi:2016-112-27": {
+      "en": "Jiangyou Lily",
+      "kind": "translated"
+    },
+    "gi:2016-112-3": {
+      "en": "Hohhot Wuchuan Naked Oat Noodles",
+      "kind": "translated"
+    },
+    "gi:2016-112-30": {
+      "en": "Yumo Vinegar",
+      "kind": "translated"
+    },
+    "gi:2016-112-31": {
+      "en": "Zunyi Eucommia",
+      "kind": "translated"
+    },
+    "gi:2016-112-32": {
+      "en": "Weining Buckwheat",
+      "kind": "translated"
+    },
+    "gi:2016-112-33": {
+      "en": "Dafang Dongsun Fungus",
+      "kind": "translated"
+    },
+    "gi:2016-112-34": {
+      "en": "Tuole Ginkgo Nut",
+      "kind": "translated"
+    },
+    "gi:2016-112-35": {
+      "en": "Dingbian Mutton",
+      "kind": "translated"
+    },
+    "gi:2016-112-36": {
+      "en": "Weinan Fuping Goat Milk Powder",
+      "kind": "translated"
+    },
+    "gi:2016-112-37": {
+      "en": "Qiachuan Snakehead",
+      "kind": "translated"
+    },
+    "gi:2016-112-38": {
+      "en": "Minqin Red Jujube",
+      "kind": "translated"
+    },
+    "gi:2016-112-39": {
+      "en": "Minqin Goji Berry",
+      "kind": "translated"
+    },
+    "gi:2016-112-4": {
+      "en": "Tanquan Millet",
+      "kind": "translated"
+    },
+    "gi:2016-112-41": {
+      "en": "Hotan Cistanche",
+      "kind": "translated"
+    },
+    "gi:2016-112-42": {
+      "en": "Hotan Jujube",
+      "kind": "translated"
+    },
+    "gi:2016-112-43": {
+      "en": "Kalpin Mutton",
+      "kind": "translated"
+    },
+    "gi:2016-112-44": {
+      "en": "Qitai Gucheng Liquor",
+      "kind": "translated"
+    },
+    "gi:2016-112-5": {
+      "en": "Wolong White Mushroom",
+      "kind": "translated"
+    },
+    "gi:2016-112-7": {
+      "en": "Yagou Sticky Bean Buns",
+      "kind": "translated"
+    },
+    "gi:2016-112-8": {
+      "en": "Rizhao Blueberry",
+      "kind": "translated"
+    },
+    "gi:2016-112-9": {
+      "en": "Queshan Prunella",
+      "kind": "translated"
+    },
+    "gi:2016-128-1": {
+      "en": "Shexian Bupleurum",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2016-128-10": {
+      "en": "Jianping Buckwheat",
+      "kind": "translated"
+    },
+    "gi:2016-128-12": {
+      "en": "Gaoxian Liquor",
+      "kind": "translated"
+    },
+    "gi:2016-128-13": {
+      "en": "Xiangmoshan Rice",
+      "kind": "translated"
+    },
+    "gi:2016-128-14": {
+      "en": "Gaoyou Lake Chinese Mitten Crab",
+      "kind": "translated"
+    },
+    "gi:2016-128-15": {
+      "en": "Rudong Laver",
+      "kind": "translated"
+    },
+    "gi:2016-128-16": {
+      "en": "Donghai Tomato",
+      "kind": "translated"
+    },
+    "gi:2016-128-17": {
+      "en": "Yuncao Liquor",
+      "kind": "translated"
+    },
+    "gi:2016-128-2": {
+      "en": "Handan Shexian Forsythia",
+      "kind": "translated"
+    },
+    "gi:2016-128-20": {
+      "en": "Fengle Soy-Braised Dried Tofu",
+      "kind": "translated"
+    },
+    "gi:2016-128-21": {
+      "en": "Lai'an Chinese Crabapple",
+      "kind": "translated"
+    },
+    "gi:2016-128-24": {
+      "en": "Dafang Tea",
+      "kind": "translated"
+    },
+    "gi:2016-128-26": {
+      "en": "Ansha Fish",
+      "kind": "translated"
+    },
+    "gi:2016-128-27": {
+      "en": "Taining Dendrobium officinale",
+      "kind": "translated"
+    },
+    "gi:2016-128-29": {
+      "en": "Huichang Tangelo",
+      "kind": "translated"
+    },
+    "gi:2016-128-30": {
+      "en": "Qingjiang Bitter Orange",
+      "kind": "translated"
+    },
+    "gi:2016-128-31": {
+      "en": "Heze Peony Seed Oil",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2016-128-32": {
+      "en": "Yantai Green Tea",
+      "kind": "translated"
+    },
+    "gi:2016-128-33": {
+      "en": "Huaifu Naotang Donkey Meat",
+      "kind": "translated"
+    },
+    "gi:2016-128-34": {
+      "en": "Huai Ginger",
+      "kind": "translated"
+    },
+    "gi:2016-128-37": {
+      "en": "Pangzhai Heiye Lychee",
+      "kind": "translated"
+    },
+    "gi:2016-128-38": {
+      "en": "Qiaotou Shishan Goat",
+      "kind": "translated"
+    },
+    "gi:2016-128-39": {
+      "en": "Tanmai Watermelon",
+      "kind": "translated"
+    },
+    "gi:2016-128-4": {
+      "en": "Xinglong Hawthorn",
+      "kind": "translated"
+    },
+    "gi:2016-128-40": {
+      "en": "Jiaoling Green Tea",
+      "kind": "translated"
+    },
+    "gi:2016-128-41": {
+      "en": "Guiling Honey",
+      "kind": "translated"
+    },
+    "gi:2016-128-42": {
+      "en": "Xialiu Sweet Potato",
+      "kind": "translated"
+    },
+    "gi:2016-128-43": {
+      "en": "Shantou Chaoyang Ginger Yam",
+      "kind": "translated"
+    },
+    "gi:2016-128-45": {
+      "en": "Tashi Xiang Goat",
+      "kind": "translated"
+    },
+    "gi:2016-128-46": {
+      "en": "Yongde Mango",
+      "kind": "translated"
+    },
+    "gi:2016-128-47": {
+      "en": "Nanhua Matsutake",
+      "kind": "translated"
+    },
+    "gi:2016-128-48": {
+      "en": "Chuxiong Bolete",
+      "kind": "translated"
+    },
+    "gi:2016-128-5": {
+      "en": "Xianwang Liquor",
+      "kind": "translated"
+    },
+    "gi:2016-128-52": {
+      "en": "Damxung Yak",
+      "kind": "translated"
+    },
+    "gi:2016-128-53": {
+      "en": "Nyingchi Honey",
+      "kind": "translated"
+    },
+    "gi:2016-128-54": {
+      "en": "Nyingchi Walnut",
+      "kind": "translated"
+    },
+    "gi:2016-128-55": {
+      "en": "Lhorong Tsampa",
+      "kind": "translated"
+    },
+    "gi:2016-128-56": {
+      "en": "Lhozhag Vermicelli",
+      "kind": "translated"
+    },
+    "gi:2016-128-57": {
+      "en": "Wuqi Buckwheat Vinegar",
+      "kind": "translated"
+    },
+    "gi:2016-128-58": {
+      "en": "Huanglong Honey",
+      "kind": "translated"
+    },
+    "gi:2016-128-59": {
+      "en": "Ganquan Tofu",
+      "kind": "translated"
+    },
+    "gi:2016-128-6": {
+      "en": "Urad Front Banner Xianfeng Goji Berry",
+      "kind": "translated"
+    },
+    "gi:2016-128-60": {
+      "en": "Ganquan Rice Wine",
+      "kind": "translated"
+    },
+    "gi:2016-128-61": {
+      "en": "Zhengning Chinese Onion",
+      "kind": "translated"
+    },
+    "gi:2016-128-66": {
+      "en": "Guyuan Potato",
+      "kind": "translated"
+    },
+    "gi:2016-128-67": {
+      "en": "Guyuan Linseed Oil",
+      "kind": "translated"
+    },
+    "gi:2016-128-69": {
+      "en": "Zhuna Chicken",
+      "kind": "translated"
+    },
+    "gi:2016-128-7": {
+      "en": "Hongmao Medicinal Liquor",
+      "kind": "translated"
+    },
+    "gi:2016-128-70": {
+      "en": "Pengyang Hongmei Apricot",
+      "kind": "translated"
+    },
+    "gi:2016-128-8": {
+      "en": "Teng'ao Hot-Spring Strawberry",
+      "kind": "translated"
+    },
+    "gi:2016-128-9": {
+      "en": "Jiulongchuan Shiitake",
+      "kind": "translated"
+    },
+    "gi:2016-63-1": {
+      "en": "Majiang Blueberry",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2016-63-10": {
+      "en": "Zhongshan Songlao Liquor",
+      "kind": "translated"
+    },
+    "gi:2016-63-11": {
+      "en": "Huangqi Millet",
+      "kind": "translated"
+    },
+    "gi:2016-63-12": {
+      "en": "Qahar Mutton",
+      "kind": "translated"
+    },
+    "gi:2016-63-13": {
+      "en": "Panjin Loach",
+      "kind": "translated"
+    },
+    "gi:2016-63-14": {
+      "en": "Jianping Millet",
+      "kind": "translated"
+    },
+    "gi:2016-63-15": {
+      "en": "Jianping Adzuki Bean",
+      "kind": "translated"
+    },
+    "gi:2016-63-16": {
+      "en": "Baicheng Liquorice",
+      "kind": "translated"
+    },
+    "gi:2016-63-17": {
+      "en": "Baoqing Rice",
+      "kind": "translated"
+    },
+    "gi:2016-63-18": {
+      "en": "Tangyuan Rice",
+      "kind": "translated"
+    },
+    "gi:2016-63-19": {
+      "en": "Wangkui Rice",
+      "kind": "translated"
+    },
+    "gi:2016-63-2": {
+      "en": "Pu'an Siqiu Tea",
+      "kind": "translated"
+    },
+    "gi:2016-63-20": {
+      "en": "Mingshui Millet",
+      "kind": "translated"
+    },
+    "gi:2016-63-21": {
+      "en": "Mingshui Black Soybean",
+      "kind": "translated"
+    },
+    "gi:2016-63-22": {
+      "en": "Xinxiang Huixian Persimmon Vinegar",
+      "kind": "translated"
+    },
+    "gi:2016-63-23": {
+      "en": "Fengqiu Raspberry",
+      "kind": "translated"
+    },
+    "gi:2016-63-24": {
+      "en": "Fangxian Chinese Giant Salamander",
+      "kind": "translated"
+    },
+    "gi:2016-63-25": {
+      "en": "Chengbu Cyclocarya Tea",
+      "kind": "translated"
+    },
+    "gi:2016-63-26": {
+      "en": "Shaoyang Suining Cyclocarya Tea",
+      "kind": "translated"
+    },
+    "gi:2016-63-27": {
+      "en": "Xintian Soybean",
+      "kind": "translated"
+    },
+    "gi:2016-63-28": {
+      "en": "Heshi Handmade Noodles",
+      "kind": "translated"
+    },
+    "gi:2016-63-29": {
+      "en": "Junlian Starch Noodles",
+      "kind": "translated"
+    },
+    "gi:2016-63-3": {
+      "en": "Pu'an Black Tea",
+      "kind": "translated"
+    },
+    "gi:2016-63-30": {
+      "en": "Junlian Yellow Cattle",
+      "kind": "translated"
+    },
+    "gi:2016-63-31": {
+      "en": "Lizhuang Liquor",
+      "kind": "translated"
+    },
+    "gi:2016-63-32": {
+      "en": "Nanxi White Goose",
+      "kind": "translated"
+    },
+    "gi:2016-63-33": {
+      "en": "Yibin Pingshan White Konjac",
+      "kind": "translated"
+    },
+    "gi:2016-63-34": {
+      "en": "Shahe Tofu",
+      "kind": "translated"
+    },
+    "gi:2016-63-35": {
+      "en": "Xingwen Square Bamboo Shoots",
+      "kind": "translated"
+    },
+    "gi:2016-63-4": {
+      "en": "Panzhou Red Rice",
+      "kind": "translated"
+    },
+    "gi:2016-63-5": {
+      "en": "Guanling Platycodon",
+      "kind": "translated"
+    },
+    "gi:2016-63-7": {
+      "en": "Baoji Tea",
+      "kind": "translated"
+    },
+    "gi:2016-63-8": {
+      "en": "Sizhou Pomelo",
+      "kind": "translated"
+    },
+    "gi:2016-63-9": {
+      "en": "Dingzhou Ya Pear",
+      "kind": "translated"
+    },
+    "gi:2016-9-1": {
+      "en": "Gannan Camellia Oil",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2016-9-10": {
+      "en": "Nanpanjiang Yellow Cattle",
+      "kind": "translated"
+    },
+    "gi:2016-9-11": {
+      "en": "Shuicheng Black Goat",
+      "kind": "translated"
+    },
+    "gi:2016-9-12": {
+      "en": "Zunyi Xishui Red Barnyard Millet",
+      "kind": "translated"
+    },
+    "gi:2016-9-13": {
+      "en": "Longli Dried Roxburgh Rose",
+      "kind": "translated"
+    },
+    "gi:2016-9-14": {
+      "en": "Baiguo Tribute Rice",
+      "kind": "translated"
+    },
+    "gi:2016-9-15": {
+      "en": "Rongjiang Kudzu Root",
+      "kind": "translated"
+    },
+    "gi:2016-9-16": {
+      "en": "Chucola Coffee",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2016-9-17": {
+      "en": "Binchuan Citrus",
+      "kind": "translated"
+    },
+    "gi:2016-9-18": {
+      "en": "Ruili Lemon",
+      "kind": "translated"
+    },
+    "gi:2016-9-19": {
+      "en": "Pingbian Lychee",
+      "kind": "translated"
+    },
+    "gi:2016-9-2": {
+      "en": "Hohhot Wuchuan Potato",
+      "kind": "translated"
+    },
+    "gi:2016-9-20": {
+      "en": "Baiyin Jingyuan Lamb",
+      "kind": "translated"
+    },
+    "gi:2016-9-3": {
+      "en": "Dalian Prawn Crackers",
+      "kind": "translated"
+    },
+    "gi:2016-9-4": {
+      "en": "Zhuxi Fermented Tofu",
+      "kind": "translated"
+    },
+    "gi:2016-9-5": {
+      "en": "Dabie Mountains Black Goat",
+      "kind": "translated"
+    },
+    "gi:2016-9-6": {
+      "en": "Danzhou Zongzi",
+      "kind": "translated"
+    },
+    "gi:2016-9-9": {
+      "en": "Jinsha Huisha Liquor",
+      "kind": "translated"
+    },
+    "gi:2017-108-1": {
+      "en": "Xinle Peanut",
+      "kind": "translated"
+    },
+    "gi:2017-108-10": {
+      "en": "Guzhang Black Tea",
+      "kind": "translated"
+    },
+    "gi:2017-108-11": {
+      "en": "Zhangba Longan",
+      "kind": "translated"
+    },
+    "gi:2017-108-12": {
+      "en": "Dayi Xiling Chayote",
+      "kind": "translated"
+    },
+    "gi:2017-108-13": {
+      "en": "Dayi Ma Goat",
+      "kind": "translated"
+    },
+    "gi:2017-108-14": {
+      "en": "Caojia Pear",
+      "kind": "translated"
+    },
+    "gi:2017-108-15": {
+      "en": "Luxian Green Sichuan Pepper",
+      "kind": "translated"
+    },
+    "gi:2017-108-16": {
+      "en": "Niutan Ginger",
+      "kind": "translated"
+    },
+    "gi:2017-108-17": {
+      "en": "Jiancha Zhusi Eggplant",
+      "kind": "translated"
+    },
+    "gi:2017-108-18": {
+      "en": "Zhixi Yuye Liquor",
+      "kind": "translated"
+    },
+    "gi:2017-108-19": {
+      "en": "Sewan Tibetan Xiang Pig",
+      "kind": "translated"
+    },
+    "gi:2017-108-2": {
+      "en": "Bogezhuang Rice",
+      "kind": "translated"
+    },
+    "gi:2017-108-20": {
+      "en": "Yibin Root Mustard",
+      "kind": "translated"
+    },
+    "gi:2017-108-21": {
+      "en": "Jiang'an Black Goat",
+      "kind": "translated"
+    },
+    "gi:2017-108-22": {
+      "en": "Guanyin Dried Tofu",
+      "kind": "translated"
+    },
+    "gi:2017-108-23": {
+      "en": "Xinminchang Lettuce",
+      "kind": "translated"
+    },
+    "gi:2017-108-24": {
+      "en": "Xingwen Kiwifruit",
+      "kind": "translated"
+    },
+    "gi:2017-108-25": {
+      "en": "Liupanshui Zhongshan Grape",
+      "kind": "translated"
+    },
+    "gi:2017-108-26": {
+      "en": "Daiweng Chinese Bayberry",
+      "kind": "translated"
+    },
+    "gi:2017-108-27": {
+      "en": "Weining Kidney Bean",
+      "kind": "translated"
+    },
+    "gi:2017-108-28": {
+      "en": "Jinping Salted Fish",
+      "kind": "translated"
+    },
+    "gi:2017-108-29": {
+      "en": "Qishe Tea",
+      "kind": "translated"
+    },
+    "gi:2017-108-30": {
+      "en": "Jiucengshan Tea",
+      "kind": "translated"
+    },
+    "gi:2017-108-31": {
+      "en": "Qianxinan Qinglong Green Tea",
+      "kind": "translated"
+    },
+    "gi:2017-108-4": {
+      "en": "Rudong Mud Snail",
+      "kind": "translated"
+    },
+    "gi:2017-108-5": {
+      "en": "Rugao Rice Wine",
+      "kind": "translated"
+    },
+    "gi:2017-108-6": {
+      "en": "Yudu Cornus Oil",
+      "kind": "translated"
+    },
+    "gi:2017-108-8": {
+      "en": "Dong'an Chicken",
+      "kind": "translated"
+    },
+    "gi:2017-108-9": {
+      "en": "Nanxian Crayfish",
+      "kind": "translated"
+    },
+    "gi:2017-117-1": {
+      "en": "Handan Shexian Date Plum",
+      "kind": "translated"
+    },
+    "gi:2017-117-10": {
+      "en": "Gula Fragrant Rice",
+      "kind": "translated"
+    },
+    "gi:2017-117-11": {
+      "en": "Hepu Large Mooncake",
+      "kind": "translated"
+    },
+    "gi:2017-117-12": {
+      "en": "Shiwanshan Millettia speciosa",
+      "kind": "translated"
+    },
+    "gi:2017-117-13": {
+      "en": "Longlin Chestnut",
+      "kind": "translated"
+    },
+    "gi:2017-117-14": {
+      "en": "Nalin Fish",
+      "kind": "translated"
+    },
+    "gi:2017-117-15": {
+      "en": "Qingchi Tea",
+      "kind": "translated"
+    },
+    "gi:2017-117-16": {
+      "en": "Anlong Bletilla",
+      "kind": "translated"
+    },
+    "gi:2017-117-17": {
+      "en": "Anlong Dendrobium",
+      "kind": "translated"
+    },
+    "gi:2017-117-18": {
+      "en": "Weining Apple",
+      "kind": "translated"
+    },
+    "gi:2017-117-19": {
+      "en": "Jinping Camellia Oil",
+      "kind": "translated"
+    },
+    "gi:2017-117-2": {
+      "en": "Nanfeng Rice Wine",
+      "kind": "translated"
+    },
+    "gi:2017-117-20": {
+      "en": "Weinan Fuping Jiuyan Lotus Root",
+      "kind": "translated"
+    },
+    "gi:2017-117-21": {
+      "en": "Xixiang Beef Jerky",
+      "kind": "translated"
+    },
+    "gi:2017-117-23": {
+      "en": "Luonan Walnut",
+      "kind": "translated"
+    },
+    "gi:2017-117-24": {
+      "en": "Lueyang Polygonatum",
+      "kind": "translated"
+    },
+    "gi:2017-117-25": {
+      "en": "Luonan Tofu",
+      "kind": "translated"
+    },
+    "gi:2017-117-26": {
+      "en": "Yungaisi Dried Noodles",
+      "kind": "translated"
+    },
+    "gi:2017-117-29": {
+      "en": "Baiyin Jingyuan Yellowhorn Oil",
+      "kind": "translated"
+    },
+    "gi:2017-117-3": {
+      "en": "Zhecheng Chili",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2017-117-30": {
+      "en": "Huining Linseed Oil",
+      "kind": "translated"
+    },
+    "gi:2017-117-4": {
+      "en": "Datian Persimmon",
+      "kind": "translated"
+    },
+    "gi:2017-117-5": {
+      "en": "Qishejing Tea",
+      "kind": "translated"
+    },
+    "gi:2017-117-8": {
+      "en": "Shitang Ginger",
+      "kind": "translated"
+    },
+    "gi:2017-117-9": {
+      "en": "Baise Camellia Oil",
+      "kind": "translated"
+    },
+    "gi:2017-39-1": {
+      "en": "Qiaozi Gaga Jujube",
+      "kind": "translated"
+    },
+    "gi:2017-39-10": {
+      "en": "Hailin Lion's Mane Mushroom",
+      "kind": "translated"
+    },
+    "gi:2017-39-12": {
+      "en": "Guanmiaoshan Tribute Rice",
+      "kind": "translated"
+    },
+    "gi:2017-39-13": {
+      "en": "Shiyan Yunxi Amur Grape Wine",
+      "kind": "translated"
+    },
+    "gi:2017-39-14": {
+      "en": "Huangshi Yangxin Tunniao",
+      "kind": "translated"
+    },
+    "gi:2017-39-15": {
+      "en": "Jianli Grain Liquor",
+      "kind": "translated"
+    },
+    "gi:2017-39-16": {
+      "en": "Sanjiang Camellia Oil",
+      "kind": "translated"
+    },
+    "gi:2017-39-17": {
+      "en": "Debao Hawthorn",
+      "kind": "translated"
+    },
+    "gi:2017-39-18": {
+      "en": "Zunyi Black Tea",
+      "kind": "translated"
+    },
+    "gi:2017-39-19": {
+      "en": "Meitan Cuiya Tea",
+      "kind": "translated"
+    },
+    "gi:2017-39-2": {
+      "en": "Horqin Left Back Banner Rice",
+      "kind": "translated"
+    },
+    "gi:2017-39-20": {
+      "en": "Tongzi Honey",
+      "kind": "translated"
+    },
+    "gi:2017-39-21": {
+      "en": "Huaqiu Native Chicken",
+      "kind": "translated"
+    },
+    "gi:2017-39-22": {
+      "en": "Zunyi Xishui Black Tea",
+      "kind": "translated"
+    },
+    "gi:2017-39-23": {
+      "en": "Zunyi Xishui Ma Goat",
+      "kind": "translated"
+    },
+    "gi:2017-39-24": {
+      "en": "Hetaoqing Walnut",
+      "kind": "translated"
+    },
+    "gi:2017-39-25": {
+      "en": "Puding Gaojiao Chicken",
+      "kind": "translated"
+    },
+    "gi:2017-39-27": {
+      "en": "Menyuan Milk Skin",
+      "kind": "translated"
+    },
+    "gi:2017-39-3": {
+      "en": "Xiaowengong Garlic",
+      "kind": "translated"
+    },
+    "gi:2017-39-4": {
+      "en": "Bahushan Hawthorn",
+      "kind": "translated"
+    },
+    "gi:2017-39-5": {
+      "en": "Xinnong Hanfu Apple",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2017-39-6": {
+      "en": "Liuhegou Oriental Melon",
+      "kind": "translated"
+    },
+    "gi:2017-39-7": {
+      "en": "Gongchangling Mineral Water",
+      "kind": "translated"
+    },
+    "gi:2017-39-8": {
+      "en": "Taibao Carrot",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2017-39-9": {
+      "en": "Tieli Rice",
+      "kind": "translated"
+    },
+    "gi:2017-98-1": {
+      "en": "Zhaoxian Xuehua Pear",
+      "kind": "translated"
+    },
+    "gi:2017-98-11": {
+      "en": "Anqing Yuexi Black Pig",
+      "kind": "translated"
+    },
+    "gi:2017-98-12": {
+      "en": "Hushan Lychee",
+      "kind": "translated"
+    },
+    "gi:2017-98-14": {
+      "en": "Jingyanggang Liquor",
+      "kind": "translated"
+    },
+    "gi:2017-98-15": {
+      "en": "Wangtian Lake Bighead Carp",
+      "kind": "translated"
+    },
+    "gi:2017-98-16": {
+      "en": "Enshi Lichuan Gongfu Black Tea",
+      "kind": "translated"
+    },
+    "gi:2017-98-17": {
+      "en": "Nanxiang Radish",
+      "kind": "translated"
+    },
+    "gi:2017-98-18": {
+      "en": "Jiayu Lotus Root",
+      "kind": "translated"
+    },
+    "gi:2017-98-19": {
+      "en": "Enshi Potato",
+      "kind": "translated"
+    },
+    "gi:2017-98-2": {
+      "en": "Shijiazhuang Luquan Chinese Toon",
+      "kind": "translated"
+    },
+    "gi:2017-98-20": {
+      "en": "Chongyang Fried Dough Twist",
+      "kind": "translated"
+    },
+    "gi:2017-98-21": {
+      "en": "Qiyang Binglang Taro",
+      "kind": "translated"
+    },
+    "gi:2017-98-22": {
+      "en": "Chetian Chilli",
+      "kind": "translated"
+    },
+    "gi:2017-98-23": {
+      "en": "Chetian Tomato",
+      "kind": "translated"
+    },
+    "gi:2017-98-24": {
+      "en": "Miyi Loquat",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2017-98-25": {
+      "en": "Jintang Morel",
+      "kind": "translated"
+    },
+    "gi:2017-98-26": {
+      "en": "Pingchang Green Sichuan Pepper",
+      "kind": "translated"
+    },
+    "gi:2017-98-27": {
+      "en": "Chedouzi Peanut",
+      "kind": "translated"
+    },
+    "gi:2017-98-28": {
+      "en": "Shidian Leech",
+      "kind": "translated"
+    },
+    "gi:2017-98-29": {
+      "en": "Boshang Rapeseed Oil",
+      "kind": "translated"
+    },
+    "gi:2017-98-3": {
+      "en": "Zhengding Majia Braised Chicken",
+      "kind": "translated"
+    },
+    "gi:2017-98-30": {
+      "en": "Lunan Fermented Tofu",
+      "kind": "translated"
+    },
+    "gi:2017-98-31": {
+      "en": "Miaoba Liquor",
+      "kind": "translated"
+    },
+    "gi:2017-98-32": {
+      "en": "Tangchi Aged Bean Paste",
+      "kind": "translated"
+    },
+    "gi:2017-98-33": {
+      "en": "Honghe Hekou Banana",
+      "kind": "translated"
+    },
+    "gi:2017-98-34": {
+      "en": "Gannan Yak Milk Powder",
+      "kind": "translated"
+    },
+    "gi:2017-98-35": {
+      "en": "Tongwei Tartary Buckwheat",
+      "kind": "translated"
+    },
+    "gi:2017-98-36": {
+      "en": "Têwo Juema Pork",
+      "kind": "translated"
+    },
+    "gi:2017-98-37": {
+      "en": "Têwo Morel",
+      "kind": "translated"
+    },
+    "gi:2017-98-38": {
+      "en": "Qiemo Sheep",
+      "kind": "translated"
+    },
+    "gi:2017-98-4": {
+      "en": "Gaocheng Gongmian Noodles",
+      "kind": "translated"
+    },
+    "gi:2017-98-5": {
+      "en": "Tianzhen Linseed Oil",
+      "kind": "translated"
+    },
+    "gi:2017-98-7": {
+      "en": "Dandong Ta Vinegar",
+      "kind": "translated"
+    },
+    "gi:2017-98-8": {
+      "en": "Panjin Saline-Land Tomato",
+      "kind": "translated"
+    },
+    "gi:2017-98-9": {
+      "en": "Qiqihar Yi'an Goose",
+      "kind": "translated"
+    },
+    "gi:2018-31-1": {
+      "en": "Fuzhouwan Sea Salt",
+      "kind": "translated"
+    },
+    "gi:2018-31-11": {
+      "en": "Deshan Daqu Liquor",
+      "kind": "translated"
+    },
+    "gi:2018-31-12": {
+      "en": "Xinhuang Dong Red Rice",
+      "kind": "translated"
+    },
+    "gi:2018-31-13": {
+      "en": "Luoding Fermented Black Beans",
+      "kind": "translated"
+    },
+    "gi:2018-31-14": {
+      "en": "Dahao Fish Balls",
+      "kind": "translated"
+    },
+    "gi:2018-31-15": {
+      "en": "Xingang Black Tea",
+      "kind": "translated"
+    },
+    "gi:2018-31-16": {
+      "en": "Sanzhen Chinese Yam",
+      "kind": "translated"
+    },
+    "gi:2018-31-17": {
+      "en": "Qingyuan Lianshan Large Ginger",
+      "kind": "translated"
+    },
+    "gi:2018-31-18": {
+      "en": "Guanyinge Brown Sugar",
+      "kind": "translated"
+    },
+    "gi:2018-31-19": {
+      "en": "Fengkai Xinghua Chicken",
+      "kind": "translated"
+    },
+    "gi:2018-31-2": {
+      "en": "Xiaoxian Grape",
+      "kind": "translated"
+    },
+    "gi:2018-31-20": {
+      "en": "Gangping Qiefen Rice Noodles",
+      "kind": "translated"
+    },
+    "gi:2018-31-21": {
+      "en": "Jiaoling Winter Bamboo Shoots",
+      "kind": "translated"
+    },
+    "gi:2018-31-22": {
+      "en": "Mount Luofu Lychee",
+      "kind": "translated"
+    },
+    "gi:2018-31-4": {
+      "en": "Linhuan Soy-Pickled Gourd",
+      "kind": "translated"
+    },
+    "gi:2018-31-5": {
+      "en": "Dalukou Sweet Potato",
+      "kind": "translated"
+    },
+    "gi:2018-31-6": {
+      "en": "Hanmei Green Tea",
+      "kind": "translated"
+    },
+    "gi:2018-31-9": {
+      "en": "Xuefeng Mountains Houttuynia",
+      "kind": "translated"
+    },
+    "gi:2018-33-1": {
+      "en": "Yanchaoming Liquor",
+      "kind": "translated"
+    },
+    "gi:2018-33-10": {
+      "en": "Leifengshan Tea",
+      "kind": "translated"
+    },
+    "gi:2018-33-11": {
+      "en": "Ruijin Salted Duck Egg",
+      "kind": "translated"
+    },
+    "gi:2018-33-12": {
+      "en": "Baxiangshan Sweet Potato",
+      "kind": "translated"
+    },
+    "gi:2018-33-13": {
+      "en": "Garzê Shuitao Tsampa",
+      "kind": "translated"
+    },
+    "gi:2018-33-14": {
+      "en": "Luming Tribute Tea",
+      "kind": "translated"
+    },
+    "gi:2018-33-15": {
+      "en": "Yangtian Starch Noodles",
+      "kind": "translated"
+    },
+    "gi:2018-33-16": {
+      "en": "Yibin Changning Bitter Bamboo Shoots",
+      "kind": "translated"
+    },
+    "gi:2018-33-17": {
+      "en": "Wangmo Chestnut",
+      "kind": "translated"
+    },
+    "gi:2018-33-18": {
+      "en": "Weining White Radish",
+      "kind": "translated"
+    },
+    "gi:2018-33-19": {
+      "en": "Libo Honey Pomelo",
+      "kind": "translated"
+    },
+    "gi:2018-33-2": {
+      "en": "Gongzhutun Egg",
+      "kind": "translated"
+    },
+    "gi:2018-33-20": {
+      "en": "Langdai Kiwifruit",
+      "kind": "translated"
+    },
+    "gi:2018-33-21": {
+      "en": "Liuzhi Konjac",
+      "kind": "translated"
+    },
+    "gi:2018-33-22": {
+      "en": "Tibet Saffron",
+      "kind": "translated"
+    },
+    "gi:2018-33-23": {
+      "en": "Linyou Walnut",
+      "kind": "translated"
+    },
+    "gi:2018-33-6": {
+      "en": "Huzhong Dwarf Siberian Pine Nut",
+      "kind": "translated"
+    },
+    "gi:2018-33-8": {
+      "en": "Duchang Doushen",
+      "kind": "translated"
+    },
+    "gi:2018-33-9": {
+      "en": "Gongqingcheng Salted Duck",
+      "kind": "translated"
+    },
+    "gi:2004-91-1": {
+      "en": "Anxi Tie Guan Yin",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2004-136-1": {
+      "en": "Gannan Navel Orange",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2004-104-1": {
+      "en": "Shanxi Aged Vinegar",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2004-185-1": {
+      "en": "Korla Pear",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2004-1-1": {
+      "en": "Anyue Lemon",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2002-49-1": {
+      "en": "Qingyuan Mushroom",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2003-62-1": {
+      "en": "Turpan Raisin",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2003-44-1": {
+      "en": "Wuchang Rice",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2000-3-1": {
+      "en": "Shaoxing Rice Wine",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2002-83-1": {
+      "en": "Yantai Wine",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2005-79-1": {
+      "en": "Jian Nan Chun Liquor",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2002-125-1": {
+      "en": "Shacheng Wine",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2001-4-1": {
+      "en": "Moutai Liquor/Kweichow Moutai Liquor",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2001-32-1": {
+      "en": "Wuliangye Liquor",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2002-91-1": {
+      "en": "Panjin Rice",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2002-111-1": {
+      "en": "Wenshan Notoginseng",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2003-53-1": {
+      "en": "Lushuihe Pine Seeds and Kernel",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2003-12-1": {
+      "en": "Changshan Pomelo",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2001-35-1": {
+      "en": "Mingding Mountain Tea",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2001-34-1": {
+      "en": "Xuanwei Ham",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2004-131-1": {
+      "en": "Botou Ya Pear",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2004-144-1": {
+      "en": "Shizhu Coptis Root",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2004-33-1": {
+      "en": "Cangxi Red Kiwi Fruit",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2004-114-1": {
+      "en": "Hancheng Da Hong Pao Red Pepper",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2004-54-1": {
+      "en": "Ningxia Goji Berry",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2002-130-1": {
+      "en": "Jilin Changbai Mountain Ginseng",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2002-127-1": {
+      "en": "Dongting Mountain Biluochun Tea",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2005-14-1": {
+      "en": "Hanyuan Red Pepper",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2002-84-1": {
+      "en": "Jinhua Ham",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2002-85-1": {
+      "en": "Gujing Gongjiu Liquor",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2002-7-1": {
+      "en": "Lapsang Souchong",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2004-3-1": {
+      "en": "Yibin Bean Sprout",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2002-96-1": {
+      "en": "Niulanshan Erguotou Liquor",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2003-5-1": {
+      "en": "Yanghe Daqu Liquor",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2005-41-1": {
+      "en": "Ningde Large Yellow Croaker",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
     "heritage:IX-10:140100": {
       "en": "Traditional Chinese Medicine Health Preservation (Bazhen Soup Medicinal Diet)",
       "kind": "translated"
@@ -14307,7 +20739,7 @@
       "kind": "official",
       "w": "unesco-02444"
     },
-    "heritage:VIII-160:331122:23792": {
+    "heritage:VIII-160:610000:23792": {
       "en": "Traditional Noodle and Pastry Making Techniques (Laosunjia Paomo Making Techniques)",
       "kind": "official",
       "w": "unesco-02444"
@@ -14549,7 +20981,7 @@
       "kind": "official",
       "w": "unesco-01884"
     },
-    "heritage:VIII-268:990435": {
+    "heritage:VIII-268:533103": {
       "en": "Sour Tea Processing Techniques of De’ang Ethnic Group",
       "kind": "official",
       "w": "unesco-01884"
@@ -14624,7 +21056,7 @@
       "kind": "official",
       "w": "unesco-02444"
     },
-    "heritage:VIII-280:522601": {
+    "heritage:VIII-280:820000": {
       "en": "Macanese Gastronomy",
       "kind": "official",
       "w": "unesco-02444"

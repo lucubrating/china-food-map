@@ -1,0 +1,122 @@
+[
+  {
+    "id": "gi:331-1",
+    "title": "连江海带",
+    "kind": "aquatic",
+    "region": "cn:350000",
+    "areas": [
+      "cn:350122"
+    ],
+    "placed_by": "text",
+    "applicant": "福建省福州市连江县人民政府",
+    "area": "福建省福州市连江县现辖行政区域及北纬26°07′至26°27′，东经119°17′至120°31′之间海域",
+    "since": 2019,
+    "refs": [
+      {
+        "w": "cnipa-notice-331",
+        "loc": "附件1"
+      }
+    ],
+    "coord": [
+      119.576,
+      26.308
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:331-2",
+    "title": "汤阴北艾",
+    "kind": "herb",
+    "region": "cn:410000",
+    "areas": [
+      "cn:410523"
+    ],
+    "placed_by": "text",
+    "applicant": "河南省安阳市汤阴县人民政府",
+    "area": "河南省安阳市汤阴县现辖行政区域",
+    "since": 2019,
+    "refs": [
+      {
+        "w": "cnipa-notice-331",
+        "loc": "附件2"
+      }
+    ],
+    "coord": [
+      114.456,
+      35.902
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:331-3",
+    "title": "溆浦瑶茶",
+    "kind": "tea",
+    "region": "cn:430000",
+    "areas": [
+      "cn:431224"
+    ],
+    "placed_by": "text",
+    "applicant": "湖南省怀化市溆浦县人民政府",
+    "area": "湖南省怀化市溆浦县现辖行政区域内的卢峰镇、低庄镇、深子湖镇、祖师殿镇、桥江镇、油洋乡、三江镇、水东镇、统溪河镇、小横垅乡、淘金坪乡、两丫坪镇、中都乡、沿溪乡、北斗溪镇、葛竹坪镇、龙庄湾乡、龙潭镇、黄茅园镇等19个乡镇现辖行政区域",
+    "since": 2019,
+    "refs": [
+      {
+        "w": "cnipa-notice-331",
+        "loc": "附件3"
+      }
+    ],
+    "coord": [
+      110.651,
+      27.831
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:331-4",
+    "title": "汨罗粽子",
+    "kind": "prepared",
+    "region": "cn:430000",
+    "areas": [
+      "cn:430681"
+    ],
+    "placed_by": "text",
+    "applicant": "湖南省汨罗市人民政府",
+    "area": "湖南省汨罗市现辖行政区域",
+    "since": 2019,
+    "refs": [
+      {
+        "w": "cnipa-notice-331",
+        "loc": "附件4"
+      }
+    ],
+    "coord": [
+      113.115,
+      28.799
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:331-5",
+    "title": "忻城糯玉米",
+    "kind": "grain",
+    "region": "cn:450000",
+    "areas": [
+      "cn:451321"
+    ],
+    "placed_by": "text",
+    "applicant": "广西壮族自治区来宾市忻城县人民政府",
+    "area": "广西壮族自治区来宾市忻城县现辖行政区域",
+    "since": 2019,
+    "refs": [
+      {
+        "w": "cnipa-notice-331",
+        "loc": "附件5"
+      }
+    ],
+    "coord": [
+      108.745,
+      24.012
+    ],
+    "approx": true
+  }
+]

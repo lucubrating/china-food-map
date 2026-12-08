@@ -2313,24 +2313,6 @@
     "approx": true
   },
   {
-    "id": "heritage:VIII-160:331122:23792",
-    "title": "传统面食制作技艺（老孙家羊肉泡馍制作技艺）",
-    "kind": "meat",
-    "level": "national",
-    "region": "cn:610000",
-    "place": "陕西省",
-    "refs": [
-      {
-        "w": "ich-national",
-        "loc": "Ⅷ-160"
-      }
-    ],
-    "since": 2021,
-    "areas": [
-      "cn:610000"
-    ]
-  },
-  {
     "id": "heritage:VIII-160:610000",
     "title": "传统面食制作技艺（西安贾三灌汤包子制作技艺）",
     "kind": "staple",
@@ -2352,6 +2334,24 @@
       34.107
     ],
     "approx": true
+  },
+  {
+    "id": "heritage:VIII-160:610000:23792",
+    "title": "传统面食制作技艺（老孙家羊肉泡馍制作技艺）",
+    "kind": "meat",
+    "level": "national",
+    "region": "cn:610000",
+    "place": "陕西省",
+    "refs": [
+      {
+        "w": "ich-national",
+        "loc": "Ⅷ-160"
+      }
+    ],
+    "since": 2021,
+    "areas": [
+      "cn:610000"
+    ]
   },
   {
     "id": "heritage:VIII-160:620100",
@@ -3420,7 +3420,7 @@
     "approx": true
   },
   {
-    "id": "heritage:VIII-268:990435",
+    "id": "heritage:VIII-268:533103",
     "title": "德昂族酸茶制作技艺",
     "kind": "tea",
     "level": "national",
@@ -3778,7 +3778,7 @@
     "approx": true
   },
   {
-    "id": "heritage:VIII-280:522601",
+    "id": "heritage:VIII-280:820000",
     "title": "土生葡人美食烹饪技艺",
     "kind": "cuisine",
     "level": "national",

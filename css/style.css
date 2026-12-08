@@ -19,10 +19,12 @@
   --land-open: #f3f1ea; /* a province that has been opened into its parts */
   --land-lit: #faf9f6; /* the selected place inside it: the same colour under a white tint */
   --no-data: #f0efec;
-  /* Point layers: the first three slots of the chart palette. */
+  /* Point layers: the first three slots of the chart palette, and a purple for the agricultural
+     product geographical indications (Agri-GIs). */
   --series-1: #2a78d6;
   --series-2: #eb6834;
   --series-3: #1baf7a;
+  --series-agi: #8a3fc0;
   --link: #1c5cab;
   --field: #fff; /* boxes that hold a value or a name: inputs, pills, the switches */
   --on-strong: #fff; /* text on a box filled with --text */
@@ -66,6 +68,7 @@
   --series-1: #5aa0f0;
   --series-2: #f08a5c;
   --series-3: #3cc795;
+  --series-agi: #bf8af0;
   --link: #8bbcf5;
   --field: #262624;
   --on-strong: #111110;
@@ -481,6 +484,10 @@ button:focus-visible,
   background: var(--series-1);
 }
 
+.swatch-agi {
+  background: var(--series-agi);
+}
+
 .swatch-heritage {
   background: var(--series-2);
 }
@@ -502,6 +509,10 @@ button:focus-visible,
 
 .swatch-ring-farm {
   background: var(--series-3);
+}
+
+.swatch-ring-products {
+  background: var(--series-1);
 }
 
 .swatch-nodata {
@@ -742,6 +753,10 @@ button:focus-visible,
   stroke: var(--series-1);
 }
 
+#g-faint .layer-agi path {
+  stroke: var(--series-agi);
+}
+
 #g-faint .layer-heritage path {
   stroke: var(--series-2);
 }
@@ -783,6 +798,10 @@ button:focus-visible,
 
 .layer-products .pt-dot {
   stroke: var(--series-1);
+}
+
+.layer-agi .pt-dot {
+  stroke: var(--series-agi);
 }
 
 .layer-heritage .pt-dot {
@@ -1314,7 +1333,7 @@ button:focus-visible,
 
 .panel-section h3 {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
   margin: 0 0 8px;
   padding-bottom: 6px;
@@ -1328,7 +1347,74 @@ button:focus-visible,
 
 .panel-section h3 .count {
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
+}
+
+/* A title that does not fit on one line wraps into as few lines as it needs, each as near the
+   same length as can be; the script then narrows its box to its longest line (fitHeadings in
+   js/app.js), so the count follows the title and stands at the middle of its lines. */
+.panel-section h3 > span:first-child,
+.panel-section h3 .fold-title {
+  text-wrap: balance;
+}
+
+/* A list of entries in a place's panel folds under its heading (js/app.js, foldSection): the
+   heading is a button that keeps the heading's look, with a turning arrow at its right end, so the
+   title lines up with the other headings. The arrow stands under the middle of the panel's close
+   button (30 px wide, at the same right edge): 12 px in from the edge for an arrow 6 px wide. A
+   title that wraps keeps its count and arrow at the middle of its lines. */
+.panel-section h3 .fold {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.panel-section h3 .fold::after {
+  content: "";
+  flex: none;
+  align-self: center;
+  margin-left: auto;
+  margin-right: 12px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 4px 0 4px 6px;
+  border-color: transparent transparent transparent var(--muted);
+  transition: transform 0.15s;
+}
+
+.panel-section h3 .fold[aria-expanded="true"]::after {
+  transform: rotate(90deg);
+}
+
+.panel-section h3 .fold:hover .fold-title {
+  color: var(--text);
+}
+
+/* Notes at the head of a list, before its entries (the Agri-GI list's count of both kinds and
+   who registered them). */
+.fold-body > .lead-hint {
+  margin: 0 0 8px;
+}
+
+.fold-body > .lead-hint + .lead-hint {
+  margin-top: -2px;
+}
+
+.panel-section.is-foldable:has(> .fold-body[hidden]) h3 {
+  margin-bottom: 0;
 }
 
 .hint {
@@ -1473,6 +1559,24 @@ button:focus-visible,
   vertical-align: 3.8px;
 }
 
+/* After the name of a product that is also an Agri-GI (js/app.js, listTags): a small dot of the
+   Agri-GIs' colour, with no text. Its hover tip and spoken label say what it means. */
+.dual-mark {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-start: 6px;
+  border-radius: 50%;
+  background: var(--series-agi);
+  vertical-align: 0.1em;
+}
+
+.panel h2 .dual-mark {
+  width: 9px;
+  height: 9px;
+  vertical-align: 4px;
+}
+
 /* An entry's international lists (js/app.js, recognitionSection), also on the home panel
    (recognitionHome): the list's name on a line of its own, and its collections under it, so long
    names wrap without a column of labels. */
@@ -1494,6 +1598,15 @@ button:focus-visible,
 }
 
 .recognition a:hover {
+  text-decoration: underline;
+}
+
+/* The links to the same register item's entries in other provinces, as the recognition links. */
+.elsewhere a {
+  text-decoration: none;
+}
+
+.elsewhere a:hover {
   text-decoration: underline;
 }
 
@@ -1609,6 +1722,56 @@ th {
 
 .source-note {
   color: var(--muted);
+}
+
+/* A series of sources folded into one line on the home panel (js/app.js, sourceList). The
+   summary takes the bullet's place, with a turning arrow, and the count after it. */
+.sources .source-group {
+  list-style: none;
+  margin-left: -18px;
+}
+
+.source-group summary {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--text);
+}
+
+.source-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.source-group summary::before {
+  content: "";
+  flex: none;
+  width: 0;
+  height: 0;
+  margin: 0 4px 0 2px;
+  border-style: solid;
+  border-width: 4px 0 4px 6px;
+  border-color: transparent transparent transparent var(--muted);
+  transform: translateY(-1px);
+  transition: transform 0.15s;
+}
+
+.source-group details[open] > summary::before {
+  transform: translateY(-1px) rotate(90deg);
+}
+
+.source-group summary .count {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.source-group summary:hover > span:first-child {
+  text-decoration: underline;
+}
+
+.source-group details > .sources {
+  margin-top: 4px;
 }
 
 /* ---------- phones ----------
@@ -1928,6 +2091,11 @@ th {
 
   .panel .close {
     margin-right: -4px;
+  }
+
+  /* The close button sits 4 px further right here; the arrow follows it. */
+  .panel-section h3 .fold::after {
+    margin-right: 8px;
   }
 
   /* ---------- phone: the bar between the map and the panel (simple layout) ----------
@@ -2421,6 +2589,33 @@ th {
   overflow-wrap: anywhere;
 }
 
+/* Rows that belong together, such as an agricultural product GI's, on a faint tint under a small
+   heading; they keep the list's columns (js/app.js, renderItem). */
+.facts-group {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 6px;
+  margin: 2px -10px;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  background: var(--hover);
+}
+
+@supports not (grid-template-columns: subgrid) {
+  .facts-group {
+    grid-template-columns: max-content 1fr;
+    column-gap: 14px;
+  }
+}
+
+.facts-group-title {
+  grid-column: 1 / -1;
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
 /* How an entry's English name stands, under the name (js/app.js, renderItem). */
 .facts .english-kind {
   display: block;
@@ -2455,4 +2650,41 @@ th {
 .chips li .rec {
   font: inherit;
   color: inherit;
+}
+
+/* The home panel's terms: each term on its own line above its explanation, then the offices'
+   changes by year (js/app.js, renderOverview). */
+.terms {
+  margin: 8px 0 0;
+}
+
+.terms dt {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.terms dt:first-child {
+  margin-top: 0;
+}
+
+.terms dd {
+  margin: 2px 0 0;
+}
+
+.terms-sub {
+  margin: 16px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.terms-years {
+  margin-top: 6px;
+  font-size: 12.5px;
+}
+
+.terms-years dt {
+  font-variant-numeric: tabular-nums;
 }

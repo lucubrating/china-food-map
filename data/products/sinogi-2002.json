@@ -1,0 +1,438 @@
+[
+  {
+    "id": "gi:2002-126-1",
+    "title": "独流老醋",
+    "kind": "condiment",
+    "region": "cn:120000",
+    "areas": [
+      "cn:120118"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "静海县现辖行政区划。",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2002年第126号公告"
+      }
+    ],
+    "coord": [
+      116.966,
+      38.856
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2002-50-1",
+    "title": "黄骅冬枣",
+    "kind": "fruit",
+    "region": "cn:130000",
+    "areas": [
+      "cn:130983"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "河北省黄骅市现辖行政区域。",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2002年第50号公告"
+      }
+    ],
+    "coord": [
+      117.435,
+      38.398
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2002-129-1",
+    "title": "延边苹果梨",
+    "kind": "fruit",
+    "region": "cn:220000",
+    "areas": [
+      "cn:222401",
+      "cn:222402",
+      "cn:222404",
+      "cn:222405",
+      "cn:222406",
+      "cn:222424"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "延边朝鲜族自治州延吉市、图门市、珲春市、龙井市、和龙市、汪清县等6个县（市）现辖行政区域。",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2002年第129号公告"
+      }
+    ],
+    "coord": [
+      129.691,
+      42.983
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2002-130-1",
+    "title": "吉林长白山人参",
+    "kind": "herb",
+    "region": "cn:220000",
+    "areas": [
+      "cn:220621",
+      "cn:220622",
+      "cn:220623",
+      "cn:220605",
+      "cn:220521",
+      "cn:220582",
+      "cn:220523",
+      "cn:222403",
+      "cn:222426",
+      "cn:222424",
+      "cn:222404",
+      "cn:220281",
+      "cn:220282",
+      "cn:220681"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "吉林省境内抚松县、靖宇县、长白朝鲜族自治县、江源县、通化县、集安市、辉南县、敦化市、安图县、汪清县、珲春市、蛟河市、桦甸市、临江市等14个县（市）现辖行政区域。",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2002年第130号公告"
+      }
+    ],
+    "coord": [
+      127.576,
+      42.525
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2002-57-1",
+    "title": "高邮鸭蛋",
+    "kind": "meat",
+    "region": "cn:320000",
+    "areas": [
+      "cn:321084"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "东至高邮市汤庄镇，南至高邮市车逻镇，西至高邮市天山镇，北至高邮市临泽镇。",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2002年第57号公告"
+      }
+    ],
+    "coord": [
+      119.504,
+      32.829
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2002-127-1",
+    "title": "洞庭山碧螺春",
+    "kind": "tea",
+    "region": "cn:320000",
+    "areas": [
+      "cn:320506"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "苏州市吴中区东山镇和西山镇现辖行政区域。",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2002年第127号公告"
+      }
+    ],
+    "coord": [
+      120.37,
+      31.165
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2002-48-1",
+    "title": "桐乡杭白菊",
+    "kind": "herb",
+    "region": "cn:330000",
+    "areas": [
+      "cn:330483"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "浙江省桐乡市现辖行政区域。",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2002年第48号公告"
+      }
+    ],
+    "coord": [
+      120.484,
+      30.606
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2002-84-1",
+    "title": "金华火腿",
+    "kind": "meat",
+    "region": "cn:330000",
+    "areas": [
+      "cn:330702",
+      "cn:330703",
+      "cn:330781",
+      "cn:330784",
+      "cn:330782",
+      "cn:330783",
+      "cn:330723",
+      "cn:330726",
+      "cn:330727",
+      "cn:330802",
+      "cn:330803",
+      "cn:330881",
+      "cn:330825",
+      "cn:330822",
+      "cn:330824"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "金华市所属骛城区、金东区、兰溪市、永康市、义乌市、东阳市、武义县、浦江县、磐安县以及衢州市所属柯城区、江山市、衢县、龙游县、常山县、开化县等15个县、市(区)现辖行政区域",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2002年第84号公告"
+      }
+    ],
+    "coord": [
+      119.464,
+      29.056
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2002-113-1",
+    "title": "口子窖酒",
+    "kind": "drink",
+    "region": "cn:340000",
+    "areas": [
+      "cn:340600"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "淮北市相山以南，淮北市浍河濉溪段以北，淮北市岳集乡以东，淮北市老龙脊山以西，总面积共1258.8平方公里。",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2002年第113号公告"
+      }
+    ],
+    "coord": [
+      116.744,
+      33.72
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2002-85-1",
+    "title": "古井贡酒",
+    "kind": "drink",
+    "region": "cn:340000",
+    "areas": [
+      "cn:341602"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "安徽省亳州市谯城区古井镇中心区域。",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2002年第85号、2003年第42号公告"
+      }
+    ],
+    "coord": [
+      115.806,
+      33.777
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2002-92-1",
+    "title": "龙口粉丝",
+    "kind": "prepared",
+    "region": "cn:370000",
+    "areas": [
+      "cn:370681",
+      "cn:370685",
+      "cn:370614",
+      "cn:370682",
+      "cn:370683"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "烟台市龙口市、招远市、蓬莱市、莱阳市、莱州市现辖行政区域。",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2002年第92号、2003年第25号公告"
+      }
+    ],
+    "coord": [
+      120.49,
+      37.338
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2002-124-1",
+    "title": "道口烧鸡",
+    "kind": "meat",
+    "region": "cn:410000",
+    "areas": [
+      "cn:410526"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "河南省滑县现辖行政区域。",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2002年第124号公告"
+      }
+    ],
+    "coord": [
+      114.667,
+      35.466
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2002-111-1",
+    "title": "文山三七",
+    "kind": "herb",
+    "region": "cn:530000",
+    "areas": [
+      "cn:532600"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "云南省文山壮族苗族自治州现辖文山县、砚山县、马关县、丘北县、广南县、西畴县、麻栗坡县、富宁县行政区域。",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2002年第111号公告"
+      }
+    ],
+    "coord": [
+      104.716,
+      23.689
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2002-73-1",
+    "title": "昌黎葡萄酒",
+    "kind": "drink",
+    "region": "cn:130000",
+    "areas": [
+      "cn:130322"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "河北省昌黎县辖行政区域。",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2002年第73号公告"
+      }
+    ],
+    "coord": [
+      119.102,
+      39.626
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2002-7-1",
+    "title": "正山小种",
+    "kind": "tea",
+    "region": "cn:350000",
+    "areas": [
+      "cn:350782"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "武夷山行政区划内星村镇、武夷街道、兴田镇等11个乡（镇）、街道、农场。",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2002年第7号、2004年第4号公告"
+      }
+    ],
+    "coord": [
+      118.005,
+      27.742
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-96-1",
+    "title": "牛栏山二锅头",
+    "kind": "drink",
+    "region": "cn:110000",
+    "areas": [
+      "cn:110113"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2002年第96号、2002年第103号公告"
+      }
+    ],
+    "coord": [
+      116.726,
+      40.152
+    ],
+    "approx": true,
+    "scheme": "mark"
+  }
+]

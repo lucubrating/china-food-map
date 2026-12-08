@@ -55,14 +55,23 @@ window.FoodMapText.ready.then(function () {
   };
 
   // Point layers. Colours are the first three slots of the chart palette, which stay
-  // distinguishable from each other for colour-blind readers.
+  // distinguishable from each other for colour-blind readers, and a purple for the agricultural
+  // product geographical indications (Agri-GIs).
+  //
+  // A geographical indication product that is also an Agri-GI ("dual" in its record) is drawn,
+  // listed and searched as a product, with a small dot of the Agri-GIs' colour after its name in
+  // lists. Either switch shows it,
+  // and it counts in both categories; a place's total counts it once.
   //
   // Naming rule: `label` is the one official name of a category and is used everywhere text has
   // room (panel, legend, search, hover). `one` is its singular. `short` appears only on the
   // switches above the map, where space is tight; each short name uses a different word, and
   // the switch shows the full name on hover and to screen readers. The names themselves are in
   // data/text.json, under layer.<key>.
-  const LAYERS = ['products', 'heritage', 'farm'].map((key) => ({
+  // The categories go in this order everywhere text lists them: switches, legend, counts, panels.
+  // RECORD_KEYS in scripts/build.py holds the same order (dishes first), and must change with it:
+  // the search file names a kind by its place there, and the home panel's sources follow it.
+  const LAYERS = ['heritage', 'farm', 'products', 'agi'].map((key) => ({
     key: key,
     label: t('layer.' + key + '.label'),
     one: t('layer.' + key + '.one'),
@@ -403,8 +412,8 @@ window.FoodMapText.ready.then(function () {
   // page works from the counts in the summary it loads at the start.
 
   const RECORD_KEYS = ['dishes'].concat(LAYERS.map((layer) => layer.key));
-  // province id -> { dishes: [], products: [], heritage: [], farm: [] }, once loaded. An entry with
-  // several places has them in `parts`, each a record of its own for its dot (see splitPlaces).
+  // province id -> { dishes: [], heritage: [], farm: [], products: [], agi: [] }, once loaded.
+  // An entry with several places has them in `parts`, each a record of its own for its dot (see splitPlaces).
   const store = new Map();
   const recordLoads = new Map(); // province id -> Promise for its file
   // record id -> { record, layer }, for the provinces loaded. The id of any place of an entry
@@ -444,6 +453,8 @@ window.FoodMapText.ready.then(function () {
                 if (LAYER[key]) recordById.set(one.id, known);
                 entryById.set(one.id, known);
               }
+              // Ids the entry had before, which old addresses may still name.
+              for (const old of record.was || []) entryById.set(old, known);
             }
           }
           store.set(province.id, file);
@@ -527,8 +538,15 @@ window.FoodMapText.ready.then(function () {
   /** How many records a province has in one category, at the chosen year. */
   function countOf(province, key) {
     const own = store.get(province.id);
-    if (own) return key === 'dishes' ? own.dishes.length : own[key].filter((r) => timeline.accepts(r)).length;
+    if (own) return key === 'dishes' ? own.dishes.length : own[key].filter((r) => timeline.accepts(r)).length + (key === 'agi' ? dualOf(province) : 0);
     return (DATA.counts[province.id] || {})[key] || 0;
+  }
+
+  /** How many of a province's products are also Agri-GIs, at the chosen year. */
+  function dualOf(province) {
+    const own = store.get(province.id);
+    if (own) return own.products.filter((r) => r.dual && timeline.accepts(r)).length;
+    return (DATA.counts[province.id] || {}).dual || 0;
   }
 
   /** The same across the country. */
@@ -812,8 +830,13 @@ window.FoodMapText.ready.then(function () {
         function () {
           unit.loading = false;
           tallies.delete(provinceIdOf(unit.id));
-          if (wanted && wanted.on === unit.id) selectRegion(wanted.id, wanted.options);
-          else if (chainOf(state.region).indexOf(unit) !== -1) applySelection();
+          if (wanted && wanted.on === unit.id) {
+            selectRegion(wanted.id, wanted.options);
+            // A frame made while waiting (the one a switch of layout or language carried over) was
+            // made for the place waited for, so it moves to it; otherwise the next switch would
+            // find it under the parent and carry only the zoom (reframe, CARRY_KEY).
+            if (lastFrame && lastFrame.region === unit.id) lastFrame.region = state.region;
+          } else if (chainOf(state.region).indexOf(unit) !== -1) applySelection();
           else if (openBranch().indexOf(unit) !== -1) refreshMap();
         },
         function (error) {
@@ -848,11 +871,21 @@ window.FoodMapText.ready.then(function () {
   // { node, off } for each dot. A block moves with its province's name and count where they move
   // off a collection's rings (layoutLabels). Rings make blocks of their own (see "rings").
   const wideBlocks = new Map();
-  for (const layer of LAYERS) {
+  // The products that are also Agri-GIs have groups of their own, after the products', as
+  // either switch shows them.
+  const dual = {};
+  // The dots are drawn in another order from the lists': the many products first and the fewer
+  // heritage and farm heritage dots last, on top, so they are not hidden.
+  for (const layer of ['products', 'agi', 'heritage', 'farm'].map((key) => LAYER[key])) {
     layer.group = svgEl('g', { class: 'layer layer-' + layer.key, 'data-layer': layer.key });
     gPoints.append(layer.group);
     layer.faint = svgEl('g', { class: 'layer layer-' + layer.key });
     gFaint.append(layer.faint);
+    if (layer.key !== 'products') continue;
+    dual.group = svgEl('g', { class: 'layer layer-products layer-dual', 'data-layer': layer.key });
+    gPoints.append(dual.group);
+    dual.faint = svgEl('g', { class: 'layer layer-products layer-dual' });
+    gFaint.append(dual.faint);
   }
 
   /**
@@ -924,12 +957,12 @@ window.FoodMapText.ready.then(function () {
         if (wide) node.append(svgEl('path', { class: 'pt-hole', d: d }));
         const off = offsetOf(i, stack.length, approx, across, wide);
         shiftBy(node, off);
-        item.layer.group.append(node);
+        (item.record.dual ? dual.group : item.layer.group).append(node);
         points.set(item.record.id, { node: node, x: xy[0], y: xy[1], off: off, record: item.record, layer: item.layer, wide: wide });
       });
       if (wide) {
         const entries = stack.map((item) => points.get(item.record.id));
-        const shown = () => entries.some((entry) => layerVisible(entry.layer) && entry.node.style.display !== 'none');
+        const shown = () => entries.some((entry) => dotVisible(entry) && entry.node.style.display !== 'none');
         wideBlocks.set(stack[0].record.region, { n: stack.length, across: across, spread: 1, shown: shown, nodes: entries.map((entry) => ({ node: entry.node, off: entry.off })) });
       }
     }
@@ -956,7 +989,9 @@ window.FoodMapText.ready.then(function () {
   let faintSmall = false;
 
   function drawFaint(file) {
-    for (const layer of LAYERS) {
+    // The file keeps the products that are also Agri-GIs apart, under "dual".
+    const kinds = LAYERS.flatMap((layer) => [{ key: layer.key, faint: layer.faint }].concat(layer.key === 'products' ? [{ key: 'dual', faint: dual.faint }] : []));
+    for (const layer of kinds) {
       for (const province of provinces) {
         const flat = (file[province.id] || {})[layer.key];
         if (!flat) continue;
@@ -976,10 +1011,10 @@ window.FoodMapText.ready.then(function () {
     for (const province of provinces) {
       const wide = (file[province.id] || {}).wide;
       if (!wide || !province.anchor) continue;
-      const kinds = LAYERS.filter((layer) => wide[layer.key]);
+      const here = kinds.filter((layer) => wide[layer.key]);
       const at = 'M' + province.anchor[0].toFixed(1) + ' ' + province.anchor[1].toFixed(1);
-      faintWide.set(province.id, kinds.map(function (layer, i) {
-        const off = offsetOf(i, kinds.length, true, 5, true);
+      faintWide.set(province.id, here.map(function (layer, i) {
+        const off = offsetOf(i, here.length, true, 5, true);
         const node = addFaint(province, layer, at + 'h0.001', at + 'h0.01');
         shiftBy(node, off);
         return { node: node, off: off };
@@ -1020,8 +1055,10 @@ window.FoodMapText.ready.then(function () {
   let ringsOpen = ''; // the provinces whose dots were on the map when they were drawn
   const RING_SPREAD = 1.4;
 
-  /** Draw the entries of the collection whose page is open, or clear them. */
-  /** The category of the open collection's entries (heritage, or farm heritage for GIAHS). */
+  /**
+   * The category of the open collection's entries (heritage, farm heritage for GIAHS, GI products
+   * for the China–EU agreement, whose Agri-GIs say so in `layer`).
+   */
   function ringLayer() {
     const collection = state.collection && COLLECTIONS[state.collection];
     return LAYER[(collection && collection.layer) || 'heritage'];
@@ -1088,7 +1125,7 @@ window.FoodMapText.ready.then(function () {
       const approx = wide;
       const across = wide ? wideRow(stack.length) : 5;
       stack.forEach(function (member, i) {
-        const node = svgEl('g', { class: 'pt member' + (wide ? ' is-wide' : '') + (stack.length > 1 ? ' is-stacked' : ''), 'data-member': member.id });
+        const node = svgEl('g', { class: 'pt member' + (wide ? ' is-wide' : '') + (stack.length > 1 ? ' is-stacked' : '') + (member.layer ? ' layer-' + member.layer : ''), 'data-member': member.id });
         node.append(svgEl('path', { class: 'pt-hit', d: d }), svgEl('path', { class: 'member-ring', d: d }), svgEl('path', { class: 'pt-ring', d: d }), svgEl('path', { class: 'pt-dot', d: d }));
         if (wide) node.append(svgEl('path', { class: 'pt-hole', d: d }));
         const off = offsetOf(i, stack.length, approx, across, wide).map((v) => Math.round(v * RING_SPREAD));
@@ -1098,17 +1135,48 @@ window.FoodMapText.ready.then(function () {
       });
       if (wide) ringBlocks.set(stack[0].region, { n: stack.length, across: across, spread: RING_SPREAD, shown: () => gRings.style.display !== 'none', nodes: stack.map((member) => ({ node: rings.get(member.id).node, off: rings.get(member.id).off })) });
     }
+    showRings();
     syncLegend();
     layoutLabels();
   }
 
   /** The box over a ring: its entry's name, category, place and year. */
   function memberSummary(member) {
-    return [member.title, ringLayer().one, regionName(member.region) + (member.where || ''), member.since ? String(member.since) : ''].filter(Boolean);
+    return [member.title, (LAYER[member.layer] || ringLayer()).one, regionName(member.region) + (member.where || ''), member.since ? String(member.since) : ''].filter(Boolean);
+  }
+
+  /** Whether a collection's entry is shown, by its category's switch. */
+  function ringVisible(member) {
+    if (member.layer) return layerVisible(LAYER[member.layer]);
+    return member.dual ? dualVisible() : layerVisible(ringLayer());
+  }
+
+  /**
+   * Show each ring by its own entry's switch, as its dot would be: an Agri-GI by the Agri-GI
+   * switch, a product that is also one by either switch.
+   */
+  function showRings() {
+    for (const ring of rings.values()) if (!ring.onDot) ring.node.style.display = ringVisible(ring.member) ? '' : 'none';
+    gRings.style.display = !rings.size || anyRingVisible() ? '' : 'none';
+  }
+
+  /** Whether any entry of the open collection is shown. */
+  function anyRingVisible() {
+    return Array.from(rings.values()).some((ring) => ringVisible(ring.member));
   }
 
   function layerVisible(layer) {
     return !state.hidden.has(layer.key);
+  }
+
+  /** Whether the products that are also Agri-GIs are shown: by either switch. */
+  function dualVisible() {
+    return layerVisible(LAYER.products) || layerVisible(LAYER.agi);
+  }
+
+  /** Whether a dot's category is switched on: { record, layer }, as in `points`. */
+  function dotVisible(entry) {
+    return entry.record.dual ? dualVisible() : layerVisible(entry.layer);
   }
 
   /** How many records of a category have a dot on the map, in all provinces: all of them. */
@@ -1117,7 +1185,10 @@ window.FoodMapText.ready.then(function () {
     // been loaded (see the start-up code), so the records themselves can be counted.
     if (!timeline.enabled) return DATA.placed[layer.key];
     let n = 0;
-    for (const own of store.values()) n += own[layer.key].filter((r) => timeline.accepts(r)).length;
+    for (const own of store.values()) {
+      n += own[layer.key].filter((r) => timeline.accepts(r)).length;
+      if (layer.key === 'agi') n += own.products.filter((r) => r.dual && timeline.accepts(r)).length;
+    }
     return n;
   }
 
@@ -1131,6 +1202,7 @@ window.FoodMapText.ready.then(function () {
     for (const p of provinces) {
       let n = 0;
       for (const layer of LAYERS) if (layerVisible(layer)) n += countOf(p, layer.key);
+      if (layerVisible(LAYER.products) && layerVisible(LAYER.agi)) n -= dualOf(p); // counted once
       const badge = p.badge;
       badge.shown = n > 0 && open.indexOf(p) === -1 && !collection;
       badge.node.style.display = badge.shown ? '' : 'none';
@@ -1148,7 +1220,9 @@ window.FoodMapText.ready.then(function () {
       layer.group.style.display = layerVisible(layer) ? '' : 'none';
       layer.faint.style.display = layerVisible(layer) ? '' : 'none';
     }
-    gRings.style.display = layerVisible(ringLayer()) ? '' : 'none';
+    dual.group.style.display = dualVisible() ? '' : 'none';
+    dual.faint.style.display = dualVisible() ? '' : 'none';
+    showRings();
     for (const entry of points.values()) {
       entry.node.style.display = timeline.accepts(entry.record) && !wideHidden(entry) ? '' : 'none';
       // Every dot of the entry shown, one for each of its places.
@@ -1267,7 +1341,7 @@ window.FoodMapText.ready.then(function () {
     if (rings.size && gRings.style.display !== 'none') {
       const r = 8; // half a ring's width on screen
       for (const ring of rings.values()) {
-        if (!ring.wide) ringBoxes.push({ x: ring.x * scale + ring.off[0] - r, y: ring.y * scale + ring.off[1] - r, w: 2 * r, h: 2 * r });
+        if (!ring.wide && ring.node.style.display !== 'none') ringBoxes.push({ x: ring.x * scale + ring.off[0] - r, y: ring.y * scale + ring.off[1] - r, w: 2 * r, h: 2 * r });
       }
       placed.push(...ringBoxes);
     }
@@ -1868,6 +1942,7 @@ window.FoodMapText.ready.then(function () {
     if (layer && o.top) parts.push(whereText(record, o.top));
     // A product's year is the earliest the sources give: the notice it replaces, or its own.
     if (layer && layer.key === 'products') parts.push(record.gov ? '' : record.applicant, record.earlier || record.since);
+    if (layer && layer.key === 'agi') parts.push(record.gov ? '' : record.holder, record.since);
     if (layer && layer.key === 'heritage') parts.push(filedUnder(record), levelName(record), record.since);
     if (layer && layer.key === 'farm') parts.push(record.since);
     return parts.filter(Boolean).join(' · ');
@@ -1892,14 +1967,15 @@ window.FoodMapText.ready.then(function () {
   }
 
   /**
-   * One line per category that has records in a unit: "38 protected regional products". Only
+   * One line per category that has records in a unit: "38 geographical indication products". Only
    * the categories switched on are counted, so the lines match what the map shows.
    */
   function countLines(unit) {
     const lines = [];
     for (const layer of LAYERS) {
       if (!layerVisible(layer)) continue;
-      const n = unit.depth === 1 ? countOf(unit, layer.key) : recordsIn(layer, unit).length;
+      let n = unit.depth === 1 ? countOf(unit, layer.key) : recordsIn(layer, unit).length;
+      if (unit.depth !== 1 && layer.key === 'agi') n += recordsIn(LAYER.products, unit).filter((r) => r.dual).length;
       if (n) lines.push(t('layer.' + layer.key + '.count', { n: n }));
     }
     return lines.length ? lines : [t(state.hidden.size ? 'count.noneShown' : 'count.none')];
@@ -2063,7 +2139,7 @@ window.FoodMapText.ready.then(function () {
       marks.append(
         el(
           'li',
-          { class: layerVisible(ringLayer()) ? '' : 'is-off' },
+          { class: anyRingVisible() ? '' : 'is-off' },
           el('span', { class: 'swatch swatch-ring swatch-ring-' + ringLayer().key }),
           el('span', { class: 'legend-name', text: t('legend.rings') }),
           el('span', { class: 'legend-count', text: String(tally.ringed) })
@@ -2096,7 +2172,8 @@ window.FoodMapText.ready.then(function () {
     for (const entry of points.values()) {
       if (!timeline.accepts(entry.record) || wideHidden(entry)) continue;
       drawn.get(entry.layer).add(entry.record.entry || entry.record.id);
-      if (entry.wide && layerVisible(entry.layer)) hollow = true;
+      if (entry.record.dual) drawn.get(LAYER.agi).add(entry.record.entry || entry.record.id);
+      if (entry.wide && dotVisible(entry)) hollow = true;
     }
     const ringed = new Set();
     for (const ring of rings.values()) {
@@ -2121,18 +2198,63 @@ window.FoodMapText.ready.then(function () {
     return Array.from(ids);
   }
 
-  function sourceList(ids) {
+  // Series of sources that the home panel's list folds into one line each, opened by a click:
+  // the sources whose ids start with the prefix (and, with `served`, whose link is on that host),
+  // under the heading of the text key. The first group that fits a source takes it. CNIPA's
+  // notices 277 to 401 are served by its product search, as the former AQSIQ's are; the later
+  // ones by its own notice pages.
+  const SOURCE_GROUPS = [
+    { prefix: 'moa-farm-heritage-', key: 'sources.group.farm' },
+    { prefix: 'cnipa-notice-', served: 'ggfw.cnipa.gov.cn', key: 'sources.group.cnipaSearch' },
+    { prefix: 'cnipa-notice-', key: 'sources.group.cnipa' },
+    { prefix: 'aqsiq-', key: 'sources.group.aqsiq' },
+    { prefix: 'moa-agi-', key: 'sources.group.agi' },
+  ];
+
+  function sourceGroup(id) {
+    const w = DATA.works[id];
+    return SOURCE_GROUPS.find((g) => id.startsWith(g.prefix) && (!g.served || (w.url && new URL(w.url).host === g.served)));
+  }
+
+  function sourceItem(id, inGroup) {
+    const w = DATA.works[id];
+    const item = el('li');
+    // Inside a folded series the heading spells the issuer out, so its sources use the short form.
+    const title = CHINESE ? w.zh : (inGroup && w.enShort) || w.en;
+    const note = CHINESE ? w.noteZh : w.note;
+    if (w.url) item.append(el('a', { href: w.url, target: '_blank', rel: 'noopener', text: title }));
+    else item.append(el('span', { text: title }));
+    if (note) item.append(el('span', { class: 'source-note', text: ' ' + note }));
+    return item;
+  }
+
+  /** A list of sources. With `grouped`, each series of SOURCE_GROUPS is folded into one line, at
+   * the place of its first source, and opens to show its sources. */
+  // Every list of sources keeps the home panel's order (DATA.works, ordered by the build), so the
+  // sources of one kind stay together wherever they are listed.
+  const WORK_ORDER = new Map(Object.keys(DATA.works).map((id, i) => [id, i]));
+
+  function sourceList(ids, grouped) {
     const list = el('ul', { class: 'sources' });
-    for (const id of ids) {
-      const w = DATA.works[id];
-      if (!w) continue;
-      const item = el('li');
-      const title = CHINESE ? w.zh : w.en;
-      const note = CHINESE ? w.noteZh : w.note;
-      if (w.url) item.append(el('a', { href: w.url, target: '_blank', rel: 'noopener', text: title }));
-      else item.append(el('span', { text: title }));
-      if (note) item.append(el('span', { class: 'source-note', text: ' ' + note }));
-      list.append(item);
+    const groups = new Map();
+    const ordered = ids.slice().sort((a, b) => (WORK_ORDER.has(a) ? WORK_ORDER.get(a) : 1e9) - (WORK_ORDER.has(b) ? WORK_ORDER.get(b) : 1e9));
+    for (const id of ordered) {
+      if (!DATA.works[id]) continue;
+      const group = grouped && sourceGroup(id);
+      if (!group) {
+        list.append(sourceItem(id));
+        continue;
+      }
+      if (!groups.has(group)) {
+        const inner = el('ul', { class: 'sources' });
+        const count = el('span', { class: 'count' });
+        list.append(el('li', { class: 'source-group' },
+          el('details', null, el('summary', null, el('span', { text: t(group.key) }), count), inner)));
+        groups.set(group, { inner, count });
+      }
+      const { inner, count } = groups.get(group);
+      inner.append(sourceItem(id, true));
+      count.textContent = String(inner.children.length);
     }
     return list;
   }
@@ -2141,6 +2263,36 @@ window.FoodMapText.ready.then(function () {
     const head = el('h3', null, el('span', { text: title }));
     if (count != null) head.append(el('span', { class: 'count', text: String(count) }));
     return el('section', { class: 'panel-section' }, head);
+  }
+
+  // The keys of the place panel's lists of entries that have been folded. A folded list stays
+  // folded in every place until it is opened again, while the page is open.
+  const foldedLists = new Set();
+
+  /**
+   * A section of the place panel whose heading folds and unfolds it: a button with its title and
+   * count. What it holds goes into `.body`. `key` names the list, the same in every place.
+   */
+  function foldSection(key, title, count) {
+    const body = el('div', { class: 'fold-body', id: 'fold-' + key });
+    const open = !foldedLists.has(key);
+    body.hidden = !open;
+    const button = el(
+      'button',
+      { type: 'button', class: 'fold', 'aria-expanded': String(open), 'aria-controls': body.id },
+      el('span', { class: 'fold-title', text: title }),
+      el('span', { class: 'count', text: String(count) })
+    );
+    button.addEventListener('click', function () {
+      const opening = body.hidden;
+      body.hidden = !opening;
+      button.setAttribute('aria-expanded', String(opening));
+      if (opening) foldedLists.delete(key);
+      else foldedLists.add(key);
+    });
+    const sec = el('section', { class: 'panel-section is-foldable' }, el('h3', null, button), body);
+    sec.body = body;
+    return sec;
   }
 
   /**
@@ -2238,10 +2390,15 @@ window.FoodMapText.ready.then(function () {
     const seen = new Set();
     const tags = [];
     for (const x of listsOf(record)) {
+      // An agreement's tag only for names in force: Annex III of the China–EU agreement.
+      if (x.collection.names && annexOf(x.collection, record.entry || record.id) !== 'III') continue;
       if (seen.has(x.collection.list)) continue;
       seen.add(x.collection.list);
       tags.push(el('abbr', { class: 'tag', lang: TEXT.tag, title: bilingual(x.list), text: bilingual(x.list.tag) }));
     }
+    // A product that is also an Agri-GI: a small dot of the Agri-GIs' colour, with no text, as it
+    // says something other than the lists' tags.
+    if (record.dual) tags.push(el('span', { class: 'dual-mark', role: 'img', title: t('item.dual'), 'aria-label': t('item.dual') }));
     return tags;
   }
 
@@ -2297,6 +2454,7 @@ window.FoodMapText.ready.then(function () {
    * other entries where the site is more than this entry.
    */
   function recognitionLine(record, x) {
+    if (x.collection.names) return annexLine(record, x);
     if (!x.collection.sites) return withNode('recognition.part', { year: x.collection.year }, collectionLink(x.id));
     const id = record.entry || record.id;
     const site = Object.values(x.collection.sites).find((one) => one.members.indexOf(id) >= 0);
@@ -2315,18 +2473,41 @@ window.FoodMapText.ready.then(function () {
         const partner = (x.collection.partners || {})[one] || { title: one, region: null };
         return partnerLink(one, partner);
       });
-    const others = el('span');
-    links.forEach(function (link, i) {
-      if (i) others.append(CHINESE ? '、' : i === links.length - 1 ? ' and ' : ', ');
-      others.append(link);
-    });
+    const others = joinNodes(links);
     const line = withNode('recognition.sitePart', { year: site.year, site: CHINESE ? site.zh || site.en : site.en, others: '\u0001' }, collectionLink(x.id));
     // {others} is a node too: split the texts around it.
     return line.flatMap((part) => (typeof part === 'string' && part.indexOf('\u0001') >= 0 ? [part.split('\u0001')[0], others, part.split('\u0001').slice(1).join('')] : [part]));
   }
 
-  /** A link to another entry's page, as search opens it: at its own place. */
-  function partnerLink(id, partner) {
+  /**
+   * What an entry's page says of an agreement it is named in: the annex, and so when it is
+   * protected, and the Chinese name the agreement gives it, where that is not the entry's own title.
+   */
+  function annexLine(record, x) {
+    const id = record.entry || record.id;
+    const key = Object.keys(x.collection.names).find((one) => x.collection.names[one].members.indexOf(id) >= 0);
+    if (!key) return [collectionLink(x.id)];
+    const annex = key.split('-')[0];
+    const named = x.collection.names[key].zh;
+    if (named !== record.title) return withNode('recognition.annexNamed.' + annex, { site: named }, collectionLink(x.id));
+    return withNode('recognition.annex.' + annex, {}, collectionLink(x.id));
+  }
+
+  /** Nodes joined as a list: "a, b and c" in English, 甲、乙、丙 in Chinese. */
+  function joinNodes(nodes) {
+    const list = el('span');
+    nodes.forEach(function (node, i) {
+      if (i) list.append(CHINESE ? '、' : i === nodes.length - 1 ? ' and ' : ', ');
+      list.append(node);
+    });
+    return list;
+  }
+
+  /**
+   * A link to another entry's page, as search opens it: at its own place. `text` replaces the
+   * entry's name as the link's text.
+   */
+  function partnerLink(id, partner, text) {
     const q = new URLSearchParams();
     if (partner.region) q.set('region', partner.region);
     q.set('item', id);
@@ -2334,8 +2515,8 @@ window.FoodMapText.ready.then(function () {
     const english = !CHINESE && partner.en;
     return el('a', {
       href: '?' + q.toString(),
-      lang: english ? 'en' : NAMES_TAG,
-      text: english ? partner.en : partner.title,
+      lang: text ? TEXT.tag : english ? 'en' : NAMES_TAG,
+      text: text || (english ? partner.en : partner.title),
       onclick: function (e) {
         if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !partner.region) return;
         e.preventDefault();
@@ -2458,18 +2639,24 @@ window.FoodMapText.ready.then(function () {
    * collection of sites the year its site was designated, worded so that it is not taken for the
    * entry's own year. No tag.
    */
-  function memberRow(member, designated) {
+  function memberRow(member, designated, annex) {
     return el(
       'li',
       null,
       el('button', { type: 'button', class: 'rec', title: t('record.show'), text: member.title, onclick: () => openMember(member) }),
       el('span', {
         class: 'meta',
-        text: [member.kind ? kindName('heritage', member.kind) : '', member.where, member.since, designated ? t('collection.designatedIn', { year: designated }) : '']
+        text: [member.kind ? kindName('heritage', member.kind) : '', member.where, member.since, designated ? t('collection.designatedIn', { year: designated }) : '', annex ? t('collection.inForce.' + annex) : '']
           .filter(Boolean)
           .join(' · '),
       })
     );
+  }
+
+  /** The annex an entry is named in, for a collection of an agreement's names; otherwise none. */
+  function annexOf(collection, id) {
+    const key = collection.names && Object.keys(collection.names).find((one) => collection.names[one].members.indexOf(id) >= 0);
+    return key ? key.split('-')[0] : null;
   }
 
   /** The year the site of an entry was designated, for a collection of sites; otherwise none. */
@@ -2507,7 +2694,16 @@ window.FoodMapText.ready.then(function () {
 
     const facts = el('dl', { class: 'facts' });
     const fact = (label, value) => facts.append(el('dt', { text: label }), el('dd', { text: value }));
-    if (collection.sites) {
+    if (collection.names) {
+      // An agreement's names: when it was signed and came into force, and how many are on the map.
+      fact(t('collection.signed'), String(collection.signed));
+      fact(t('collection.inforce'), String(collection.year));
+      fact(t('collection.parties'), t('collection.parties.eu'));
+      const all = Object.keys(collection.names).length + collection.absent;
+      fact(t('collection.onmap'), t('collection.onmap.names', { names: Object.keys(collection.names).length, all: all, n: collection.count, provinces: collection.provinces }));
+      panel.append(facts);
+      panel.append(el('p', { class: 'hint', text: t('collection.hint.names') }));
+    } else if (collection.sites) {
       // Sites designated one by one, each in its own year.
       fact(t('collection.designated'), t('collection.years', { from: collection.year, to: collection.to }));
       fact(t('collection.by'), bilingual(collection.by));
@@ -2548,18 +2744,21 @@ window.FoodMapText.ready.then(function () {
           if (!rows) continue;
           members.append(el('h4', null, el('span', { text: fullName(province) }), el('span', { class: 'count', text: String(rows.length) })));
           const list = el('ul', { class: 'records', lang: NAMES_TAG });
-          for (const member of rows) list.append(memberRow(member, designatedYear(collection, member.id)));
+          for (const member of rows) list.append(memberRow(member, designatedYear(collection, member.id), annexOf(collection, member.id)));
           members.append(list);
         }
         more.append(members);
         if (own.absent.length) {
-          const absent = section(t('collection.absent'), own.absent.length);
+          const names = Boolean(collection.names);
+          const absent = section(t(names ? 'collection.absent.names' : 'collection.absent'), own.absent.length);
           const list = el('ul', { class: 'records', lang: NAMES_TAG });
           for (const part of own.absent) {
-            list.append(el('li', null, el('span', { class: 'name', text: part.title }), el('span', { class: 'meta', text: [part.loc, part.body].filter(Boolean).join(' · ') })));
+            // An agreement's name: its annex and why it is not on the map; otherwise the register's item and body.
+            const meta = names ? [t('collection.annex.' + part.annex), t('collection.reason.' + part.reason)] : [part.loc, part.body];
+            list.append(el('li', null, el('span', { class: 'name', text: part.title }), el('span', { class: 'meta', lang: names ? TEXT.tag : null, text: meta.filter(Boolean).join(' · ') })));
           }
           absent.append(list);
-          absent.append(el('p', { class: 'hint', text: t('collection.absent.hint') }));
+          absent.append(el('p', { class: 'hint', text: t(names ? 'collection.absent.hint.names' : 'collection.absent.hint') }));
           more.append(absent);
         }
       },
@@ -2619,6 +2818,22 @@ window.FoodMapText.ready.then(function () {
     eat.append(el('p', { class: 'hint', text: t('supply.compare.note') }));
     panel.append(eat);
 
+    // The terms readers mix up (GI products, Agri-GIs, GI trademarks, the two heritage lists), and
+    // which office ran each system when.
+    const terms = section(t('terms.title'), null);
+    const list = el('dl', { class: 'terms' });
+    for (const key of ['heritage', 'farm', 'gi', 'agi', 'mark']) {
+      list.append(el('dt', { text: t('terms.' + key + '.term') }), el('dd', { class: 'hint', text: t('terms.' + key + '.text') }));
+    }
+    terms.append(list);
+    terms.append(el('h4', { class: 'terms-sub', text: t('terms.offices.title') }));
+    const offices = el('dl', { class: 'facts terms-years' });
+    for (const year of ['1999', '2001', '2005', '2008', '2018', '2022', '2025']) {
+      offices.append(el('dt', { text: year }), el('dd', { text: t('terms.offices.' + year) }));
+    }
+    terms.append(offices);
+    panel.append(terms);
+
     const about = section(t('overview.about.title'), null);
     about.append(
       el('p', {
@@ -2637,9 +2852,10 @@ window.FoodMapText.ready.then(function () {
     );
     panel.append(about);
 
-    // Every source, in a section of its own, as on a place's panel and an entry's page.
+    // Every source, in a section of its own, as on a place's panel and an entry's page; the long
+    // series of notices are folded.
     const sources = section(t('sources.title'), null);
-    sources.append(sourceList(Object.keys(DATA.works)));
+    sources.append(sourceList(Object.keys(DATA.works), true));
     panel.append(sources);
   }
 
@@ -2682,7 +2898,7 @@ window.FoodMapText.ready.then(function () {
     const dishes = top ? recordsOf(unit.id, 'dishes') : [];
     const found = {};
     for (const layer of LAYERS) found[layer.key] = recordsIn(layer, unit);
-    const all = found.products.concat(found.heritage, found.farm);
+    const all = LAYERS.flatMap((layer) => found[layer.key]);
     placeCount = all.length;
 
     panel.textContent = '';
@@ -2706,38 +2922,31 @@ window.FoodMapText.ready.then(function () {
     if (unit.n) panel.append(placesSection(unit, province, all));
     if (!top && !all.length) panel.append(el('p', { class: 'lede', text: t('place.empty', { place: unit.name }) }));
 
+    // Each list of entries folds under its heading.
     if (dishes.length) {
-      const sec = section(DISHES.label, dishes.length);
+      const sec = foldSection('dishes', DISHES.label, dishes.length);
       const list = el('ul', { class: 'chips', lang: NAMES_TAG });
       for (const d of dishes) list.append(el('li', null, el('button', { type: 'button', class: 'rec', text: d.title, onclick: () => openItem(d.id, { fly: false }) })));
-      sec.append(list);
-      sec.append(el('p', { class: 'hint', text: t('dishes.hint') }));
+      sec.body.append(list);
+      sec.body.append(el('p', { class: 'hint', text: t('dishes.hint') }));
       panel.append(sec);
     }
 
-    // The three dot categories follow, in the same order as the switches and the legend.
-    if (found.products.length) {
-      const sec = section(LAYER.products.label, found.products.length);
+    // The dot categories follow, in the same order as the switches and the legend.
+    for (const layer of LAYERS) {
+      const records = found[layer.key];
+      if (!records.length) continue;
+      const sec = foldSection(layer.key, layer.label, records.length);
+      // Agri-GIs that are also GI products are listed with the products, so the Agri-GI list says
+      // how the place's Agri-GIs divide, as the legend counts both.
+      const dual = layer.key === 'agi' ? found.products.filter((r) => r.dual).length : 0;
+      if (dual) sec.body.append(el('p', { class: 'hint lead-hint', text: t('agi.split', { all: records.length + dual, only: records.length, dual: dual }) }));
+      // A category's note on where its entries come from (products, Agri-GIs) comes before the
+      // entries, after the Agri-GIs' count.
+      if (TEXT.has(layer.key + '.hint')) sec.body.append(el('p', { class: 'hint lead-hint', text: t(layer.key + '.hint') }));
       const list = el('ul', { class: 'records', lang: NAMES_TAG });
-      for (const r of found.products) list.append(recordButton(r, detailLine(r, LAYER.products, { top: unit.id })));
-      sec.append(list);
-      sec.append(el('p', { class: 'hint', text: t('products.hint') }));
-      panel.append(sec);
-    }
-
-    if (found.heritage.length) {
-      const sec = section(LAYER.heritage.label, found.heritage.length);
-      const list = el('ul', { class: 'records', lang: NAMES_TAG });
-      for (const r of found.heritage) list.append(recordButton(r, detailLine(r, LAYER.heritage, { top: unit.id })));
-      sec.append(list);
-      panel.append(sec);
-    }
-
-    if (found.farm.length) {
-      const sec = section(LAYER.farm.label, found.farm.length);
-      const list = el('ul', { class: 'records', lang: NAMES_TAG });
-      for (const r of found.farm) list.append(recordButton(r, detailLine(r, LAYER.farm, { top: unit.id })));
-      sec.append(list);
+      for (const r of records) list.append(recordButton(r, detailLine(r, layer, { top: unit.id })));
+      sec.body.append(list);
       panel.append(sec);
     }
 
@@ -2903,8 +3112,20 @@ window.FoodMapText.ready.then(function () {
     const parts = r.parts || [r];
     const same = (key) => new Set(parts.map((part) => part[key])).size === 1;
     const year = same('since') ? r.since || r.listed : null;
-    if (year) fact(t(layer && layer.key === 'products' ? 'item.since.products' : 'item.since'), String(year));
-    if (r.earlier) fact(t('item.earlier'), String(r.earlier));
+    // A product leads with the first year it was protected, by its notice, a notice its notice
+    // replaces or an agricultural product geographical indication (AGI) it is; the year of its own
+    // notice follows where that is later. The AGI rows go between the two when the details arrive.
+    let agiAfter = null;
+    if (year && layer && layer.key === 'products') {
+      fact(t('item.first'), String(r.earlier || year));
+      agiAfter = facts.lastElementChild;
+      if (r.earlier) fact(t('item.since.products'), String(year));
+    } else if (year && layer && layer.key === 'agi') {
+      fact(t('item.agi.year'), String(year));
+      fact(t('item.agi.no'), r.no);
+    } else if (year) fact(t('item.since'), String(year));
+    // A product protected under an earlier scheme than geographical indication products.
+    if (r.scheme) fact(t('item.scheme'), el('span', { text: t('item.scheme.' + r.scheme) }));
     if (layer && layer.key === 'heritage') fact(t('item.register'), levelName(r) || t('item.level.national'));
     if (r.batch && same('batch')) fact(t('item.batch'), t('item.batch.value', { n: r.batch }));
     if (r.parts) {
@@ -2923,6 +3144,7 @@ window.FoodMapText.ready.then(function () {
       if (r.place) fact(t('item.filed'), r.place);
     }
     if (r.applicant) fact(t(r.id.indexOf('tw-mark:') === 0 ? 'item.holder' : 'item.applicant'), r.applicant);
+    if (r.holder) fact(t('item.agi.holder'), r.holder);
     const written = sourceNames.get(r.id);
     // Shown where the source's wording is not what the page shows: a Traditional name in an
     // interface that writes Simplified.
@@ -2930,6 +3152,14 @@ window.FoodMapText.ready.then(function () {
     fact(t('item.loc'), (r.refs || []).map((ref) => ref.loc).filter(Boolean).join('；'));
     panel.append(facts);
 
+    // An entry taken from a source that is not official says so.
+    if ((r.refs || []).some((ref) => (DATA.works[ref.w] || {}).kind === 'aggregator')) panel.append(el('p', { class: 'hint', text: t('item.aggregator') }));
+    if (layer && layer.key === 'agi') panel.append(el('p', { class: 'hint', text: t('item.agi.alone', { year: r.since }) }));
+    // A register item listed in several provinces is an entry in each; each links to the others.
+    if (r.elsewhere) {
+      const links = r.elsewhere.map((one) => partnerLink(one.id, { region: one.region }, fullName(provinceById.get(one.region), true)));
+      panel.append(el('p', { class: 'hint elsewhere' }, ...withNode('item.elsewhere', {}, joinNodes(links))));
+    }
     const note = dotNote(entry);
     if (note) panel.append(el('p', { class: 'hint', text: note }));
     const recognition = recognitionSection(r);
@@ -2982,6 +3212,26 @@ window.FoodMapText.ready.then(function () {
           : el('dd', null, el('span', { text: english.en }), el('span', { class: 'english-kind', text: t(ENGLISH_KINDS[english.kind], { part: english.part }) }));
         facts.prepend(el('dt', { text: t(CHINESE ? 'item.english.officialName' : 'item.english') }), value);
         if (english.w && cited.indexOf(english.w) === -1) cited.push(english.w);
+      }
+      // Each AGI, as a shaded group under its heading: its number (and its name where that is not
+      // the entry's), the year it was registered, the year CNIPA recognised it where it did, its
+      // holder where that is not the applicant, and its area where the two offices protect it side
+      // by side.
+      if (more.agi && agiAfter && agiAfter.isConnected) {
+        const rows = [];
+        for (const agi of more.agi) {
+          const group = el('div', { class: 'facts-group', role: 'group', 'aria-label': t('item.agi') },
+            el('div', { class: 'facts-group-title', 'aria-hidden': 'true', text: t('item.agi') }));
+          const value = el('dd', null, el('span', { lang: NAMES_TAG, text: agi.name ? agi.no + ' ' + agi.name : agi.no }));
+          value.append(el('span', { class: 'english-kind', text: agi.converted ? t('item.agi.converted', { year: agi.year, notice: r.since }) : t('item.agi.registered', { year: agi.year }) }));
+          group.append(el('dt', { text: t('item.agi.no') }), value);
+          if (agi.holder && agi.holder !== r.applicant) group.append(el('dt', { text: t('item.agi.holder') }), el('dd', { lang: NAMES_TAG, text: agi.holder }));
+          if (agi.area) group.append(el('dt', { text: t('item.agi.area') }), el('dd', { lang: NAMES_TAG, text: agi.area }));
+          rows.push(group);
+        }
+        agiAfter.after(...rows);
+        const first = more.agi[0];
+        facts.after(el('p', { class: 'hint', text: first.converted ? t('item.agi.note', { year: first.year, notice: r.since }) : t('item.agi.both', { year: first.year }) }));
       }
       if (more.intro || english) {
         sources.textContent = '';
@@ -3112,7 +3362,43 @@ window.FoodMapText.ready.then(function () {
   let panelShows = null; // what the panel last showed, so a redraw of the same thing keeps its scroll position
   let listScroll = null; // { key, top }: where a place's panel was when an entry's page took its place
 
+  /**
+   * A heading's title that wraps is balanced by the CSS (text-wrap: balance), but its box keeps the
+   * full width, which would push the count away from the words. Its box is narrowed here to its
+   * longest line, measured again whenever the panel is drawn or changes width.
+   */
+  function fitHeadings() {
+    for (const title of panel.querySelectorAll('.panel-section h3 > span:first-child, .panel-section h3 .fold-title')) {
+      title.style.width = '';
+      const range = document.createRange();
+      range.selectNodeContents(title);
+      const lines = range.getClientRects();
+      if (lines.length < 2) continue;
+      let left = Infinity;
+      let right = -Infinity;
+      for (const line of lines) {
+        left = Math.min(left, line.left);
+        right = Math.max(right, line.right);
+      }
+      if (right > left) title.style.width = Math.ceil(right - left + 1) + 'px';
+    }
+  }
+
+  if (typeof ResizeObserver !== 'undefined') {
+    let panelWidth = 0;
+    new ResizeObserver(function () {
+      if (panel.clientWidth === panelWidth) return;
+      panelWidth = panel.clientWidth;
+      fitHeadings();
+    }).observe(panel);
+  }
+
   function renderPanel() {
+    drawPanel();
+    fitHeadings();
+  }
+
+  function drawPanel() {
     if (state.collection && COLLECTIONS[state.collection]) {
       const shows = 'collection ' + state.collection;
       const top = shows === panelShows ? panel.scrollTop : 0;

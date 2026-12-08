@@ -1,5 +1,5 @@
 {
-  "note": "Collections of entries that have a page of their own, such as an element on an international list. A collection names its parts either by register item (every record of a listed item is a member; items that are parts but have no record on the map are listed under absent, with the reason) or by site (each site with its year and the ids of its records, keyed by the site's address on the list's own pages; with its English and Chinese names as the list's pages write them). The build checks the number of members, so a new entry under a listed item is noticed. A collection with a list is named on its entries' pages and carries the list's short tag.",
+  "note": "Collections of entries that have a page of their own, such as an element on an international list. A collection names its parts either by register item (every record of a listed item is a member; items that are parts but have no record on the map are listed under absent, with the reason), by site (each site with its year and the ids of its records, keyed by the site's address on the list's own pages; with its English and Chinese names as the list's pages write them), or by name (each name of an agreement's annexes, keyed by annex and number, with its Chinese and English names as the agreement writes them and the ids of the records it is; names with no record on the map are listed under absent, with the reason: mark, a GI trademark only; origin, an origin mark only; nonfood, not food). The build checks the number of members, so a new entry under a listed item is noticed. A collection with a list is named on its entries' pages and carries the list's short tag.",
   "lists": {
     "unesco-ich": {
       "en": "UNESCO Representative List of the Intangible Cultural Heritage of Humanity",
@@ -15,6 +15,14 @@
       "tag": {
         "en": "FAO",
         "zh": "全球农遗"
+      }
+    },
+    "eu-china-gi": {
+      "en": "China–EU Agreement on Geographical Indications",
+      "zh": "中欧地理标志协定",
+      "tag": {
+        "en": "EU",
+        "zh": "欧盟互认"
       }
     }
   },
@@ -331,6 +339,1837 @@
         }
       },
       "members": 28
+    },
+    "eu-china-gi-china": {
+      "list": "eu-china-gi",
+      "en": "China's geographical indications in the China–EU agreement",
+      "zh": "中欧地理标志协定所列中国地理标志",
+      "year": 2021,
+      "signed": 2020,
+      "by": {
+        "en": "China",
+        "zh": "中国"
+      },
+      "work": "eu-china-gi-agreement",
+      "names": {
+        "III-1": {
+          "zh": "安吉白茶",
+          "en": "Anji White Tea",
+          "members": [
+            "gi:640-451"
+          ]
+        },
+        "III-2": {
+          "zh": "安溪铁观音",
+          "en": "Anxi Tie Guan Yin",
+          "members": [
+            "gi:2004-91-1"
+          ]
+        },
+        "III-3": {
+          "zh": "保山小粒咖啡",
+          "en": "Baoshan Arabica Coffee",
+          "members": [
+            "gi:2010-162-5"
+          ]
+        },
+        "III-4": {
+          "zh": "赣南脐橙",
+          "en": "Gannan Navel Orange",
+          "members": [
+            "gi:2004-136-1"
+          ]
+        },
+        "III-5": {
+          "zh": "霍山黄芽",
+          "en": "Huoshan Yellow Bud Tea",
+          "members": [
+            "gi:632-66"
+          ]
+        },
+        "III-6": {
+          "zh": "郫县豆瓣",
+          "en": "Pixian Bean Paste",
+          "members": [
+            "gi:2005-212-1"
+          ]
+        },
+        "III-7": {
+          "zh": "普洱茶",
+          "en": "Pu'er Tea",
+          "members": [
+            "gi:2008-60-1"
+          ]
+        },
+        "III-8": {
+          "zh": "山西老陈醋",
+          "en": "Shanxi Aged Vinegar",
+          "members": [
+            "gi:2004-104-1"
+          ]
+        },
+        "III-9": {
+          "zh": "烟台苹果",
+          "en": "Yantai Apple",
+          "members": [
+            "gi:646-359"
+          ]
+        },
+        "III-10": {
+          "zh": "坦洋工夫",
+          "en": "Tanyang Gongfu Black Tea",
+          "members": [
+            "gi:2007-30-1"
+          ]
+        },
+        "III-11": {
+          "zh": "白城绿豆",
+          "en": "Baicheng Mung Bean",
+          "members": [
+            "gi:2007-194-1"
+          ]
+        },
+        "III-12": {
+          "zh": "肇源大米",
+          "en": "Zhaoyuan Rice",
+          "members": [
+            "agi:00143"
+          ]
+        },
+        "III-13": {
+          "zh": "婺源绿茶",
+          "en": "Wuyuan Green Tea",
+          "members": [
+            "gi:640-627"
+          ]
+        },
+        "III-14": {
+          "zh": "福州茉莉花茶",
+          "en": "Fuzhou Jasmine Tea",
+          "members": [
+            "gi:640-526"
+          ]
+        },
+        "III-15": {
+          "zh": "房县香菇",
+          "en": "Fangxian Mushroom",
+          "members": [
+            "gi:640-715"
+          ]
+        },
+        "III-16": {
+          "zh": "南丰蜜桔",
+          "en": "Nanfeng Sweet Orange",
+          "members": [
+            "gi:640-639"
+          ]
+        },
+        "III-17": {
+          "zh": "苍山大蒜",
+          "en": "Cangshan Garlic",
+          "members": [
+            "gi:646-306"
+          ]
+        },
+        "III-18": {
+          "zh": "房县黑木耳",
+          "en": "Fangxian Black Fungus",
+          "members": [
+            "gi:640-721"
+          ]
+        },
+        "III-19": {
+          "zh": "凤冈锌硒茶",
+          "en": "Fenggang Zinc Selenium Tea",
+          "members": [
+            "gi:646-617"
+          ]
+        },
+        "III-20": {
+          "zh": "库尔勒香梨",
+          "en": "Korla Pear",
+          "members": [
+            "gi:2004-185-1"
+          ]
+        },
+        "III-21": {
+          "zh": "邳州大蒜",
+          "en": "Pizhou Garlic",
+          "members": [
+            "gi:640-382"
+          ]
+        },
+        "III-22": {
+          "zh": "安岳柠檬",
+          "en": "Anyue Lemon",
+          "members": [
+            "gi:2004-1-1"
+          ]
+        },
+        "III-23": {
+          "zh": "正山小种",
+          "en": "Lapsang Souchong",
+          "members": [
+            "gi:2002-7-1"
+          ]
+        },
+        "III-24": {
+          "zh": "兴化香葱",
+          "en": "Xinghua Chive",
+          "members": [
+            "gi:2006-194-1"
+          ]
+        },
+        "III-25": {
+          "zh": "六安瓜片",
+          "en": "Lu'an Melon-seed-shaped Tea",
+          "members": [
+            "gi:2007-222-1"
+          ]
+        },
+        "III-26": {
+          "zh": "宜宾芽菜",
+          "en": "Yibin Bean Sprout",
+          "members": [
+            "gi:2004-3-1"
+          ]
+        },
+        "III-27": {
+          "zh": "静宁苹果",
+          "en": "Jingning Apple",
+          "members": [
+            "gi:2006-125-1"
+          ]
+        },
+        "III-28": {
+          "zh": "安丘大姜",
+          "en": "Anqiu Ginger",
+          "members": [
+            "gi:2006-127-1"
+          ]
+        },
+        "III-29": {
+          "zh": "建宁通心白莲",
+          "en": "Jianning White Lotus Nut",
+          "members": [
+            "agi:02287"
+          ]
+        },
+        "III-32": {
+          "zh": "苍溪红心猕猴桃",
+          "en": "Cangxi Red Kiwi Fruit",
+          "members": [
+            "gi:2004-33-1"
+          ]
+        },
+        "III-33": {
+          "zh": "庆元香菇",
+          "en": "Qingyuan Mushroom",
+          "members": [
+            "gi:2002-49-1"
+          ]
+        },
+        "III-35": {
+          "zh": "凤凰单丛",
+          "en": "Fenghuang Single Cluster",
+          "members": [
+            "gi:2010-30-3"
+          ]
+        },
+        "III-36": {
+          "zh": "涪城麦冬",
+          "en": "Fucheng Ophiopogon japonicus",
+          "members": [
+            "gi:2006-73-1"
+          ]
+        },
+        "III-37": {
+          "zh": "狗牯脑",
+          "en": "Gougunao Tea",
+          "members": [
+            "gi:640-708"
+          ]
+        },
+        "III-39": {
+          "zh": "晋州鸭梨",
+          "en": "Jinzhou Pear",
+          "members": [
+            "gi:2010-71-1"
+          ]
+        },
+        "III-40": {
+          "zh": "吐鲁番葡萄干",
+          "en": "Turpan Raisin",
+          "members": [
+            "gi:2003-62-1"
+          ]
+        },
+        "III-41": {
+          "zh": "安化黑茶",
+          "en": "Anhua Dark Tea",
+          "members": [
+            "gi:2010-29-4"
+          ]
+        },
+        "III-42": {
+          "zh": "嵊泗贻贝",
+          "en": "Shengsi Mussel",
+          "members": [
+            "gi:640-484"
+          ]
+        },
+        "III-43": {
+          "zh": "辽中玫瑰",
+          "en": "Liaozhong Rose",
+          "members": [
+            "gi:2012-118-2"
+          ]
+        },
+        "III-44": {
+          "zh": "横县茉莉花茶",
+          "en": "Hengxian Jasmine Tea",
+          "members": [
+            "gi:2013-166-9"
+          ]
+        },
+        "III-45": {
+          "zh": "蒲江雀舌",
+          "en": "Pujiang Que She Tea",
+          "members": [
+            "gi:2008-119-5"
+          ]
+        },
+        "III-46": {
+          "zh": "峨眉山茶",
+          "en": "Mount Emei Tea",
+          "members": [
+            "gi:2009-141-5"
+          ]
+        },
+        "III-47": {
+          "zh": "朵贝茶",
+          "en": "Duobei Tea",
+          "members": [
+            "gi:2013-26-5"
+          ]
+        },
+        "III-48": {
+          "zh": "五常大米",
+          "en": "Wuchang Rice",
+          "members": [
+            "gi:2003-44-1"
+          ]
+        },
+        "III-49": {
+          "zh": "福鼎白茶",
+          "en": "Fuding White Tea",
+          "members": [
+            "gi:2009-32-1"
+          ]
+        },
+        "III-50": {
+          "zh": "吴川月饼",
+          "en": "Wuchuan Mooncake",
+          "members": [
+            "gi:2013-81-5"
+          ]
+        },
+        "III-51": {
+          "zh": "兴隆咖啡",
+          "en": "Xinglong Coffee",
+          "members": [
+            "gi:632-199"
+          ]
+        },
+        "III-52": {
+          "zh": "绍兴酒",
+          "en": "Shaoxing Rice Wine",
+          "members": [
+            "gi:2000-3-1"
+          ]
+        },
+        "III-53": {
+          "zh": "贺兰山东麓葡萄酒",
+          "en": "Wine in Helan Mountain East Region",
+          "members": [
+            "gi:2011-14-5"
+          ]
+        },
+        "III-54": {
+          "zh": "桓仁冰酒",
+          "en": "Huanren Icewine",
+          "members": [
+            "gi:2006-221-1"
+          ]
+        },
+        "III-55": {
+          "zh": "烟台葡萄酒",
+          "en": "Yantai Wine",
+          "members": [
+            "gi:2002-83-1"
+          ]
+        },
+        "III-56": {
+          "zh": "惠水黑糯米酒",
+          "en": "Huishui Black Glutinous Rice Wine",
+          "members": [
+            "gi:2012-125-4"
+          ]
+        },
+        "III-57": {
+          "zh": "西峡香菇",
+          "en": "Xixia Mushroom",
+          "members": [
+            "gi:2008-140-3"
+          ]
+        },
+        "III-58": {
+          "zh": "红崖子花生",
+          "en": "Hongyazi Peanut",
+          "members": [
+            "gi:2010-95-1"
+          ]
+        },
+        "III-59": {
+          "zh": "武夷岩茶",
+          "en": "Wuyi Rock Tea",
+          "members": [
+            "gi:640-600"
+          ]
+        },
+        "III-60": {
+          "zh": "英德红茶",
+          "en": "Yingde Black Tea",
+          "members": [
+            "gi:2006-225-1"
+          ]
+        },
+        "III-61": {
+          "zh": "剑南春酒",
+          "en": "Jian Nan Chun Liquor",
+          "members": [
+            "gi:2005-79-1"
+          ]
+        },
+        "III-62": {
+          "zh": "高炉家酒（高炉酒）",
+          "en": "Gao Lu Jia Liquor/Gao Lu Liquor",
+          "members": [
+            "gi:2013-175-7"
+          ]
+        },
+        "III-63": {
+          "zh": "扳倒井酒",
+          "en": "Ban Dao Jing Liquor",
+          "members": [
+            "gi:2010-108-4"
+          ]
+        },
+        "III-64": {
+          "zh": "沙城葡萄酒",
+          "en": "Shacheng Wine",
+          "members": [
+            "gi:2002-125-1"
+          ]
+        },
+        "III-65": {
+          "zh": "茅台酒（贵州茅台酒）",
+          "en": "Moutai Liquor/Kweichow Moutai Liquor",
+          "members": [
+            "gi:2001-4-1"
+          ]
+        },
+        "III-66": {
+          "zh": "五粮液",
+          "en": "Wuliangye Liquor",
+          "members": [
+            "gi:2001-32-1"
+          ]
+        },
+        "III-67": {
+          "zh": "盘锦大米",
+          "en": "Panjin Rice",
+          "members": [
+            "gi:2002-91-1"
+          ]
+        },
+        "III-68": {
+          "zh": "吉县苹果",
+          "en": "Jixian Apple",
+          "members": [
+            "gi:625-5"
+          ]
+        },
+        "III-69": {
+          "zh": "鄂托克阿尔巴斯山羊肉",
+          "en": "Otog Arbas Goat Meat",
+          "members": [
+            "gi:625-11"
+          ]
+        },
+        "III-70": {
+          "zh": "扎兰屯黑木耳",
+          "en": "Zhalantun Black Fungus",
+          "members": [
+            "gi:625-7"
+          ]
+        },
+        "III-71": {
+          "zh": "岫岩滑子蘑",
+          "en": "Xiuyan Pholiota Nameko",
+          "members": [
+            "gi:625-13"
+          ]
+        },
+        "III-72": {
+          "zh": "东港大黄蚬",
+          "en": "Donggang Surf Clam",
+          "members": [
+            "gi:646-88"
+          ]
+        },
+        "III-73": {
+          "zh": "东宁黑木耳",
+          "en": "Dongning Black Fungus",
+          "members": [
+            "gi:640-198"
+          ]
+        },
+        "III-74": {
+          "zh": "南京盐水鸭",
+          "en": "Nanjing Salted Duck",
+          "members": [
+            "agi:00891"
+          ]
+        },
+        "III-75": {
+          "zh": "千岛银珍",
+          "en": "Qiandao Rare Tea",
+          "members": [
+            "gi:625-17"
+          ]
+        },
+        "III-76": {
+          "zh": "泰顺三杯香茶",
+          "en": "Taishun Three Cups of Incense Tea",
+          "members": [
+            "gi:640-407"
+          ]
+        },
+        "III-77": {
+          "zh": "金华两头乌猪",
+          "en": "Jinhua Pig",
+          "members": [
+            "gi:625-20"
+          ]
+        },
+        "III-78": {
+          "zh": "罗源秀珍菇",
+          "en": "Luoyuan Pleurotus Geesteranus",
+          "members": [
+            "gi:640-530"
+          ]
+        },
+        "III-79": {
+          "zh": "桐江鲈鱼",
+          "en": "Tongjiang Bass",
+          "members": [
+            "gi:625-26"
+          ]
+        },
+        "III-80": {
+          "zh": "乐安竹笋",
+          "en": "Le'an Bamboo Shoots",
+          "members": [
+            "gi:625-28"
+          ]
+        },
+        "III-81": {
+          "zh": "莒南花生",
+          "en": "Junan Peanut",
+          "members": [
+            "gi:599-8"
+          ]
+        },
+        "III-82": {
+          "zh": "文登苹果",
+          "en": "Wendeng Apple",
+          "members": [
+            "gi:625-34"
+          ]
+        },
+        "III-83": {
+          "zh": "安丘大葱",
+          "en": "Anqiu Chinese Onion",
+          "members": [
+            "gi:646-209"
+          ]
+        },
+        "III-84": {
+          "zh": "香花辣椒",
+          "en": "Xianghua Chilli",
+          "members": [
+            "gi:646-390"
+          ]
+        },
+        "III-85": {
+          "zh": "麻城福白菊",
+          "en": "Macheng Chrysanthemum Tea",
+          "members": [
+            "gi:640-717"
+          ]
+        },
+        "III-86": {
+          "zh": "潜江龙虾",
+          "en": "Qianjiang Crayfish",
+          "members": [
+            "gi:625-44"
+          ]
+        },
+        "III-87": {
+          "zh": "宜都宜红茶",
+          "en": "Yidu Black Tea",
+          "members": [
+            "gi:640-765"
+          ]
+        },
+        "III-88": {
+          "zh": "大埔蜜柚",
+          "en": "Tai Po Honey Pomelo",
+          "members": [
+            "gi:625-47"
+          ]
+        },
+        "III-89": {
+          "zh": "桂平西山茶",
+          "en": "Guiping Xishan Tea",
+          "members": [
+            "gi:640-1019"
+          ]
+        },
+        "III-90": {
+          "zh": "百色芒果",
+          "en": "Baise Mango",
+          "members": [
+            "gi:640-1067"
+          ]
+        },
+        "III-91": {
+          "zh": "巫溪洋芋",
+          "en": "Wuxi Potato",
+          "members": [
+            "gi:640-1180"
+          ]
+        },
+        "III-92": {
+          "zh": "四川泡菜",
+          "en": "Sichuan Style Pickles",
+          "members": [
+            "agi:00302"
+          ]
+        },
+        "III-93": {
+          "zh": "纳溪特早茶",
+          "en": "Naxi Early - Spring Tea",
+          "members": [
+            "gi:625-56"
+          ]
+        },
+        "III-94": {
+          "zh": "普洱咖啡",
+          "en": "Pu'er Coffee",
+          "members": [
+            "gi:444-4"
+          ]
+        },
+        "III-95": {
+          "zh": "横山大明绿豆",
+          "en": "Hengshan Daming Mung Bean",
+          "members": [
+            "gi:588-9"
+          ]
+        },
+        "III-96": {
+          "zh": "眉县猕猴桃",
+          "en": "Meixian Kiwifruit",
+          "members": [
+            "gi:646-700"
+          ]
+        },
+        "III-97": {
+          "zh": "天祝白牦牛",
+          "en": "Tianzhu White Yak",
+          "members": [
+            "gi:640-1273"
+          ]
+        },
+        "III-98": {
+          "zh": "柴达木枸杞",
+          "en": "Chaidamu Goji Berry",
+          "members": [
+            "gi:646-773"
+          ]
+        },
+        "III-99": {
+          "zh": "宁夏大米",
+          "en": "Ningxia Rice",
+          "members": [
+            "agi:00116"
+          ]
+        },
+        "III-100": {
+          "zh": "精河枸杞",
+          "en": "Jinghe Goji Berry",
+          "members": [
+            "gi:625-87"
+          ]
+        },
+        "V-1": {
+          "zh": "临沧坚果",
+          "en": "Lincang Macadamia",
+          "members": [
+            "gi:625-70"
+          ]
+        },
+        "V-2": {
+          "zh": "曹县芦笋",
+          "en": "Caoxian Asparagus",
+          "members": [
+            "gi:625-38"
+          ]
+        },
+        "V-3": {
+          "zh": "莱芜生姜",
+          "en": "Laiwu Ginger",
+          "members": [
+            "gi:646-350"
+          ]
+        },
+        "V-4": {
+          "zh": "桂林罗汉果",
+          "en": "Guilin Monk Fruit",
+          "members": [
+            "agi:02422"
+          ]
+        },
+        "V-5": {
+          "zh": "杞县大蒜",
+          "en": "Qixian Garlic",
+          "members": [
+            "agi:00179"
+          ]
+        },
+        "V-6": {
+          "zh": "伍家台贡茶",
+          "en": "Wujiatai Tribute Tea",
+          "members": [
+            "gi:640-726"
+          ]
+        },
+        "V-7": {
+          "zh": "贵州绿茶",
+          "en": "Guizhou Green Tea",
+          "members": [
+            "agi:02055"
+          ]
+        },
+        "V-8": {
+          "zh": "金塔番茄",
+          "en": "Jinta Tomato",
+          "members": [
+            "gi:640-1279"
+          ]
+        },
+        "V-9": {
+          "zh": "阿拉善白绒山羊",
+          "en": "Alxa Cashmere Goats",
+          "members": [
+            "gi:625-9"
+          ]
+        },
+        "V-10": {
+          "zh": "径山茶",
+          "en": "Jingshan Tea",
+          "members": [
+            "gi:640-450"
+          ]
+        },
+        "V-12": {
+          "zh": "勃利红松籽",
+          "en": "Boli Pinenut",
+          "members": [
+            "gi:625-16"
+          ]
+        },
+        "V-13": {
+          "zh": "周至猕猴桃",
+          "en": "Zhouzhi Kiwifruit",
+          "members": [
+            "gi:646-745"
+          ]
+        },
+        "V-14": {
+          "zh": "内黄花生",
+          "en": "Neihuang Peanut",
+          "members": [
+            "gi:646-422"
+          ]
+        },
+        "V-15": {
+          "zh": "北票荆条蜜",
+          "en": "Beipiao Vitex Honey",
+          "members": [
+            "agi:01952"
+          ]
+        },
+        "V-16": {
+          "zh": "彭州莴笋",
+          "en": "Pengzhou Asparagus Lettuce",
+          "members": [
+            "gi:625-58"
+          ]
+        },
+        "V-17": {
+          "zh": "阿拉善双峰驼",
+          "en": "Alxa Bactrian Camel",
+          "members": [
+            "gi:625-8"
+          ]
+        },
+        "V-18": {
+          "zh": "穆棱大豆",
+          "en": "Muling Soybean",
+          "members": [
+            "gi:640-224"
+          ]
+        },
+        "V-19": {
+          "zh": "鄂托克螺旋藻",
+          "en": "Otog Spirulina",
+          "members": [
+            "gi:625-10"
+          ]
+        },
+        "V-20": {
+          "zh": "广昌白莲",
+          "en": "Guangchang White Lotus",
+          "members": [
+            "gi:640-647"
+          ]
+        },
+        "V-21": {
+          "zh": "小金苹果",
+          "en": "Xiaojin Apple",
+          "members": [
+            "gi:646-584"
+          ]
+        },
+        "V-22": {
+          "zh": "九寨沟蜂蜜",
+          "en": "Jiuzhaigou Honey",
+          "members": [
+            "gi:646-574"
+          ]
+        },
+        "V-23": {
+          "zh": "三亚芒果",
+          "en": "Sanya Mango",
+          "members": [
+            "gi:632-184"
+          ]
+        },
+        "V-24": {
+          "zh": "黑水中蜂蜜",
+          "en": "Heishui Chinese Honey",
+          "members": [
+            "agi:01569"
+          ]
+        },
+        "V-25": {
+          "zh": "覃塘毛尖",
+          "en": "Qintang Mao Jian Tea",
+          "members": [
+            "gi:640-1068"
+          ]
+        },
+        "V-27": {
+          "zh": "滕州马铃薯",
+          "en": "Tengzhou Potato",
+          "members": [
+            "gi:625-33"
+          ]
+        },
+        "V-28": {
+          "zh": "普陀佛茶",
+          "en": "Putuo Buddha Tea",
+          "members": [
+            "gi:625-18"
+          ]
+        },
+        "V-29": {
+          "zh": "江津花椒",
+          "en": "Jiangjin Pepper",
+          "members": [
+            "gi:640-1171"
+          ]
+        },
+        "V-30": {
+          "zh": "中宁枸杞",
+          "en": "Zhongning Goji Berry",
+          "members": [
+            "gi:640-1404"
+          ]
+        },
+        "V-31": {
+          "zh": "三亚甜瓜",
+          "en": "Sanya Melon",
+          "members": [
+            "gi:632-210"
+          ]
+        },
+        "V-32": {
+          "zh": "临海西兰花",
+          "en": "Linhai Broccoli",
+          "members": [
+            "gi:625-19"
+          ]
+        },
+        "V-33": {
+          "zh": "大连苹果",
+          "en": "Dalian Apple",
+          "members": [
+            "agi:02267"
+          ]
+        },
+        "V-34": {
+          "zh": "榆林马铃薯",
+          "en": "Yulin Potato",
+          "members": [
+            "gi:625-79"
+          ]
+        },
+        "V-35": {
+          "zh": "攀枝花芒果",
+          "en": "Panzhihua Mango",
+          "members": [
+            "gi:625-53"
+          ]
+        },
+        "V-36": {
+          "zh": "水城猕猴桃",
+          "en": "Shuicheng Kiwifruit",
+          "members": [
+            "gi:2014-96-24"
+          ]
+        },
+        "V-37": {
+          "zh": "宜昌蜜桔",
+          "en": "Yichang Sweet Orange",
+          "members": [
+            "gi:640-824"
+          ]
+        },
+        "V-38": {
+          "zh": "湟中燕麦",
+          "en": "Huangzhong Oats",
+          "members": [
+            "gi:646-782"
+          ]
+        },
+        "V-39": {
+          "zh": "博湖辣椒",
+          "en": "Bohu Chilli",
+          "members": [
+            "gi:625-89"
+          ]
+        },
+        "V-40": {
+          "zh": "平和白芽奇兰",
+          "en": "Pinghe Bai Ya Qi Lan Tea",
+          "members": [
+            "gi:640-569"
+          ]
+        },
+        "V-41": {
+          "zh": "白莲鹅",
+          "en": "Bailian Goose",
+          "members": [
+            "gi:632-189"
+          ]
+        },
+        "V-42": {
+          "zh": "广汉缠丝兔",
+          "en": "Guanghan Rabbit",
+          "members": [
+            "gi:625-57"
+          ]
+        },
+        "V-43": {
+          "zh": "茶淀玫瑰香葡萄",
+          "en": "Chadian Muscat Grape",
+          "members": [
+            "gi:646-8"
+          ]
+        },
+        "V-44": {
+          "zh": "策勒红枣",
+          "en": "Cele Red Jujube",
+          "members": [
+            "gi:625-88"
+          ]
+        },
+        "V-45": {
+          "zh": "隆化小米",
+          "en": "Longhua Millet",
+          "members": [
+            "gi:625-4"
+          ]
+        },
+        "V-46": {
+          "zh": "保靖黄金茶",
+          "en": "Baojing Golden Tea",
+          "members": [
+            "gi:640-911"
+          ]
+        },
+        "V-47": {
+          "zh": "五指山红茶",
+          "en": "Wuzhishan Black Tea",
+          "members": [
+            "gi:632-186"
+          ]
+        },
+        "V-48": {
+          "zh": "张北马铃薯",
+          "en": "Zhangbei Potato",
+          "members": [
+            "gi:599-2"
+          ]
+        },
+        "V-49": {
+          "zh": "都江堰方竹笋",
+          "en": "Dujiangyan Square Bamboo Shoots",
+          "members": [
+            "gi:625-59"
+          ]
+        },
+        "V-50": {
+          "zh": "安顺山药",
+          "en": "Anshun Chinese Yam",
+          "members": [
+            "gi:625-63"
+          ]
+        },
+        "V-51": {
+          "zh": "嘉峪关洋葱",
+          "en": "Jiayuguan Onion",
+          "members": [
+            "gi:625-80"
+          ]
+        },
+        "V-52": {
+          "zh": "北京鸭",
+          "en": "Peking Duck",
+          "members": [
+            "gi:625-1"
+          ]
+        },
+        "V-53": {
+          "zh": "从江香禾糯",
+          "en": "Congjiang Fragrant Glutinous Rice",
+          "members": [
+            "gi:625-64"
+          ]
+        },
+        "V-54": {
+          "zh": "北苑贡茶",
+          "en": "Beiyuan Tribute Tea",
+          "members": [
+            "gi:640-548"
+          ]
+        },
+        "V-69": {
+          "zh": "牛栏山二锅头",
+          "en": "Niulanshan Erguotou Liquor",
+          "members": [
+            "gi:2002-96-1"
+          ]
+        },
+        "V-70": {
+          "zh": "涉县柴胡",
+          "en": "Shexian Bupleurum",
+          "members": [
+            "gi:2016-128-1"
+          ]
+        },
+        "V-71": {
+          "zh": "泊头鸭梨",
+          "en": "Botou Ya Pear",
+          "members": [
+            "gi:2004-131-1"
+          ]
+        },
+        "V-72": {
+          "zh": "戎子酒庄葡萄酒",
+          "en": "Chateau Rongzi Wine",
+          "members": [
+            "gi:2013-175-1"
+          ]
+        },
+        "V-73": {
+          "zh": "老龙口白酒",
+          "en": "Laolongkou Liquor",
+          "members": [
+            "gi:2011-97-2"
+          ]
+        },
+        "V-74": {
+          "zh": "新农寒富苹果",
+          "en": "Xinnong Hanfu Apple",
+          "members": [
+            "gi:2017-39-5"
+          ]
+        },
+        "V-75": {
+          "zh": "吉林长白山人参",
+          "en": "Jilin Changbai Mountain Ginseng",
+          "members": [
+            "gi:2002-130-1"
+          ]
+        },
+        "V-76": {
+          "zh": "露水河红松母林籽仁",
+          "en": "Lushuihe Pine Seeds and Kernel",
+          "members": [
+            "gi:2003-53-1"
+          ]
+        },
+        "V-77": {
+          "zh": "太保胡萝卜",
+          "en": "Taibao Carrot",
+          "members": [
+            "gi:2017-39-8"
+          ]
+        },
+        "V-78": {
+          "zh": "佳木斯大米",
+          "en": "Kiamusze Rice",
+          "members": [
+            "gi:640-239"
+          ]
+        },
+        "V-79": {
+          "zh": "饶河东北黑蜂蜂蜜",
+          "en": "Honey of Raohe Northeast Black Bees",
+          "members": [
+            "gi:2003-48-1"
+          ]
+        },
+        "V-80": {
+          "zh": "雨花茶",
+          "en": "Yuhua Tea",
+          "members": [
+            "gi:640-361"
+          ]
+        },
+        "V-81": {
+          "zh": "洞庭（山）碧螺春茶",
+          "en": "Dongting Mountain Biluochun Tea",
+          "members": [
+            "gi:2002-127-1"
+          ]
+        },
+        "V-82": {
+          "zh": "阳澄湖大闸蟹",
+          "en": "Yangcheng Lake Crab",
+          "members": [
+            "gi:2005-71-1"
+          ]
+        },
+        "V-83": {
+          "zh": "盱眙龙虾",
+          "en": "Xuyi Crayfish",
+          "members": [
+            "gi:640-385"
+          ]
+        },
+        "V-84": {
+          "zh": "洋河大曲",
+          "en": "Yanghe Daqu Liquor",
+          "members": [
+            "gi:2003-5-1"
+          ]
+        },
+        "V-86": {
+          "zh": "舟山带鱼",
+          "en": "Zhoushan Hairtail",
+          "members": [
+            "gi:637-4"
+          ]
+        },
+        "V-87": {
+          "zh": "金华火腿",
+          "en": "Jinhua Ham",
+          "members": [
+            "gi:2002-84-1"
+          ]
+        },
+        "V-89": {
+          "zh": "常山胡柚",
+          "en": "Changshan Pomelo",
+          "members": [
+            "gi:2003-12-1"
+          ]
+        },
+        "V-90": {
+          "zh": "文成杨梅",
+          "en": "Wencheng Waxberry",
+          "members": [
+            "agi:03135"
+          ]
+        },
+        "V-91": {
+          "zh": "太平猴魁茶",
+          "en": "Taiping Hou Kui Tea",
+          "members": [
+            "gi:632-112"
+          ]
+        },
+        "V-92": {
+          "zh": "黄山毛峰茶",
+          "en": "Huangshan Maofeng Tea",
+          "members": [
+            "gi:632-83"
+          ]
+        },
+        "V-93": {
+          "zh": "霍山石斛",
+          "en": "Huoshan Dendrobe",
+          "members": [
+            "gi:2007-126-1"
+          ]
+        },
+        "V-94": {
+          "zh": "岳西翠兰",
+          "en": "Yuexi Cuilan Tea",
+          "members": [
+            "gi:632-123"
+          ]
+        },
+        "V-95": {
+          "zh": "古井贡酒",
+          "en": "Gujing Gongjiu Liquor",
+          "members": [
+            "gi:2002-85-1"
+          ]
+        },
+        "V-96": {
+          "zh": "涡阳苔干",
+          "en": "GuoYang TaiGan",
+          "members": [
+            "gi:632-81"
+          ]
+        },
+        "V-97": {
+          "zh": "政和白茶",
+          "en": "Zhenghe White Tea",
+          "members": [
+            "gi:2007-55-1"
+          ]
+        },
+        "V-99": {
+          "zh": "南日鲍",
+          "en": "Nanri Abalone",
+          "members": [
+            "gi:2007-136-1"
+          ]
+        },
+        "V-100": {
+          "zh": "云霄枇杷",
+          "en": "Yunxiao Loquat",
+          "members": [
+            "gi:640-603"
+          ]
+        },
+        "V-101": {
+          "zh": "宁德大黄鱼",
+          "en": "Ningde Large Yellow Croaker",
+          "members": [
+            "gi:2005-41-1"
+          ]
+        },
+        "V-102": {
+          "zh": "河龙贡米",
+          "en": "Helong Rice",
+          "members": [
+            "gi:640-592"
+          ]
+        },
+        "V-103": {
+          "zh": "会昌米粉",
+          "en": "Huichang Rice Noodle",
+          "members": [
+            "gi:2015-24-10"
+          ]
+        },
+        "V-104": {
+          "zh": "赣南茶油",
+          "en": "Gannan Camellia Oil",
+          "members": [
+            "gi:2016-9-1"
+          ]
+        },
+        "V-105": {
+          "zh": "泰和乌鸡",
+          "en": "Taihe Silk Chicken",
+          "members": [
+            "gi:640-630"
+          ]
+        },
+        "V-106": {
+          "zh": "浮梁茶",
+          "en": "Fuliang Tea",
+          "members": [
+            "gi:640-650"
+          ]
+        },
+        "V-108": {
+          "zh": "寻乌蜜桔",
+          "en": "Xunwu Orange",
+          "members": [
+            "gi:2006-169-1"
+          ]
+        },
+        "V-109": {
+          "zh": "日照绿茶",
+          "en": "Rizhao Green Tea",
+          "members": [
+            "gi:646-313"
+          ]
+        },
+        "V-110": {
+          "zh": "沾化冬枣",
+          "en": "Zhanhua Winter Jujube",
+          "members": [
+            "gi:646-373"
+          ]
+        },
+        "V-111": {
+          "zh": "沂水苹果",
+          "en": "Yishui Apple",
+          "members": [
+            "gi:625-35"
+          ]
+        },
+        "V-112": {
+          "zh": "平阴玫瑰",
+          "en": "Pingyin Rose",
+          "members": [
+            "gi:646-181"
+          ]
+        },
+        "V-113": {
+          "zh": "菏泽牡丹籽油",
+          "en": "Heze Peony Seed Oil",
+          "members": [
+            "gi:2016-128-31"
+          ]
+        },
+        "V-114": {
+          "zh": "陈集山药",
+          "en": "Chenji Yam",
+          "members": [
+            "gi:2008-146-2"
+          ]
+        },
+        "V-116": {
+          "zh": "灵宝苹果",
+          "en": "Lingbao Apple",
+          "members": [
+            "agi:02561"
+          ]
+        },
+        "V-117": {
+          "zh": "正阳花生",
+          "en": "Zhengyang Peanut",
+          "members": [
+            "gi:2008-97-4"
+          ]
+        },
+        "V-118": {
+          "zh": "柘城辣椒",
+          "en": "Zhecheng Chili",
+          "members": [
+            "gi:2017-117-3"
+          ]
+        },
+        "V-121": {
+          "zh": "英山云雾茶",
+          "en": "Yingshan Cloud and Mist Tea",
+          "members": [
+            "gi:2009-128-3"
+          ]
+        },
+        "V-125": {
+          "zh": "酒鬼酒",
+          "en": "Jiu Gui Liquor",
+          "members": [
+            "gi:2008-77-4"
+          ]
+        },
+        "V-126": {
+          "zh": "古丈毛尖",
+          "en": "Guzhang Maojian Tea",
+          "members": [
+            "gi:2007-207-1"
+          ]
+        },
+        "V-127": {
+          "zh": "永丰辣酱",
+          "en": "Yongfeng Chili Sauce",
+          "members": [
+            "gi:2007-182-1"
+          ]
+        },
+        "V-128": {
+          "zh": "新会陈皮",
+          "en": "Xinhui Orange Peel",
+          "members": [
+            "gi:2006-159-1"
+          ]
+        },
+        "V-129": {
+          "zh": "化橘红",
+          "en": "Hua Reddish Orange",
+          "members": [
+            "gi:2006-219-1"
+          ]
+        },
+        "V-130": {
+          "zh": "高州桂圆肉",
+          "en": "Gao Zhou Longan Pulp",
+          "members": [
+            "gi:2011-98-3"
+          ]
+        },
+        "V-131": {
+          "zh": "增城荔枝",
+          "en": "Zengcheng Litchi",
+          "members": [
+            "gi:2012-125-2"
+          ]
+        },
+        "V-132": {
+          "zh": "梅州金柚",
+          "en": "Meizhou Golden Pomelo",
+          "members": [
+            "gi:2006-173-1"
+          ]
+        },
+        "V-133": {
+          "zh": "六堡茶",
+          "en": "Liu Pao Tea",
+          "members": [
+            "gi:2011-33-5"
+          ]
+        },
+        "V-134": {
+          "zh": "凌云白毫",
+          "en": "Lingyun Pekoe Tea",
+          "members": [
+            "gi:2005-113-1"
+          ]
+        },
+        "V-135": {
+          "zh": "姑辽茶",
+          "en": "Guliao Tea",
+          "members": [
+            "gi:2014-109-14"
+          ]
+        },
+        "V-136": {
+          "zh": "融安金桔",
+          "en": "Rong'an Kumquat",
+          "members": [
+            "gi:640-1154"
+          ]
+        },
+        "V-137": {
+          "zh": "北海生蚝",
+          "en": "Beihai Oyster",
+          "members": [
+            "gi:277-14"
+          ]
+        },
+        "V-138": {
+          "zh": "博白桂圆",
+          "en": "Bobai Longan",
+          "members": [
+            "gi:2010-138-4"
+          ]
+        },
+        "V-140": {
+          "zh": "涪陵榨菜",
+          "en": "Fuling Hot Pickled Mustard Tuber",
+          "members": [
+            "gi:640-1221"
+          ]
+        },
+        "V-142": {
+          "zh": "奉节脐橙",
+          "en": "Fengjie Navel Orange",
+          "members": [
+            "gi:640-1215"
+          ]
+        },
+        "V-143": {
+          "zh": "合川桃片",
+          "en": "Hechuan Peach Slices",
+          "members": [
+            "gi:2009-51-4"
+          ]
+        },
+        "V-144": {
+          "zh": "忠州豆腐乳",
+          "en": "Zhongzhou Fermented Bean Curd",
+          "members": [
+            "gi:2012-51-1"
+          ]
+        },
+        "V-145": {
+          "zh": "石柱黄连",
+          "en": "Shizhu Coptis Root",
+          "members": [
+            "gi:2004-144-1"
+          ]
+        },
+        "V-146": {
+          "zh": "汉源花椒",
+          "en": "Hanyuan Red Pepper",
+          "members": [
+            "gi:2005-14-1"
+          ]
+        },
+        "V-147": {
+          "zh": "攀枝花块菌",
+          "en": "Panzhihua Truffle",
+          "members": [
+            "gi:2013-134-3"
+          ]
+        },
+        "V-148": {
+          "zh": "蒙顶山茶",
+          "en": "Mingding Mountain Tea",
+          "members": [
+            "gi:2001-35-1"
+          ]
+        },
+        "V-151": {
+          "zh": "米易枇杷",
+          "en": "Miyi Loquat",
+          "members": [
+            "gi:2017-98-24"
+          ]
+        },
+        "V-152": {
+          "zh": "修文猕猴桃",
+          "en": "Xiuwen Kiwi",
+          "members": [
+            "gi:2014-139-13"
+          ]
+        },
+        "V-153": {
+          "zh": "织金竹荪",
+          "en": "Zhijin Bamboo Fungus",
+          "members": [
+            "gi:2010-110-1"
+          ]
+        },
+        "V-154": {
+          "zh": "兴仁薏仁米",
+          "en": "Xinren Coix Seed",
+          "members": [
+            "gi:646-631"
+          ]
+        },
+        "V-155": {
+          "zh": "盘县火腿",
+          "en": "Panxian Ham",
+          "members": [
+            "gi:2012-135-5"
+          ]
+        },
+        "V-156": {
+          "zh": "都匀毛尖茶",
+          "en": "Duyun Maojian Tea",
+          "members": [
+            "gi:646-621"
+          ]
+        },
+        "V-157": {
+          "zh": "麻江蓝莓",
+          "en": "Majiang Blueberry",
+          "members": [
+            "gi:2016-63-1"
+          ]
+        },
+        "V-158": {
+          "zh": "宣威火腿",
+          "en": "Xuanwei Ham",
+          "members": [
+            "gi:2001-34-1"
+          ]
+        },
+        "V-159": {
+          "zh": "文山三七",
+          "en": "Wenshan Notoginseng",
+          "members": [
+            "gi:2002-111-1"
+          ]
+        },
+        "V-161": {
+          "zh": "朱苦拉咖啡",
+          "en": "Chucola Coffee",
+          "members": [
+            "gi:2016-9-16"
+          ]
+        },
+        "V-162": {
+          "zh": "撒坝火腿",
+          "en": "Saba Ham",
+          "members": [
+            "gi:2015-96-23"
+          ]
+        },
+        "V-163": {
+          "zh": "紫阳富硒茶",
+          "en": "Ziyang Se-enriched Tea",
+          "members": [
+            "gi:646-751"
+          ]
+        },
+        "V-164": {
+          "zh": "泾阳茯砖茶",
+          "en": "Jingyang Brick Tea",
+          "members": [
+            "gi:2013-137-3"
+          ]
+        },
+        "V-165": {
+          "zh": "汉中仙毫",
+          "en": "Hanzhong Xianhao Tea",
+          "members": [
+            "gi:2007-178-1"
+          ]
+        },
+        "V-167": {
+          "zh": "韩城大红袍花椒",
+          "en": "Hancheng Da Hong Pao Red Pepper",
+          "members": [
+            "gi:2004-114-1"
+          ]
+        },
+        "V-168": {
+          "zh": "富平柿饼",
+          "en": "Fuping Dried Persimmon",
+          "members": [
+            "gi:2008-92-5"
+          ]
+        },
+        "V-169": {
+          "zh": "兰州百合",
+          "en": "Lanzhou Lily",
+          "members": [
+            "gi:640-1339"
+          ]
+        },
+        "V-170": {
+          "zh": "武都油橄榄",
+          "en": "Wudu Olive",
+          "members": [
+            "gi:640-1367"
+          ]
+        },
+        "V-172": {
+          "zh": "定西马铃薯",
+          "en": "Dingxi Potato",
+          "members": [
+            "gi:640-1304"
+          ]
+        },
+        "V-173": {
+          "zh": "岷县当归",
+          "en": "Minxian Angelica",
+          "members": [
+            "gi:640-1312"
+          ]
+        },
+        "V-174": {
+          "zh": "宁夏枸杞",
+          "en": "Ningxia Goji Berry",
+          "members": [
+            "gi:2004-54-1"
+          ]
+        },
+        "V-175": {
+          "zh": "阿克苏苹果",
+          "en": "Aksu Apple",
+          "members": [
+            "gi:657-55"
+          ]
+        }
+      },
+      "absent": {
+        "III-30": {
+          "title": "松溪绿茶",
+          "reason": "mark"
+        },
+        "III-31": {
+          "title": "罗平小黄姜",
+          "reason": "mark"
+        },
+        "III-34": {
+          "title": "长寿沙田柚",
+          "reason": "mark"
+        },
+        "III-38": {
+          "title": "武夷山大红袍",
+          "reason": "mark"
+        },
+        "V-11": {
+          "title": "霍城薰衣草",
+          "reason": "nonfood"
+        },
+        "V-26": {
+          "title": "宜州桑蚕茧",
+          "reason": "nonfood"
+        },
+        "V-55": {
+          "title": "肃宁裘皮",
+          "reason": "nonfood"
+        },
+        "V-56": {
+          "title": "镇湖刺绣",
+          "reason": "nonfood"
+        },
+        "V-57": {
+          "title": "舒席",
+          "reason": "nonfood"
+        },
+        "V-58": {
+          "title": "霍邱柳编",
+          "reason": "nonfood"
+        },
+        "V-59": {
+          "title": "宣纸",
+          "reason": "nonfood"
+        },
+        "V-60": {
+          "title": "连史纸",
+          "reason": "nonfood"
+        },
+        "V-61": {
+          "title": "黄梅挑花",
+          "reason": "nonfood"
+        },
+        "V-62": {
+          "title": "香云纱",
+          "reason": "nonfood"
+        },
+        "V-63": {
+          "title": "蜀锦",
+          "reason": "nonfood"
+        },
+        "V-64": {
+          "title": "蜀绣",
+          "reason": "nonfood"
+        },
+        "V-65": {
+          "title": "青神竹编",
+          "reason": "nonfood"
+        },
+        "V-66": {
+          "title": "石泉蚕丝",
+          "reason": "nonfood"
+        },
+        "V-67": {
+          "title": "黄岗柳编",
+          "reason": "nonfood"
+        },
+        "V-68": {
+          "title": "遂昌竹炭",
+          "reason": "nonfood"
+        },
+        "V-85": {
+          "title": "舟山三疣梭子蟹",
+          "reason": "mark"
+        },
+        "V-88": {
+          "title": "文成粉丝",
+          "reason": "mark"
+        },
+        "V-98": {
+          "title": "松溪红茶",
+          "reason": "mark"
+        },
+        "V-107": {
+          "title": "信丰红瓜子",
+          "reason": "mark"
+        },
+        "V-115": {
+          "title": "水沟庙大蒜",
+          "reason": "mark"
+        },
+        "V-119": {
+          "title": "泸州老窖酒",
+          "reason": "origin"
+        },
+        "V-120": {
+          "title": "赤壁青砖茶",
+          "reason": "mark"
+        },
+        "V-122": {
+          "title": "襄阳高香茶",
+          "reason": "mark"
+        },
+        "V-123": {
+          "title": "五峰五倍子",
+          "reason": "mark"
+        },
+        "V-124": {
+          "title": "孝感米酒",
+          "reason": "mark"
+        },
+        "V-139": {
+          "title": "澄迈桥头地瓜",
+          "reason": "mark"
+        },
+        "V-141": {
+          "title": "丰都牛肉",
+          "reason": "mark"
+        },
+        "V-149": {
+          "title": "遂宁矮晚柚",
+          "reason": "mark"
+        },
+        "V-150": {
+          "title": "峨眉山藤椒油",
+          "reason": "mark"
+        },
+        "V-160": {
+          "title": "勐海茶",
+          "reason": "mark"
+        },
+        "V-166": {
+          "title": "铜川苹果",
+          "reason": "mark"
+        },
+        "V-171": {
+          "title": "甘南羊肚菌",
+          "reason": "mark"
+        }
+      },
+      "members": 238
     }
   }
 }

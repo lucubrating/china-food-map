@@ -1,0 +1,2258 @@
+[
+  {
+    "id": "gi:2009-26-1",
+    "title": "尤溪绿竹笋",
+    "kind": "vegetable",
+    "region": "cn:350000",
+    "areas": [
+      "cn:350426"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "福建省尤溪县现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-26",
+        "loc": "第1项"
+      }
+    ],
+    "coord": [
+      118.242,
+      26.144
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-26-2",
+    "title": "烟台鲍鱼",
+    "kind": "aquatic",
+    "region": "cn:370000",
+    "areas": [
+      "cn:370602",
+      "cn:370613",
+      "cn:370612",
+      "cn:370683",
+      "cn:370681",
+      "cn:370685",
+      "cn:370687",
+      "cn:370682",
+      "cn:370614"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "山东省烟台市芝罘区、莱山区、牟平区、烟台经济技术开发区、莱州市、龙口市、招远市、蓬莱市、海阳市、莱阳市、长岛县等11个县、市、区现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-26",
+        "loc": "第2项"
+      }
+    ],
+    "coord": [
+      120.839,
+      37.658
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-26-3",
+    "title": "新城细毛山药",
+    "kind": "vegetable",
+    "region": "cn:370000",
+    "areas": [
+      "cn:370321"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "山东省桓台县新城镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-26",
+        "loc": "第3项"
+      }
+    ],
+    "coord": [
+      118.027,
+      36.993
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-26-4",
+    "title": "金丝桐油",
+    "kind": "not-food",
+    "region": "cn:420000",
+    "areas": [
+      "cn:422827"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "湖北省来凤县百福司镇、漫水乡、绿水乡、胡家坪林场、大河镇、旧司乡、革勒车乡、三胡乡、翔凤镇等9个乡镇林场现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-26",
+        "loc": "第4项"
+      }
+    ],
+    "coord": [
+      109.239,
+      29.42
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-32-1",
+    "title": "福鼎白茶",
+    "kind": "tea",
+    "region": "cn:350000",
+    "areas": [
+      "cn:350982"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "福建省福鼎市现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-32",
+        "loc": "第1项"
+      }
+    ],
+    "coord": [
+      120.196,
+      27.221
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-32-2",
+    "title": "永安鸡爪椒",
+    "kind": "vegetable",
+    "region": "cn:350000",
+    "areas": [
+      "cn:350481"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "福建省永安市现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-32",
+        "loc": "第2项"
+      }
+    ],
+    "coord": [
+      117.321,
+      25.914
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-32-3",
+    "title": "烟台海参",
+    "kind": "aquatic",
+    "region": "cn:370000",
+    "areas": [
+      "cn:370602",
+      "cn:370613",
+      "cn:370612",
+      "cn:370683",
+      "cn:370681",
+      "cn:370685",
+      "cn:370687",
+      "cn:370682",
+      "cn:370614"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "山东省烟台市芝罘区、莱山区、牟平区、烟台经济技术开发区、莱州市、龙口市、招远市、蓬莱市、海阳市、莱阳市、长岛县等11个县市区现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-32",
+        "loc": "第3项"
+      }
+    ],
+    "coord": [
+      120.839,
+      37.658
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-32-4",
+    "title": "景阳鸡",
+    "kind": "meat",
+    "region": "cn:420000",
+    "areas": [
+      "cn:422822"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "湖北省建始县景阳镇、官店镇、花坪乡、红岩寺镇、高坪镇等5个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-32",
+        "loc": "第4项"
+      }
+    ],
+    "coord": [
+      109.934,
+      30.573
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-32-5",
+    "title": "米仓山茶",
+    "kind": "tea",
+    "region": "cn:510000",
+    "areas": [
+      "cn:510821"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "四川省旺苍县现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-32",
+        "loc": "第5项"
+      }
+    ],
+    "coord": [
+      106.396,
+      32.367
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-41-1",
+    "title": "讷河马铃薯",
+    "kind": "vegetable",
+    "region": "cn:230000",
+    "areas": [
+      "cn:230281"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "黑龙江省讷河市讷河镇、拉哈镇、老莱镇、龙河镇、学田镇、通南镇、九井镇、讷南镇、二克浅镇、长发镇、六合镇、同义镇、同心乡、和盛乡、兴旺乡、孔国乡等16个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-41",
+        "loc": "第1项"
+      }
+    ],
+    "coord": [
+      125.069,
+      48.476
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-41-2",
+    "title": "中国北极蓝莓",
+    "kind": "fruit",
+    "region": "cn:230000",
+    "areas": [
+      "cn:232700"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "黑龙江省大兴安岭地区现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-41",
+        "loc": "第2项"
+      }
+    ],
+    "coord": [
+      124.201,
+      52.341
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-41-3",
+    "title": "南康甜柚",
+    "kind": "fruit",
+    "region": "cn:360000",
+    "areas": [
+      "cn:360703"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "江西省南康市现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-41",
+        "loc": "第3项"
+      }
+    ],
+    "coord": [
+      114.696,
+      25.833
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-41-4",
+    "title": "黄龙核桃",
+    "kind": "nut",
+    "region": "cn:610000",
+    "areas": [
+      "cn:610631"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "陕西省延安市黄龙县现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-41",
+        "loc": "第4项"
+      }
+    ],
+    "coord": [
+      109.938,
+      35.697
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-41-5",
+    "title": "秦安花椒",
+    "kind": "condiment",
+    "region": "cn:620000",
+    "areas": [
+      "cn:620522"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "甘肃省秦安县兴国镇、西川镇、莲花镇、陇城镇、郭嘉镇、云山乡、刘坪乡、叶堡乡、安伏乡、魏店乡、王铺乡、王窑乡、千户乡、王尹乡、兴丰乡、中山乡、五营乡等17个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-41",
+        "loc": "第5项"
+      }
+    ],
+    "coord": [
+      105.69,
+      34.949
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-51-1",
+    "title": "清流溪鱼",
+    "kind": "aquatic",
+    "region": "cn:350000",
+    "areas": [
+      "cn:350423"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "福建省清流县现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-51",
+        "loc": "第1项"
+      }
+    ],
+    "coord": [
+      116.915,
+      26.092
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-51-3",
+    "title": "南雄板鸭",
+    "kind": "meat",
+    "region": "cn:440000",
+    "areas": [
+      "cn:440282"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "广东省南雄市现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-51",
+        "loc": "第3项"
+      }
+    ],
+    "coord": [
+      114.381,
+      25.184
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-51-4",
+    "title": "合川桃片",
+    "kind": "other",
+    "region": "cn:500000",
+    "areas": [
+      "cn:500117"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "重庆市合川区现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-51",
+        "loc": "第4项"
+      }
+    ],
+    "coord": [
+      106.312,
+      30.112
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-60-2",
+    "title": "龙池砚",
+    "kind": "not-food",
+    "region": "cn:350000",
+    "areas": [
+      "cn:350428"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "福建省将乐县现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-60",
+        "loc": "第2项"
+      }
+    ],
+    "coord": [
+      117.394,
+      26.726
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-60-3",
+    "title": "沿溪山白毛尖",
+    "kind": "tea",
+    "region": "cn:440000",
+    "areas": [
+      "cn:440281"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "广东省乐昌市境内的九峰山脉",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-60",
+        "loc": "第3项"
+      }
+    ],
+    "coord": [
+      113.244,
+      25.243
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-60-4",
+    "title": "北乡马蹄",
+    "kind": "meat",
+    "region": "cn:440000",
+    "areas": [
+      "cn:440281"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "广东省乐昌市乐城街道办、北乡镇、廊田镇等3个镇、街道办现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-60",
+        "loc": "第4项"
+      }
+    ],
+    "coord": [
+      113.244,
+      25.243
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-60-5",
+    "title": "金口河乌天麻",
+    "kind": "herb",
+    "region": "cn:510000",
+    "areas": [
+      "cn:511113"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "四川省乐山市金口河区现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-60",
+        "loc": "第5项"
+      }
+    ],
+    "coord": [
+      103.065,
+      29.285
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-66-1",
+    "title": "钱岗糯米糍",
+    "kind": "other",
+    "region": "cn:440000",
+    "areas": [
+      "cn:440117"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "广东省从化市太平镇钱岗村、文阁村、颜村、影田村、红石村等5个村现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-66",
+        "loc": "第1项"
+      }
+    ],
+    "coord": [
+      113.68,
+      23.677
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-66-2",
+    "title": "唐元韭黄",
+    "kind": "vegetable",
+    "region": "cn:510000",
+    "areas": [
+      "cn:510117"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "四川省郫县唐元镇、唐昌镇、新民场镇、古城镇、三道堰镇、安德镇、友爱镇、花园镇等8个镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-66",
+        "loc": "第2项"
+      }
+    ],
+    "coord": [
+      103.863,
+      30.839
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-66-3",
+    "title": "民乐紫皮大蒜",
+    "kind": "vegetable",
+    "region": "cn:620000",
+    "areas": [
+      "cn:620722"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "甘肃省民乐县南丰乡、永固镇、洪水镇、民联乡、三堡镇、六坝镇、顺化乡、丰乐乡、新天镇、南古镇等10个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-66",
+        "loc": "第3项"
+      }
+    ],
+    "coord": [
+      100.769,
+      38.476
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-66-5",
+    "title": "英吉沙色买提杏干",
+    "kind": "prepared",
+    "region": "cn:650000",
+    "areas": [
+      "cn:653101",
+      "cn:653122",
+      "cn:653121",
+      "cn:653123",
+      "cn:653125",
+      "cn:653124",
+      "cn:653126",
+      "cn:653128",
+      "cn:653129",
+      "cn:653127",
+      "cn:653130"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "新疆维吾尔自治区喀什地区喀什市、疏勒县、疏附县、英吉沙县、莎车县、泽普县、叶城县、岳普湖县、伽师县、麦盖提县、巴楚县等11个县（市）现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-66",
+        "loc": "第5项"
+      }
+    ],
+    "coord": [
+      77.01,
+      38.849
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-68-1",
+    "title": "东台发绣",
+    "kind": "not-food",
+    "region": "cn:320000",
+    "areas": [
+      "cn:320981"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "江苏省东台市现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-68",
+        "loc": "第1项"
+      }
+    ],
+    "coord": [
+      120.597,
+      32.789
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-68-2",
+    "title": "内黄大枣",
+    "kind": "fruit",
+    "region": "cn:410000",
+    "areas": [
+      "cn:410527"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "河南省内黄县城关镇、张龙乡、马上乡、东庄镇、高堤乡、亳城乡、梁庄镇、中召乡、后河镇、井店镇、二安乡、六村乡、楚旺镇、宋村乡、田氏乡、豆公乡、石盘屯乡等17个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-68",
+        "loc": "第2项"
+      }
+    ],
+    "coord": [
+      114.817,
+      35.901
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-68-3",
+    "title": "横县大头菜",
+    "kind": "vegetable",
+    "region": "cn:450000",
+    "areas": [
+      "cn:450181"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "广西壮族自治区横县横州镇、南乡镇、那阳镇、百合镇、马山乡、马岭镇、云表镇、镇龙乡、校椅镇、石塘镇、六景镇、陶圩镇、莲塘镇、平马镇、峦城镇、平朗乡、新福镇等17个镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-68",
+        "loc": "第3项"
+      }
+    ],
+    "coord": [
+      109.162,
+      22.769
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-68-4",
+    "title": "南山白毛茶",
+    "kind": "tea",
+    "region": "cn:450000",
+    "areas": [
+      "cn:450181"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "广西壮族自治区横县现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-68",
+        "loc": "第4项"
+      }
+    ],
+    "coord": [
+      109.162,
+      22.769
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-68-5",
+    "title": "定边马铃薯",
+    "kind": "vegetable",
+    "region": "cn:610000",
+    "areas": [
+      "cn:610825"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "陕西省定边县现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-68",
+        "loc": "第5项"
+      }
+    ],
+    "coord": [
+      107.748,
+      37.38
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-81-1",
+    "title": "兴化大米",
+    "kind": "grain",
+    "region": "cn:320000",
+    "areas": [
+      "cn:321281"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "江苏省兴化市现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-81",
+        "loc": "第1项"
+      }
+    ],
+    "coord": [
+      119.99,
+      32.955
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-81-2",
+    "title": "兴化红皮小麦",
+    "kind": "grain",
+    "region": "cn:320000",
+    "areas": [
+      "cn:321281"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "江苏省兴化市现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-81",
+        "loc": "第2项"
+      }
+    ],
+    "coord": [
+      119.99,
+      32.955
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-81-3",
+    "title": "永春老醋",
+    "kind": "condiment",
+    "region": "cn:350000",
+    "areas": [
+      "cn:350525"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "福建省永春县现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-81",
+        "loc": "第3项"
+      }
+    ],
+    "coord": [
+      118.14,
+      25.39
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-81-4",
+    "title": "巴东独活",
+    "kind": "herb",
+    "region": "cn:420000",
+    "areas": [
+      "cn:422823"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "湖北省巴东县溪丘湾乡、沿渡河镇、茶店子镇、绿葱坡镇、大支坪镇、野三关镇、清太平镇、水布垭镇、金果坪乡等9个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-81",
+        "loc": "第4项"
+      }
+    ],
+    "coord": [
+      110.294,
+      30.822
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-81-5",
+    "title": "资中鲶鱼",
+    "kind": "aquatic",
+    "region": "cn:510000",
+    "areas": [
+      "cn:511025"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "四川省资中县现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-81",
+        "loc": "第5项"
+      }
+    ],
+    "coord": [
+      104.801,
+      29.808
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-87-1",
+    "title": "阜宁大糕",
+    "kind": "prepared",
+    "region": "cn:320000",
+    "areas": [
+      "cn:320923"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "江苏省阜宁县益林镇、阜城镇、沟墩镇、施庄镇、三灶镇、郭墅镇、硕集镇、新沟镇、羊寨镇、芦蒲镇、东沟镇、古河镇、罗桥镇、杨集镇、公兴镇、板湖镇等16个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-87",
+        "loc": "第1项"
+      }
+    ],
+    "coord": [
+      119.698,
+      33.706
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-87-2",
+    "title": "狼山鸡",
+    "kind": "meat",
+    "region": "cn:320000",
+    "areas": [
+      "cn:320623"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "江苏省如东县现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-87",
+        "loc": "第2项"
+      }
+    ],
+    "coord": [
+      121.091,
+      32.387
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-87-4",
+    "title": "红安苕",
+    "kind": "other",
+    "region": "cn:420000",
+    "areas": [
+      "cn:421122"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "湖北省红安县太平桥镇、八里湾镇、觅儿寺镇、高桥镇、上新集镇、二程镇、城关镇、杏花乡、永佳河镇、七里坪镇、华家河镇、火连畈茶场等12个乡镇（场）现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-87",
+        "loc": "第4项"
+      }
+    ],
+    "coord": [
+      114.622,
+      31.284
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-87-5",
+    "title": "湟源陈醋",
+    "kind": "condiment",
+    "region": "cn:630000",
+    "areas": [
+      "cn:630123"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "青海省湟源县现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-87",
+        "loc": "第5项"
+      }
+    ],
+    "coord": [
+      101.17,
+      36.618
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-88-1",
+    "title": "临海杨梅",
+    "kind": "fruit",
+    "region": "cn:330000",
+    "areas": [
+      "cn:331082"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "浙江省临海市现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-88",
+        "loc": "第1项"
+      }
+    ],
+    "coord": [
+      121.229,
+      28.848
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-88-2",
+    "title": "合江荔枝",
+    "kind": "fruit",
+    "region": "cn:510000",
+    "areas": [
+      "cn:510522"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "四川省合江县合江镇、佛荫镇、大桥镇、先市镇、榕山镇、尧坝镇、九支镇、五通镇、车辋镇、凤鸣镇、望龙镇、白沙镇、福宝镇、白鹿镇、甘雨镇、密溪乡、实录乡、虎头乡、白米乡、焦滩乡、参宝乡、二里乡、榕右乡、南滩乡、石龙乡、先滩镇、自怀镇等27个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-88",
+        "loc": "第2项"
+      }
+    ],
+    "coord": [
+      105.925,
+      28.746
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-88-4",
+    "title": "略阳天麻",
+    "kind": "herb",
+    "region": "cn:610000",
+    "areas": [
+      "cn:610727"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "陕西省略阳县现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-88",
+        "loc": "第4项"
+      }
+    ],
+    "coord": [
+      106.156,
+      33.377
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-88-5",
+    "title": "略阳猪苓",
+    "kind": "herb",
+    "region": "cn:610000",
+    "areas": [
+      "cn:610727"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "陕西省略阳县现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-88",
+        "loc": "第5项"
+      }
+    ],
+    "coord": [
+      106.156,
+      33.377
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-89-1",
+    "title": "南湖菱",
+    "kind": "vegetable",
+    "region": "cn:330000",
+    "areas": [
+      "cn:330400"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "浙江省嘉兴市现辖行政区域内，东经120°31′至120°56′，北纬30°35′至30°58′之间的区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-89",
+        "loc": "第1项"
+      }
+    ],
+    "bbox": [
+      120.5167,
+      30.5833,
+      120.9333,
+      30.9667
+    ],
+    "coord": [
+      120.725,
+      30.775
+    ]
+  },
+  {
+    "id": "gi:2009-89-2",
+    "title": "东海（老）淮猪肉",
+    "kind": "meat",
+    "region": "cn:320000",
+    "areas": [
+      "cn:320722"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "江苏省东海县现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-89",
+        "loc": "第2项"
+      }
+    ],
+    "coord": [
+      118.756,
+      34.544
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-89-3",
+    "title": "乐平雪梨瓜",
+    "kind": "fruit",
+    "region": "cn:440000",
+    "areas": [
+      "cn:440607"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "广东省佛山市三水区乐平镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-89",
+        "loc": "第3项"
+      }
+    ],
+    "coord": [
+      112.899,
+      23.288
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-89-4",
+    "title": "白蕉海鲈",
+    "kind": "aquatic",
+    "region": "cn:440000",
+    "areas": [
+      "cn:440403"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "广东省珠海市斗门区现辖行政区域内，东经113°05′至113°25′，北纬21°59′至22°25′之间的区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-89",
+        "loc": "第4项"
+      }
+    ],
+    "bbox": [
+      113.0833,
+      21.9833,
+      113.4167,
+      22.4167
+    ],
+    "coord": [
+      113.25,
+      22.2
+    ]
+  },
+  {
+    "id": "gi:2009-89-5",
+    "title": "乡城松茸",
+    "kind": "vegetable",
+    "region": "cn:510000",
+    "areas": [
+      "cn:513336"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "四川省乡城县香巴拉镇、沙贡乡、水洼乡、尼斯乡、青德乡、青麦乡、洞松乡、热乌乡、白依乡、热达乡、正斗乡、定波乡等12个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-89",
+        "loc": "第5项"
+      }
+    ],
+    "coord": [
+      99.735,
+      29.106
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-103-1",
+    "title": "集安鸭绿江咸鸭蛋",
+    "kind": "meat",
+    "region": "cn:220000",
+    "areas": [
+      "cn:220582"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "吉林省集安市青石镇、太王镇、麻线乡、榆林镇、凉水朝鲜族自治乡等5个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-103",
+        "loc": "第1项"
+      }
+    ],
+    "coord": [
+      125.989,
+      41.246
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-103-3",
+    "title": "建阳桔柚",
+    "kind": "fruit",
+    "region": "cn:350000",
+    "areas": [
+      "cn:350703"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "福建省建阳市现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-103",
+        "loc": "第3项"
+      }
+    ],
+    "coord": [
+      118.06,
+      27.404
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-103-4",
+    "title": "团风荸荠",
+    "kind": "vegetable",
+    "region": "cn:420000",
+    "areas": [
+      "cn:421121"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "湖北省团风县淋山河镇、方高坪镇、马曹庙镇等3个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-103",
+        "loc": "第4项"
+      }
+    ],
+    "coord": [
+      115.006,
+      30.716
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-103-5",
+    "title": "金川秦艽",
+    "kind": "herb",
+    "region": "cn:510000",
+    "areas": [
+      "cn:513226"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "四川省金川县内俄热乡、二嘎里乡、观音桥镇、太阳河乡、卡拉脚乡、撒瓦脚乡、集沐乡、庆宁乡、咯尔乡、沙耳乡、金川镇、勒乌乡、万林乡、河西乡、河东乡、独松乡、马尔邦乡、安宁乡、马奈乡、曾达乡、卡撒乡等21个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-103",
+        "loc": "第5项"
+      }
+    ],
+    "coord": [
+      101.804,
+      31.52
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-104-1",
+    "title": "围场马铃薯",
+    "kind": "vegetable",
+    "region": "cn:130000",
+    "areas": [
+      "cn:130828"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "河北省围场满族蒙古族自治县现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-104",
+        "loc": "第1项"
+      }
+    ],
+    "coord": [
+      117.538,
+      42.106
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-104-2",
+    "title": "蕲春珍米",
+    "kind": "grain",
+    "region": "cn:420000",
+    "areas": [
+      "cn:421126"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "湖北省蕲春县横车镇、赤东镇、管窑镇、彭思镇、漕河镇、蕲州镇、八里湖办事处、株林镇、刘河镇等9个乡镇街道办事处现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-104",
+        "loc": "第2项"
+      }
+    ],
+    "coord": [
+      115.594,
+      30.323
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-104-3",
+    "title": "广济佛手山药",
+    "kind": "vegetable",
+    "region": "cn:420000",
+    "areas": [
+      "cn:421182"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "湖北省武穴市梅川镇、余川镇等2个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-104",
+        "loc": "第3项"
+      }
+    ],
+    "coord": [
+      115.619,
+      30.009
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-104-4",
+    "title": "福山咖啡",
+    "kind": "tea",
+    "region": "cn:460000",
+    "areas": [
+      "cn:469023"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "海南省澄迈县现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-104",
+        "loc": "第4项"
+      }
+    ],
+    "coord": [
+      109.99,
+      19.7
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-104-5",
+    "title": "曲玛弄矿泉水",
+    "kind": "drink",
+    "region": "cn:540000",
+    "areas": [
+      "cn:540122"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "西藏自治区拉萨市当雄县公塘乡现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-104",
+        "loc": "第5项"
+      }
+    ],
+    "coord": [
+      90.883,
+      30.419
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-107-1",
+    "title": "湖头米粉",
+    "kind": "prepared",
+    "region": "cn:350000",
+    "areas": [
+      "cn:350524"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "福建省安溪县湖头镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-107",
+        "loc": "第1项"
+      }
+    ],
+    "coord": [
+      117.902,
+      25.121
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-107-2",
+    "title": "丰城冻米糖",
+    "kind": "sweet",
+    "region": "cn:360000",
+    "areas": [
+      "cn:360981"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "江西省丰城市现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-107",
+        "loc": "第2项"
+      }
+    ],
+    "coord": [
+      115.817,
+      28.107
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-107-3",
+    "title": "莱州梭子蟹",
+    "kind": "aquatic",
+    "region": "cn:370000",
+    "areas": [
+      "cn:370683"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "山东省莱州市土山镇、沙河镇、虎头崖镇、永安路街道、城港路街道、三山岛街道、金城镇的沿海海水池塘及渤海莱州湾东部37°4′至37°40′，东经119°16′至120°32′海域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-107",
+        "loc": "第3项"
+      }
+    ],
+    "coord": [
+      119.982,
+      37.189
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-107-4",
+    "title": "北川苔子茶",
+    "kind": "tea",
+    "region": "cn:510000",
+    "areas": [
+      "cn:510726"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "四川省北川县曲山镇、擂鼓镇、通口镇、漩坪乡、陈家坝乡、桂溪乡、都坝乡、贯岭乡、禹里乡、白坭乡、香泉乡等11个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-107",
+        "loc": "第4项"
+      }
+    ],
+    "coord": [
+      104.265,
+      31.937
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-107-5",
+    "title": "刀党",
+    "kind": "other",
+    "region": "cn:510000",
+    "areas": [
+      "cn:513225"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "四川省九寨沟县安乐乡、永丰乡、保华乡、双河乡、郭元乡、永和乡、草地乡、罗依乡、勿角乡、马家乡、白河乡、陵江乡、黑河乡、玉瓦乡、大录乡、永乐镇、漳扎镇等17个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-107",
+        "loc": "第5项"
+      }
+    ],
+    "coord": [
+      103.927,
+      33.312
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-108-1",
+    "title": "永年大蒜",
+    "kind": "vegetable",
+    "region": "cn:130000",
+    "areas": [
+      "cn:130408"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "河北省永年县现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-108",
+        "loc": "第1项"
+      }
+    ],
+    "coord": [
+      114.622,
+      36.786
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-108-2",
+    "title": "盘锦河豚",
+    "kind": "other",
+    "region": "cn:210000",
+    "areas": [
+      "cn:211100"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "辽宁省盘锦市现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-108",
+        "loc": "第2项"
+      }
+    ],
+    "coord": [
+      121.999,
+      41.069
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-108-3",
+    "title": "莱阳梨",
+    "kind": "fruit",
+    "region": "cn:370000",
+    "areas": [
+      "cn:370682"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "山东省莱阳市现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-108",
+        "loc": "第3项"
+      }
+    ],
+    "coord": [
+      120.745,
+      36.897
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-108-4",
+    "title": "双流二荆条辣椒",
+    "kind": "vegetable",
+    "region": "cn:510000",
+    "areas": [
+      "cn:510116"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "四川省双流县胜利镇、黄甲镇、公兴镇、正兴镇、永安镇、煎茶镇、永兴镇、黄龙溪镇、籍田镇、大林镇、三星镇、合江镇、兴隆镇等13个镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-108",
+        "loc": "第4项"
+      }
+    ],
+    "coord": [
+      104.036,
+      30.448
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-108-5",
+    "title": "渠县黄花",
+    "kind": "vegetable",
+    "region": "cn:510000",
+    "areas": [
+      "cn:511725"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "四川省渠县现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-108",
+        "loc": "第5项"
+      }
+    ],
+    "coord": [
+      106.981,
+      30.943
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-126-1",
+    "title": "石门核桃",
+    "kind": "nut",
+    "region": "cn:130000",
+    "areas": [
+      "cn:130324"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "河北省卢龙县现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-126",
+        "loc": "第1项"
+      }
+    ],
+    "coord": [
+      118.979,
+      39.919
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-126-2",
+    "title": "乾安黄小米",
+    "kind": "grain",
+    "region": "cn:220000",
+    "areas": [
+      "cn:220723"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "吉林省乾安县乾安镇、大布苏镇、水字镇、安字镇、让字镇、所字镇、道字乡、严字乡、赞字乡、余字乡等10个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-126",
+        "loc": "第2项"
+      }
+    ],
+    "coord": [
+      123.953,
+      44.922
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-126-3",
+    "title": "北大仓酒",
+    "kind": "drink",
+    "region": "cn:230000",
+    "areas": [
+      "cn:230202",
+      "cn:230203",
+      "cn:230204",
+      "cn:230206",
+      "cn:230205",
+      "cn:230221"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "黑龙江省齐齐哈尔市龙沙区、建华区、铁锋区、富拉尔基区、昂昂溪区、龙江县现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-126",
+        "loc": "第3项"
+      }
+    ],
+    "coord": [
+      123.922,
+      47.269
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-126-4",
+    "title": "靖安椪柑",
+    "kind": "fruit",
+    "region": "cn:360000",
+    "areas": [
+      "cn:360925"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "江西省靖安县香田乡、双溪镇、雷公尖乡、仁首镇、宝峰镇、水口乡、高湖镇等7个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-126",
+        "loc": "第4项"
+      }
+    ],
+    "coord": [
+      115.231,
+      28.94
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-126-5",
+    "title": "竹溪贡米",
+    "kind": "grain",
+    "region": "cn:420000",
+    "areas": [
+      "cn:420324"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "湖北省竹溪县中峰镇、蒋家堰镇、龙坝乡、城关镇、水坪镇、县河镇、新洲乡、兵营乡、汇湾乡等9个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-126",
+        "loc": "第5项"
+      }
+    ],
+    "coord": [
+      109.784,
+      32.032
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-127-1",
+    "title": "桓仁红松籽",
+    "kind": "nut",
+    "region": "cn:210000",
+    "areas": [
+      "cn:210522"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "辽宁省桓仁满族自治县现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-127",
+        "loc": "第1项"
+      }
+    ],
+    "coord": [
+      125.282,
+      41.256
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-127-2",
+    "title": "桓仁大榛子",
+    "kind": "nut",
+    "region": "cn:210000",
+    "areas": [
+      "cn:210522"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "辽宁省桓仁满族自治县现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-127",
+        "loc": "第2项"
+      }
+    ],
+    "coord": [
+      125.282,
+      41.256
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-127-3",
+    "title": "岫岩辽五味子",
+    "kind": "herb",
+    "region": "cn:210000",
+    "areas": [
+      "cn:210323"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "辽宁省岫岩满族自治县现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-127",
+        "loc": "第3项"
+      }
+    ],
+    "coord": [
+      123.34,
+      40.397
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-127-4",
+    "title": "新晃黄牛肉",
+    "kind": "meat",
+    "region": "cn:430000",
+    "areas": [
+      "cn:431227"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "湖南省新晃侗族自治县现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-127",
+        "loc": "第4项"
+      }
+    ],
+    "coord": [
+      109.162,
+      27.229
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-127-5",
+    "title": "朱湖糯米",
+    "kind": "grain",
+    "region": "cn:420000",
+    "areas": [
+      "cn:420902"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "湖北省孝感市孝南区朱湖农场、东山头农场、朋兴乡、肖港镇、新铺镇、祝战镇、三汊镇、卧龙乡、毛陈镇等9个乡镇、农场现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-127",
+        "loc": "第5项"
+      }
+    ],
+    "coord": [
+      114.01,
+      30.939
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-128-1",
+    "title": "肖港小香葱",
+    "kind": "vegetable",
+    "region": "cn:420000",
+    "areas": [
+      "cn:420902"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "湖北省孝感市孝南区肖港镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-128",
+        "loc": "第1项"
+      }
+    ],
+    "coord": [
+      114.01,
+      30.939
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-128-2",
+    "title": "太子米",
+    "kind": "grain",
+    "region": "cn:420000",
+    "areas": [
+      "cn:420921"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "湖北省孝昌县邹岗镇、白沙镇、丰山镇、花西乡、周巷镇、陡山乡、花园镇、小悟乡、季店乡、卫店镇、王店镇、小河镇等12个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-128",
+        "loc": "第2项"
+      }
+    ],
+    "coord": [
+      114.028,
+      31.233
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-128-3",
+    "title": "英山云雾茶",
+    "kind": "tea",
+    "region": "cn:420000",
+    "areas": [
+      "cn:421124"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "湖北省英山县南河镇、方家咀乡、温泉镇、红山镇、孔家坊乡、金家铺镇、石头咀镇、杨柳湾镇、雷家店镇、草盘地镇、陶家河乡等11个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-128",
+        "loc": "第3项"
+      }
+    ],
+    "coord": [
+      115.766,
+      30.867
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-128-4",
+    "title": "清镇黄粑",
+    "kind": "prepared",
+    "region": "cn:520000",
+    "areas": [
+      "cn:520181"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "贵州省清镇市青龙街道办事处、红枫湖镇、站街镇、卫城镇、新店镇、流长乡、犁倭乡、王庄乡、暗流乡、麦格乡、百花湖乡等11个乡镇街道办事处现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-128",
+        "loc": "第4项"
+      }
+    ],
+    "coord": [
+      106.336,
+      26.685
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-128-5",
+    "title": "黎平香禾糯",
+    "kind": "grain",
+    "region": "cn:520000",
+    "areas": [
+      "cn:522631"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "贵州省黎平县岩洞镇、双江乡、口江乡、水口镇、雷洞乡、龙额乡、地坪乡、肇兴乡、永从乡、九潮镇、茅贡乡、坝寨乡、尚重镇、大稼乡、德化乡、平寨乡、罗里乡、孟彦镇等18个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-128",
+        "loc": "第5项"
+      }
+    ],
+    "coord": [
+      109.067,
+      26.151
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-131-1",
+    "title": "新垦莲藕",
+    "kind": "vegetable",
+    "region": "cn:440000",
+    "areas": [
+      "cn:440115"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "广东省广州市南沙区现辖行政区域内，东经113°26′39″至113°43′22″，北纬22°33′34″至22°53′11″之间的区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-131",
+        "loc": "第1项"
+      }
+    ],
+    "bbox": [
+      113.4442,
+      22.5594,
+      113.7228,
+      22.8864
+    ],
+    "coord": [
+      113.5835,
+      22.7229
+    ]
+  },
+  {
+    "id": "gi:2009-131-2",
+    "title": "虾子辣椒",
+    "kind": "vegetable",
+    "region": "cn:520000",
+    "areas": [
+      "cn:520302",
+      "cn:520303",
+      "cn:520304"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "贵州省遵义县南白镇、龙坑镇、三岔镇、苟江镇、三合镇、乌江镇、虾子镇、三渡镇、新舟镇、永乐镇、龙坪镇、喇叭镇、团溪镇、铁广镇、西坪镇、尚嵇镇、茅栗镇、新民镇、鸭溪镇、石板镇、乐山镇、枫香镇、泮水镇、马蹄镇、沙湾镇、松林镇、毛石镇、山盆镇、芝麻镇、平正仡佬族乡、洪关苗族乡等31个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-131",
+        "loc": "第2项"
+      }
+    ],
+    "coord": [
+      106.914,
+      27.693
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-131-3",
+    "title": "流曲琼锅糖",
+    "kind": "sweet",
+    "region": "cn:610000",
+    "areas": [
+      "cn:610528"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "陕西省富平县流曲镇、到贤镇、曹村镇、小惠乡等4个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-131",
+        "loc": "第3项"
+      }
+    ],
+    "coord": [
+      109.229,
+      34.873
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-131-4",
+    "title": "沱湖螃蟹",
+    "kind": "aquatic",
+    "region": "cn:340000",
+    "areas": [
+      "cn:340322"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "安徽省五河县沱湖乡辖区内的水域，包括沱湖上游的管咀到下游节制闸段水域，以及与该段水域相连的河叉、滩涂、低洼地等可养水域，总面积7000公顷",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-131",
+        "loc": "第4项"
+      }
+    ],
+    "coord": [
+      117.783,
+      33.148
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-131-5",
+    "title": "茶卡盐",
+    "kind": "condiment",
+    "region": "cn:630000",
+    "areas": [
+      "cn:632821"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "青海省乌兰县现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-131",
+        "loc": "第5项"
+      }
+    ],
+    "coord": [
+      98.206,
+      36.809
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-141-1",
+    "title": "柳河山葡萄",
+    "kind": "fruit",
+    "region": "cn:220000",
+    "areas": [
+      "cn:220524"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "吉林省柳河县柳河镇、三源浦朝鲜族镇、驼腰岭镇、向阳镇、安口镇、圣水镇、红石镇、亨通镇、孤山子镇、五道沟镇、凉水河子镇、时家店乡、柳南乡、姜家店朝鲜族乡、罗通山镇等15个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-141",
+        "loc": "第1项"
+      }
+    ],
+    "coord": [
+      125.909,
+      42.179
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-141-2",
+    "title": "西丰鹿茸",
+    "kind": "herb",
+    "region": "cn:210000",
+    "areas": [
+      "cn:211223"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "辽宁省西丰县西丰镇、平岗镇、安民镇、郜家店镇、振兴镇、凉泉镇、房木镇、天德镇、更刻乡、陶然乡、金星乡、明德乡、钓鱼乡、德兴乡、柏榆乡、成平乡、和隆乡、营厂乡18个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-141",
+        "loc": "第2项"
+      }
+    ],
+    "coord": [
+      124.732,
+      42.707
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-141-3",
+    "title": "西丰鹿鞭",
+    "kind": "other",
+    "region": "cn:210000",
+    "areas": [
+      "cn:211223"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "辽宁省西丰县西丰镇、平岗镇、安民镇、郜家店镇、振兴镇、凉泉镇、房木镇、天德镇、更刻乡、陶然乡、金星乡、明德乡、钓鱼乡、德兴乡、柏榆乡、成平乡、和隆乡、营厂乡18个乡镇现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-141",
+        "loc": "第3项"
+      }
+    ],
+    "coord": [
+      124.732,
+      42.707
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-141-4",
+    "title": "东坡泡菜",
+    "kind": "prepared",
+    "region": "cn:510000",
+    "areas": [
+      "cn:511402"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "四川省眉山市东坡区现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-141",
+        "loc": "第4项"
+      }
+    ],
+    "coord": [
+      103.742,
+      30.05
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2009-141-5",
+    "title": "峨眉山茶",
+    "kind": "tea",
+    "region": "cn:510000",
+    "areas": [
+      "cn:511100"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "四川省乐山市市中区、五通桥区、沙湾区、金口河区、峨眉山市、犍为县、井研县、夹江县、沐川县、峨边彝族自治县、马边彝族自治县等11个县（市、区）现辖行政区域",
+    "since": 2009,
+    "refs": [
+      {
+        "w": "aqsiq-2009-141",
+        "loc": "第5项"
+      }
+    ],
+    "coord": [
+      103.572,
+      29.214
+    ],
+    "approx": true
+  }
+]

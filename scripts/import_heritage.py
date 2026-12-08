@@ -39,6 +39,17 @@ FOOD_ITEMS = set(list(range(57, 65)) + [89] + list(range(144, 174)) + list(range
 # Kinds for items whose titles the word rules above cannot sort.
 ITEM_KINDS = {63: "tea", 171: "staple", 172: "cuisine", 173: "cuisine", 204: "cuisine", 229: "condiment",
               235: "staple", 278: "staple"}
+# The feed's own codes (beginning 99) for places renamed after its code table was made, with
+# their official codes, for the ids. Its codes for national bodies and the Corps (990121, 990122)
+# stand for declarers with no place and are not here.
+FEED_CODES = {
+    "990434": "140404",  # 长治市上党区
+    "990435": "533103",  # 德宏州芒市
+    "990436": "130284",  # 唐山市滦州市
+    "990437": "510117",  # 成都市郫都区
+    "990438": "431000",  # 郴州市, the row naming only the city
+    "990439": "370116",  # 济南市莱芜区
+}
 ROMAN = {"Ⅰ": "I", "Ⅱ": "II", "Ⅲ": "III", "Ⅳ": "IV", "Ⅴ": "V", "Ⅵ": "VI", "Ⅶ": "VII", "Ⅷ": "VIII", "Ⅸ": "IX", "Ⅹ": "X"}
 
 
@@ -115,7 +126,7 @@ def main():
     divisions = Divisions()
 
     province_codes = {code for code, _full, _short, _en in PROVINCES}
-    records, seen, national = [], set(), []
+    records, seen, national, slips = [], set(), [], []
     placed_by = {}
     by_hand = set()
     for row in rows:
@@ -135,11 +146,30 @@ def main():
             continue
         num = row.get("num") or ""
         num_ascii = "".join(ROMAN.get(ch, ch) for ch in num)
-        place_code = row.get("area") if is_code(row.get("area")) else (row.get("city") if is_code(row.get("city")) else row["address"])
+        # The id's place is the row's county code, else its city code, else its province code. A
+        # code from another province is the feed repeating the row above (23599, 澳门, carries
+        # 凯里市's 522601), so it is not used, and the row's own number is added, so the id can
+        # never be another row's. Once every other row has its id, the number is dropped again
+        # where the plain id is free (below). The feed's own codes for renamed places take their
+        # official ones (FEED_CODES); old codes of renamed places are kept, as at listing.
+        codes = {}
+        for field in ("area", "city"):
+            code = row.get(field)
+            if is_code(code) and code.startswith("99"):
+                if code not in FEED_CODES:
+                    sys.exit("feed code %s in %s %s: add its official code to FEED_CODES" % (code, num, title))
+                code = FEED_CODES[code]
+            codes[field] = code if is_code(code) else None
+        def own(code):
+            return code is not None and code[:2] == row["address"][:2]
+        slipped = any(code is not None and not own(code) for code in codes.values())
+        place_code = codes["area"] if own(codes["area"]) else (codes["city"] if own(codes["city"]) else row["address"])
         rid = "heritage:%s:%s" % (num_ascii, place_code)
-        if rid in seen:
+        if slipped or rid in seen:
             rid += ":%s" % row.get("id")
         seen.add(rid)
+        if slipped:
+            slips.append(rid)
         year = re.search(r"(\d{4})", row.get("rx_time") or "")
         record = {
             "id": rid,
@@ -188,6 +218,12 @@ def main():
     others = sum(1 for r in records if not r["refs"][0]["loc"].startswith("Ⅷ"))
     if others != OTHER_COUNT:
         sys.exit("entries from the other categories: %d found, %d expected" % (others, OTHER_COUNT))
+    for record in records:
+        if record["id"] in slips:
+            plain = record["id"].rsplit(":", 1)[0]
+            if plain not in seen:
+                record["id"] = plain
+                seen.add(plain)
     records.sort(key=lambda r: r["id"])
     out = write_json(os.path.join(DATA_DIR, "heritage.json"), records)
     by_kind = {}

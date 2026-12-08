@@ -1,0 +1,403 @@
+[
+  {
+    "id": "gi:2000-3-1",
+    "title": "绍兴酒",
+    "kind": "drink",
+    "region": "cn:330000",
+    "areas": [
+      "cn:330600"
+    ],
+    "placed_by": "text",
+    "applicant": "浙江省绍兴市人民政府",
+    "area": "浙江省绍兴市",
+    "since": 2000,
+    "refs": [
+      {
+        "w": "mofcom-eu-gi",
+        "loc": "附录三 第52项（原国家质量技术监督局2000年第3号公告）"
+      }
+    ],
+    "coord": [
+      120.641,
+      29.733
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2001-4-1",
+    "title": "茅台酒（贵州茅台酒）",
+    "kind": "drink",
+    "region": "cn:520000",
+    "areas": [
+      "cn:520382"
+    ],
+    "placed_by": "text",
+    "applicant": "贵州省人民政府",
+    "area": "贵州省遵义市仁怀市茅台镇",
+    "since": 2001,
+    "refs": [
+      {
+        "w": "mofcom-eu-gi",
+        "loc": "附录三 第65项（原国家质检总局2013年第44号公告）"
+      }
+    ],
+    "coord": [
+      106.342,
+      27.834
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2001-32-1",
+    "title": "五粮液",
+    "kind": "drink",
+    "region": "cn:510000",
+    "areas": [
+      "cn:511500"
+    ],
+    "placed_by": "text",
+    "applicant": "四川省宜宾市人民政府",
+    "area": "四川省宜宾市",
+    "since": 2001,
+    "refs": [
+      {
+        "w": "mofcom-eu-gi",
+        "loc": "附录三 第66项（原国家质检总局2001年第32号公告）"
+      }
+    ],
+    "coord": [
+      104.638,
+      28.572
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-185-1",
+    "title": "库尔勒香梨",
+    "kind": "fruit",
+    "region": "cn:650000",
+    "areas": [
+      "cn:652801",
+      "cn:652901",
+      "cn:659002",
+      "cn:652823",
+      "cn:652822",
+      "cn:652902",
+      "cn:652924",
+      "cn:652925",
+      "cn:652928",
+      "cn:652922"
+    ],
+    "placed_by": "text",
+    "applicant": "巴音郭楞蒙古自治州库尔勒香梨协会",
+    "area": "新疆维吾尔自治区的库尔勒市、阿克苏市、阿拉尔市、尉犁县、轮台县、库车县、沙雅县、新和县、阿瓦提县、温宿县等3市7县现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "mofcom-eu-gi",
+        "loc": "附录三 第20项（原国家质检总局2004年第185号公告）"
+      },
+      {
+        "w": "jldlbz",
+        "loc": "2004年第185号公告"
+      }
+    ],
+    "coord": [
+      82.797,
+      41.118
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2002-49-1",
+    "title": "庆元香菇",
+    "kind": "vegetable",
+    "region": "cn:330000",
+    "areas": [
+      "cn:331126"
+    ],
+    "placed_by": "text",
+    "applicant": "庆元县食用菌管理局",
+    "area": "浙江省丽水市庆元县",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "mofcom-eu-gi",
+        "loc": "附录三 第33项（原国家质检总局2002年第49号公告）"
+      }
+    ],
+    "coord": [
+      119.15,
+      27.624
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2002-83-1",
+    "title": "烟台葡萄酒",
+    "kind": "drink",
+    "region": "cn:370000",
+    "areas": [
+      "cn:370600"
+    ],
+    "placed_by": "text",
+    "applicant": "山东省烟台市人民政府",
+    "area": "山东省烟台市",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "mofcom-eu-gi",
+        "loc": "附录三 第55项（原国家质检总局2002年第83号公告）"
+      }
+    ],
+    "coord": [
+      120.805,
+      37.242
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2002-91-1",
+    "title": "盘锦大米",
+    "kind": "grain",
+    "region": "cn:210000",
+    "areas": [
+      "cn:211100"
+    ],
+    "placed_by": "text",
+    "applicant": "辽宁省盘锦市人民政府",
+    "area": "辽宁省盘锦市",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "mofcom-eu-gi",
+        "loc": "附录三 第67项（原国家质检总局2002年第91号公告）"
+      }
+    ],
+    "coord": [
+      121.999,
+      41.069
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2002-125-1",
+    "title": "沙城葡萄酒",
+    "kind": "drink",
+    "region": "cn:130000",
+    "areas": [
+      "cn:130730"
+    ],
+    "placed_by": "text",
+    "applicant": "河北省怀来县人民政府",
+    "area": "河北省张家口市怀来县",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "mofcom-eu-gi",
+        "loc": "附录三 第64项（原国家质检总局2002年第125号公告）"
+      }
+    ],
+    "coord": [
+      115.629,
+      40.343
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2003-44-1",
+    "title": "五常大米",
+    "kind": "grain",
+    "region": "cn:230000",
+    "areas": [
+      "cn:230184"
+    ],
+    "placed_by": "text",
+    "applicant": "黑龙江省五常市人民政府",
+    "area": "黑龙江省哈尔滨市五常市",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "mofcom-eu-gi",
+        "loc": "附录三 第48项（原国家质检总局2003年第44号公告）"
+      }
+    ],
+    "coord": [
+      127.485,
+      44.767
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2003-62-1",
+    "title": "吐鲁番葡萄干",
+    "kind": "fruit",
+    "region": "cn:650000",
+    "areas": [
+      "cn:650400"
+    ],
+    "placed_by": "text",
+    "applicant": "新疆维吾尔自治区吐鲁番地区行政公署",
+    "area": "新疆维吾尔自治区吐鲁番市、鄯善县和托克逊县",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "mofcom-eu-gi",
+        "loc": "附录三 第40项（原国家质检总局2003年第62号公告）"
+      }
+    ],
+    "coord": [
+      89.829,
+      42.399
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-1-1",
+    "title": "安岳柠檬",
+    "kind": "fruit",
+    "region": "cn:510000",
+    "areas": [
+      "cn:512021"
+    ],
+    "placed_by": "text",
+    "applicant": "安岳县柠檬产业局",
+    "area": "四川省资阳市安岳县",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "mofcom-eu-gi",
+        "loc": "附录三 第22项（原国家质检总局2004年第1号公告）"
+      }
+    ],
+    "coord": [
+      105.395,
+      29.994
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-91-1",
+    "title": "安溪铁观音",
+    "kind": "tea",
+    "region": "cn:350000",
+    "areas": [
+      "cn:350524"
+    ],
+    "placed_by": "text",
+    "applicant": "福建省安溪县人民政府",
+    "area": "福建省泉州市安溪县",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "mofcom-eu-gi",
+        "loc": "附录三 第2项（原国家质检总局2004年第91号公告）"
+      }
+    ],
+    "coord": [
+      117.902,
+      25.121
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-104-1",
+    "title": "山西老陈醋",
+    "kind": "condiment",
+    "region": "cn:140000",
+    "areas": [
+      "cn:140121",
+      "cn:140107",
+      "cn:140109",
+      "cn:140105",
+      "cn:140106",
+      "cn:140110",
+      "cn:140108",
+      "cn:140702",
+      "cn:140703",
+      "cn:140727"
+    ],
+    "placed_by": "text",
+    "applicant": "山西省太原市人民政府、山西省晋中市人民政府",
+    "area": "山西省太原市清徐县、杏花岭区、万柏林区、小店区、迎泽区、晋源区、尖草坪区；晋中市榆次区、太谷县、祁县现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "mofcom-eu-gi",
+        "loc": "附录三 第8项（原国家质检总局2004年第104号公告）"
+      },
+      {
+        "w": "jldlbz",
+        "loc": "2004年第104号公告"
+      }
+    ],
+    "coord": [
+      112.561,
+      37.7
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-136-1",
+    "title": "赣南脐橙",
+    "kind": "fruit",
+    "region": "cn:360000",
+    "areas": [
+      "cn:360700"
+    ],
+    "placed_by": "text",
+    "applicant": "江西省赣州市人民政府",
+    "area": "江西省赣州市",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "mofcom-eu-gi",
+        "loc": "附录三 第4项（原国家质检总局2004年第136号公告）"
+      }
+    ],
+    "coord": [
+      115.279,
+      25.71
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2005-79-1",
+    "title": "剑南春酒",
+    "kind": "drink",
+    "region": "cn:510000",
+    "areas": [
+      "cn:510683"
+    ],
+    "placed_by": "text",
+    "applicant": "四川省绵竹市人民政府",
+    "area": "四川省德阳市绵竹市剑南镇",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "mofcom-eu-gi",
+        "loc": "附录三 第61项（原国家质检总局2005年第79号公告）"
+      }
+    ],
+    "coord": [
+      104.123,
+      31.431
+    ],
+    "approx": true,
+    "scheme": "origin"
+  }
+]

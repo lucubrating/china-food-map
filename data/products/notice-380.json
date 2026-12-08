@@ -1,0 +1,53 @@
+[
+  {
+    "id": "gi:380-1",
+    "title": "东宁冰酒",
+    "kind": "drink",
+    "region": "cn:230000",
+    "areas": [
+      "cn:231086"
+    ],
+    "placed_by": "text",
+    "applicant": "黑龙江省牡丹江市东宁市人民政府",
+    "area": "黑龙江省牡丹江市东宁市东宁镇、三岔口镇和大肚川镇共3个镇现辖行政区域",
+    "since": 2020,
+    "refs": [
+      {
+        "w": "cnipa-notice-380",
+        "loc": "附件1"
+      }
+    ],
+    "coord": [
+      130.84,
+      44.021
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:380-2",
+    "title": "宜春夏布",
+    "kind": "not-food",
+    "region": "cn:360000",
+    "areas": [
+      "cn:360902",
+      "cn:360922",
+      "cn:360923",
+      "cn:360924"
+    ],
+    "placed_by": "text",
+    "applicant": "江西省宜春市人民政府",
+    "area": "江西省宜春市袁州区、万载县、上高县、宜丰县共4个区县现辖行政区域",
+    "since": 2020,
+    "refs": [
+      {
+        "w": "cnipa-notice-380",
+        "loc": "附件2"
+      }
+    ],
+    "coord": [
+      114.559,
+      28.17
+    ],
+    "approx": true
+  }
+]

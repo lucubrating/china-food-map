@@ -1,0 +1,987 @@
+[
+  {
+    "id": "gi:2004-101-1",
+    "title": "沧州金丝小枣",
+    "kind": "fruit",
+    "region": "cn:130000",
+    "areas": [
+      "cn:130921",
+      "cn:130981",
+      "cn:130929",
+      "cn:130984"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "沧县的黄递铺乡、高川乡、崔尔庄镇、杜生镇、杜林乡、大官厅乡、大褚村乡、纸房头乡，泊头市的齐桥镇，献县的淮镇、高官乡，河间市的景和镇等12个乡镇。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第101号公告"
+      },
+      {
+        "w": "jldlbz",
+        "loc": "2004年第101号公告"
+      }
+    ],
+    "coord": [
+      116.457,
+      38.255
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-110-1",
+    "title": "卢龙粉丝",
+    "kind": "prepared",
+    "region": "cn:130000",
+    "areas": [
+      "cn:130324"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "河北省卢龙县现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第110号公告"
+      }
+    ],
+    "coord": [
+      118.979,
+      39.919
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-131-1",
+    "title": "泊头鸭梨",
+    "kind": "fruit",
+    "region": "cn:130000",
+    "areas": [
+      "cn:130981"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "河北省泊头市现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第131号公告"
+      }
+    ],
+    "coord": [
+      116.382,
+      38.084
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-83-1",
+    "title": "吉林长白山天然矿泉水",
+    "kind": "drink",
+    "region": "cn:220000",
+    "areas": [
+      "cn:222426",
+      "cn:222403",
+      "cn:222405",
+      "cn:222406",
+      "cn:222424",
+      "cn:220621",
+      "cn:220622",
+      "cn:220623",
+      "cn:220681",
+      "cn:220605",
+      "cn:220523",
+      "cn:220524",
+      "cn:220521",
+      "cn:220284",
+      "cn:220282",
+      "cn:220281"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "安图县、敦化市、龙井市、和龙市、汪清县、抚松县、靖宇县、长白县、临江市、江源县、辉南县、柳河县、通化县、磐石市、桦甸市、蛟河市等16个县（市）。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第83号公告"
+      }
+    ],
+    "coord": [
+      127.487,
+      42.589
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-109-1",
+    "title": "苏州豆腐干",
+    "kind": "prepared",
+    "region": "cn:320000",
+    "areas": [
+      "cn:320500"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第109号公告"
+      }
+    ],
+    "coord": [
+      120.661,
+      31.383
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2004-109-2",
+    "title": "苏州腐乳",
+    "kind": "condiment",
+    "region": "cn:320000",
+    "areas": [
+      "cn:320500"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第109号公告"
+      }
+    ],
+    "coord": [
+      120.661,
+      31.383
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2004-109-4",
+    "title": "苏州糖果",
+    "kind": "sweet",
+    "region": "cn:320000",
+    "areas": [
+      "cn:320500"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第109号公告"
+      }
+    ],
+    "coord": [
+      120.661,
+      31.383
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2004-109-3",
+    "title": "苏州糕团",
+    "kind": "prepared",
+    "region": "cn:320000",
+    "areas": [
+      "cn:320500"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "苏州市现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第109号公告"
+      }
+    ],
+    "coord": [
+      120.661,
+      31.383
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2004-113-1",
+    "title": "泰兴白果",
+    "kind": "nut",
+    "region": "cn:320000",
+    "areas": [
+      "cn:321283"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "江苏省泰兴市现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第113号公告"
+      }
+    ],
+    "coord": [
+      120.134,
+      32.2
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-55-1",
+    "title": "塘栖枇杷",
+    "kind": "fruit",
+    "region": "cn:330000",
+    "areas": [
+      "cn:330110"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "浙江省杭州市余杭区现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第55号公告"
+      }
+    ],
+    "coord": [
+      119.915,
+      30.367
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-188-1",
+    "title": "乌牛早茶",
+    "kind": "tea",
+    "region": "cn:330000",
+    "areas": [
+      "cn:330324"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第188号公告"
+      }
+    ],
+    "coord": [
+      120.662,
+      28.331
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-105-1",
+    "title": "黄山贡菊",
+    "kind": "herb",
+    "region": "cn:340000",
+    "areas": [
+      "cn:341021"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "安徽省歙县现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第105号公告"
+      }
+    ],
+    "coord": [
+      118.569,
+      29.865
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-72-1",
+    "title": "古田银耳",
+    "kind": "vegetable",
+    "region": "cn:350000",
+    "areas": [
+      "cn:350922"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "福建省古田县现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第72号公告"
+      }
+    ],
+    "coord": [
+      118.872,
+      26.611
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-106-1",
+    "title": "建瓯锥栗",
+    "kind": "nut",
+    "region": "cn:350000",
+    "areas": [
+      "cn:350783"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "福建省建瓯市现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第106号公告"
+      }
+    ],
+    "coord": [
+      118.475,
+      27.041
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-183-1",
+    "title": "卢氏连翘",
+    "kind": "herb",
+    "region": "cn:410000",
+    "areas": [
+      "cn:411224"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "河南省卢氏县现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第183号公告"
+      }
+    ],
+    "coord": [
+      110.988,
+      33.968
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-184-1",
+    "title": "嵩县柴胡",
+    "kind": "herb",
+    "region": "cn:410000",
+    "areas": [
+      "cn:410325"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第184号公告"
+      }
+    ],
+    "coord": [
+      112.043,
+      34.006
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-198-1",
+    "title": "京山桥米",
+    "kind": "grain",
+    "region": "cn:420000",
+    "areas": [
+      "cn:420800"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "湖北省荆门市沙洋县、钟祥市、京山市、东宝区、掇刀区、屈家岭管理区现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第198号公告"
+      }
+    ],
+    "coord": [
+      112.615,
+      31.069
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-199-1",
+    "title": "利川黄连",
+    "kind": "herb",
+    "region": "cn:420000",
+    "areas": [
+      "cn:422802"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "湖北省利川市现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第199号公告"
+      }
+    ],
+    "coord": [
+      108.821,
+      30.234
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-200-1",
+    "title": "利川莼菜",
+    "kind": "vegetable",
+    "region": "cn:420000",
+    "areas": [
+      "cn:422802"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "湖北省利川市现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第200号公告"
+      }
+    ],
+    "coord": [
+      108.821,
+      30.234
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-63-1",
+    "title": "郁南无核黄皮",
+    "kind": "fruit",
+    "region": "cn:440000",
+    "areas": [
+      "cn:445322"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "广东省郁南县现辖行政区域",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第63号公告"
+      }
+    ],
+    "coord": [
+      111.613,
+      23.038
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-107-1",
+    "title": "廉江红橙",
+    "kind": "fruit",
+    "region": "cn:440000",
+    "areas": [
+      "cn:440881"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "广东省廉江市现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第107号、2004年第126号公告"
+      }
+    ],
+    "coord": [
+      110.13,
+      21.635
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-127-1",
+    "title": "马坝油粘米",
+    "kind": "grain",
+    "region": "cn:440000",
+    "areas": [
+      "cn:440205"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "广东省曲江县现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第127号公告"
+      }
+    ],
+    "coord": [
+      113.628,
+      24.642
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-128-1",
+    "title": "增城丝苗米",
+    "kind": "grain",
+    "region": "cn:440000",
+    "areas": [
+      "cn:440118"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "广东省增城市现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第128号、2004年第130号公告"
+      }
+    ],
+    "coord": [
+      113.764,
+      23.341
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-95-1",
+    "title": "容县沙田柚",
+    "kind": "fruit",
+    "region": "cn:450000",
+    "areas": [
+      "cn:450921"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "广西壮族自治区容县现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第95号公告"
+      }
+    ],
+    "coord": [
+      110.605,
+      22.827
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-162-1",
+    "title": "合浦南珠",
+    "kind": "other",
+    "region": "cn:450000",
+    "areas": [
+      "cn:450500"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "广西壮族自治区北海市合浦县、铁山港区、银海区、海城区现辖行政区域内沿海15个小海区。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第162号公告"
+      }
+    ],
+    "coord": [
+      109.344,
+      21.665
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-187-1",
+    "title": "永福罗汉果",
+    "kind": "herb",
+    "region": "cn:450000",
+    "areas": [
+      "cn:450326",
+      "cn:450325",
+      "cn:450321",
+      "cn:450224",
+      "cn:450381"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "永福县、兴安县、阳朔县、融安县、荔浦县等5个县现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第187号公告"
+      }
+    ],
+    "coord": [
+      109.911,
+      24.991
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-165-1",
+    "title": "白沙绿茶",
+    "kind": "tea",
+    "region": "cn:460000",
+    "areas": [
+      "cn:469025"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "白沙黎族自治县国营白沙农场现辖区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第165号公告"
+      }
+    ],
+    "coord": [
+      109.352,
+      19.21
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-144-1",
+    "title": "石柱黄连",
+    "kind": "herb",
+    "region": "cn:500000",
+    "areas": [
+      "cn:500240"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "重庆市石柱土家族自治县黄水镇、枫木乡、冷水乡等26个乡镇现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第144号公告"
+      }
+    ],
+    "coord": [
+      108.298,
+      30.094
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-33-1",
+    "title": "苍溪红心猕猴桃",
+    "kind": "fruit",
+    "region": "cn:510000",
+    "areas": [
+      "cn:510824"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "四川省苍溪县永宁镇、鸳溪镇、五龙镇、浙水乡、三川镇、天观乡、龙王镇、雍河乡、新观乡、两河乡、石灶乡、东溪镇、桥溪乡、双田乡、双石乡、龙洞乡、黄猫乡、田菜乡、高坡镇、白山乡、彭店乡、石马镇、漓江镇、土里乡、南阳乡、唤马镇等26个乡（镇）现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第33号公告"
+      }
+    ],
+    "coord": [
+      106.107,
+      31.91
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-135-1",
+    "title": "龙泉驿水蜜桃",
+    "kind": "fruit",
+    "region": "cn:510000",
+    "areas": [
+      "cn:510112"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "四川省成都市龙泉驿区现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第135号公告"
+      }
+    ],
+    "coord": [
+      104.295,
+      30.597
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-149-1",
+    "title": "通江银耳",
+    "kind": "vegetable",
+    "region": "cn:510000",
+    "areas": [
+      "cn:511921"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "通江县陈河乡、涪阳镇、回林乡、新场乡、青浴乡、板桥口乡、临江乡、砥坝乡、铁厂河乡、诺水河镇、平溪镇、铁溪镇、什字乡、朱元乡、新文乡、长坪乡、檬坝乡、河口乡、空山乡、永安镇、泥溪乡、沙坪乡、会家乡、钟凤乡、烟溪乡、碧溪乡、长胜乡、瓦室镇、浴溪乡、兴隆乡、药铺乡、毛浴乡、洪口镇、九层乡、松溪乡、澌波乡、董溪乡、中林乡、板凳乡、沙溪镇、盐井乡、凉风垭乡、文胜乡、胜利乡、至诚镇、龙凤场乡、长乐乡、喻家河乡",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第149号公告"
+      }
+    ],
+    "coord": [
+      107.346,
+      32.128
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-186-1",
+    "title": "青川黑木耳",
+    "kind": "vegetable",
+    "region": "cn:510000",
+    "areas": [
+      "cn:510822"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "四川省青川县现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第186号公告"
+      }
+    ],
+    "coord": [
+      105.179,
+      32.51
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-148-1",
+    "title": "昭通天麻",
+    "kind": "herb",
+    "region": "cn:530000",
+    "areas": [
+      "cn:530600"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "云南省昭通市现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第148号公告"
+      }
+    ],
+    "coord": [
+      104.005,
+      27.653
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-114-1",
+    "title": "韩城大红袍花椒",
+    "kind": "condiment",
+    "region": "cn:610000",
+    "areas": [
+      "cn:610581"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "陕西省韩城市乔子玄乡、芝阳镇、板桥乡等15个乡镇（办）现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第114号公告"
+      }
+    ],
+    "coord": [
+      110.386,
+      35.574
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-189-1",
+    "title": "平利绞股蓝",
+    "kind": "herb",
+    "region": "cn:610000",
+    "areas": [
+      "cn:610926"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "陕西省平利县现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第189号公告"
+      }
+    ],
+    "coord": [
+      109.264,
+      32.287
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-190-1",
+    "title": "凤县大红袍花椒",
+    "kind": "condiment",
+    "region": "cn:610000",
+    "areas": [
+      "cn:610330"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "陕西省凤县双石铺、凤州镇、河口镇等12个乡镇现辖行政区域。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第190号公告"
+      }
+    ],
+    "coord": [
+      106.76,
+      33.988
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-54-1",
+    "title": "宁夏枸杞",
+    "kind": "herb",
+    "region": "cn:640000",
+    "areas": [
+      "cn:640205",
+      "cn:640221",
+      "cn:640122",
+      "cn:640105",
+      "cn:640104",
+      "cn:640106",
+      "cn:640121",
+      "cn:640381",
+      "cn:640521",
+      "cn:640324"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "银川平原、卫宁灌区，包括：惠农县、平罗县、贺兰县、银川市西夏区、芦花台园林场、兴庆区、金凤区、永宁县、青铜峡市、中宁县、中卫市、同心县、红寺堡开发区、宁夏农垦系统。",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第54号公告"
+      }
+    ],
+    "coord": [
+      106.229,
+      38.274
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2004-3-1",
+    "title": "宜宾芽菜",
+    "kind": "prepared",
+    "region": "cn:510000",
+    "areas": [
+      "cn:511500"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "宜宾市现辖行政区域",
+    "since": 2004,
+    "refs": [
+      {
+        "w": "sinogi",
+        "loc": "原国家质检总局2004年第3号公告"
+      }
+    ],
+    "coord": [
+      104.638,
+      28.572
+    ],
+    "approx": true,
+    "scheme": "mark"
+  }
+]

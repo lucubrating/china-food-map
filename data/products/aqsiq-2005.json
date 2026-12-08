@@ -1,0 +1,936 @@
+[
+  {
+    "id": "gi:2005-71-1",
+    "title": "阳澄湖大闸蟹",
+    "kind": "aquatic",
+    "region": "cn:320000",
+    "areas": [
+      "cn:320500"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "江苏省苏州市自然形成的阳澄湖水域（113平方公里）",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-71"
+      }
+    ],
+    "coord": [
+      120.661,
+      31.383
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2005-77-1",
+    "title": "南江金银花",
+    "kind": "herb",
+    "region": "cn:510000",
+    "areas": [
+      "cn:511922"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "四川省南江县现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-77"
+      }
+    ],
+    "coord": [
+      106.83,
+      32.333
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2005-80-1",
+    "title": "天台乌药",
+    "kind": "other",
+    "region": "cn:330000",
+    "areas": [
+      "cn:331023"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "浙江省天台县现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-80"
+      }
+    ],
+    "coord": [
+      120.977,
+      29.145
+    ],
+    "approx": true,
+    "scheme": "origin"
+  },
+  {
+    "id": "gi:2005-112-1",
+    "title": "恩施紫油厚朴",
+    "kind": "herb",
+    "region": "cn:420000",
+    "areas": [
+      "cn:422801"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "湖北省恩施市辖行政区域的崔坝镇、沙地乡、太阳河乡、红土乡、新塘乡、白果乡、板桥镇、盛家坝乡等8个乡镇现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-112"
+      }
+    ],
+    "coord": [
+      109.511,
+      30.303
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-113-1",
+    "title": "凌云白毫茶",
+    "kind": "tea",
+    "region": "cn:450000",
+    "areas": [
+      "cn:451027"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "广西壮族自治区百色市凌云县现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-113"
+      }
+    ],
+    "coord": [
+      106.643,
+      24.36
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-114-1",
+    "title": "流沙南珠",
+    "kind": "other",
+    "region": "cn:440000",
+    "areas": [
+      "cn:440882"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "广东省雷州市现辖行政区域的英利镇、覃斗镇、乌石镇、北和镇、企水镇毗邻的港湾浅海，即东经109°45?06\"至109°58?20\"，北纬20°49?05\"至20°26?02\"的海域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-114"
+      }
+    ],
+    "bbox": [
+      109.75,
+      20.4333,
+      109.9667,
+      20.8167
+    ],
+    "coord": [
+      109.8584,
+      20.625
+    ]
+  },
+  {
+    "id": "gi:2005-115-1",
+    "title": "确山板栗",
+    "kind": "nut",
+    "region": "cn:410000",
+    "areas": [
+      "cn:411725"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "河南省确山县现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-115"
+      }
+    ],
+    "coord": [
+      113.968,
+      32.698
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-116-1",
+    "title": "商洛丹参",
+    "kind": "herb",
+    "region": "cn:610000",
+    "areas": [
+      "cn:611000"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "商洛市山阳县、丹凤县、商南县、柞水县、镇安县、洛南县、商州区现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-116"
+      }
+    ],
+    "coord": [
+      109.907,
+      33.648
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-117-1",
+    "title": "愚公楼菠萝",
+    "kind": "fruit",
+    "region": "cn:440000",
+    "areas": [
+      "cn:440825"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "广东省徐闻县曲界、前山、锦和、下洋、下桥、和安、龙塘等7个乡镇现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-117"
+      }
+    ],
+    "coord": [
+      110.245,
+      20.419
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-118-1",
+    "title": "覃斗芒果",
+    "kind": "fruit",
+    "region": "cn:440000",
+    "areas": [
+      "cn:440882"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "广东省雷州市的覃斗、北和、乌石、英利等4个镇现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-118"
+      }
+    ],
+    "coord": [
+      110.001,
+      20.783
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-119-1",
+    "title": "涉县核桃",
+    "kind": "nut",
+    "region": "cn:130000",
+    "areas": [
+      "cn:130426"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "河北省涉县现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-119"
+      }
+    ],
+    "coord": [
+      113.738,
+      36.59
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-120-1",
+    "title": "余庆苦丁茶",
+    "kind": "tea",
+    "region": "cn:520000",
+    "areas": [
+      "cn:520329"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "贵州省余庆县现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-120"
+      }
+    ],
+    "coord": [
+      107.702,
+      27.389
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-121-1",
+    "title": "符离集烧鸡",
+    "kind": "meat",
+    "region": "cn:340000",
+    "areas": [
+      "cn:341300"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "安徽省宿州市?桥区现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-121"
+      }
+    ],
+    "coord": [
+      117.214,
+      33.86
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-122-1",
+    "title": "溪洲莓茶",
+    "kind": "tea",
+    "region": "cn:430000",
+    "areas": [
+      "cn:433127"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "湖南省永顺县现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-122"
+      }
+    ],
+    "coord": [
+      109.97,
+      29.01
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-123-1",
+    "title": "涉县花椒",
+    "kind": "condiment",
+    "region": "cn:130000",
+    "areas": [
+      "cn:130426"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "河北省涉县现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-123"
+      }
+    ],
+    "coord": [
+      113.738,
+      36.59
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-124-1",
+    "title": "巴马香猪",
+    "kind": "meat",
+    "region": "cn:450000",
+    "areas": [
+      "cn:451227"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "广西壮族自治区巴马瑶族自治县现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-124"
+      }
+    ],
+    "coord": [
+      107.2,
+      24.152
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-165-1",
+    "title": "永春芦柑",
+    "kind": "fruit",
+    "region": "cn:350000",
+    "areas": [
+      "cn:350525"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "福建省永春县现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-165"
+      }
+    ],
+    "coord": [
+      118.14,
+      25.39
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-166-1",
+    "title": "赞皇大枣",
+    "kind": "fruit",
+    "region": "cn:130000",
+    "areas": [
+      "cn:130129"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "河北省赞皇县阳泽、院头、清河、张楞、龙门、赞皇、许亭、土门、黄北坪、邢郭等10个乡镇现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-166"
+      }
+    ],
+    "coord": [
+      114.281,
+      37.621
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-167-1",
+    "title": "大连海参",
+    "kind": "aquatic",
+    "region": "cn:210000",
+    "areas": [
+      "cn:210200"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "辽宁省大连市现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-167"
+      }
+    ],
+    "coord": [
+      122.191,
+      39.593
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-168-1",
+    "title": "大连鲍鱼",
+    "kind": "aquatic",
+    "region": "cn:210000",
+    "areas": [
+      "cn:210200"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "辽宁省大连市现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-168"
+      }
+    ],
+    "coord": [
+      122.191,
+      39.593
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-175-1",
+    "title": "梵净山翠峰茶",
+    "kind": "tea",
+    "region": "cn:520000",
+    "areas": [
+      "cn:520625"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "贵州省印江土家族苗族自治县洋溪镇、杨柳乡、缠溪镇、罗场乡、朗溪镇、合水镇、永义乡、木黄镇、新业乡、天堂镇、刀坝乡、杉树乡、板溪镇、沙子波镇、中坝乡、新寨乡、峨岭镇等17个乡镇现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-175"
+      }
+    ],
+    "coord": [
+      108.525,
+      27.992
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-178-1",
+    "title": "铁力北五味子",
+    "kind": "herb",
+    "region": "cn:230000",
+    "areas": [
+      "cn:230781"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "黑龙江省铁力市双丰镇、铁力镇、桃山镇、朗乡镇、工农乡、年丰乡、王杨乡等7个乡镇现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-178"
+      }
+    ],
+    "coord": [
+      128.29,
+      46.92
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-179-1",
+    "title": "埔田竹笋",
+    "kind": "vegetable",
+    "region": "cn:440000",
+    "areas": [
+      "cn:445203"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "广东省揭东县的现辖行政区域内的东经116°5′23″至16°37′39″，北纬23°22′56″至23°46′27″",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-179"
+      }
+    ],
+    "coord": [
+      116.311,
+      23.626
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-180-1",
+    "title": "普宁蕉柑",
+    "kind": "fruit",
+    "region": "cn:440000",
+    "areas": [
+      "cn:445281"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "广东省普宁市现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-180"
+      }
+    ],
+    "coord": [
+      116.071,
+      23.283
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-181-1",
+    "title": "陆河青梅",
+    "kind": "fruit",
+    "region": "cn:440000",
+    "areas": [
+      "cn:441523"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "广东省陆河县现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-181"
+      }
+    ],
+    "coord": [
+      115.623,
+      23.278
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-182-1",
+    "title": "程村蚝",
+    "kind": "aquatic",
+    "region": "cn:440000",
+    "areas": [
+      "cn:441721"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "广东省阳西县现辖行政区域内的东经111°42′00\"至111°48′45\",北纬21°38′30\"至21°46′30\"海域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-182"
+      }
+    ],
+    "bbox": [
+      111.7,
+      21.6417,
+      111.8125,
+      21.775
+    ],
+    "coord": [
+      111.7562,
+      21.7083
+    ]
+  },
+  {
+    "id": "gi:2005-186-1",
+    "title": "通化山葡萄酒",
+    "kind": "drink",
+    "region": "cn:220000",
+    "areas": [
+      "cn:220500"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "吉林省通化市现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-186"
+      }
+    ],
+    "coord": [
+      125.955,
+      41.964
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-187-1",
+    "title": "铁力平贝母",
+    "kind": "herb",
+    "region": "cn:230000",
+    "areas": [
+      "cn:230781"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "黑龙江省铁力市双丰镇、铁力镇、桃山镇、朗乡镇、工农乡、年丰乡、王杨乡等7个乡镇现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-187"
+      }
+    ],
+    "coord": [
+      128.29,
+      46.92
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-190-1",
+    "title": "铁力“中国林蛙”油",
+    "kind": "condiment",
+    "region": "cn:230000",
+    "areas": [
+      "cn:230781"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "黑龙江省铁力市双丰镇、铁力镇、桃山镇、朗乡镇、工农乡、年丰乡、王杨乡等7个乡镇现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-190"
+      }
+    ],
+    "coord": [
+      128.29,
+      46.92
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-191-1",
+    "title": "宝清红小豆",
+    "kind": "grain",
+    "region": "cn:230000",
+    "areas": [
+      "cn:230523"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "黑龙江省宝清县现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-191"
+      }
+    ],
+    "coord": [
+      132.396,
+      46.404
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-194-1",
+    "title": "双流冬草莓",
+    "kind": "fruit",
+    "region": "cn:510000",
+    "areas": [
+      "cn:510116"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "四川省双流县现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-194"
+      }
+    ],
+    "coord": [
+      104.036,
+      30.448
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-195-1",
+    "title": "抚远“黑龙江大马哈鱼”鱼子",
+    "kind": "other",
+    "region": "cn:230000",
+    "areas": [
+      "cn:230883"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "黑龙江省抚远县现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-195"
+      }
+    ],
+    "coord": [
+      134.277,
+      47.967
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-196-1",
+    "title": "抚远“黑龙江鲟鳇鱼”鱼子",
+    "kind": "other",
+    "region": "cn:230000",
+    "areas": [
+      "cn:230883"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "黑龙江省抚远县现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-196"
+      }
+    ],
+    "coord": [
+      134.277,
+      47.967
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-204-1",
+    "title": "唐栀子",
+    "kind": "herb",
+    "region": "cn:410000",
+    "areas": [
+      "cn:411328",
+      "cn:411330"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "河南省唐河县的马振抚乡、祁仪乡、湖阳镇、黑龙镇、昝岗乡、王集乡、少拜寺镇、大河屯镇、毕店镇、城郊乡、源潭镇以及桐柏县的埠江镇、程湾乡等13个乡镇现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-204"
+      }
+    ],
+    "coord": [
+      113.14,
+      32.553
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-205-1",
+    "title": "唐半夏",
+    "kind": "herb",
+    "region": "cn:410000",
+    "areas": [
+      "cn:411328"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "河南省唐河县现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-205"
+      }
+    ],
+    "coord": [
+      112.852,
+      32.615
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-206-1",
+    "title": "岫岩玉",
+    "kind": "not-food",
+    "region": "cn:210000",
+    "areas": [
+      "cn:210323"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "辽宁省鞍山市岫岩满族自治县现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-206"
+      }
+    ],
+    "coord": [
+      123.34,
+      40.397
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-207-1",
+    "title": "卢氏黑木耳",
+    "kind": "vegetable",
+    "region": "cn:410000",
+    "areas": [
+      "cn:411224"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "河南省卢氏县狮子坪乡、沙河乡、双槐树乡、文峪乡、瓦窑沟乡、汤河乡、横涧乡、潘河乡、徐家湾乡、磨沟口乡、木桐乡、官坡镇、范里镇、五里川镇、朱阳关镇、杜关镇、官道口镇、东明镇、城关镇等19个乡镇现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-207"
+      }
+    ],
+    "coord": [
+      110.988,
+      33.968
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-208-1",
+    "title": "桃源野茶王",
+    "kind": "other",
+    "region": "cn:430000",
+    "areas": [
+      "cn:430725"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "湖南省桃源县桃花源镇、沙坪镇、芦花潭乡、牯牛山乡、乡溪桥乡、茶庵铺乡、太平铺乡、西安铺乡、封坪乡、凌津滩乡等10个乡镇现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-208"
+      }
+    ],
+    "coord": [
+      111.263,
+      28.912
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-209-1",
+    "title": "延安酸枣",
+    "kind": "fruit",
+    "region": "cn:610000",
+    "areas": [
+      "cn:610600"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "延安市宝塔区、吴旗、志丹、安塞、子长、延川、延长、宜川、甘泉、富县、洛川、黄陵等12个县区现辖行政区域及黄龙县石堡镇、范家卓子、界头庙、红石崖、白马滩、柏峪、三岔、崾?等8个乡镇现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-209"
+      }
+    ],
+    "coord": [
+      109.319,
+      36.442
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:2005-212-1",
+    "title": "郫县豆瓣",
+    "kind": "condiment",
+    "region": "cn:510000",
+    "areas": [
+      "cn:510117"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "四川省郫县现辖行政区域",
+    "since": 2005,
+    "refs": [
+      {
+        "w": "aqsiq-2005-212"
+      }
+    ],
+    "coord": [
+      103.863,
+      30.839
+    ],
+    "approx": true
+  }
+]

@@ -9,7 +9,7 @@ row by row and cell by cell. That is exact, unlike plain text extraction, which 
 It is also slow: the 686-page list takes about 20 minutes. The rows are therefore kept in
 rows.json beside the PDF, and later runs read that file. Use --reread to read the PDF again.
 
-Notices from 2021 to 2024 have no list at all; their products are read from the running text of
+Notices from 2018 to 2024 have no list at all; their products are read from the running text of
 their "保护要求" sections. See FROM_REQUIREMENTS.
 
 Two notices of 2025 have no list of their own. Their pages name the products and point back to
@@ -30,18 +30,21 @@ Usage:
 """
 import argparse
 import collections
+import glob
 import json
 import os
 import re
 import subprocess
 import sys
+import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import DATA_DIR, DOWNLOADS_DIR, province_code, region_id, write_json  # noqa: E402
+from common import DATA_DIR, DOWNLOADS_DIR, province_code, read_json, region_id, write_json  # noqa: E402
 from divisions import Divisions  # noqa: E402
 from towns import Towns  # noqa: E402
 from product_kinds import classify, load_overrides  # noqa: E402
 from shapes import Shapes  # noqa: E402
+import aqsiq_notices  # noqa: E402
 
 COLUMNS = ["seq", "name", "province", "applicant", "area", "remark"]
 # Rough extent used to reject coordinates that were misread.
@@ -70,7 +73,7 @@ FROM_PRELIMINARY = {
 }
 
 
-# Notices from before the lists began (2021 to 2024). They have no table of products. Each product
+# Notices from before the lists began (2018 to 2024). They have no table of products. Each product
 # has a "保护要求" section in running text, whose first three headings give its name, the applicant
 # and the production area. The sections are in the notice itself, in one file per product, or, for
 # the 2024 notices, in the preliminary notice the recognition notice points back to.
@@ -83,6 +86,16 @@ def _requirements(year, names, files=None, loc="附件%s", rows=None):
 
 
 FROM_REQUIREMENTS = {
+    # 277 to 401 (2018 to 2021): their pages in the office's notice column are empty; the files
+    # are the notices as the office's product search serves them. 277 has one attachment holding
+    # all 21 sections.
+    "277": _requirements(2018, "毕克齐大葱、铁岭大米、南芬虹鳟鱼、碱厂红南果、长白虎眼万年青、炭泉黑豆、乾安羊肉、嘉荫木耳、佳木斯大米、"
+                               "崇义南酸枣糕、湖口豆豉、丰城麻鸭、泸溪椪柑、北海生蚝、灌阳红薯粉、鲁比葡萄、回龙藠头、阿藏李子、"
+                               "大方豆干（大方手撕豆腐）、永寿槐花蜜、石泉蚕丝", {"notice-277.pdf": 1}, "附件 第%s项"),
+    "331": _requirements(2019, "连江海带、汤阴北艾、溆浦瑶茶、汨罗粽子、忻城糯玉米", {"notice-331.pdf": 1}),
+    "380": _requirements(2020, "东宁冰酒、宜春夏布", {"notice-380.pdf": 1}),
+    "390": _requirements(2020, "龙岗芡实、嘉祥白菊花、紫金春甜桔、水城红香蒜", {"notice-390.pdf": 1}),
+    "401": _requirements(2021, "鸡泽辣椒、南陵大米、德源大蒜", {"notice-401.pdf": 1}),
     "414": _requirements(2021, "贯头山酒、赫章红花山茶油", {"notice-414.pdf": 1}),
     "424": _requirements(2021, "桐城水芹、伦教糕、马关草果", {"notice-424.pdf": 1}),
     "444": _requirements(2021, "潮州手拉朱泥壶、陆川铁锅、老厂竹根水、普洱咖啡", {"notice-444.pdf": 1}),
@@ -116,7 +129,7 @@ FROM_REQUIREMENTS = {
 # notices in the two tables above carry their own year, or are of 2025.
 YEARS = {"663": 2026, "677": 2026, "687": 2026}
 
-SECTION = re.compile(r"一、(?:地理标志)?产品名称(.*?)二、申请(?:机构|人|单位)(.*?)三、(?:产地范围|保护范围)(.*?)四、")
+SECTION = re.compile(r"一、(?:地理标志)?产品名称(.*?)二、申[请报](?:机构|人|单位)(.*?)三、(?:产地范围|保护范围)(.*?)四、")
 
 
 def requirement_rows(notice, folder):
@@ -129,7 +142,10 @@ def requirement_rows(notice, folder):
         text = subprocess.run(["pdftotext", os.path.join(folder, name), "-"], capture_output=True, text=True, check=True).stdout
         text = clean(re.sub(r"\n\s*—\s*\d+\s*—\s*\n", "\n", text))  # page numbers fall inside sentences
         for index, match in enumerate(SECTION.finditer(text)):
-            found.append((str(first + index),) + tuple(part.strip("。：:") for part in match.groups()))
+            name, applicant, area = (part.strip("。：:") for part in match.groups())
+            # Notice 277 words the area as a sentence: "<name>产地范围为<area>".
+            area = re.sub(r"^\s*" + re.escape(name) + r"\s*产地范围为\s*", "", area)
+            found.append((str(first + index), name, applicant, area))
     if [row[1] for row in found] != source["names"]:
         sys.exit("notice %s names %s, but the sections read are %s" % (
             notice, "、".join(source["names"]), "、".join(row[1] for row in found)))
@@ -141,7 +157,41 @@ def requirement_rows(notice, folder):
 # item, {"dot": unit}, moves the dot from the stated position toward a unit inside those units,
 # where the product is named after it but covers more (庐山云雾茶, in all of 九江市).
 PLACES = {
+    # Agri-GIs (scripts read them by name, as products). Their area texts name the neighbours
+    # they are bounded by, or name cities without the word 市.
+    "扎兰屯大米": (["cn:150783"], "The text names 牙克石 and 阿荣旗 as its bounds."),
+    "大方皱椒": (["cn:520521"], "The text names 金沙 and 纳雍 as its bounds."),
+    "特克斯山花蜜": (["cn:654027"], "The text names 和静 as its bound."),
+    "丹寨黑猪": (["cn:522636"], "The text names the neighbouring counties as its bounds."),
+    "互助大黄": (["cn:630223"], "The text names 平安 as its bound."),
+    "鄂伦春黑木耳": (["cn:150723"], "The text names 莫力达瓦 and 阿荣旗 as its bounds."),
+    "临朐丹参": (["cn:370724"], "The query system's area text is 莒县绿芦笋's."),
+    "辽宁辽育白牛": (["cn:211282", "cn:211281", "cn:211224", "cn:211223", "cn:211221", "cn:210115", "cn:210181", "cn:210124", "cn:210123", "cn:210922", "cn:210921", "cn:210781", "cn:210727", "cn:210726", "cn:210782", "cn:211122", "cn:210682", "cn:210624", "cn:210381", "cn:210321", "cn:210323", "cn:210421", "cn:210422", "cn:210423", "cn:210521", "cn:210522"], "The text states its coordinates before the counties."),
+    "辽西驴": (["cn:210900", "cn:211300", "cn:210700", "cn:211400", "cn:210100"], "The text names the five cities without 市."),
+    "吉林长白山香菇": (["cn:220600", "cn:220500", "cn:220200", "cn:222400", "cn:220400"], "The text names the five cities."),
+    "吉林长白山黑木耳": (["cn:220600", "cn:220500", "cn:220200", "cn:222400", "cn:220400"], "The text names the five cities."),
+    "吉林长白山灵芝": (["cn:220600", "cn:220500", "cn:220200", "cn:222400", "cn:220400"], "The text names the five cities."),
+    "乌牛早茶": (["cn:330324"], "No area on the site; 乌牛 is a town of 永嘉县."),
+    "牛栏山二锅头": (["cn:110113"], "No area on the site; 牛栏山 is a town of 顺义区."),
+    "洋河大曲": (["cn:321300"], "The area is a box of coordinates that reaches into 淮安市; 洋河 is a town of 宿迁市, where the liquor is made."),
+    "正山小种": (["cn:350782"], "The area names towns and farms of 武夷山 (星村镇, 兴田镇…) without the city."),
+    "吐鲁番葡萄": (["cn:650400"], "As 吐鲁番葡萄干: 吐鲁番市 then was the prefecture's county-level city, now 高昌区."),
+    "延边苹果梨": (["cn:222401", "cn:222402", "cn:222404", "cn:222405", "cn:222406", "cn:222424"],
+                   "The site's text writes 图门市 for 图们市."),
+    "吉林长白山中国林蛙油": (["cn:220283", "cn:220282", "cn:220281", "cn:220284", "cn:220582", "cn:220521", "cn:220523",
+                         "cn:220524", "cn:220600", "cn:222403", "cn:222426", "cn:222404", "cn:222424", "cn:222401",
+                         "cn:222406"], "The site's text writes 蛟和市 for 蛟河市."),
+    "金华火腿": (["cn:330702", "cn:330703", "cn:330781", "cn:330784", "cn:330782", "cn:330783", "cn:330723", "cn:330726",
+               "cn:330727", "cn:330802", "cn:330803", "cn:330881", "cn:330825", "cn:330822", "cn:330824"],
+               "The site's text writes 骛城区 for 婺城区; 衢县 is now 衢江区."),
+    "怀山药": (["cn:410825", "cn:410823", "cn:410882", "cn:410883", "cn:410822", "cn:410821"],
+             "The site's text writes 武修县 for 修武县."),
+    "吐鲁番葡萄干": (["cn:650400"], "The origin given is 吐鲁番市、鄯善县和托克逊县, the prefecture-level city as a whole "
+                                "(its two counties are named beside it); 吐鲁番地区 when the product was protected."),
     "安县魔芋": (["cn:510705"], "安县 became 安州区 of 绵阳市 in 2016; the list still uses the old name."),
+    "博斯腾湖鲤鱼": (["cn:652829"], "The area is the lake's water, named by its coordinates; most of it lies in 博湖县, which is named after it."),
+    "博斯腾湖草鱼": (["cn:652829"], "As 博斯腾湖鲤鱼."),
+    "洽川乌鳢": (["cn:610524"], "The area is the 洽川 stretch of the Yellow River, in 合阳县 (the text names 合阳段)."),
     "塔里木垦区马鹿胶": (["cn:652800"], "The regiments of the Second Division named in the text (二十一团 to 三十六团) lie in "
                                    "巴音郭楞蒙古自治州; the text and the applicant name no unit. From general knowledge."),
     "塔里木垦区马鹿花盘": (["cn:652800"], "As 塔里木垦区马鹿胶."),
@@ -519,24 +569,10 @@ def place(divisions, shapes, region, title, named, box):
     return [region], "province", None
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__.split("\n")[1])
-    parser.add_argument("notice", help="notice number, e.g. 625")
-    parser.add_argument("--year", type=int, help="year the notice was issued, if this file does not already know it")
-    parser.add_argument("--reread", action="store_true", help="read the PDF again instead of rows.json")
-    args = parser.parse_args()
-
-    rows = load_rows(args.notice, args.reread)
-    divisions = Divisions()
-    shapes = Shapes(divisions)
-    towns = Towns(divisions)
-    if not towns.available:
-        print("  ? no town list (research/downloads/modood-divisions/streets.json): towns are not used")
-    kind_fixes = load_overrides()
-
-    listed = FROM_REQUIREMENTS.get(args.notice) or FROM_PRELIMINARY.get(args.notice) or {}
-    loc = listed.get("loc", "附件1 序号%s")
-    year = args.year or listed.get("year") or YEARS.get(args.notice, 2025)
+def make_records(rows, record_id, ref, year, divisions, shapes, towns, kind_fixes):
+    """Records from rows (seq, name, province, applicant, area, remark): placed, kinded and with a dot.
+    record_id(row) and ref(row) give a record's id and its reference; year is a number, or
+    year(row) for rows from several notices."""
     records, problems, distrusted = [], [], []
     for row in rows:
         code = province_code(row["province"])
@@ -546,6 +582,8 @@ def main():
         region = region_id(code)
         # The area text sometimes ends with the coordinate statement; places are named before it.
         named = whole_parents(divisions, text_places(divisions, towns, re.split(r"地理坐标|东经", row["area"])[0], region))
+        if row.get("named"):
+            named = row["named"]  # the units a source gives apart from its area text
         if row["name"] in PLACES:
             named = list(PLACES[row["name"]][0])
         stated = coordinate_range(row["area"])
@@ -580,7 +618,7 @@ def main():
                 if not pulled:
                     box = None
         record = {
-            "id": "gi:%s-%s" % (args.notice, row["seq"] or "1"),
+            "id": record_id(row),
             "title": row["name"],
             "kind": classify(row["name"], kind_fixes),
             "region": region,
@@ -588,8 +626,8 @@ def main():
             "placed_by": how,
             "applicant": row["applicant"],
             "area": row["area"],
-            "since": year,
-            "refs": [{"w": "cnipa-notice-%s" % args.notice, "loc": loc % row["seq"] if "%s" in loc else loc}],
+            "since": year(row) if callable(year) else year,
+            "refs": [ref(row)],
         }
         if box:
             record["bbox"] = list(box)
@@ -611,9 +649,367 @@ def main():
                 record["approx"] = True  # a unit's centre, not a stated position
         if row["remark"]:
             record["remark"] = row["remark"]
+        if row.get("scheme"):
+            record["scheme"] = row["scheme"]  # origin: 原产地域产品保护; mark: 原产地标记
         records.append(record)
+    return records, problems, distrusted
 
-    out = write_json(os.path.join(DATA_DIR, "products", "notice-%s.json" % args.notice), records)
+
+
+CITED = re.compile(r"质检总局\s*(\d{4})\s*年\s*第?\s*(\d+)\s*号")
+QUOTED = re.compile(r"“[一二三四五六七八九十]+、(.+?)”")
+
+
+def replaced_later():
+    """{old notice key: [(name quoted or None, title of the later product)]}, from the remarks of
+    the office's later notices that say a product replaces an entry of the former authority."""
+    found = collections.defaultdict(list)
+    for path in glob.glob(os.path.join(DATA_DIR, "products", "notice-*.json")):
+        with open(path, encoding="utf-8") as fh:
+            for record in json.load(fh):
+                remark = record.get("remark", "")
+                for year, number in CITED.findall(remark):
+                    quoted = QUOTED.search(remark)
+                    found["%s-%s" % (year, number)].append((quoted.group(1) if quoted else None, record["title"]))
+    return found
+
+
+def write_aqsiq_works(rows, food):
+    """One source in data/works.json for each of the former authority's notices that a product is
+    read from (aqsiq-<year>-<number>) and that holds a food (keys in `food`), in place of the ones written before. Its title is the
+    notice's as the office's product search lists it, with its number where the title lacks it; its link is the search's
+    page for it, which shows the notice's name only when the address carries it. `enShort` is the English title
+    inside the page's folded series, whose heading spells the office's name out."""
+    path = os.path.join(DATA_DIR, "works.json")
+    with open(path, encoding="utf-8") as fh:
+        works = json.load(fh)
+    notices = {}
+    for row in sorted(rows, key=lambda r: tuple(int(x) for x in r["key"].split("-"))):
+        if row["key"] not in food:
+            continue
+        year, number = row["key"].split("-")
+        notices["aqsiq-" + row["key"]] = {
+            "zh": row["notice_name"] if re.search(r"第\s*%s\s*号" % number, row["notice_name"]) else "%s（%s年第%s号）" % (row["notice_name"], year, number),
+            "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice %s no. %s, protecting geographical indication products" % (year, number),
+            "enShort": "AQSIQ notice %s no. %s, protecting geographical indication products" % (year, number),
+            "kind": "register",
+            "year": int(year),
+            "url": "https://ggfw.cnipa.gov.cn/dlbzsq/detail?id=%s&name=%s" % (row["notice_id"], urllib.parse.quote(row["notice_name"])),
+        }
+    out, placed = {}, False
+    for key, work in works.items():
+        if key.startswith("aqsiq-"):
+            if not placed:
+                out.update(notices)
+                placed = True
+        else:
+            out[key] = work
+    if not placed:
+        out.update(notices)
+    write_json(path, out)
+    print("sources: %d notices of the former authority" % len(notices))
+
+
+def import_aqsiq(divisions, shapes, towns, kind_fixes):
+    """All products of the former authority's notices, into data/products/aqsiq-<year>.json.
+
+    A product that a later notice of the office publishes again, saying it replaces this entry,
+    is left out here: the later record carries it, with this notice's year as its earliest. A
+    product that a later notice of the former authority publishes again is kept in its later form."""
+    later = replaced_later()
+    read = sorted(aqsiq_notices.notices(), key=lambda n: tuple(int(x) for x in n[0].split("-")) if n[0] else (0, 0))
+    rows, by_name, left_out, again = [], {}, [], []
+    for key, year, entry, found, reason in read:
+        if reason:
+            left_out.append("%s %s: %s" % (key, entry["name"], reason))
+            continue
+        for row in found:
+            cited = later.get(key, [])
+            if any(row["name"] in (quoted, title) for quoted, title in cited) or (
+                    len(found) == 1 and any(quoted is None for quoted, _ in cited)):
+                continue
+            row = dict(row, key=key, year=year, coding=entry["coding"].replace(" ", ""), many=len(found) > 1,
+                       notice_id=entry["id"], notice_name=entry["name"].strip())
+            if row["name"] in by_name:
+                again.append("%s: %s, again in %s" % (row["name"], by_name[row["name"]]["key"], key))
+                rows.remove(by_name[row["name"]])
+            by_name[row["name"]] = row
+            rows.append(row)
+    records, problems, distrusted = make_records(
+        rows, lambda row: "gi:%s-%s" % (row["key"], row["seq"]),
+        lambda row: dict({"w": "aqsiq-%s" % row["key"]}, **({"loc": "第%s项" % row["seq"]} if row["many"] else {})),
+        lambda row: row["year"], divisions, shapes, towns, kind_fixes)
+    write_aqsiq_works(rows, {re.match(r"gi:(\d{4}-\d+)-", r["id"]).group(1) for r in records if r["kind"] != "not-food"})
+    skipped = sum(len(n[3]) for n in read) - len(rows) - len(again)
+    print("notices: %d | left out: %d | products read: %d | already in a later notice of the office: %d | "
+          "published again by the former authority, kept once: %d" % (
+              len(read), len(left_out), sum(len(n[3]) for n in read), skipped, len(again)))
+    for line in again:
+        print("  again:", line)
+    for line in left_out:
+        print("  left out:", line)
+    return records, problems, distrusted, "aqsiq"
+
+
+# Products protected before the product search's notices begin (2000 to mid-2005), whose notices
+# are not served anywhere. The commerce ministry's page on the China–EU agreement details annex
+# III's products: for these it gives the place of origin, the notice and the applicant, which is
+# all that is taken. (name, annex III number, EU file number, origin, applicant, year, notice.)
+# 茅台酒's page cites the notice of 2013 that set its present name and area; that notice says it
+# was first protected in 2001.
+MOFCOM_EU_WORK = "mofcom-eu-gi"
+def notice_ids(rows, taken=None):
+    """Ids by the notice that protected each product, as the former authority's notices are
+    numbered within a year: gi:<year>-<number>-<item>, the item counting the products of one notice
+    in the order of `rows`, after those already `taken` ({(year, number): count}). CNIPA's notices
+    are one running series: gi:<number>-<item> (main()). Returns {row's seq: id}.
+    """
+    counts = dict(taken or {})
+    ids = {}
+    for row in rows:
+        year, number = re.match(r"(\d{4})年第(\d+)号", row["notices"][0]).groups()
+        key = (int(year), int(number))
+        counts[key] = counts.get(key, 0) + 1
+        ids[row["seq"]] = "gi:%d-%d-%d" % (key[0], key[1], counts[key])
+    return ids
+
+
+def mofcom_eu_taken():
+    """How many products of each notice MOFCOM_EU holds, so sinogi.cn's products of the same notice
+    take the items after them (2003年第62号: 吐鲁番葡萄干 in MOFCOM_EU, 吐鲁番葡萄 from sinogi.cn)."""
+    taken = {}
+    for row in MOFCOM_EU:
+        key = tuple(int(x) for x in re.match(r"(\d{4})年第(\d+)号", FIRST_NOTICE.get(row[0], row[6])).groups())
+        taken[key] = taken.get(key, 0) + 1
+    return taken
+
+
+MOFCOM_EU = [
+    ("绍兴酒", 52, "2713", "浙江省绍兴市", "浙江省绍兴市人民政府", 2000, "2000年第3号"),
+    ("茅台酒（贵州茅台酒）", 65, "2726", "贵州省遵义市仁怀市茅台镇", "贵州省人民政府", 2001, "2013年第44号"),
+    ("五粮液", 66, "2727", "四川省宜宾市", "四川省宜宾市人民政府", 2001, "2001年第32号"),
+    # The page writes 2001年第185号; the notice is 2004年第185号, of 13 December 2004, one of 2004年第183 to 192号.
+    ("库尔勒香梨", 20, "2681", "新疆维吾尔自治区巴音郭楞蒙古自治州库尔勒市", "巴音郭楞蒙古自治州库尔勒香梨协会", 2004, "2004年第185号"),
+    ("庆元香菇", 33, "2694", "浙江省丽水市庆元县", "庆元县食用菌管理局", 2002, "2002年第49号"),
+    ("烟台葡萄酒", 55, "2716", "山东省烟台市", "山东省烟台市人民政府", 2002, "2002年第83号"),
+    ("盘锦大米", 67, "2728", "辽宁省盘锦市", "辽宁省盘锦市人民政府", 2002, "2002年第91号"),
+    ("沙城葡萄酒", 64, "2725", "河北省张家口市怀来县", "河北省怀来县人民政府", 2002, "2002年第125号"),
+    ("五常大米", 48, "2709", "黑龙江省哈尔滨市五常市", "黑龙江省五常市人民政府", 2003, "2003年第44号"),
+    ("吐鲁番葡萄干", 40, "2701", "新疆维吾尔自治区吐鲁番市、鄯善县和托克逊县", "新疆维吾尔自治区吐鲁番地区行政公署", 2003, "2003年第62号"),
+    ("安岳柠檬", 22, "2683", "四川省资阳市安岳县", "安岳县柠檬产业局", 2004, "2004年第1号"),
+    ("安溪铁观音", 2, "2663", "福建省泉州市安溪县", "福建省安溪县人民政府", 2004, "2004年第91号"),
+    ("山西老陈醋", 8, "2669", "山西省太原市、晋中市", "山西省太原市人民政府、山西省晋中市人民政府", 2004, "2004年第104号"),
+    ("赣南脐橙", 4, "2665", "江西省赣州市", "江西省赣州市人民政府", 2004, "2004年第136号"),
+    ("剑南春酒", 61, "2722", "四川省德阳市绵竹市剑南镇", "四川省绵竹市人民政府", 2005, "2005年第79号"),
+]
+
+
+def issuer(notice):
+    """The office that issued a notice, as a source label names it: AQSIQ was formed on 30 April 2001,
+    and the notices of 2000 were its predecessor's, the quality and technical supervision bureau's."""
+    return "原国家质量技术监督局" if int(notice[:4]) < 2001 else "原国家质检总局"
+
+
+# The page gives 茅台酒 notice 2013年第44号, which restates in full a protection first given in 2001
+# by notice 2001年第4号 of the former quality and technical supervision bureau.
+FIRST_NOTICE = {"茅台酒（贵州茅台酒）": "2001年第4号"}
+
+
+# Products whose area is the protecting notice's own text, as the copies of the former authority's
+# notices on the Jilin association's site give it, because the other sources name too few places
+# (the commerce ministry's page: 库尔勒市 alone) or too many (sinogi.cn: 沧州金丝小枣 in seven
+# counties, where the notice names twelve towns in four). By title: (notice, the area's text).
+NOTICE_COPY_WORK = "jldlbz"
+NOTICE_AREAS = {
+    "库尔勒香梨": ("2004年第185号", "新疆维吾尔自治区的库尔勒市、阿克苏市、阿拉尔市、尉犁县、轮台县、库车县、沙雅县、新和县、阿瓦提县、温宿县等3市7县现辖行政区域。"),
+    "山西老陈醋": ("2004年第104号", "山西省太原市清徐县、杏花岭区、万柏林区、小店区、迎泽区、晋源区、尖草坪区；晋中市榆次区、太谷县、祁县现辖行政区域。"),
+    "沁州黄小米": ("2003年第75号", "山西省沁县的牛寺乡、段柳乡、松树乡、次村乡、南里乡、南泉乡、杨安乡、漳源镇、定昌镇、新店镇、册村镇、郭村镇、故县镇；武乡县的涌泉乡、故城镇、丰洲镇；襄垣县的亭镇、王村镇；屯留县的吾元镇等19个乡（镇）现辖行政区域，地理位置在东经112°28―112°54，北纬36°26―36°59之间。"),
+    "新昌小京生": ("2003年第52号", "浙江省新昌县及相邻的磐安县所属的胡宅乡、尖山镇、玉山镇、尚湖镇、九和乡和万苍乡等6个乡镇现辖行政区域。"),
+    "西峡山茱萸": ("2003年第27号", "西峡县的太平镇乡、二郎坪乡、双龙镇、军马河乡、石界河乡、米坪镇、桑坪镇、田关乡、寨根乡、西坪镇、重阳乡、陈阳乡、丁河镇、阳城乡、丹水镇、回车镇、五里桥乡、城关镇；内乡县板场乡、夏馆镇、七里坪乡、马山镇、赤眉镇、余关乡、西庙岗乡、山乍山曲乡、南召县留山镇、小店乡、四棵树乡、白土岗乡、板山坪镇、乔端镇、马市坪乡、崔庄乡等34个乡镇现辖行政区域。"),
+    "沧州金丝小枣": ("2004年第101号", "沧县的黄递铺乡、高川乡、崔尔庄镇、杜生镇、杜林乡、大官厅乡、大褚村乡、纸房头乡，泊头市的齐桥镇，献县的淮镇、高官乡，河间市的景和镇等12个乡镇。"),
+}
+
+
+def notice_areas(rows):
+    """Give the rows in NOTICE_AREAS their notice's area text (in place)."""
+    for row in rows:
+        if row["name"] in NOTICE_AREAS:
+            row["area"] = NOTICE_AREAS[row["name"]][1]
+
+
+def cite_notice_copies(records):
+    """Cite the notice copy beside the record's own source, for the records in NOTICE_AREAS."""
+    for record in records:
+        if record["title"] in NOTICE_AREAS:
+            record["refs"].append({"w": NOTICE_COPY_WORK, "loc": "%s公告" % NOTICE_AREAS[record["title"]][0]})
+
+
+def import_mofcom_eu(divisions, shapes, towns, kind_fixes):
+    """The products in MOFCOM_EU, into data/products/mofcom-eu.json."""
+    rows = [{"seq": file_no, "name": name, "province": origin, "applicant": applicant, "area": origin, "remark": "",
+             "annex": annex, "year": year, "notice": notice, "scheme": "origin"}
+            for name, annex, file_no, origin, applicant, year, notice in MOFCOM_EU]
+    notice_areas(rows)
+    # A product is named by the notice that first protected it, which is not always the one the page
+    # gives (FIRST_NOTICE).
+    ids = notice_ids([dict(row, notices=[FIRST_NOTICE.get(row["name"], row["notice"])]) for row in rows])
+    records, problems, distrusted = make_records(
+        rows, lambda row: ids[row["seq"]],
+        lambda row: {"w": MOFCOM_EU_WORK, "loc": "附录三 第%d项（%s%s公告）" % (row["annex"], issuer(row["notice"]), row["notice"])},
+        lambda row: row["year"], divisions, shapes, towns, kind_fixes)
+    cite_notice_copies(records)
+    return records, problems, distrusted, "mofcom-eu.json"
+
+
+# Products that neither the product search nor the commerce ministry's page carries (most protected
+# before mid-2005, four from 2005 to 2007), as listed on sinogi.cn, a private website that collects geographical indications
+# (research/downloads/sinogi/lookup.jsonl: for each, the site's id, name, province, registrations
+# and area). Only the notice, the year and the area are taken. Notices before 2005年第106号 were
+# issued under the rules for products of designated origin (原产地域产品保护), as notices 71 and 77
+# of 2005 still say; 2004年第109号 registered origin marks (原产地标记), a scheme of its own.
+SINOGI_WORK = "sinogi"
+SINOGI = os.path.join(DOWNLOADS_DIR, "sinogi", "lookup.jsonl")
+SINOGI_PROVINCE = {139: "吉林", 149: "浙江", 17: "四川", 366: "四川", 494: "四川"}  # found by another name
+SINOGI_TITLE = {139: "吉林长白山中国林蛙油", 142: "饶河东北黑蜂"}  # the site adds quotes, or 系列产品
+# Notices that registered origin marks, as sinogi.cn's remarks say (2004年第3号 by its form: a list
+# of products with their brands, like the others).
+ORIGIN_MARKS = {"2002年第96号", "2002年第103号", "2003年第5号", "2004年第3号", "2004年第4号", "2004年第42号",
+                "2004年第109号", "2004年第152号", "2005年第41号"}
+# Products that had an origin-mark notice and later one for a product of designated origin, which
+# is the scheme shown: 南召辛夷 (2003年第5号, then 2003年第93号, on Wikipedia's list of the latter).
+DESIGNATED_TOO = {"南召辛夷"}
+
+
+def before_gi_rules(notice):
+    """Whether a notice (2004年第109号) came before 2005年第106号, under the earlier rules."""
+    year, number = (int(x) for x in re.match(r"(\d{4})年第(\d+)号", notice).groups())
+    return (year, number) < (2005, 106)
+
+
+def import_sinogi(divisions, shapes, towns, kind_fixes):
+    """The products in SINOGI, into data/products/sinogi-<year>.json."""
+    rows = []
+    with open(SINOGI, encoding="utf-8") as fh:
+        for line in fh:
+            found = json.loads(line)
+            pid = found["pid"]
+            notices = found["reg"][found["reg"].index("地理标志产品") + 1].split("/")
+            rows.append({"seq": str(pid), "name": SINOGI_TITLE.get(pid, found["site_name"]),
+                         "province": SINOGI_PROVINCE.get(pid) or found["province"], "applicant": "",
+                         "area": found["area"].strip() if found["area"].strip() not in ("", "—") else "",
+                         "remark": "", "notices": notices, "year": int(notices[0][:4]),
+                         "scheme": "mark" if set(notices) & ORIGIN_MARKS and found["site_name"] not in DESIGNATED_TOO else "origin" if before_gi_rules(notices[0]) else ""})
+    notice_areas(rows)
+    ids = notice_ids(sorted(rows, key=lambda row: int(row["seq"])), mofcom_eu_taken())
+    records, problems, distrusted = make_records(
+        rows, lambda row: ids[row["seq"]],
+        lambda row: {"w": SINOGI_WORK, "loc": "%s%s公告" % (issuer(row["notices"][0]), "、".join(row["notices"]))},
+        lambda row: row["year"], divisions, shapes, towns, kind_fixes)
+    cite_notice_copies(records)
+    return records, problems, distrusted, "sinogi"
+
+
+# Agricultural product geographical indications that no product on the map is (data/agi.json,
+# entries without "product"), placed like products, into data/agi_entries.json: an Agri-GI's own
+# entry. It is placed by its area text and name, as a product is. The county the national query
+# system gives ("place") is used only where neither names a place: it is often where the holder
+# sits (梵净山茶's is 修文县, 明安黄芪's 扎鲁特旗), not where the product comes from.
+AGI_ENTRIES = os.path.join(DATA_DIR, "agi_entries.json")
+
+
+def agi_id(row):
+    """`agi:` and the certificate's digits, without its AGI letters (AGI00001 → agi:00001)."""
+    return "agi:" + re.fullmatch(r"AGI(\d{5})", row["seq"]).group(1)
+
+
+def import_agi(divisions, shapes, towns, kind_fixes):
+    """The Agri-GIs that are not products on the map, into data/agi_entries.json."""
+    rows = []
+    for entry in read_json(os.path.join(DATA_DIR, "agi.json")):
+        if entry.get("product"):
+            continue
+        region = entry["province"]
+        text = re.split(r"地理坐标|东经", entry.get("area", ""))[0]
+        named = None
+        if not [a for a in text_places(divisions, towns, text, region) if a != region] and not divisions.leading_unit(entry["name"], region):
+            named = whole_parents(divisions, [a for a in text_places(divisions, towns, entry.get("place", ""), region) if a != region])
+        rows.append({"seq": entry["no"], "name": entry["name"], "province": divisions.get(region)["name"],
+                     "applicant": entry["holder"], "area": entry.get("area", ""), "remark": "",
+                     "named": named, "year": entry["year"], "refs": entry.get("refs", []),
+                     "area_from": entry.get("area_from", "")})
+    records, problems, distrusted = make_records(
+        rows, agi_id, lambda row: {"w": "agi-greenfood"},
+        lambda row: row["year"], divisions, shapes, towns, kind_fixes)
+    by_id = {agi_id(row): row for row in rows}
+    for record in records:
+        row = by_id[record["id"]]
+        record["no"] = row["seq"]
+        record["holder"] = record.pop("applicant")
+        record["refs"] += [{"w": w} for w in row["refs"]]
+        if row["area_from"] and not row["area_from"].startswith("http"):
+            record["refs"].append({"w": row["area_from"]})
+        if not record["area"]:
+            del record["area"]
+    return records, problems, distrusted, AGI_ENTRIES
+
+
+# Series written one file per year of their notices (data/products/<series>-<year>.json), by the
+# year in each record's id, so that no one file grows too large. The build reads them by year.
+BY_YEAR = ("aqsiq", "sinogi")
+
+
+def write_by_year(series, records):
+    """Write a series' records into one file per notice year, in place of the series' files
+    written before. Returns the folder written to."""
+    folder = os.path.join(DATA_DIR, "products")
+    by_year = collections.defaultdict(list)
+    for record in records:
+        by_year[re.match(r"gi:(\d{4})-", record["id"]).group(1)].append(record)
+    for path in glob.glob(os.path.join(folder, series + "-*.json")) + glob.glob(os.path.join(folder, series + ".json")):
+        if re.fullmatch(re.escape(series) + r"(-\d{4})?\.json", os.path.basename(path)):
+            os.remove(path)
+    for year, rows in sorted(by_year.items()):
+        write_json(os.path.join(folder, "%s-%s.json" % (series, year)), rows)
+    print("%s: %d files, %s" % (series, len(by_year), ", ".join("%s %d" % (y, len(r)) for y, r in sorted(by_year.items()))))
+    return os.path.join(folder, series + "-<year>.json")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[1])
+    parser.add_argument("notice", help="notice number, e.g. 625; aqsiq for all of the former authority's notices; "
+                                       "mofcom-eu for the products protected before them (MOFCOM_EU); sinogi for the "
+                                       "others of before mid-2005, from the site's lookup; agi for the Agri-GIs "
+                                       "that are not products on the map")
+    parser.add_argument("--year", type=int, help="year the notice was issued, if this file does not already know it")
+    parser.add_argument("--reread", action="store_true", help="read the PDF again instead of rows.json")
+    args = parser.parse_args()
+
+    divisions = Divisions()
+    shapes = Shapes(divisions)
+    towns = Towns(divisions)
+    if not towns.available:
+        print("  ? no town list (research/downloads/modood-divisions/streets.json): towns are not used")
+    kind_fixes = load_overrides()
+
+    if args.notice in ("aqsiq", "mofcom-eu", "sinogi", "agi"):
+        records, problems, distrusted, name = {"aqsiq": import_aqsiq, "mofcom-eu": import_mofcom_eu, "sinogi": import_sinogi, "agi": import_agi}[
+            args.notice](divisions, shapes, towns, kind_fixes)
+        rows = records
+    else:
+        rows = load_rows(args.notice, args.reread)
+        listed = FROM_REQUIREMENTS.get(args.notice) or FROM_PRELIMINARY.get(args.notice) or {}
+        loc = listed.get("loc", "附件1 序号%s")
+        year = args.year or listed.get("year") or YEARS.get(args.notice, 2025)
+        records, problems, distrusted = make_records(
+            rows, lambda row: "gi:%s-%s" % (args.notice, row["seq"] or "1"),
+            lambda row: {"w": "cnipa-notice-%s" % args.notice, "loc": loc % row["seq"] if "%s" in loc else loc},
+            year, divisions, shapes, towns, kind_fixes)
+        name = "notice-%s.json" % args.notice
+
+    if name in BY_YEAR:
+        out = write_by_year(name, records)
+    else:
+        out = write_json(name if os.path.isabs(name) else os.path.join(DATA_DIR, "products", name), records)
     depth = collections.Counter(max(divisions.get(a)["depth"] for a in r["areas"]) for r in records)
     kinds = collections.Counter(r["kind"] for r in records)
     print("rows: %d | placed at third level: %d, second level: %d, province only: %d" % (len(rows), depth[3], depth[2], depth[1]))

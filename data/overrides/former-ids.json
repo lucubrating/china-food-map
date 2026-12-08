@@ -1,0 +1,8 @@
+{
+  "note": "Ids that records had before and that addresses may still carry, each with the id the record has now. The page opens a former id as the record it names, and the build refuses a former id that is any record's id. Add a line whenever a released id changes; never remove one.",
+  "ids": {
+    "heritage:VIII-280:522601": "heritage:VIII-280:820000",
+    "heritage:VIII-160:331122:23792": "heritage:VIII-160:610000:23792",
+    "heritage:VIII-268:990435": "heritage:VIII-268:533103"
+  }
+}

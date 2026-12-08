@@ -1,0 +1,74 @@
+[
+  {
+    "id": "gi:401-1",
+    "title": "鸡泽辣椒",
+    "kind": "vegetable",
+    "region": "cn:130000",
+    "areas": [
+      "cn:130431"
+    ],
+    "placed_by": "text",
+    "applicant": "河北省邯郸市鸡泽县人民政府",
+    "area": "河北省邯郸市鸡泽县现辖行政区域",
+    "since": 2021,
+    "refs": [
+      {
+        "w": "cnipa-notice-401",
+        "loc": "附件1"
+      }
+    ],
+    "coord": [
+      114.864,
+      36.866
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:401-2",
+    "title": "南陵大米",
+    "kind": "grain",
+    "region": "cn:340000",
+    "areas": [
+      "cn:340223"
+    ],
+    "placed_by": "text",
+    "applicant": "安徽省芜湖市南陵县人民政府",
+    "area": "安徽省芜湖市南陵县籍山镇、弋江镇、许镇镇共3个镇现辖行政区域",
+    "since": 2021,
+    "refs": [
+      {
+        "w": "cnipa-notice-401",
+        "loc": "附件2"
+      }
+    ],
+    "coord": [
+      118.28,
+      30.891
+    ],
+    "approx": true
+  },
+  {
+    "id": "gi:401-3",
+    "title": "德源大蒜",
+    "kind": "vegetable",
+    "region": "cn:510000",
+    "areas": [
+      "cn:510117"
+    ],
+    "placed_by": "text",
+    "applicant": "四川省成都市郫都区人民政府",
+    "area": "四川省成都市郫都区德源街道、红光镇、安德镇、唐昌镇、唐元镇、古城镇、三道堰镇、花园镇、友爱镇共9个街道、镇现辖行政区域",
+    "since": 2021,
+    "refs": [
+      {
+        "w": "cnipa-notice-401",
+        "loc": "附件3"
+      }
+    ],
+    "coord": [
+      103.863,
+      30.839
+    ],
+    "approx": true
+  }
+]

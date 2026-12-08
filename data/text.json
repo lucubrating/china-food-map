@@ -34,8 +34,8 @@
       "zh": "{name} | 中国美食地图"
     },
     "site.description": {
-      "en": "A map of regional food across Greater China: signature dishes, protected regional products, heritage food traditions, farm heritage systems and what people eat, by province.",
-      "zh": "中国各地饮食地图：按省份展示经典名菜、地理标志产品、饮食类非遗项目、重要农业文化遗产和居民食品消费情况。"
+      "en": "A map of regional food across Greater China: signature dishes, heritage food traditions, farm heritage systems, geographical indications and what people eat, by province.",
+      "zh": "中国各地饮食地图：按省份展示经典名菜、饮食类非遗项目、重要农业文化遗产、地理标志和居民食品消费情况。"
     },
     "site.title": {
       "en": "China Food Map",
@@ -253,23 +253,42 @@
       "zh": "显示截至该年已有的条目"
     },
     "layer.products.label": {
-      "en": "Protected regional products",
+      "en": "Geographical indication products",
       "zh": "地理标志产品"
     },
     "layer.products.one": {
-      "en": "Protected regional product",
+      "en": "Geographical indication product",
       "zh": "地理标志产品"
     },
     "layer.products.short": {
-      "en": "Products",
+      "en": "GI products",
       "zh": "地标产品"
     },
     "layer.products.count": {
       "en": {
-        "one": "{n} protected regional product",
-        "other": "{n} protected regional products"
+        "one": "{n} geographical indication product",
+        "other": "{n} geographical indication products"
       },
       "zh": "{n} 项地理标志产品"
+    },
+    "layer.agi.label": {
+      "en": "Agricultural product geographical indications",
+      "zh": "农业农村部农产品地理标志"
+    },
+    "layer.agi.one": {
+      "en": "Agricultural product geographical indication",
+      "zh": "农产品地理标志"
+    },
+    "layer.agi.short": {
+      "en": "Agri-GI",
+      "zh": "农产地标"
+    },
+    "layer.agi.count": {
+      "en": {
+        "one": "{n} agricultural product geographical indication",
+        "other": "{n} agricultural product geographical indications"
+      },
+      "zh": "{n} 项农产品地理标志"
     },
     "layer.heritage.label": {
       "en": "Heritage food traditions",
@@ -322,8 +341,20 @@
       "zh": "由中国烹饪协会于2018年评选。"
     },
     "products.hint": {
-      "en": "From the recognition notices published from 2021 to 2026. Earlier ones are not in yet. In Taiwan, from the register of place marks.",
-      "zh": "来自2021年至2026年发布的产品认定公告，更早的公告尚未收录。台湾部分来自产地标章注册资料。"
+      "en": "From the product notices published from 2005 to 2026, and earlier ones from 2000 on, some of them from a private website. In Taiwan, from the register of place marks.",
+      "zh": "来自2005年至2026年发布的地理标志产品公告，以及2000年以来的更早产品，其中部分取自民间网站。台湾部分来自产地标章注册资料。"
+    },
+    "agi.hint": {
+      "en": "Registered by the Ministry of Agriculture (now of Agriculture and Rural Affairs) from 2008 to 2022.",
+      "zh": "农业部（今农业农村部）2008年至2022年登记。"
+    },
+    "agi.split": {
+      "en": "Agri-GIs here: {all} in all, {only} of them Agri-GIs only (listed below) and {dual} also GI products (listed above, with a purple dot). The legend counts both.",
+      "zh": "此处农产地标共{all}项：仅为农产地标的{only}项，列于下方；同时为地理标志产品的{dual}项，列于上方，名称后带紫色圆点。图例计入两者。"
+    },
+    "item.elsewhere": {
+      "en": "The register also lists this item for {name}, shown there as a separate entry.",
+      "zh": "名录也为{name}列有此项目，另见该处的单独条目。"
     },
     "heritage.level.local": {
       "en": "City or county listing",
@@ -501,9 +532,53 @@
       "en": "Year of the notice",
       "zh": "公告年份"
     },
-    "item.earlier": {
-      "en": "Year of the notice it replaces",
-      "zh": "所代替公告的年份"
+    "item.first": {
+      "en": "Protected since",
+      "zh": "保护起始年份"
+    },
+    "item.agi": {
+      "en": "Agricultural product geographical indication (Agri-GI)",
+      "zh": "农产品地理标志（农产地标）"
+    },
+    "item.agi.registered": {
+      "en": "Registered {year}",
+      "zh": "{year}年登记"
+    },
+    "item.agi.converted": {
+      "en": "Registered {year}; recognised as a geographical indication product {notice}",
+      "zh": "{year}年登记，{notice}年认定为地理标志产品"
+    },
+    "item.agi.no": {
+      "en": "Number",
+      "zh": "登记证书编号"
+    },
+    "item.agi.holder": {
+      "en": "Certificate holder",
+      "zh": "证书持有人"
+    },
+    "item.agi.area": {
+      "en": "Area",
+      "zh": "地域范围"
+    },
+    "item.agi.note": {
+      "en": "Registered by the Ministry of Agriculture (now of Agriculture and Rural Affairs) as an agricultural product geographical indication in {year}, and recognised by the China National Intellectual Property Administration (CNIPA) as a geographical indication product in {notice}.",
+      "zh": "此产品{year}年由农业部（今农业农村部）登记为农产品地理标志，{notice}年由国家知识产权局认定为地理标志产品。"
+    },
+    "item.agi.both": {
+      "en": "Also registered by the Ministry of Agriculture (now of Agriculture and Rural Affairs) as an agricultural product geographical indication in {year}, alongside its protection as a geographical indication product.",
+      "zh": "此产品亦于{year}年由农业部（今农业农村部）登记为农产品地理标志，与地理标志产品保护并存。"
+    },
+    "item.agi.alone": {
+      "en": "Registered by the Ministry of Agriculture (now of Agriculture and Rural Affairs) as an agricultural product geographical indication in {year}. It is not among the products that the China National Intellectual Property Administration (CNIPA) recognised as geographical indication products.",
+      "zh": "此产品{year}年由农业部（今农业农村部）登记为农产品地理标志，不在国家知识产权局认定的地理标志产品之列。"
+    },
+    "item.agi.year": {
+      "en": "Registered",
+      "zh": "登记年份"
+    },
+    "item.dual": {
+      "en": "Also an agricultural product geographical indication (Agri-GI)",
+      "zh": "亦为农产品地理标志"
     },
     "item.since": {
       "en": "Listed",
@@ -585,6 +660,22 @@
       "en": "Official English name",
       "zh": "官方英文名称"
     },
+    "item.scheme": {
+      "en": "Protected as",
+      "zh": "保护类型"
+    },
+    "item.scheme.origin": {
+      "en": "Product of designated origin (the scheme before 2005, a predecessor of geographical indication products)",
+      "zh": "原产地域产品（2005年之前的制度，地理标志产品前身）"
+    },
+    "item.scheme.mark": {
+      "en": "Origin mark (the scheme before 2005, a predecessor of geographical indication products)",
+      "zh": "原产地标记（2005年之前的制度，地理标志产品前身）"
+    },
+    "item.aggregator": {
+      "en": "Taken from a private website that collects these records, not from an official source: the official pages that published this product's notice are no longer online.",
+      "zh": "取自汇集此类记录的民间网站，而非官方来源：刊载此产品公告的官方网页已无法访问。"
+    },
     "item.loc": {
       "en": "Where in the source",
       "zh": "出处"
@@ -603,12 +694,12 @@
       "zh-hant": "來源未給出座標，「{label}」中的每一行各有一個圓點，標在該行所列地區的中心。"
     },
     "item.dot.unused": {
-      "en": "The dot marks the centre of the place. The coordinates in the notice fall far outside it and are not used.",
-      "zh": "公告所载坐标远在所在地区之外，未予采用，圆点标在所在地区的中心。"
+      "en": "The dot marks the centre of the place. The coordinates in the source fall far outside it and are not used.",
+      "zh": "来源所载坐标远在所在地区之外，未予采用，圆点标在所在地区的中心。"
     },
     "item.dot.pulled": {
-      "en": "The coordinates in the notice fall just outside the place, so the dot has been moved inside its border.",
-      "zh": "公告所载坐标略出所在地区之外，圆点已移入其边界以内。"
+      "en": "The coordinates in the source fall just outside the place, so the dot has been moved inside its border.",
+      "zh": "来源所载坐标略出所在地区之外，圆点已移入其边界以内。"
     },
     "item.dot.toward": {
       "en": "The dot sits in {place}, which the entry is named after; the entry covers more than that.",
@@ -705,6 +796,85 @@
       "en": "Each entry below is on China's national list of agricultural heritage systems and is a designated site, or part of one. FAO designates each site on its own.",
       "zh": "以下各条目均列入中国重要农业文化遗产名录，各为一处遗产地或其一部分。各遗产地由联合国粮农组织分别认定。"
     },
+    "collection.signed": {
+      "en": "Signed",
+      "zh": "签署年份"
+    },
+    "collection.inforce": {
+      "en": "In force",
+      "zh": "生效年份"
+    },
+    "collection.parties": {
+      "en": "Parties",
+      "zh": "缔约方"
+    },
+    "collection.parties.eu": {
+      "en": "China and the European Union",
+      "zh": "中国和欧盟"
+    },
+    "collection.onmap.names": {
+      "en": "{names} of its {all} Chinese names, as {n} entries in {provinces} provinces and regions",
+      "zh": "协定所列{all}个中国名称中的{names}个，共{n}个条目，分属{provinces}个省级行政区"
+    },
+    "collection.hint.names": {
+      "en": "Annex III of the agreement lists 100 Chinese geographical indications, protected in the EU since the agreement came into force on 1 March 2021. Annex V lists 175 more, which the agreement was to protect within four years; by January 2023 both sides had published them, and in January 2024 they were not yet in force. Only the entries of Annex III carry the tag “EU”. Each entry below is a GI product or an Agri-GI that the agreement names.",
+      "zh": "协定附录三列出100个中国地理标志，自2021年3月1日协定生效起在欧盟受保护。附录五另列175个，协定原定在四年内予以保护；双方于2023年1月前完成公示，截至2024年1月尚未生效。只有附录三的条目带“欧盟互认”标签。以下各条目均为协定所列的地理标志产品或农产品地理标志。",
+      "zh-hant": "協定附錄三列出100個中國地理標誌，自2021年3月1日協定生效起在歐盟受保護。附錄五另列175個，協定原定在四年內予以保護；雙方於2023年1月前完成公示，截至2024年1月尚未生效。只有附錄三的條目帶「歐盟互認」標籤。以下各條目均為協定所列的地理標誌產品或農產品地理標誌。"
+    },
+    "collection.annex.III": {
+      "en": "Annex III",
+      "zh": "附录三"
+    },
+    "collection.annex.V": {
+      "en": "Annex V",
+      "zh": "附录五"
+    },
+    "collection.inForce.III": {
+      "en": "Annex III, in force 2021",
+      "zh": "附录三，2021年生效"
+    },
+    "collection.inForce.V": {
+      "en": "Annex V, not yet in force",
+      "zh": "附录五，尚未生效"
+    },
+    "collection.absent.names": {
+      "en": "Also named in it, not on the map",
+      "zh": "协定也列出，未标在地图上"
+    },
+    "collection.absent.hint.names": {
+      "en": "The map holds no GI trademarks (other than Taiwan's place marks), only nine origin marks, and no products that are not food.",
+      "zh": "地图不收地理标志商标（台湾的产地标章除外），原产地标记只收九项，也不收非食品。"
+    },
+    "collection.reason.mark": {
+      "en": "GI trademark only",
+      "zh": "仅为地理标志商标"
+    },
+    "collection.reason.origin": {
+      "en": "Origin mark only",
+      "zh": "仅为原产地标记"
+    },
+    "collection.reason.nonfood": {
+      "en": "Not food",
+      "zh": "非食品"
+    },
+    "recognition.annex.III": {
+      "en": "In Annex III, protected in the EU from 2021, as one of {name}",
+      "zh": "列入附录三，2021年起在欧盟受保护，为{name}之一"
+    },
+    "recognition.annex.V": {
+      "en": "In Annex V, the agreement's second list, not yet in force as of January 2024, as one of {name}",
+      "zh": "列入附录五（协定第二批清单），截至2024年1月尚未生效，为{name}之一"
+    },
+    "recognition.annexNamed.III": {
+      "en": "In Annex III as “{site}”, protected in the EU from 2021, as one of {name}",
+      "zh": "以“{site}”之名列入附录三，2021年起在欧盟受保护，为{name}之一",
+      "zh-hant": "以「{site}」之名列入附錄三，2021年起在歐盟受保護，為{name}之一"
+    },
+    "recognition.annexNamed.V": {
+      "en": "In Annex V, the agreement's second list, as “{site}”, not yet in force as of January 2024, as one of {name}",
+      "zh": "以“{site}”之名列入附录五（协定第二批清单），截至2024年1月尚未生效，为{name}之一",
+      "zh-hant": "以「{site}」之名列入附錄五（協定第二批清單），截至2024年1月尚未生效，為{name}之一"
+    },
     "item.near": {
       "en": "Also in {place}",
       "zh": "{place}的其他条目"
@@ -756,9 +926,9 @@
       "zh": "按地区看中国饮食"
     },
     "overview.lede": {
-      "en": "The number on a province counts its protected regional products, heritage food traditions and farm heritage systems. Click the province to open it: the entries appear as dots, with its signature dishes and what people there eat beside the map. An open province shows its cities, and a city opens into its districts and counties in the same way. Scroll or pinch to zoom.",
-      "zh": "省份上的数字是该省地理标志产品、饮食类非遗项目和重要农业文化遗产的条目数。点击省份将其展开：条目以圆点显示在地图上，该省的经典名菜和居民食品消费情况列在地图旁。展开的省份显示其下辖的市，市也可以同样展开为区县。滚动或双指开合可缩放地图。",
-      "zh-hant": "省份上的數字是該省地理標誌產品、飲食類非遺項目和重要農業文化遺產的條目數。點選省份將其展開：條目以圓點顯示在地圖上，該省的經典名菜和居民食品消費情況列在地圖旁。展開的省份顯示其下轄的市，市也可以同樣展開為區縣。捲動或雙指開合可縮放地圖。"
+      "en": "The number on a province counts its heritage food traditions, farm heritage systems, geographical indication products and agricultural product geographical indications, each entry once. Click the province to open it: the entries appear as dots, with its signature dishes and what people there eat beside the map. An open province shows its cities, and a city opens into its districts and counties in the same way. Scroll or pinch to zoom.",
+      "zh": "省份上的数字是该省饮食类非遗项目、重要农业文化遗产、地理标志产品和农产品地理标志的条目数，每个条目只计一次。点击省份将其展开：条目以圆点显示在地图上，该省的经典名菜和居民食品消费情况列在地图旁。展开的省份显示其下辖的市，市也可以同样展开为区县。滚动或双指开合可缩放地图。",
+      "zh-hant": "省份上的數字是該省飲食類非遺項目、重要農業文化遺產、地理標誌產品和農產品地理標誌的條目數，每個條目只計一次。點選省份將其展開：條目以圓點顯示在地圖上，該省的經典名菜和居民食品消費情況列在地圖旁。展開的省份顯示其下轄的市，市也可以同樣展開為區縣。捲動或雙指開合可縮放地圖。"
     },
     "overview.metric.title": {
       "en": "{food} eaten per person, {year}",
@@ -769,14 +939,90 @@
       "zh": "单位为每人每年千克。大陆平均：{v}。",
       "zh-hant": "單位為每人每年公斤。大陸平均：{v}。"
     },
+    "terms.title": {
+      "en": "Terms explained",
+      "zh": "名词解释"
+    },
+    "terms.heritage.term": {
+      "en": "Heritage food traditions",
+      "zh": "饮食类非遗项目"
+    },
+    "terms.heritage.text": {
+      "en": "Food and drink entries of the registers of intangible cultural heritage: the national register, published by the State Council in batches since 2006, and the lists of Hong Kong, Macau and Taiwan. They recognise a skill or a custom, not a product's name.",
+      "zh": "非物质文化遗产名录中的饮食类项目：国务院自2006年起分批公布的国家级名录，以及香港、澳门和台湾各自的名录。认定的是技艺或习俗，而不是产品名称。"
+    },
+    "terms.farm.term": {
+      "en": "Farm heritage systems",
+      "zh": "重要农业文化遗产"
+    },
+    "terms.farm.text": {
+      "en": "China's important agricultural heritage systems (中国重要农业文化遗产), named by the Ministry of Agriculture in batches since 2013: a way of farming together with its land and customs, not a single product. FAO's Globally Important Agricultural Heritage Systems (GIAHS) are an international list of the same kind, under International recognition.",
+      "zh": "农业部自2013年起分批认定的中国重要农业文化遗产：一种耕作方式连同其土地与习俗，而不是单一产品。联合国粮农组织的全球重要农业文化遗产是同类的国际名录，见“国际认可”。"
+    },
+    "terms.gi.term": {
+      "en": "Geographical indication products",
+      "zh": "地理标志产品"
+    },
+    "terms.gi.text": {
+      "en": "Products named after their place, whose name and area are protected by a notice: of the General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) from 2005, and of the China National Intellectual Property Administration (CNIPA) since 2018. Before 2005 the same kind of product was protected as a product of designated origin (原产地域产品, from 1999) or registered as an origin mark (原产地标记, from 2001).",
+      "zh": "以产地命名、名称和产地范围经公告保护的产品：2005年起由国家质检总局公告，2018年起由国家知识产权局公告。2005年以前，同类产品作为原产地域产品受保护（1999年起），或注册为原产地标记（2001年起）。"
+    },
+    "terms.agi.term": {
+      "en": "Agricultural product geographical indications (Agri-GIs)",
+      "zh": "农产品地理标志（农产地标）"
+    },
+    "terms.agi.text": {
+      "en": "A second register of the same kind, kept by the Ministry of Agriculture (of Agriculture and Rural Affairs since 2018) from 2008 until it stopped in 2022: 3,510 registrations in all. Since 2025 CNIPA has been recognising them as GI products, so most now hold both. On the map such a product is a GI product, with a small purple dot after its name; the Agri-GI layer holds the rest, which are not GI products.",
+      "zh": "同类的另一套登记，由农业部（2018年起为农业农村部）自2008年起办理，至2022年停止，共登记3510件。2025年起，国家知识产权局陆续将其认定为地理标志产品，因此多数产品如今兼有两者。地图上，这类产品归入地理标志产品，名称后有一个紫色小点；农产地标图层只收其余不是地理标志产品的条目。"
+    },
+    "terms.mark.term": {
+      "en": "GI trademarks",
+      "zh": "地理标志商标"
+    },
+    "terms.mark.text": {
+      "en": "Certification and collective marks naming a place (地理标志证明商标, 集体商标), registered by the trademark office: of the State Administration for Industry and Commerce until 2018, of CNIPA since. They are a third system and are not on the map, except in Taiwan, whose place marks are registered this way and are shown as GI products.",
+      "zh": "以地名注册的证明商标和集体商标，2018年以前由国家工商行政管理总局商标局注册，此后由国家知识产权局注册。这是第三套制度，未收入本地图；台湾的产地证明标章和产地团体商标属于此类，列为地理标志产品。"
+    },
+    "terms.offices.title": {
+      "en": "Changes of office",
+      "zh": "主管部门的变迁"
+    },
+    "terms.offices.1999": {
+      "en": "The State Bureau of Quality and Technical Supervision begins protecting products of designated origin.",
+      "zh": "国家质量技术监督局开始保护原产地域产品。"
+    },
+    "terms.offices.2001": {
+      "en": "The State Administration of Entry-Exit Inspection and Quarantine begins registering origin marks. The same year the two merge into AQSIQ.",
+      "zh": "国家出入境检验检疫局开始注册原产地标记。同年两局合并为国家质检总局。"
+    },
+    "terms.offices.2005": {
+      "en": "AQSIQ's new rules bring both into one scheme, geographical indication products.",
+      "zh": "国家质检总局的新规定将两者统一为地理标志产品。"
+    },
+    "terms.offices.2008": {
+      "en": "The Ministry of Agriculture begins registering agricultural product geographical indications.",
+      "zh": "农业部开始登记农产品地理标志。"
+    },
+    "terms.offices.2018": {
+      "en": "AQSIQ is dissolved. Its GI work and the trademark office go to CNIPA (until then the State Intellectual Property Office), under the new State Administration for Market Regulation. The Ministry of Agriculture becomes the Ministry of Agriculture and Rural Affairs.",
+      "zh": "国家质检总局撤销，地理标志产品工作和商标局并入重新组建的国家知识产权局，由新组建的国家市场监督管理总局管理。农业部改为农业农村部。"
+    },
+    "terms.offices.2022": {
+      "en": "The Ministry of Agriculture and Rural Affairs stops registering agricultural product GIs, toward one system under CNIPA.",
+      "zh": "农业农村部停止农产品地理标志登记，向国家知识产权局统一管理过渡。"
+    },
+    "terms.offices.2025": {
+      "en": "CNIPA begins recognising registered agricultural product GIs as GI products.",
+      "zh": "国家知识产权局开始将已登记的农产品地理标志认定为地理标志产品。"
+    },
     "overview.about.title": {
       "en": "About this map",
       "zh": "关于本地图"
     },
     "overview.about.text": {
-      "en": "Products come from the recognition notices published from 2021 to 2026 and Taiwan's register of place marks. Heritage entries are the food and drink entries of the national register and of Hong Kong's, Macau's and Taiwan's own lists. Farm heritage covers all eight batches, and the consumption figures were typed in from a published table image. Boundaries are schematic.",
-      "zh": "产品来自2021年至2026年发布的产品认定公告和台湾的产地标章注册资料。非遗条目为国家级名录以及香港、澳门和台湾各自名录中的饮食类项目。农业文化遗产涵盖全部八批，消费数据由已公布的表格图片手工录入。边界仅为示意。",
-      "zh-hant": "產品來自2021年至2026年發布的產品認定公告和臺灣的產地標章註冊資料。非遺條目為國家級名錄以及香港、澳門和臺灣各自名錄中的飲食類項目。農業文化遺產涵蓋全部八批，消費資料由已公布的表格圖片人工輸入。邊界僅為示意。"
+      "en": "Products come from the product notices published from 2005 to 2026, earlier ones from 2000 on (some from a private website), and Taiwan's register of place marks. Heritage entries are the food and drink entries of the national register and of Hong Kong's, Macau's and Taiwan's own lists. Farm heritage covers all eight batches, and the consumption figures were typed in from a published table image. Boundaries are schematic.",
+      "zh": "产品来自2005年至2026年发布的地理标志产品公告、2000年以来的更早产品（部分取自民间网站）和台湾的产地标章注册资料。非遗条目为国家级名录以及香港、澳门和台湾各自名录中的饮食类项目。农业文化遗产涵盖全部八批，消费数据由已公布的表格图片手工录入。边界仅为示意。",
+      "zh-hant": "產品來自2005年至2026年發布的地理標誌產品公告、2000年以來的更早產品（部分取自民間網站）和臺灣的產地標章註冊資料。非遺條目為國家級名錄以及香港、澳門和臺灣各自名錄中的飲食類項目。農業文化遺產涵蓋全部八批，消費資料由已公布的表格圖片人工輸入。邊界僅為示意。"
     },
     "overview.about.disclaimer": {
       "en": "The map is offered as it is. It may contain mistakes or be out of date, and no responsibility is taken for the accuracy, completeness or currency of its information.",
@@ -920,6 +1166,26 @@
     "sources.title": {
       "en": "Sources",
       "zh": "资料来源"
+    },
+    "sources.group.farm": {
+      "en": "Ministry of Agriculture and Rural Affairs (MoA), lists of nationally important agricultural heritage systems, 2013 to 2026",
+      "zh": "农业农村部中国重要农业文化遗产名单（2013至2026年）"
+    },
+    "sources.group.cnipaSearch": {
+      "en": "China National Intellectual Property Administration (CNIPA) notices on geographical indication products, 2018 to 2021, as CNIPA's product search serves them",
+      "zh": "国家知识产权局地理标志产品公告（2018至2021年，据国家知识产权局地理标志产品检索）"
+    },
+    "sources.group.cnipa": {
+      "en": "China National Intellectual Property Administration (CNIPA) notices on geographical indication products, 2021 to 2026",
+      "zh": "国家知识产权局地理标志产品公告（2021至2026年）"
+    },
+    "sources.group.aqsiq": {
+      "en": "Notices of the former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) protecting geographical indication products, 2005 to 2018",
+      "zh": "原国家质量监督检验检疫总局地理标志产品保护公告（2005至2018年）"
+    },
+    "sources.group.agi": {
+      "en": "Ministry of Agriculture (MoA, now of Agriculture and Rural Affairs) notices registering agricultural product geographical indications, 2008 to 2022",
+      "zh": "农业部（今农业农村部）农产品地理标志登记公告（2008至2022年）"
     }
   }
 }
