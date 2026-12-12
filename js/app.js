@@ -155,6 +155,13 @@ window.FoodMapText.ready.then(function () {
   }
 
   /** A cross for the panel's close button, drawn like the one that closes the search. */
+  /** A chevron, pointing to a page a block opens (on screens without hover, where nothing else shows it). */
+  function chevronIcon() {
+    const icon = svgEl('svg', { class: 'chevron', viewBox: '0 0 16 16', 'aria-hidden': 'true' });
+    icon.append(svgEl('path', { d: 'M6 3.5l4.5 4.5L6 12.5' }));
+    return icon;
+  }
+
   function crossIcon() {
     const icon = svgEl('svg', { viewBox: '0 0 16 16', 'aria-hidden': 'true' });
     icon.append(svgEl('path', { d: 'M4 4l8 8M12 4l-8 8' }));
@@ -1076,7 +1083,7 @@ window.FoodMapText.ready.then(function () {
     syncLegend();
     refreshCounts(); // none on a collection's page
     layoutLabels();
-    if (!id) return;
+    if (!id || COLLECTIONS[id].overview) return; // an overview would ring its whole category
     loadCollections().then(function (file) {
       if (state.collection !== id || ringsFor === id || !file[id]) return;
       ringsFor = id;
@@ -2375,6 +2382,19 @@ window.FoodMapText.ready.then(function () {
     return CHINESE ? value.zh : value.en;
   }
 
+  /**
+   * A collection's name in the interface's language. A national register item (one with a
+   * `number`) has only its Chinese name, as an entry has, and is tagged as names are. An
+   * overview is named by its category.
+   */
+  function collectionName(collection) {
+    return collection.number ? collection.zh : collection.overview ? LAYER[collection.overview].label : bilingual(collection);
+  }
+
+  function collectionLang(collection) {
+    return collection.number ? NAMES_TAG : TEXT.tag;
+  }
+
   /** The collections on an international list that a record is part of, each with its list. */
   function listsOf(record) {
     const out = [];
@@ -2412,13 +2432,49 @@ window.FoodMapText.ready.then(function () {
    * The name of a collection, full and official, in the interface's language, as a link to its
    * page. A real link, so that it can also be opened in a new tab.
    */
+  /** The key a page of COLLECTIONS goes by in the address: `overview` for an overview, else `collection`. */
+  function pageKey(id) {
+    return COLLECTIONS[id] && COLLECTIONS[id].overview ? 'overview' : 'collection';
+  }
+
+  /**
+   * The page of COLLECTIONS an address names, under its own key only: an overview under
+   * `overview`, a collection under `collection`. Either under the other's key is not a page, so
+   * every page has one address.
+   */
+  function pageFrom(at) {
+    const overview = at.get('overview');
+    if (overview && COLLECTIONS[overview] && COLLECTIONS[overview].overview) return overview;
+    const collection = at.get('collection');
+    return collection && COLLECTIONS[collection] && !COLLECTIONS[collection].overview ? collection : null;
+  }
+
+  /**
+   * Whether a page of COLLECTIONS is reached by a real link (`<a href>`): an overview or an
+   * international collection, the pages the home panel links to. Every other page (a register
+   * item's, a batch's, an entry's, a place's) is opened by a button styled as a link, with no
+   * address in the page for a crawler to follow; its address exists only once it is opened. The
+   * rule goes by where a link leads, not where it is, so two links to one page behave alike.
+   */
+  function isPublic(id) {
+    const collection = COLLECTIONS[id];
+    return Boolean(collection && (collection.overview || collection.list));
+  }
+
+  /**
+   * A link to a collection's page: a real link to a public page (isPublic), whose address is the
+   * one the page shows once opened (addressFor), so that it has one address; otherwise a button.
+   * A plain click opens the page in place either way; on a real link, a click with a key held or
+   * another button is left to the browser (a new tab or window).
+   */
   function collectionLink(id) {
-    const q = new URLSearchParams({ collection: id });
-    if (TEXT.explicit) q.set('lang', TEXT.lang);
+    const lang = collectionLang(COLLECTIONS[id]);
+    const text = collectionName(COLLECTIONS[id]);
+    if (!isPublic(id)) return el('button', { type: 'button', class: 'rec', lang: lang, text: text, onclick: () => openCollection(id) });
     return el('a', {
-      href: '?' + q.toString(),
-      lang: TEXT.tag,
-      text: bilingual(COLLECTIONS[id]),
+      href: '?' + addressFor({ collection: id }),
+      lang: lang,
+      text: text,
       onclick: function (e) {
         if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
@@ -2504,26 +2560,34 @@ window.FoodMapText.ready.then(function () {
   }
 
   /**
-   * A link to another entry's page, as search opens it: at its own place. `text` replaces the
-   * entry's name as the link's text.
+   * A link with no address, for a page that is not public (isPublic) named inside a sentence: an
+   * `<a>` with no `href`, which breaks across lines as the words around it do, where a button
+   * would move to the next line whole. Without an `href` a crawler has nothing to follow, as with
+   * a button; `role` and `tabindex` make it a link to the keyboard and to screen readers, and
+   * Enter opens it, as it opens a link.
+   */
+  function addresslessLink(props, open) {
+    const link = el('a', Object.assign({ class: 'rec', role: 'link', tabindex: '0', onclick: open }, props));
+    link.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      open();
+    });
+    return link;
+  }
+
+  /**
+   * A link with no address to another entry's page, inside a sentence, opened as search opens it:
+   * at its own place. `text` replaces the entry's name as the link's text.
    */
   function partnerLink(id, partner, text) {
-    const q = new URLSearchParams();
-    if (partner.region) q.set('region', partner.region);
-    q.set('item', id);
-    if (TEXT.explicit) q.set('lang', TEXT.lang);
     const english = !CHINESE && partner.en;
-    return el('a', {
-      href: '?' + q.toString(),
-      lang: text ? TEXT.tag : english ? 'en' : NAMES_TAG,
-      text: text || (english ? partner.en : partner.title),
-      onclick: function (e) {
-        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !partner.region) return;
-        e.preventDefault();
-        selectRegion(partner.region, { fly: false });
-        state.item = id;
-        showItem(id, { search: true });
-      },
+    const props = { lang: text ? TEXT.tag : english ? 'en' : NAMES_TAG, text: text || (english ? partner.en : partner.title) };
+    return addresslessLink(props, function () {
+      if (!partner.region) return;
+      selectRegion(partner.region, { fly: false });
+      state.item = id;
+      showItem(id, { search: true });
     });
   }
 
@@ -2566,7 +2630,7 @@ window.FoodMapText.ready.then(function () {
 
   // ---------- a collection's own page ----------
   //
-  // At ?collection=<id>, with no place chosen: the collection's facts, its entries, grouped by
+  // At ?collection=<id> (an overview at ?overview=heritage), with no place chosen: the collection's facts, its entries, grouped by
   // province, and its parts that are not on the map. The entries come from js/data/collections.js,
   // loaded when a page first needs them. Its back line, Esc and X return to where it was opened
   // from; choosing a place leaves it, as it leaves an entry's page.
@@ -2584,7 +2648,7 @@ window.FoodMapText.ready.then(function () {
 
   /** Where a page was opened from, as plain data for the browser's history and the session. */
   function plainFrom(from) {
-    return from ? { region: from.region || null, item: from.item || null, entry: plainEntry(from.entry) } : null;
+    return from ? { region: from.region || null, item: from.item || null, entry: plainEntry(from.entry), collection: from.collection || null, from: plainFrom(from.from) } : null;
   }
 
   function plainEntry(entry) {
@@ -2607,6 +2671,8 @@ window.FoodMapText.ready.then(function () {
   function openCollection(id) {
     if (!COLLECTIONS[id]) return;
     if (!state.collection) collectionFrom = { region: state.region, item: state.item, entry: entryFromCollection() };
+    // From another collection's page (an overview's), whose back line still leads where it did.
+    else if (state.collection !== id) collectionFrom = { region: null, item: null, entry: null, collection: state.collection, from: collectionFrom };
     state.collection = id;
     state.item = null;
     selectRegion(null, { fly: true, keepCollection: true });
@@ -2615,6 +2681,13 @@ window.FoodMapText.ready.then(function () {
   /** Leave a collection's page for where it was opened from: an entry, a place or the whole map. */
   function closeCollection() {
     const from = collectionFrom || { region: null, item: null };
+    if (from.collection && COLLECTIONS[from.collection]) {
+      collectionFrom = from.from || null;
+      state.collection = from.collection;
+      state.item = null;
+      selectRegion(null, { fly: true, keepCollection: true });
+      return;
+    }
     collectionFrom = null;
     state.collection = null;
     state.item = from.item;
@@ -2637,16 +2710,20 @@ window.FoodMapText.ready.then(function () {
   /**
    * A row for an entry of a collection: its name, then its kind, places and year, and for a
    * collection of sites the year its site was designated, worded so that it is not taken for the
-   * entry's own year. No tag.
+   * entry's own year. `item` is the register item whose page it is, if it is one: its rows give
+   * an entry's own name in the brackets after the item's, where it has one, and its kind only
+   * where the item's entries differ in kind.
    */
-  function memberRow(member, designated, annex) {
+  function memberRow(member, designated, annex, item) {
+    // Only a batch's rows carry `collections`: a batch is partly on an international list.
+    const button = el('button', { type: 'button', class: 'rec', title: t('record.show'), onclick: () => openMember(member) }, (item && member.part) || member.title, ...listTags(member));
     return el(
       'li',
       null,
-      el('button', { type: 'button', class: 'rec', title: t('record.show'), text: member.title, onclick: () => openMember(member) }),
+      button,
       el('span', {
         class: 'meta',
-        text: [member.kind ? kindName('heritage', member.kind) : '', member.where, member.since, designated ? t('collection.designatedIn', { year: designated }) : '', annex ? t('collection.inForce.' + annex) : '']
+        text: [member.kind && !(item && item.kind) ? kindName('heritage', member.kind) : '', member.where, member.since, designated ? t('collection.designatedIn', { year: designated }) : '', annex ? t('collection.inForce.' + annex) : '']
           .filter(Boolean)
           .join(' · '),
       })
@@ -2670,7 +2747,8 @@ window.FoodMapText.ready.then(function () {
     const from = collectionFrom || { region: null, item: null };
     const fromEntry = from.item ? entryById.get(from.item) : null;
     const fromUnit = place(from.region);
-    const back = fromEntry ? fromEntry.record.title : fromUnit ? fullName(fromUnit) : t('trail.root');
+    const fromCollection = from.collection && COLLECTIONS[from.collection];
+    const back = fromCollection ? collectionName(fromCollection) : fromEntry ? fromEntry.record.title : fromUnit ? fullName(fromUnit) : t('trail.root');
     if (((from.item && !fromEntry) || (from.region && !fromUnit)) && !from.fetched) {
       // After a switch of layout or language, the entry or place it was opened from is not
       // loaded yet: fetch its province's files, then draw the page again, so the back line names it.
@@ -2686,15 +2764,44 @@ window.FoodMapText.ready.then(function () {
     panel.textContent = '';
     const title = el('div', { class: 'panel-title' });
     title.append(backLine(back, closeCollection));
-    title.append(el('h2', { lang: TEXT.tag, text: bilingual(collection) }));
-    title.append(el('p', { class: 'kind', lang: TEXT.tag, text: bilingual(LISTS[collection.list]) }));
+    title.append(el('h2', { lang: collectionLang(collection), text: collectionName(collection) }));
+    // A register item whose entries share a kind names it, as an entry's page names the entry's.
+    const itemLine = collection.number ? [t('collection.item'), collection.kind ? kindName('heritage', collection.kind) : ''].filter(Boolean).join(' · ') : '';
+    title.append(el('p', { class: 'kind', lang: TEXT.tag, text: collection.number ? itemLine : collection.batch ? t('collection.batch') : collection.overview ? t('collection.overview') : bilingual(LISTS[collection.list]) }));
     panel.append(
       el('div', { class: 'panel-head' }, title, el('button', { type: 'button', class: 'close', 'aria-label': t('back.to', { place: back }), title: t('tip.key', { label: t('back.to', { place: back }), key: 'X' }), onclick: closeCollection }, crossIcon()))
     );
 
     const facts = el('dl', { class: 'facts' });
     const fact = (label, value) => facts.append(el('dt', { text: label }), el('dd', { text: value }));
-    if (collection.names) {
+    if (collection.overview) {
+      renderOverviewOf(id, collection);
+      return;
+    }
+    if (collection.batch) {
+      // A batch of the national list of farm heritage: when and by whom it was announced, and its
+      // entries on the map.
+      fact(t('item.batch'), t('item.batch.value', { n: collection.batch }));
+      fact(t('collection.announced'), String(collection.year));
+      fact(t('collection.announcedBy'), bilingual(collection.by));
+      fact(t('collection.onmap'), t(collection.provinces === 1 ? 'collection.onmap.itemOne' : 'collection.onmap.item', { n: collection.count, provinces: collection.provinces }));
+      panel.append(facts);
+    } else if (collection.number) {
+      // A national register item: its English name, as an entry's is shown, its number and
+      // category, the years it was listed and extended in, and its entries on the map.
+      const english = englishFact(collection.english);
+      if (english) facts.append(...english);
+      fact(t('collection.number'), collection.number);
+      fact(t('collection.category'), t('collection.category.' + collection.category));
+      const [first, ...later] = collection.years;
+      fact(t('collection.listed'), later.length ? t('collection.listed.extended', { year: first, years: joinNodes(later.map(String)).textContent }) : String(first));
+      fact(t('collection.onmap'), t(collection.provinces === 1 ? 'collection.onmap.itemOne' : 'collection.onmap.item', { n: collection.count, provinces: collection.provinces }));
+      panel.append(facts);
+      panel.append(el('p', { class: 'hint', text: t('collection.hint.item') }));
+      // The international collections the whole item is part of, as its entries' pages name them.
+      const recognition = recognitionSection(collection);
+      if (recognition) panel.append(recognition);
+    } else if (collection.names) {
       // An agreement's names: when it was signed and came into force, and how many are on the map.
       fact(t('collection.signed'), String(collection.signed));
       fact(t('collection.inforce'), String(collection.year));
@@ -2744,7 +2851,7 @@ window.FoodMapText.ready.then(function () {
           if (!rows) continue;
           members.append(el('h4', null, el('span', { text: fullName(province) }), el('span', { class: 'count', text: String(rows.length) })));
           const list = el('ul', { class: 'records', lang: NAMES_TAG });
-          for (const member of rows) list.append(memberRow(member, designatedYear(collection, member.id), annexOf(collection, member.id)));
+          for (const member of rows) list.append(memberRow(member, designatedYear(collection, member.id), annexOf(collection, member.id), collection.number ? collection : null));
           members.append(list);
         }
         more.append(members);
@@ -2753,12 +2860,13 @@ window.FoodMapText.ready.then(function () {
           const absent = section(t(names ? 'collection.absent.names' : 'collection.absent'), own.absent.length);
           const list = el('ul', { class: 'records', lang: NAMES_TAG });
           for (const part of own.absent) {
-            // An agreement's name: its annex and why it is not on the map; otherwise the register's item and body.
-            const meta = names ? [t('collection.annex.' + part.annex), t('collection.reason.' + part.reason)] : [part.loc, part.body];
+            // An agreement's name: its annex and why it is not on the map; a register item's part:
+            // who declared it and when; otherwise the register's item and body.
+            const meta = names ? [t('collection.annex.' + part.annex), t('collection.reason.' + part.reason)] : collection.number ? [part.by, part.since] : [part.loc, part.body];
             list.append(el('li', null, el('span', { class: 'name', text: part.title }), el('span', { class: 'meta', lang: names ? TEXT.tag : null, text: meta.filter(Boolean).join(' · ') })));
           }
           absent.append(list);
-          absent.append(el('p', { class: 'hint', text: t(names ? 'collection.absent.hint.names' : 'collection.absent.hint') }));
+          absent.append(el('p', { class: 'hint', text: t(names ? 'collection.absent.hint.names' : collection.number ? 'collection.absent.hint.item' : 'collection.absent.hint') }));
           more.append(absent);
         }
       },
@@ -2766,6 +2874,94 @@ window.FoodMapText.ready.then(function () {
         console.warn(error.message);
         if (more.isConnected) more.textContent = '';
       }
+    );
+  }
+
+  /**
+   * An overview of a category (heritage, farm heritage), drawn under the title renderCollection
+   * has put up: how many entries its own collections hold, then, in a section for each source in
+   * the order of its numbers, each collection (a register item, a batch) with its count, or an
+   * entry in none; then the international collections with how many of its entries each holds.
+   */
+  function renderOverviewOf(id, collection) {
+    const note = collection.single
+      ? t('collection.overview.note.' + id, { collections: collection.collections, held: collection.held, n: collection.count, single: collection.single })
+      : t('collection.overview.noteAll.' + id, { collections: collection.collections, n: collection.count });
+    panel.append(el('p', { class: 'hint', text: note }));
+    const more = el('div', null, el('p', { class: 'hint', text: t('common.loading') }));
+    panel.append(more);
+    const src = section(t('sources.title'), null);
+    src.append(sourceList(collection.sources));
+    panel.append(src);
+
+    loadCollections().then(
+      function (file) {
+        const own = file[id];
+        if (state.collection !== id || !more.isConnected || !own) return;
+        more.textContent = '';
+        // The entries a list of rows stands for, each once (an entry can be in two batches).
+        const entriesOf = (rows) => new Set(rows.flatMap((row) => (row.collection ? file[row.collection].members.map((member) => member.id) : [row.id]))).size;
+        for (const part of own.sections) {
+          const sec = section(t('collection.overview.section.' + part.key), entriesOf(part.rows));
+          const list = el('ul', { class: 'records' });
+          for (const row of part.rows) list.append(row.collection ? collectionRow(row.collection, file) : overviewEntryRow(row));
+          sec.append(list);
+          more.append(sec);
+        }
+        if (own.international.length) {
+          const sec = section(t('collection.overview.international'), null);
+          const list = el('ul', { class: 'records' });
+          for (const row of own.international) {
+            const link = collectionLink(row.collection);
+            link.className = 'rec';
+            list.append(el('li', null, link, el('span', { class: 'meta', text: t('collection.overview.alsoIn', { n: row.n }) })));
+          }
+          sec.append(list);
+          more.append(sec);
+        }
+      },
+      function (error) {
+        console.warn(error.message);
+        if (more.isConnected) more.textContent = '';
+      }
+    );
+  }
+
+  /** A collection on an overview: its name, then its number or year, and how many entries. */
+  function collectionRow(cid, file) {
+    const collection = COLLECTIONS[cid];
+    const link = collectionLink(cid);
+    link.className = 'rec';
+    // A register item's kind, or its kinds, most entries first, where its entries differ.
+    const kinds = collection.kind ? [collection.kind] : collection.kinds || [];
+    const kindText = kinds.length ? joinNodes(kinds.map((kind) => kindName('heritage', kind))).textContent : '';
+    const meta = [collection.number || (collection.batch ? String(collection.year) : ''), kindText, t('collection.overview.entries', { n: collection.count })];
+    // A register item wholly in an element carries its tag; a batch, partly on a list, says how
+    // many of its entries are on it.
+    const tags = collection.number ? listTags(collection) : [];
+    if (collection.batch) {
+      const onList = new Map();
+      for (const member of file[cid].members) {
+        for (const x of listsOf(member)) onList.set(x.list, (onList.get(x.list) || 0) + 1);
+      }
+      for (const [list, n] of onList) meta.push(t('collection.overview.tagged', { n: n, tag: bilingual(list.tag) }));
+    }
+    return el('li', null, el('span', null, link, ...tags), el('span', { class: 'meta', text: meta.filter(Boolean).join(' · ') }));
+  }
+
+  /** An entry in none of its category's collections, on an overview: its number, place and year. */
+  function overviewEntryRow(member) {
+    const province = provinceById.get(member.region);
+    // In the English interface a place from a Traditional source is written as there.
+    const where = (province ? TEXT.writtenAs(province.id, 'name', province.name) : '') + (member.where || '');
+    return el(
+      'li',
+      { lang: NAMES_TAG },
+      el('button', { type: 'button', class: 'rec', title: t('record.show'), onclick: () => openMember(member) }, member.title, ...listTags(member)),
+      // The kind is in the interface's language, the rest of the line in the names'.
+      el('span', { class: 'meta' }, ...[member.number, member.kind ? el('span', { lang: TEXT.tag, text: kindName('heritage', member.kind) }) : null, where, member.since ? String(member.since) : null]
+        .filter(Boolean)
+        .flatMap((part, i) => (i ? [' · ', part] : [part])))
     );
   }
 
@@ -2781,7 +2977,21 @@ window.FoodMapText.ready.then(function () {
     const stats = el('ul', { class: 'stats' });
     // Same names and the same order as the legend, with dishes first.
     const figures = [[nationalCount('dishes'), DISHES.label]].concat(LAYERS.map((layer) => [nationalCount(layer.key), layer.label]));
-    for (const f of figures) stats.append(el('li', null, el('strong', { text: String(f[0]) }), el('span', { text: f[1].toLowerCase() })));
+    for (const f of figures) {
+      const body = [el('strong', { text: String(f[0]) }), el('span', { text: f[1].toLowerCase() })];
+      // A category with an overview opens it. The block looks like the others until it is
+      // hovered or focused; on screens without hover a chevron says it can be opened.
+      const layer = LAYERS.find((one) => one.label === f[1]);
+      if (layer && COLLECTIONS[layer.key] && COLLECTIONS[layer.key].overview) {
+        const link = collectionLink(layer.key);
+        link.className = 'stat-link';
+        link.removeAttribute('lang');
+        link.textContent = '';
+        link.title = t('collection.overview.of', { name: layer.label });
+        link.append(...body, chevronIcon());
+        stats.append(el('li', { class: 'has-link' }, link));
+      } else stats.append(el('li', null, ...body));
+    }
     panel.append(stats);
 
     const metric = currentMetric();
@@ -3079,6 +3289,19 @@ window.FoodMapText.ready.then(function () {
   // official English name of what the entry is about; or not official.
   const ENGLISH_KINDS = { official: 'item.english.official', partial: 'item.english.partial', translated: 'item.english.translated' };
 
+  /**
+   * The row of an entry's or a register item's English name, as [label, value], or null where the
+   * interface shows none. The English interface shows every one, with how it stands; the Chinese
+   * ones show an official name alone, under a label that says so.
+   */
+  function englishFact(english) {
+    if (!english || (CHINESE && english.kind !== 'official')) return null;
+    const value = CHINESE
+      ? el('dd', { lang: 'en', text: english.en })
+      : el('dd', null, el('span', { text: english.en }), el('span', { class: 'english-kind', text: t(ENGLISH_KINDS[english.kind], { part: english.part }) }));
+    return [el('dt', { text: t(CHINESE ? 'item.english.officialName' : 'item.english') }), value];
+  }
+
   function renderItem(entry, from) {
     const r = entry.record;
     const layer = entry.layer;
@@ -3088,7 +3311,7 @@ window.FoodMapText.ready.then(function () {
 
     // Back to the place it is shown at, or to the collection's page it was opened from.
     const opener = entryFromCollection();
-    const back = opener ? bilingual(COLLECTIONS[opener.collection]) : fullName(from);
+    const back = opener ? collectionName(COLLECTIONS[opener.collection]) : fullName(from);
     panel.textContent = '';
     const title = el('div', { class: 'panel-title' });
     title.append(backLine(back, closeItem));
@@ -3118,6 +3341,10 @@ window.FoodMapText.ready.then(function () {
     let agiAfter = null;
     if (year && layer && layer.key === 'products') {
       fact(t('item.first'), String(r.earlier || year));
+      // The name an earlier notice gave it, where a later notice renamed it, with that notice's year.
+      for (const [name, then] of r.earlier_names || []) {
+        fact(t('item.formerName'), el('span', null, ...withNode('item.formerName.value', { year: then }, el('span', { lang: NAMES_TAG, text: name }))));
+      }
       agiAfter = facts.lastElementChild;
       if (r.earlier) fact(t('item.since.products'), String(year));
     } else if (year && layer && layer.key === 'agi') {
@@ -3127,7 +3354,18 @@ window.FoodMapText.ready.then(function () {
     // A product protected under an earlier scheme than geographical indication products.
     if (r.scheme) fact(t('item.scheme'), el('span', { text: t('item.scheme.' + r.scheme) }));
     if (layer && layer.key === 'heritage') fact(t('item.register'), levelName(r) || t('item.level.national'));
-    if (r.batch && same('batch')) fact(t('item.batch'), t('item.batch.value', { n: r.batch }));
+    if (r.batch && same('batch')) {
+      // The batch opens its page, as a register number does.
+      const batch = COLLECTIONS['farm:' + r.batch];
+      if (batch) {
+        const link = collectionLink('farm:' + r.batch);
+        link.className = 'rec';
+        link.removeAttribute('lang');
+        link.textContent = t('item.batch.value', { n: r.batch });
+        link.title = t('item.batch.link', { name: collectionName(batch), n: batch.count });
+        fact(t('item.batch'), link);
+      } else fact(t('item.batch'), t('item.batch.value', { n: r.batch }));
+    }
     if (r.parts) {
       const list = el('ul', { class: 'plain parts' });
       for (const part of r.parts) {
@@ -3149,7 +3387,24 @@ window.FoodMapText.ready.then(function () {
     // Shown where the source's wording is not what the page shows: a Traditional name in an
     // interface that writes Simplified.
     if (ownScript.has(r.id) && written !== r.title) facts.append(el('dt', { text: t('item.own') }), el('dd', { text: written }));
-    fact(t('item.loc'), (r.refs || []).map((ref) => ref.loc).filter(Boolean).join('；'));
+    // Where in its source; a national register item's number opens the item's page, where the
+    // item has one (two or more entries on the map). The item's id is the start of the entry's.
+    const locs = (r.refs || []).filter((ref) => ref.loc);
+    if (locs.length) {
+      const itemId = r.id.split(':').slice(0, 2).join(':');
+      const nodes = locs.map(function (ref) {
+        const item = COLLECTIONS[itemId] && COLLECTIONS[itemId].number === ref.loc ? itemId : null;
+        if (!item) return ref.loc;
+        const link = collectionLink(item);
+        link.textContent = ref.loc;
+        link.className = 'rec'; // as the places beside it
+        link.title = t('item.loc.item', { name: COLLECTIONS[item].zh, n: COLLECTIONS[item].count });
+        return link;
+      });
+      const value = el('span', { lang: NAMES_TAG });
+      nodes.forEach((node, i) => value.append(...(i ? ['；', node] : [node])));
+      fact(t('item.loc'), value);
+    }
     panel.append(facts);
 
     // An entry taken from a source that is not official says so.
@@ -3165,24 +3420,42 @@ window.FoodMapText.ready.then(function () {
     const recognition = recognitionSection(r);
     if (recognition) panel.append(recognition);
 
+    // The place is named in a list's line only for an entry that is not in exactly the places of
+    // this one.
+    const placesOf = (x) => (x.areas || []).slice().sort().join();
+    const samePlaces = (x) => placesOf(x) === placesOf(r);
+    // Entries related to this one (data/related.json), all in its province: the same food, one
+    // within the other, one made from the other or from its breed, a dish or technique that uses
+    // it. What the other entry is to this one (its role, set by the build) leads its line, then
+    // its category. The lists below leave them out.
+    const related = [];
+    for (const [id, role] of r.related || []) {
+      const other = LAYERS.find((one) => own[one.key].some((x) => x.id === id));
+      const x = other ? own[other.key].find((one) => one.id === id) : own.dishes.find((one) => one.id === id);
+      if (x && (!other || timeline.accepts(x))) related.push({ record: x, layer: other || null, role: role });
+    }
+    const shown = new Set(related.map((x) => x.record));
+    if (related.length) {
+      const lines = new Map(related.map((x) => [x.record, detailLine(x.record, x.layer, { lead: t('item.related.' + x.role) + ' · ' + (x.layer ? x.layer.one : DISHES.one), top: samePlaces(x.record) ? null : r.region })]));
+      panel.append(relatedSection(t('item.related'), related.map((x) => x.record), (x) => lines.get(x)));
+    }
+
     // Other entries in the same places, and of the same kind in the province.
     const here = (r.areas || []).filter((area) => area !== r.region);
     if (layer && here.length) {
       const near = [];
       for (const other of LAYERS) {
         for (const x of own[other.key]) {
-          if (x !== r && timeline.accepts(x) && (x.areas || []).some((area) => here.indexOf(area) !== -1)) near.push({ record: x, layer: other });
+          if (x !== r && !shown.has(x) && timeline.accepts(x) && (x.areas || []).some((area) => here.indexOf(area) !== -1)) near.push({ record: x, layer: other });
         }
       }
-      // The category leads, as the list mixes them. The place is named only for an entry that
-      // is not in exactly the places of this one.
-      const same = (x) => (x.areas || []).join() === (r.areas || []).join();
-      const lines = new Map(near.map((x) => [x.record, detailLine(x.record, x.layer, { lead: x.layer.one, top: same(x.record) ? null : r.region })]));
+      // The category leads, as the list mixes them.
+      const lines = new Map(near.map((x) => [x.record, detailLine(x.record, x.layer, { lead: x.layer.one, top: samePlaces(x.record) ? null : r.region })]));
       if (near.length) panel.append(relatedSection(t('item.near', { place: whereText(r, r.region) }), near.map((x) => x.record), (x) => lines.get(x)));
     }
     const key = layer ? layer.key : 'dishes';
     if (!layer || r.kind) {
-      const alike = own[key].filter((x) => x !== r && (!layer || (x.kind === r.kind && timeline.accepts(x))));
+      const alike = own[key].filter((x) => x !== r && !shown.has(x) && (!layer || (x.kind === r.kind && timeline.accepts(x))));
       const where = (x) => detailLine(x, layer, { top: x.region, kind: false });
       if (alike.length) panel.append(relatedSection(t('item.alike', { place: regionName(r.region) }), alike, where));
     }
@@ -3202,16 +3475,12 @@ window.FoodMapText.ready.then(function () {
         sec.append(el('p', { class: 'lede', text: CHINESE ? more.intro.zh : more.intro.en }));
         intro.append(sec);
       }
-      // The entry's English name at the head of its facts. The English interface shows every one,
-      // with how it stands; the Chinese ones show an official name alone, under a label that says
-      // so. The source of an official name, or of the official part, joins the sources.
-      const english = more.english && (!CHINESE || more.english.kind === 'official') ? more.english : null;
+      // The entry's English name at the head of its facts. The source of an official name, or of
+      // the official part, joins the sources.
+      const english = englishFact(more.english);
       if (english) {
-        const value = CHINESE
-          ? el('dd', { lang: 'en', text: english.en })
-          : el('dd', null, el('span', { text: english.en }), el('span', { class: 'english-kind', text: t(ENGLISH_KINDS[english.kind], { part: english.part }) }));
-        facts.prepend(el('dt', { text: t(CHINESE ? 'item.english.officialName' : 'item.english') }), value);
-        if (english.w && cited.indexOf(english.w) === -1) cited.push(english.w);
+        facts.prepend(...english);
+        if (more.english.w && cited.indexOf(more.english.w) === -1) cited.push(more.english.w);
       }
       // Each AGI, as a shaded group under its heading: its number (and its name where that is not
       // the entry's), the year it was registered, the year CNIPA recognised it where it did, its
@@ -3222,8 +3491,10 @@ window.FoodMapText.ready.then(function () {
         for (const agi of more.agi) {
           const group = el('div', { class: 'facts-group', role: 'group', 'aria-label': t('item.agi') },
             el('div', { class: 'facts-group-title', 'aria-hidden': 'true', text: t('item.agi') }));
-          const value = el('dd', null, el('span', { lang: NAMES_TAG, text: agi.name ? agi.no + ' ' + agi.name : agi.no }));
-          value.append(el('span', { class: 'english-kind', text: agi.converted ? t('item.agi.converted', { year: agi.year, notice: r.since }) : t('item.agi.registered', { year: agi.year }) }));
+          // Its own name, where the register writes it otherwise than the product's.
+          if (agi.name) group.append(el('dt', { text: t('item.agi.name') }), el('dd', { lang: NAMES_TAG, text: agi.name }));
+          const value = el('dd', null, el('span', { lang: NAMES_TAG, text: agi.no }));
+          value.append(el('span', { class: 'english-kind', text: agi.converted ? t('item.agi.converted', { year: agi.year, notice: agi.notice || r.since }) : t('item.agi.registered', { year: agi.year }) }));
           group.append(el('dt', { text: t('item.agi.no') }), value);
           if (agi.holder && agi.holder !== r.applicant) group.append(el('dt', { text: t('item.agi.holder') }), el('dd', { lang: NAMES_TAG, text: agi.holder }));
           if (agi.area) group.append(el('dt', { text: t('item.agi.area') }), el('dd', { lang: NAMES_TAG, text: agi.area }));
@@ -3231,7 +3502,7 @@ window.FoodMapText.ready.then(function () {
         }
         agiAfter.after(...rows);
         const first = more.agi[0];
-        facts.after(el('p', { class: 'hint', text: first.converted ? t('item.agi.note', { year: first.year, notice: r.since }) : t('item.agi.both', { year: first.year }) }));
+        facts.after(el('p', { class: 'hint', text: first.converted ? t('item.agi.note', { year: first.year, notice: first.notice || r.since }) : t('item.agi.both', { year: first.year }) }));
       }
       if (more.intro || english) {
         sources.textContent = '';
@@ -3405,7 +3676,7 @@ window.FoodMapText.ready.then(function () {
       renderCollection(state.collection);
       panelShows = shows;
       panel.scrollTop = top;
-      barText = bilingual(COLLECTIONS[state.collection]);
+      barText = collectionName(COLLECTIONS[state.collection]);
       syncBar();
       return;
     }
@@ -3824,28 +4095,56 @@ window.FoodMapText.ready.then(function () {
 
   // ---------- actions ----------
 
-  function syncUrl() {
+  /**
+   * The address of a view, { collection, region, item, metric, hide, timeline }, as the address
+   * bar shows it and the real links give it: the one place it is put together, so that a page
+   * has one address. The language comes in when one was chosen; colons and commas are written as
+   * they are.
+   */
+  function addressFor(view) {
     const q = new URLSearchParams();
+    if (view.collection) q.set(pageKey(view.collection), view.collection);
+    if (view.region) q.set('region', view.region);
+    if (view.item) q.set('item', view.item);
+    if (view.metric) q.set('metric', view.metric);
+    if (view.hide && view.hide.size) q.set('hide', Array.from(view.hide).join(','));
+    if (view.timeline) q.set('timeline', '1');
+    if (TEXT.explicit) q.set('lang', TEXT.lang);
+    // The name comes last, so that an address cut short still leads there.
+    const name = addressName(view);
+    if (name) q.set('name', name);
+    return q.toString().replace(/%3A/g, ':').replace(/%2C/g, ',');
+  }
+
+  /**
+   * The entry's or collection's name in its address, for whoever reads it: the page itself goes
+   * by `item`, `collection` or `overview` alone. Always the name the data gives now, never one
+   * carried over, so an address with an old or wrong name (after a rename, say) is corrected
+   * once the name is known. Only until an entry's province is in does the address keep the name
+   * it came with, and only for the entry it came with.
+   */
+  function addressName(view) {
+    if (view.item) return sourceNames.get(view.item) || (view.item === params.get('item') ? params.get('name') : null);
+    return view.collection ? collectionNames.get(view.collection) || null : null;
+  }
+
+  function syncUrl() {
     // A selection still waiting for its file keeps its own id in the address.
     const region = wanted ? wanted.id : state.region;
-    if (state.collection) q.set('collection', state.collection);
-    if (region) q.set('region', region);
-    if (state.item) q.set('item', state.item);
-    if (state.metric) q.set('metric', state.metric);
-    if (state.hidden.size) q.set('hide', Array.from(state.hidden).join(','));
-    if (params.get('timeline') === '1') q.set('timeline', '1');
-    if (TEXT.explicit) q.set('lang', TEXT.lang);
-    // The entry's or collection's name, for whoever reads the address. The page itself goes by
-    // `item` or `collection` alone. It comes last, so that an address cut short still leads there.
-    const name = state.item ? sourceNames.get(state.item) || params.get('name') : state.collection ? collectionNames.get(state.collection) : null;
-    if (name) q.set('name', name);
-    const text = q.toString().replace(/%3A/g, ':').replace(/%2C/g, ',');
+    const text = addressFor({
+      collection: state.collection,
+      region: region,
+      item: state.item,
+      metric: state.metric,
+      hide: state.hidden,
+      timeline: params.get('timeline') === '1',
+    });
     // The tab names the entry or place shown, before the step is recorded, so that each step in
     // the browser's history carries its own name.
     const shown = state.item && entryById.get(state.item);
     const unit = units.get(state.region);
     const collection = state.collection && COLLECTIONS[state.collection];
-    const named = collection ? bilingual(collection) : shown ? shown.record.title : unit ? fullName(unit, true) : '';
+    const named = collection ? collectionName(collection) : shown ? shown.record.title : unit ? fullName(unit, true) : '';
     document.title = named ? t('site.pageTitleOf', { name: named }) : t('site.pageTitle');
     // A new place or entry chosen by a click or a key is a step of its own for the browser's
     // back and forward. Anything else, and anything that follows in the same step once a file
@@ -3861,7 +4160,7 @@ window.FoodMapText.ready.then(function () {
     const moved =
       (here.get('region') || null) !== (region || null) ||
       (here.get('item') || null) !== (state.item || null) ||
-      (here.get('collection') || null) !== (state.collection || null);
+      pageFrom(here) !== (state.collection || null);
     if (moved && stepPending) {
       stepPending = false;
       history.pushState(kept, '', text ? '?' + text : location.pathname);
@@ -3885,7 +4184,7 @@ window.FoodMapText.ready.then(function () {
     const at = new URLSearchParams(location.search);
     const region = at.get('region') || null;
     const item = at.get('item') || null;
-    const collection = COLLECTIONS[at.get('collection')] ? at.get('collection') : null;
+    const collection = pageFrom(at);
     if (region === state.region && item === state.item && collection === state.collection) return;
     stepPending = false;
     if (collection) {
@@ -4398,17 +4697,36 @@ window.FoodMapText.ready.then(function () {
           const label = TEXT.writtenAs(row[0], 'name', row[1]) + (row[3] && !CHINESE ? ' ' + englishName(row[3], row[4]) : '');
           index.push({ names: names([row[1], row[3]].concat(row[5] || [])), label: label, sub: t('search.place', { path: path }), region: row[0] });
         }
+        // National register items with a page of their own, after the places and before the
+        // entries, so that an item comes before its entries when both match as well.
+        // row: id, name, number, English name, pinyin (or a list of readings), English kind.
+        for (const row of file.items || []) {
+          const kind = row[5] === '' || row[5] == null ? 'translated' : file.englishKinds[row[5]];
+          index.push({
+            names: names([row[1], row[3]].concat(row[4] || [])),
+            english: row[3] ? fold(row[3]) : '',
+            englishText: !CHINESE || kind === 'official' ? row[3] || '' : '',
+            label: row[1],
+            sub: t('collection.item') + ' · ' + row[2],
+            collection: row[0],
+          });
+        }
         for (const id of Object.keys(file.records)) {
           for (const row of file.records[id]) {
             const key = file.kinds[row[1]];
             const one = LAYER[key] ? LAYER[key].one : DISHES.one;
             // row: title, kind, id, the ids of its other places, English name, pinyin of the title, or a list of its
             // readings (matched, never shown), the English name's kind, a position in englishKinds
-            // (left out for a translation).
+            // (left out for a translation), and a product's other names, each [name, English name,
+            // pinyin or a list of readings].
             // The English name is matched in every interface; the English one shows it with a
             // result it matched, and so do the Chinese ones where it is official.
             const english = row[4] ? fold(row[4]) : '';
-            index.push({ names: names([row[0], row[4]].concat(row[5] || [])), english: english, englishText: !CHINESE || englishKind(file, row) === 'official' ? row[4] || '' : '', label: TEXT.writtenAs(row[2], 'title', row[0]), sub: one + ' · ' + regionName(id), region: id, record: row[2] || null });
+            // Another name (an AGI's, an earlier notice's) and its English name are matched as well,
+            // and the name is shown with a result it matched better than the entry's own names; its
+            // English name, a translation, only in the English interface.
+            const others = (row[7] || []).map((other) => ({ names: names([other[0], other[1]].concat(other[2] || [])), name: other[0], english: CHINESE ? '' : other[1] || '' }));
+            index.push({ names: names([row[0], row[4]].concat(row[5] || [])), others: others, english: english, englishText: !CHINESE || englishKind(file, row) === 'official' ? row[4] || '' : '', label: TEXT.writtenAs(row[2], 'title', row[0]), sub: one + ' · ' + regionName(id), region: id, record: row[2] || null });
           }
         }
         searchIndex = index;
@@ -4439,17 +4757,19 @@ window.FoodMapText.ready.then(function () {
     // of a thing's names counts (Chinese, English, pinyin), so "suzhou" puts 苏州市, 宿州市 and
     // 肃州区 first. Within each group the order is provinces, places, dishes and other records.
     const hits = [];
+    const rankOf = (names) => Math.min(3, ...names.map((name) => (name === q ? 0 : name.startsWith(q) ? 1 : name.includes(q) ? 2 : 3)));
     for (const item of searchIndex) {
-      let rank = 3;
-      for (const name of item.names) {
-        if (name === q) {
-          rank = 0;
-          break;
+      let rank = rankOf(item.names);
+      // The other name that matched better than the entry's own names, if any.
+      let other = null;
+      for (const one of item.others || []) {
+        const better = rankOf(one.names);
+        if (better < rank) {
+          rank = better;
+          other = one;
         }
-        if (name.startsWith(q)) rank = Math.min(rank, 1);
-        else if (name.includes(q)) rank = Math.min(rank, 2);
       }
-      if (rank < 3) hits.push({ item: item, rank: rank });
+      if (rank < 3) hits.push({ item: item, rank: rank, other: other });
     }
     hits.sort((a, b) => a.rank - b.rank);
     if (!hits.length) {
@@ -4458,13 +4778,18 @@ window.FoodMapText.ready.then(function () {
     for (const found of hits.slice(0, 12)) {
       const hit = found.item;
       const button = el('button', { type: 'button' }, el('span', { class: 'hit-label', text: hit.label }));
-      if (hit.englishText && hit.english.includes(q)) button.append(el('span', { class: 'hit-en', lang: 'en', text: hit.englishText }));
+      if (found.other) {
+        const other = found.other;
+        button.append(el('span', { class: 'hit-en', text: t('search.alsoNamed', { name: other.name + (other.english && fold(other.english).includes(q) ? ' ' + other.english : '') }) }));
+      } else if (hit.englishText && hit.english.includes(q)) button.append(el('span', { class: 'hit-en', lang: 'en', text: hit.englishText }));
       button.append(el('span', { class: 'hit-sub', text: hit.sub }));
       button.addEventListener('click', function () {
         searchResults.hidden = true;
         searchInput.value = '';
         if (topbarEl.classList.contains('is-searching')) openSearch(false);
-        if (hit.record) {
+        if (hit.collection) {
+          openCollection(hit.collection);
+        } else if (hit.record) {
           // The entry's province is selected at once, then its own place once the files are in.
           selectRegion(hit.region, { fly: false });
           state.item = hit.record;
@@ -4654,7 +4979,7 @@ window.FoodMapText.ready.then(function () {
     if (!saved || !saved.view) return null;
     const region = params.get('region') || null;
     const item = params.get('item') || null;
-    const collection = params.get('collection') || null;
+    const collection = pageFrom(params);
     return saved.region === region && saved.item === item && (saved.collection || null) === collection ? saved : null;
   }
 
@@ -4693,7 +5018,7 @@ window.FoodMapText.ready.then(function () {
   refreshCounts();
   refreshPoints();
   // A collection's page has no place or entry chosen.
-  state.collection = COLLECTIONS[params.get('collection')] ? params.get('collection') : null;
+  state.collection = pageFrom(params);
   state.item = state.collection ? null : params.get('item') || null;
   // A switch of layout or language reloads the page; it saves the view first (below), and the
   // page takes it back, once, if it opens on the same place and entry.

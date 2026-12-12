@@ -2072,7 +2072,7 @@
   {
     "id": "heritage:VIII-159:500102",
     "title": "榨菜传统制作技艺（涪陵榨菜传统制作技艺）",
-    "kind": "cuisine",
+    "kind": "condiment",
     "level": "national",
     "region": "cn:500000",
     "place": "重庆市涪陵区",
@@ -2223,7 +2223,7 @@
   {
     "id": "heritage:VIII-160:220300",
     "title": "传统面食制作技艺（李连贵熏肉大饼制作技艺）",
-    "kind": "meat",
+    "kind": "staple",
     "level": "national",
     "region": "cn:220000",
     "place": "吉林省四平市",
@@ -2338,7 +2338,7 @@
   {
     "id": "heritage:VIII-160:610000:23792",
     "title": "传统面食制作技艺（老孙家羊肉泡馍制作技艺）",
-    "kind": "meat",
+    "kind": "staple",
     "level": "national",
     "region": "cn:610000",
     "place": "陕西省",
@@ -2356,7 +2356,7 @@
   {
     "id": "heritage:VIII-160:620100",
     "title": "传统面食制作技艺（兰州牛肉面制作技艺）",
-    "kind": "meat",
+    "kind": "staple",
     "level": "national",
     "region": "cn:620000",
     "place": "甘肃省兰州市",
@@ -2581,7 +2581,7 @@
   {
     "id": "heritage:VIII-165:610100",
     "title": "同盛祥牛羊肉泡馍制作技艺",
-    "kind": "meat",
+    "kind": "staple",
     "level": "national",
     "region": "cn:610000",
     "place": "陕西省西安市",
@@ -2714,7 +2714,7 @@
   {
     "id": "heritage:VIII-168:110100:14660",
     "title": "牛羊肉烹制技艺（北京烤肉制作技艺）",
-    "kind": "cuisine",
+    "kind": "meat",
     "level": "national",
     "region": "cn:110000",
     "place": "北京市聚德华天控股有限公司",
@@ -2732,7 +2732,7 @@
   {
     "id": "heritage:VIII-168:110101",
     "title": "牛羊肉烹制技艺（东来顺涮羊肉制作技艺）",
-    "kind": "cuisine",
+    "kind": "meat",
     "level": "national",
     "region": "cn:110000",
     "place": "北京市东来顺集团有限责任公司",
@@ -2755,7 +2755,7 @@
   {
     "id": "heritage:VIII-168:110106",
     "title": "牛羊肉烹制技艺（月盛斋酱烧牛羊肉制作技艺）",
-    "kind": "condiment",
+    "kind": "meat",
     "level": "national",
     "region": "cn:110000",
     "place": "北京月盛斋清真食品有限公司",
@@ -2778,7 +2778,7 @@
   {
     "id": "heritage:VIII-168:140728",
     "title": "牛羊肉烹制技艺（冠云平遥牛肉传统加工技艺）",
-    "kind": "cuisine",
+    "kind": "meat",
     "level": "national",
     "region": "cn:140000",
     "place": "山西省冠云平遥牛肉集团有限公司",
@@ -2801,7 +2801,7 @@
   {
     "id": "heritage:VIII-168:152900",
     "title": "牛羊肉烹制技艺（烤全羊技艺）",
-    "kind": "cuisine",
+    "kind": "meat",
     "level": "national",
     "region": "cn:150000",
     "place": "内蒙古自治区阿拉善盟",
@@ -2824,7 +2824,7 @@
   {
     "id": "heritage:VIII-168:640300",
     "title": "牛羊肉烹制技艺（宁夏手抓羊肉制作技艺）",
-    "kind": "cuisine",
+    "kind": "meat",
     "level": "national",
     "region": "cn:640000",
     "place": "宁夏回族自治区吴忠市",
@@ -3146,7 +3146,7 @@
   {
     "id": "heritage:VIII-228:222401",
     "title": "泡菜制作技艺（朝鲜族泡菜制作技艺）",
-    "kind": "cuisine",
+    "kind": "condiment",
     "level": "national",
     "region": "cn:220000",
     "place": "吉林省延吉市",
@@ -3596,7 +3596,7 @@
   {
     "id": "heritage:VIII-276:350400",
     "title": "小吃制作技艺（沙县小吃制作技艺）",
-    "kind": "cuisine",
+    "kind": "staple",
     "level": "national",
     "region": "cn:350000",
     "place": "福建省三明市",
@@ -3619,7 +3619,7 @@
   {
     "id": "heritage:VIII-276:411622",
     "title": "小吃制作技艺（逍遥胡辣汤制作技艺）",
-    "kind": "cuisine",
+    "kind": "staple",
     "level": "national",
     "region": "cn:410000",
     "place": "河南省周口市西华县",
@@ -3642,7 +3642,7 @@
   {
     "id": "heritage:VIII-276:430100",
     "title": "小吃制作技艺（火宫殿臭豆腐制作技艺）",
-    "kind": "cuisine",
+    "kind": "staple",
     "level": "national",
     "region": "cn:430000",
     "place": "湖南省长沙市",

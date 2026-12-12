@@ -130,6 +130,10 @@
       "en": "Place · {path}",
       "zh": "地区 · {path}"
     },
+    "search.alsoNamed": {
+      "en": "Also named {name}",
+      "zh": "又名{name}"
+    },
     "search.failed": {
       "en": "The search list could not be loaded. Reload the page to try again.",
       "zh": "未能加载搜索列表，请刷新页面重试。",
@@ -528,6 +532,14 @@
       "en": "{label} ({key})",
       "zh": "{label}（{key}）"
     },
+    "item.formerName": {
+      "en": "Former name",
+      "zh": "曾用名"
+    },
+    "item.formerName.value": {
+      "en": "{name}, in the notice of {year}",
+      "zh": "{name}（{year}年公告）"
+    },
     "item.since.products": {
       "en": "Year of the notice",
       "zh": "公告年份"
@@ -547,6 +559,10 @@
     "item.agi.converted": {
       "en": "Registered {year}; recognised as a geographical indication product {notice}",
       "zh": "{year}年登记，{notice}年认定为地理标志产品"
+    },
+    "item.agi.name": {
+      "en": "Name",
+      "zh": "产品名称"
     },
     "item.agi.no": {
       "en": "Number",
@@ -750,6 +766,138 @@
       "en": "Also part of it, not on the map",
       "zh": "同属该项目，未标在地图上"
     },
+    "collection.batch": {
+      "en": "Batch of the national list",
+      "zh": "国家级名录批次"
+    },
+    "collection.announced": {
+      "en": "Announced",
+      "zh": "公布年份"
+    },
+    "collection.announcedBy": {
+      "en": "Announced by",
+      "zh": "公布机构"
+    },
+    "collection.overview": {
+      "en": "Overview",
+      "zh": "总览"
+    },
+    "collection.overview.of": {
+      "en": "Overview of {name}",
+      "zh": "{name}总览"
+    },
+    "collection.overview.note.heritage": {
+      "en": "{collections} register items hold {held} of the {n} entries; the other {single} are listed singly.",
+      "zh": "{collections}个名录项目包含{n}个条目中的{held}个；其余{single}个条目单独列出。"
+    },
+    "collection.overview.noteAll.heritage": {
+      "en": "{collections} register items hold all {n} entries.",
+      "zh": "{collections}个名录项目包含全部{n}个条目。"
+    },
+    "collection.overview.note.farm": {
+      "en": "{collections} batches hold {held} of the {n} entries; the other {single} are listed singly.",
+      "zh": "{collections}个批次包含{n}个条目中的{held}个；其余{single}个条目单独列出。"
+    },
+    "collection.overview.noteAll.farm": {
+      "en": "{collections} batches hold all {n} entries. An entry whose places were listed in different batches is in each of them.",
+      "zh": "{collections}个批次包含全部{n}个条目。各地点分批列入的条目，在所属各批次中均列出。"
+    },
+    "collection.overview.section.national": {
+      "en": "National register",
+      "zh": "国家级名录"
+    },
+    "collection.overview.section.hk": {
+      "en": "Hong Kong's inventory",
+      "zh": "香港非物质文化遗产清单"
+    },
+    "collection.overview.section.mo": {
+      "en": "Macau's inventory",
+      "zh": "澳门非物质文化遗产清单"
+    },
+    "collection.overview.section.tw": {
+      "en": "Taiwan's city and county registers",
+      "zh": "台湾县市登录项目"
+    },
+    "collection.overview.section.batches": {
+      "en": "Batches of the national list",
+      "zh": "国家级名录各批次"
+    },
+    "collection.overview.international": {
+      "en": "Also in international recognition",
+      "zh": "亦获国际认可"
+    },
+    "collection.overview.alsoIn": {
+      "en": "{n} of these entries",
+      "zh": "其中{n}个条目"
+    },
+    "collection.overview.tagged": {
+      "en": "{n} tagged {tag}",
+      "zh": "{n}个标为{tag}"
+    },
+    "collection.overview.entries": {
+      "en": "{n} entries",
+      "zh": "{n}个条目"
+    },
+    "item.batch.link": {
+      "en": "Page of {name}, {n} entries in all",
+      "zh": "{name}的页面，共{n}个条目"
+    },
+    "collection.item": {
+      "en": "National register item",
+      "zh": "国家级名录项目"
+    },
+    "collection.number": {
+      "en": "Number",
+      "zh": "项目编号"
+    },
+    "collection.category": {
+      "en": "Category",
+      "zh": "类别"
+    },
+    "collection.category.7": {
+      "en": "Traditional fine arts",
+      "zh": "传统美术"
+    },
+    "collection.category.8": {
+      "en": "Traditional craftsmanship",
+      "zh": "传统技艺"
+    },
+    "collection.category.9": {
+      "en": "Traditional medicine",
+      "zh": "传统医药"
+    },
+    "collection.category.10": {
+      "en": "Folk customs",
+      "zh": "民俗"
+    },
+    "collection.listed": {
+      "en": "Listed",
+      "zh": "列入名录"
+    },
+    "collection.listed.extended": {
+      "en": "{year}, extended {years}",
+      "zh": "{year}年，{years}年扩展"
+    },
+    "collection.onmap.item": {
+      "en": "{n} entries in {provinces} provinces and regions",
+      "zh": "{n}个条目，分属{provinces}个省级行政区"
+    },
+    "collection.onmap.itemOne": {
+      "en": "{n} entries, all in one province or region",
+      "zh": "{n}个条目，均在同一省级行政区"
+    },
+    "collection.hint.item": {
+      "en": "The register lists each item once, and under it each place or body that keeps it, mostly by the item's name with its own in brackets. Each of these is an entry on the map.",
+      "zh": "名录中每个项目只列一次，其下列出各申报地区或单位，多以项目名称加括号内的各自名称表示；每一项在地图上是一个条目。"
+    },
+    "collection.absent.hint.item": {
+      "en": "Not about food, so not on the map.",
+      "zh": "与饮食无关，未标在地图上。"
+    },
+    "item.loc.item": {
+      "en": "Page of the register item {name}, {n} entries in all",
+      "zh": "名录项目{name}的页面，共{n}个条目"
+    },
     "collection.absent.hint": {
       "en": "Listed under a national body, with no place, so it cannot be put on the map.",
       "zh": "由全国性机构申报，没有所在地区，无法标在地图上。"
@@ -874,6 +1022,50 @@
       "en": "In Annex V, the agreement's second list, as “{site}”, not yet in force as of January 2024, as one of {name}",
       "zh": "以“{site}”之名列入附录五（协定第二批清单），截至2024年1月尚未生效，为{name}之一",
       "zh-hant": "以「{site}」之名列入附錄五（協定第二批清單），截至2024年1月尚未生效，為{name}之一"
+    },
+    "item.related": {
+      "en": "Related entries",
+      "zh": "相关条目"
+    },
+    "item.related.technique": {
+      "en": "Making technique",
+      "zh": "制作技艺"
+    },
+    "item.related.farming": {
+      "en": "Farming tradition",
+      "zh": "农业传统"
+    },
+    "item.related.tradition": {
+      "en": "Tradition",
+      "zh": "传统"
+    },
+    "item.related.product": {
+      "en": "Product",
+      "zh": "产品"
+    },
+    "item.related.dish": {
+      "en": "Dish",
+      "zh": "菜品"
+    },
+    "item.related.material": {
+      "en": "Raw material",
+      "zh": "原料"
+    },
+    "item.related.breed": {
+      "en": "Breed",
+      "zh": "品种"
+    },
+    "item.related.ingredient": {
+      "en": "Ingredient",
+      "zh": "食材"
+    },
+    "item.related.broader": {
+      "en": "Broader",
+      "zh": "所属"
+    },
+    "item.related.narrower": {
+      "en": "Narrower",
+      "zh": "所含"
     },
     "item.near": {
       "en": "Also in {place}",

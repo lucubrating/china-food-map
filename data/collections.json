@@ -1,5 +1,5 @@
 {
-  "note": "Collections of entries that have a page of their own, such as an element on an international list. A collection names its parts either by register item (every record of a listed item is a member; items that are parts but have no record on the map are listed under absent, with the reason), by site (each site with its year and the ids of its records, keyed by the site's address on the list's own pages; with its English and Chinese names as the list's pages write them), or by name (each name of an agreement's annexes, keyed by annex and number, with its Chinese and English names as the agreement writes them and the ids of the records it is; names with no record on the map are listed under absent, with the reason: mark, a GI trademark only; origin, an origin mark only; nonfood, not food). The build checks the number of members, so a new entry under a listed item is noticed. A collection with a list is named on its entries' pages and carries the list's short tag.",
+  "note": "Collections of entries that have a page of their own, such as an element on an international list. A collection names its parts either by register item (every record of a listed item is a member; items that are parts but have no record on the map are listed under absent, with the reason), by site (each site with its year and the ids of its records, keyed by the site's address on the list's own pages; with its English and Chinese names as the list's pages write them), or by name (each name of an agreement's annexes, keyed by annex and number, with its Chinese and English names as the agreement writes them and the ids of the records it is; names with no record on the map are listed under absent, with the reason: mark, a GI trademark only; origin, an origin mark only; nonfood, not food). The build checks the number of members, so a new entry under a listed item is noticed. A collection with a list is named on its entries' pages and carries the list's short tag. A national register item with two or more entries on the map has a page as well, found by the build from the entries' register numbers; \"items\" gives, by number, the parts of such an item that are not on the map, as not food: each with its title, by (the area or body that declared it) and since, from the register; and, under kinds, why the item's entries are of several kinds, as the build stops on an item whose entries differ in kind with no reason given, or one given a reason whose entries do not. \"batches\" names each batch of the farm heritage list, by number: its name, the ministry that announced it (the Ministry of Agriculture until 2018) and the source its entries cite for it; the build makes a page for each from the entries' batch. The build also makes an overview page for heritage and for farm heritage, from these.",
   "lists": {
     "unesco-ich": {
       "en": "UNESCO Representative List of the Intangible Cultural Heritage of Humanity",
@@ -1952,7 +1952,7 @@
           "zh": "泾阳茯砖茶",
           "en": "Jingyang Brick Tea",
           "members": [
-            "gi:2013-137-3"
+            "gi:677-38"
           ]
         },
         "V-165": {
@@ -2170,6 +2170,125 @@
         }
       },
       "members": 238
+    }
+  },
+  "items": {
+    "Ⅷ-168": {
+      "kinds": "Its entries are meat foods, except a banquet of many dishes, 鸿宾楼全羊席."
+    },
+    "Ⅸ-10": {
+      "absent": [
+        {
+          "title": "中医养生（中医传统导引法）",
+          "by": "北京中医药大学",
+          "since": 2021
+        },
+        {
+          "title": "中医养生（二十四节气中医导引养生法）",
+          "by": "中国中医科学院",
+          "since": 2021
+        }
+      ],
+      "kinds": "A medicine item whose parts are different foods: two medicinal teas and a medicinal dish."
+    },
+    "Ⅸ-21": {
+      "absent": [
+        {
+          "title": "维吾尔医药（维药传统炮制技艺）",
+          "by": "新疆维吾尔医学高等专科学校",
+          "since": 2011
+        },
+        {
+          "title": "维吾尔医药（木尼孜其·木斯力汤药制作技艺）",
+          "by": "新疆维吾尔自治区和田地区",
+          "since": 2011
+        },
+        {
+          "title": "维吾尔医药（库西台法）",
+          "by": "新疆维吾尔自治区维吾尔医药研究所",
+          "since": 2011
+        },
+        {
+          "title": "维吾尔医药（沙疗）",
+          "by": "新疆维吾尔自治区吐鲁番市",
+          "since": 2014
+        }
+      ],
+      "kinds": "A medicine item whose parts are different foods: a medicinal tea and food therapy."
+    }
+  },
+  "batches": {
+    "1": {
+      "zh": "第一批中国重要农业文化遗产",
+      "en": "Farm heritage systems, batch 1",
+      "by": {
+        "en": "Ministry of Agriculture",
+        "zh": "农业部"
+      },
+      "work": "moa-farm-heritage-1-4"
+    },
+    "2": {
+      "zh": "第二批中国重要农业文化遗产",
+      "en": "Farm heritage systems, batch 2",
+      "by": {
+        "en": "Ministry of Agriculture",
+        "zh": "农业部"
+      },
+      "work": "moa-farm-heritage-1-4"
+    },
+    "3": {
+      "zh": "第三批中国重要农业文化遗产",
+      "en": "Farm heritage systems, batch 3",
+      "by": {
+        "en": "Ministry of Agriculture",
+        "zh": "农业部"
+      },
+      "work": "moa-farm-heritage-1-4"
+    },
+    "4": {
+      "zh": "第四批中国重要农业文化遗产",
+      "en": "Farm heritage systems, batch 4",
+      "by": {
+        "en": "Ministry of Agriculture",
+        "zh": "农业部"
+      },
+      "work": "moa-farm-heritage-1-4"
+    },
+    "5": {
+      "zh": "第五批中国重要农业文化遗产",
+      "en": "Farm heritage systems, batch 5",
+      "by": {
+        "en": "Ministry of Agriculture and Rural Affairs",
+        "zh": "农业农村部"
+      },
+      "work": "moa-farm-heritage-5"
+    },
+    "6": {
+      "zh": "第六批中国重要农业文化遗产",
+      "en": "Farm heritage systems, batch 6",
+      "by": {
+        "en": "Ministry of Agriculture and Rural Affairs",
+        "zh": "农业农村部"
+      },
+      "work": "moa-farm-heritage-6"
+    },
+    "7": {
+      "zh": "第七批中国重要农业文化遗产",
+      "en": "Farm heritage systems, batch 7",
+      "by": {
+        "en": "Ministry of Agriculture and Rural Affairs",
+        "zh": "农业农村部"
+      },
+      "work": "moa-farm-heritage-7"
+    },
+    "8": {
+      "zh": "第八批中国重要农业文化遗产",
+      "en": "Farm heritage systems, batch 8",
+      "by": {
+        "en": "Ministry of Agriculture and Rural Affairs",
+        "zh": "农业农村部"
+      },
+      "work": "moa-farm-heritage-8"
     }
   }
 }

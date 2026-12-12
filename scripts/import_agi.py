@@ -18,7 +18,7 @@ Output: data/agi.json, one entry per AGI:
 
 An AGI is the product on the map with the same name in the same province, or with a name that
 contains the other's (盐池滩羊肉 for 盐池滩羊). NOT_THE_SAME lists matches by containment that are
-different products.
+different products, and THE_SAME products whose name the two registers write another way.
 
 Usage:
   python3 -I scripts/import_agi.py
@@ -43,6 +43,7 @@ FIX = {
     "AGI00732": {"holder": ("蒲江县农村发展局鹤山片区农业技术服务站", "agi-anluyun")},
     "AGI00759": {"holder": ("阜城县农林局蔬菜办公室", "agi-anluyun")},
     "AGI00287": {"holder": ("宜兴市茶业协会", "moa-agi-1374")},
+    "AGI00307": {"name": ("乐都紫皮大蒜", "moa-agi-1374")},
 }
 # Announcement pages, saved under their address with "/" as "_": the work a fact shown on a page
 # cites, or the address recorded where only the area is read from one.
@@ -180,6 +181,20 @@ def page_source(path):
 # Matches by containment that are different products: the three AGI melons of Hami are each one
 # place's, while the geographical indication 哈密瓜 covers the whole prefecture.
 NOT_THE_SAME = {("AGI00338", "哈密瓜"), ("AGI01889", "哈密瓜"), ("AGI02594", "哈密瓜")}
+# AGIs that are a product whose name the two registers write another way, with the product's title:
+# the same area, holder or towns in both. 𥕢 is written as 石曹 by the ministry's pages, and 祁 as 祈
+# by the register and the query system, whose own area text writes 祁紫菀. 广济 is 武穴's name
+# before 1987. The others were protected by both offices under two names.
+THE_SAME = {
+    "AGI00307": "乐都紫皮大蒜",
+    "AGI01336": "𥕢上萝卜",
+    "AGI01054": "祁紫菀",
+    "AGI00165": "广济佛手山药",
+    "AGI00666": "滨海白首乌",
+    "AGI00519": "长宁竹荪（长宁长裙竹荪）",
+    "AGI00332": "南丰蜜桔",
+    "AGI03427": "察隅龙爪稷",
+}
 
 
 def core(text):
@@ -223,16 +238,25 @@ def main():
         anlu.setdefault((core(row["Name_"]), province_code(row["AreaName"] or row["head"][1])), row)
         by_no[row["CertiNo"].strip().upper()].append(row)
     pages = announcement_rows()
-    products = collections.defaultdict(list)
+    # A product of an earlier notice that a later notice publishes under another name takes the
+    # later name (data/overrides/same-products.json), as the build does: an AGI is matched by the
+    # name either notice gives, and joined to the product by the name it takes.
+    same = json.load(open(os.path.join(ROOT, "data", "overrides", "same-products.json"), encoding="utf-8"))["titles"]
+    products, adopted = collections.defaultdict(list), {}
     for path in glob.glob(os.path.join(ROOT, "data", "products", "*.json")):
         for record in json.load(open(path, encoding="utf-8")):
             products[record["region"]].append(record["title"])
+            if record["id"] in same:
+                adopted[(record["region"], record["title"])] = same[record["id"]]
 
     out, counts = [], collections.Counter()
     for row in sorted(green, key=lambda r: r["certificateId"]):
         no = row["certificateId"].strip().upper()
         province = province_code(CITY.get(row["address"], row["address"]))
-        name = re.sub(r"\s+", "", row["productName"]).replace("○", "〇")  # two names carry a line break
+        # Two names carry a line break; the zero of a number is written 〇, not ○ or the letter O
+        # (一七O团), and 黑 is not written in its Japanese form 黒.
+        name = re.sub(r"\s+", "", row["productName"]).replace("○", "〇").replace("黒", "黑")
+        name = re.sub(r"(?<=[一二三四五六七八九十〇])O|O(?=[一二三四五六七八九十〇])", "〇", name)
         entry = {"no": no, "name": name, "province": "cn:" + province, "year": int(row["date"]),
                  "holder": row["certificatePossessor"].strip()}
         number = int(no[3:])
@@ -260,7 +284,11 @@ def main():
         match = [t for t in titles if names(t) & names(name)]
         if not match:
             match = [t for t in titles if core(name) in core(t) or core(t) in core(name)]
-        match = sorted({t for t in match if (no, t) not in NOT_THE_SAME})
+        match = sorted({adopted.get(("cn:" + province, t), t) for t in match if (no, t) not in NOT_THE_SAME})
+        if no in THE_SAME:
+            if THE_SAME[no] not in titles:
+                print("THE_SAME: no product %s in %s for %s" % (THE_SAME[no], province, no))
+            match = [THE_SAME[no]]
         if len(match) == 1:
             entry["product"] = match[0]
         elif match:

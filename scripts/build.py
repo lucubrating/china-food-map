@@ -44,12 +44,12 @@ ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-"
 # Fields of each record that the page needs. The rest (long area texts, remarks, coordinate
 # ranges, notes on how a record was placed) stay in data/ and out of what visitors download.
 PAGE_FIELDS = {
-    "dishes": ("id", "title", "region", "listed", "refs"),
-    "heritage": ("id", "title", "own", "kind", "level", "region", "areas", "place", "body", "since", "refs", "coord", "approx", "collections", "elsewhere"),
-    "products": ("id", "title", "own", "kind", "region", "areas", "applicant", "gov", "since", "earlier", "scheme", "refs", "coord", "approx", "pulled", "unused", "toward", "dual", "collections"),
+    "dishes": ("id", "title", "region", "listed", "refs", "related"),
+    "heritage": ("id", "title", "own", "kind", "level", "region", "areas", "place", "body", "since", "refs", "coord", "approx", "collections", "elsewhere", "related"),
+    "products": ("id", "title", "own", "kind", "region", "areas", "applicant", "gov", "since", "earlier", "earlier_names", "scheme", "refs", "coord", "approx", "pulled", "unused", "toward", "dual", "collections", "related"),
     # Agricultural product geographical indications that are not also GI products ("Agri-GIs").
-    "agi": ("id", "title", "kind", "region", "areas", "holder", "gov", "no", "since", "refs", "coord", "approx", "pulled", "unused", "toward", "collections"),
-    "farm": ("id", "title", "region", "areas", "batch", "since", "refs", "coord", "approx", "collections"),
+    "agi": ("id", "title", "kind", "region", "areas", "holder", "gov", "no", "since", "refs", "coord", "approx", "pulled", "unused", "toward", "collections", "related"),
+    "farm": ("id", "title", "region", "areas", "batch", "since", "refs", "coord", "approx", "collections", "related"),
 }
 # What an entry's own page shows beyond that. These are long, and wanted for one entry at a time,
 # so they go in a file of their own for each province (js/data/details/), loaded when an entry's
@@ -63,9 +63,28 @@ AS_WRITTEN = ("marks",)
 # CNIPA's notices that recognised the agriculture ministry's registrations as geographical
 # indication products.
 AGI_NOTICES = ("625", "632", "640", "646", "657", "663", "677", "687")
+# Links between related entries (data/related.json): each verb, read "A verb B", and what the
+# other entry is to each end, A's then B's, as the page labels it (item.related.<role>). None
+# means the role follows from the other entry's category (related_role).
+RELATED_VERBS = {
+    "same": (None, None),                   # the same food
+    "part-of": ("broader", "narrower"),     # A lies within B: a maker, area or item of it
+    "made-from": ("material", "product"),   # A is made from B
+    "of-breed": ("breed", "product"),       # A, eggs or meat, comes from B, an animal breed
+    "uses": ("ingredient", None),           # A, a dish or technique, uses B
+}
+# A heritage entry is a making technique where its name says so; one of the kind "Farming and
+# fishing" is a farming tradition, as farm systems are; any other is a tradition.
+TECHNIQUE_WORDS = ("技艺", "工艺", "技术", "制茶")
+# The order of a page's related entries: by verb (RELATED_VERBS), side, then category and year.
+RELATED_CATEGORIES = ("heritage", "farm", "products", "agi", "dishes")
+
 # How an English name stands: the name its source gives the entry; built on part, the official
 # English name of what the entry is about; or not official.
 ENGLISH_KINDS = ("official", "partial", "translated")
+# The kinds of heritage entries, each with its name in data/text.json (heritage.kind.tea). Their
+# order is the order a register item's kinds are named in when as many of its entries are of each.
+HERITAGE_KINDS = ("tea", "liquor", "condiment", "cuisine", "meat", "staple", "farming")
 
 
 def encode_number(delta):
@@ -440,6 +459,65 @@ def link_split(records):
             record["elsewhere"] = [{"id": eid, "region": region} for region, eid in entries.items() if region != record["region"]]
 
 
+def related_role(key, record):
+    """What an entry of category `key` is to an entry it is the same food as, or that it uses:
+    its making technique, farming tradition, tradition, product or dish."""
+    if key == "heritage":
+        if record.get("kind") == "farming":
+            return "farming"
+        return "technique" if any(word in record["title"] for word in TECHNIQUE_WORDS) else "tradition"
+    return {"farm": "farming", "products": "product", "agi": "product", "dishes": "dish"}[key]
+
+
+def link_related(categories, problems):
+    """Give each entry its related entries (data/related.json) as "related": [[entry id, role], ...],
+    on the record that stands for the entry (the first of a group, see mark_groups): the role is
+    what the other entry is to it (RELATED_VERBS, related_role). They go in the order of the verbs,
+    then by category and year. A link names any record of each entry, and the names of the two
+    records it names, which must match. Both ends must be in one province, as the page finds the
+    other entry in the province's records.
+    """
+    records = {}
+    for key, found in categories.items():
+        for record in found:
+            record.pop("related", None)
+            records[record["id"]] = (key, record)
+    heads = {rid: (key, record) for rid, (key, record) in records.items() if record.get("group", rid) == rid}
+    links, seen, found = read_json(os.path.join(DATA_DIR, "related.json"))["links"], {}, {}
+    for link in links:
+        if len(link) != 4 or link[1] not in RELATED_VERBS:
+            problems.append("related: %r is not [id, verb, id, names] with a verb of %s" % (link, ", ".join(RELATED_VERBS)))
+            continue
+        a, verb, b, names = link
+        if a not in records or b not in records:
+            problems.append("related: no entry %s" % (a if a not in records else b))
+            continue
+        if names != records[a][1]["title"] + " · " + records[b][1]["title"]:
+            problems.append("related: %s %s %s names %r, not %s · %s" % (a, verb, b, names, records[a][1]["title"], records[b][1]["title"]))
+        ends = [records[a][1].get("group") or a, records[b][1].get("group") or b]
+        if ends[0] == ends[1]:
+            problems.append("related: %s and %s are one entry" % (a, b))
+            continue
+        if records[a][1]["region"] != records[b][1]["region"]:
+            problems.append("related: %s and %s are in different provinces" % (a, b))
+            continue
+        if verb == "uses" and records[a][0] not in ("dishes", "heritage"):
+            problems.append("related: %s uses %s, but only a dish or a heritage entry uses a product" % (a, b))
+            continue
+        pair = frozenset(ends)
+        if pair in seen:
+            problems.append("related: %s and %s are linked twice (%s, %s)" % (a, b, seen[pair], verb))
+            continue
+        seen[pair] = verb
+        for side, (end, other) in enumerate(zip(ends, ends[::-1])):
+            role = RELATED_VERBS[verb][side] or related_role(*heads[other])
+            found.setdefault(end, []).append((list(RELATED_VERBS).index(verb), side, RELATED_CATEGORIES.index(heads[other][0]),
+                                              heads[other][1].get("since") or 0, other, role))
+    for end, related in found.items():
+        heads[end][1]["related"] = [[other, role] for *_order, other, role in sorted(related)]
+    return len(seen)
+
+
 def merge_places(records, fields, details, problems):
     """The page's entries in one category: each record cut down to `fields`, and the places of one
     listing (the records of a group) as one entry under the group's id. The entry has the first
@@ -461,7 +539,8 @@ def merge_places(records, fields, details, problems):
         if group:
             places = groups[group]
             for key in fields:
-                if key not in PART_FIELDS and key != "refs" and any(other.get(key) != record.get(key) for other in places):
+                # An entry's related entries are kept on its first record alone (link_related).
+                if key not in PART_FIELDS and key not in ("refs", "related") and any(other.get(key) != record.get(key) for other in places):
                     problems.append("%s: the places of one entry differ in %r" % (group, key))
             areas = []
             for place in places:
@@ -526,19 +605,34 @@ def read_records(problems):
         number = re.search(r"(\d+)\.json$", path)
         return (0, int(number.group(1))) if number else (1, 0)
 
+    # A product of an earlier notice that a later notice publishes under another name is replaced
+    # the same way, once it takes the later name (data/overrides/same-products.json). Its own name
+    # is kept, with its id, under "other_names", which search also looks through (as it does an
+    # AGI's name, below), and with its notice's year under "earlier_names", which its page shows.
+    same = read_json(os.path.join(DATA_DIR, "overrides", "same-products.json"))["titles"]
     for path in sorted(paths, key=order):
         for record in read_json(path):
+            if record["id"] in same:
+                record = dict(record, title=same[record["id"]], other_names=[{"id": record["id"], "title": record["title"]}],
+                              earlier_names=[[record["title"], record["since"]]])
             earlier = by_title.get(record["title"])
             if earlier and ("代替国家知识产权局" in record.get("remark", "") or re.match(r"gi:\d{4}-", earlier["id"])):
                 # It also cites the earlier entry's source, where its first year is read, without
-                # the earlier item's place in it.
+                # the earlier item's place in it. Its own notice's year is kept for an AGI joined
+                # to it below, which that notice recognised.
                 carried = [{"w": ref["w"]} for ref in earlier.get("refs", []) if ref["w"] not in {r["w"] for r in record.get("refs", [])}]
-                record = dict(record, since=earlier["since"], refs=record.get("refs", []) + carried)
+                record = dict(record, since=earlier["since"], noticed=record["since"], refs=record.get("refs", []) + carried)
+                for key in ("other_names", "earlier_names"):
+                    if earlier.get(key):
+                        record[key] = earlier[key]
                 replaced.append(record["title"])
             elif earlier:
                 problems.append("product %s is in two notices, and the later does not say it replaces the earlier: %s, %s" % (
                     record["title"], earlier["id"], record["id"]))
             by_title[record["title"]] = record
+    for rid, title in sorted(same.items()):
+        if by_title.get(title, {}).get("id", rid) == rid:
+            problems.append("same-products: no later notice publishes %s as %s" % (rid, title))
     # An agricultural product geographical indication (data/agi.json) registered by the agriculture
     # ministry is joined to the product it is: its number, year and holder go on the product's page
     # (and its area, where the two offices protect it side by side),
@@ -555,9 +649,14 @@ def read_records(problems):
         agi = {"no": entry["no"], "year": entry["year"], "holder": entry["holder"]}
         if entry["name"] != record["title"]:
             agi["name"] = entry["name"]
+            record["other_names"] = record.get("other_names", []) + [{"id": "agi:" + entry["no"][3:], "title": entry["name"]}]
         refs = ["agi-greenfood"] + entry.get("refs", [])
         if re.match(r"gi:(%s)-" % "|".join(AGI_NOTICES), record["id"]):
             agi["converted"] = True
+            # Recognised by the record's own notice, whose year the record no longer shows where
+            # it replaced an earlier notice's product.
+            if record.get("noticed", record["since"]) != record["since"]:
+                agi["notice"] = record["noticed"]
         elif entry.get("area"):
             # Protected by both offices side by side, the AGI's own area is shown beside the
             # notice's, cited to where it was read (a work, or an announcement's address).
@@ -620,6 +719,9 @@ def build_records(region_ids, divisions):
     found = read_records(problems)
     dishes = check(found["dishes"], "dish")
     heritage = check(found["heritage"], "heritage")
+    for record in heritage:
+        if record.get("kind") not in HERITAGE_KINDS:
+            problems.append("heritage %s: kind %r is not one of %s" % (record["id"], record.get("kind"), ", ".join(HERITAGE_KINDS)))
     grouped = mark_groups(heritage, "heritage", problems)
     link_split(heritage)
     farm = check(found["farm"], "farm")
@@ -637,6 +739,7 @@ def build_records(region_ids, divisions):
         if record["title"] in titles:
             problems.append("agi %s: %s is also a GI product, but not joined to it in data/agi.json" % (record["id"], record["title"]))
     lists, collections, members = build_collections(heritage, farm, products, agi, works, divisions, problems)
+    related = link_related({"heritage": heritage, "farm": farm, "products": products, "agi": agi, "dishes": dishes}, problems)
 
     indicators = read_json(os.path.join(DATA_DIR, "indicators.json"))
     width = len(indicators["columns"])
@@ -720,11 +823,17 @@ def build_records(region_ids, divisions):
     # English names of entries, for their pages in the English interface and for search, and the
     # pinyin of every entry's name, for search. A name that is official, or built on part, names
     # its source; the page adds it to the entry's sources.
+    # A product's other names (an AGI's, an earlier notice's) have them too, by the id of the
+    # record they come from, for search only. So does a register item with a page of its own, by
+    # its id; its English name goes on its page, and its source joins the page's sources.
     by_id = {record["id"]: record for record in dishes + heritage + products + agi + farm}
+    register_items = {cid: element for cid, element in collections.items() if element.get("number")}
+    other_names = {other["id"]: record for record in products for other in record.get("other_names", [])}
     english = read_json(os.path.join(DATA_DIR, "english_names.json"))["names"]
     for rid, name in english.items():
         record = by_id.get(rid)
-        if not record:
+        item = register_items.get(rid)
+        if not record and not item and rid not in other_names:
             problems.append("english_names: no entry %r" % rid)
             continue
         if name.get("kind") not in ENGLISH_KINDS:
@@ -735,7 +844,16 @@ def build_records(region_ids, divisions):
             problems.append("english_names %s: unknown work %r" % (rid, name.get("w")))
         if (name.get("kind") == "partial") != bool(name.get("part")):
             problems.append("english_names %s: a name built on part, and only such a name, gives that part" % rid)
-        details.setdefault(record["region"], {}).setdefault(rid, {})["english"] = dict(name)
+        if name.get("kind") != "translated" and not record and not item:
+            problems.append("english_names %s: another name of a product has only a translation" % rid)
+        if record:
+            details.setdefault(record["region"], {}).setdefault(rid, {})["english"] = dict(name)
+        if item:
+            item["english"] = {key: name[key] for key in ("en", "kind") if name.get(key)}
+            if name.get("w") and name["w"] not in item["sources"]:
+                item["sources"].append(name["w"])
+    for rid in sorted(set(register_items) - set(english)):
+        problems.append("english_names: no English name for the register item %s (%s)" % (rid, register_items[rid]["zh"]))
     for record in dishes + heritage + products + farm:
         group = record.get("group")
         if group and group != record["id"] and english.get(group, {}).get("en") != english.get(record["id"], {}).get("en"):
@@ -743,10 +861,14 @@ def build_records(region_ids, divisions):
     title_pinyin = read_json(os.path.join(DATA_DIR, "title_pinyin.json"))
     pinyin, pinyin_also = title_pinyin["pinyin"], title_pinyin.get("also", {})
     for rid, reading in pinyin.items():
-        if rid not in by_id:
+        if rid not in by_id and rid not in other_names and rid not in register_items:
             problems.append("title_pinyin: no entry %r" % rid)
         if not isinstance(reading, str) or not SYLLABLES.fullmatch(reading):
             problems.append("title_pinyin %s: %r is not one reading in toneless syllables" % (rid, reading))
+    for rid in sorted(set(other_names) - set(pinyin)):
+        problems.append("title_pinyin: no reading for %s, another name of %s" % (rid, other_names[rid]["title"]))
+    for rid in sorted(set(register_items) - set(pinyin)):
+        problems.append("title_pinyin: no reading for the register item %s (%s)" % (rid, register_items[rid]["zh"]))
     # Other readings of a name, searched as well as its reading.
     for rid, others in pinyin_also.items():
         if rid not in pinyin:
@@ -781,6 +903,8 @@ def build_records(region_ids, divisions):
         "english": english,
         "pinyin": pinyin,
         "pinyin_also": pinyin_also,
+        # A product's other names, for search only: {record id: [{"id", "title"}, ...]}.
+        "other_names": {record["id"]: record["other_names"] for record in products if record.get("other_names")},
         "works": works,
         "dishes": slim(dishes, PAGE_FIELDS["dishes"]),
         "heritage": merge_places(heritage, PAGE_FIELDS["heritage"], details, problems),
@@ -792,6 +916,7 @@ def build_records(region_ids, divisions):
         "lists": lists,
         "collections": collections,
         "members": members,
+        "related_links": related,
     }
     add_former_ids(data, problems)
     return data, problems, skipped, replaced, grouped
@@ -846,6 +971,10 @@ def order_works(works, categories, english, indicators, supply):
     return {w: works[w] for w in sorted(works, key=lambda w: (rank_of(w), position[w]))}
 
 
+# The national register of intangible cultural heritage, whose items with several entries have a page.
+REGISTER = "ich-national"
+
+
 def build_collections(heritage, farm, products, agi, works, divisions, problems):
     """Collections of entries with a page of their own (data/collections.json), such as an element
     on UNESCO's Representative List or China's sites on FAO's GIAHS list, and the international
@@ -866,6 +995,68 @@ def build_collections(heritage, farm, products, agi, works, divisions, problems)
     farm_by_id = {record["id"]: record for record in farm}
     gi_by_id = {record["id"]: record for record in products + agi}
     agi_ids = {record["id"] for record in agi}
+    def member_rows(found, layer):
+        """One row for each entry of `found`, with its dot, sorted by province."""
+        rows, by_group = [], {}
+        for record in found:
+            # Where it is, below its province, as the lists say it: 丽水市缙云县, several places
+            # joined by 、. Empty for an entry placed at its province only.
+            # For an entry from a source written in Traditional Chinese, the places as written there
+            # too ("where_hant"), which main() moves into the English interface's table of such texts.
+            places, places_hant = [], []
+            for area in record.get("areas", []):
+                names, names_hant = [], []
+                at = area
+                while at and at != record["region"]:
+                    names.insert(0, divisions[at]["name"])
+                    names_hant.insert(0, divisions[at].get("hant") or divisions[at]["name"])
+                    at = divisions[at]["parent"]
+                if names:
+                    places.append("".join(names))
+                    places_hant.append("".join(names_hant))
+            one = {"id": record["id"]}
+            for key, value in (("where", "、".join(places)), ("since", record.get("since")), ("coord", record.get("coord")), ("approx", record.get("approx"))):
+                if value:
+                    one[key] = value
+            if record.get("hant") and places_hant != places:
+                one["where_hant"] = "、".join(places_hant)
+            group = record.get("group")
+            row = by_group.get(group)
+            if row is None:
+                row = {"id": group or record["id"], "title": record["title"], "region": record["region"]}
+                if record.get("kind") and layer == "heritage":
+                    row["kind"] = record["kind"]
+                # A member of another category than the collection's, drawn in its own colour.
+                if record["id"] in agi_ids:
+                    row["layer"] = "agi"
+                # A product that is also an Agri-GI, shown by either switch.
+                if record.get("dual"):
+                    row["dual"] = True
+                rows.append(row)
+            if group:
+                by_group[group] = row
+                row.setdefault("parts", []).append(one)
+            else:
+                row.update(one)
+        for row in by_group.values():
+            row["parts"].sort(key=lambda one: one["id"])
+            where = "、".join(one["where"] for one in row["parts"] if one.get("where"))
+            if any(one.get("where_hant") for one in row["parts"]):
+                row["where_hant"] = "、".join(one.get("where_hant") or one["where"] for one in row["parts"] if one.get("where"))
+            years = [one["since"] for one in row["parts"] if one.get("since")]
+            row.update({key: value for key, value in (("where", where), ("since", min(years) if years else None)) if value})
+        rows.sort(key=lambda row: (row["region"], row["id"]))
+        return rows
+
+    def tag_rows(rows, found):
+        """Give each row the international collections its entry is in, for its tags."""
+        by_id = {record["id"]: record for record in found}
+        for row in rows:
+            record = by_id.get(row["id"]) or next((one for one in found if one.get("group") == row["id"]), None)
+            if record and record.get("collections"):
+                row["collections"] = list(record["collections"])
+        return rows
+
     lists, elements, members = {}, {}, {}
     for key, value in source["lists"].items():
         if not value.get("en") or not value.get("zh") or not value.get("tag", {}).get("en") or not value["tag"].get("zh"):
@@ -927,50 +1118,11 @@ def build_collections(heritage, farm, products, agi, works, divisions, problems)
                     problems.append("collection %s: absent item %s is not among its items" % (eid, item))
         if len(found) != element["members"]:
             problems.append("collection %s: %d members found, %d expected; check the new ones and set members" % (eid, len(found), element["members"]))
-        rows, by_group = [], {}
         for record in found:
             record.setdefault("collections", []).append(eid)
             if not any(ref.get("w") == element["work"] for ref in record["refs"]):
                 record["refs"] = record["refs"] + [{"w": element["work"]}]
-            # Where it is, below its province, as the lists say it: 丽水市缙云县, several places
-            # joined by 、. Empty for an entry placed at its province only.
-            places = []
-            for area in record.get("areas", []):
-                names = []
-                at = area
-                while at and at != record["region"]:
-                    names.insert(0, divisions[at]["name"])
-                    at = divisions[at]["parent"]
-                if names:
-                    places.append("".join(names))
-            one = {"id": record["id"]}
-            for key, value in (("where", "、".join(places)), ("since", record.get("since")), ("coord", record.get("coord")), ("approx", record.get("approx"))):
-                if value:
-                    one[key] = value
-            group = record.get("group")
-            row = by_group.get(group)
-            if row is None:
-                row = {"id": group or record["id"], "title": record["title"], "region": record["region"]}
-                if record.get("kind") and layer == "heritage":
-                    row["kind"] = record["kind"]
-                # A member of another category than the collection's, drawn in its own colour.
-                if record["id"] in agi_ids:
-                    row["layer"] = "agi"
-                # A product that is also an Agri-GI, shown by either switch.
-                if record.get("dual"):
-                    row["dual"] = True
-                rows.append(row)
-            if group:
-                by_group[group] = row
-                row.setdefault("parts", []).append(one)
-            else:
-                row.update(one)
-        for row in by_group.values():
-            row["parts"].sort(key=lambda one: one["id"])
-            where = "、".join(one["where"] for one in row["parts"] if one.get("where"))
-            years = [one["since"] for one in row["parts"] if one.get("since")]
-            row.update({key: value for key, value in (("where", where), ("since", min(years) if years else None)) if value})
-        rows.sort(key=lambda row: (row["region"], row["id"]))
+        rows = member_rows(found, layer)
         members[eid] = {"members": rows, "absent": [dict(value, loc=item) for item, value in absent.items()]}
         if annex_names is not None:
             for part in members[eid]["absent"]:
@@ -1007,6 +1159,174 @@ def build_collections(heritage, farm, products, agi, works, divisions, problems)
         else:
             out.update({"year": element["year"], "decision": element["decision"], "items": len(element["items"]) - len(absent)})
         elements[eid] = out
+
+    # A national register item with two or more entries on the map has a page too, with the id its
+    # entries' ids start with (heritage:VIII-148), and its number as the register writes it (Ⅷ-148),
+    # the entries' "Where in the source". The register
+    # lists an item once and adds later places under it, each as 项目（其名）; the item is named by
+    # the name before the brackets in its latest listing. Its entries carry no "collections" and
+    # no tag, as it is not an international list. "items" in data/collections.json gives the parts
+    # of an item that are not on the map.
+    by_number = {}
+    for record in heritage:
+        number = next((ref["loc"] for ref in record.get("refs", []) if ref.get("w") == REGISTER and ref.get("loc")), None)
+        if number:
+            by_number.setdefault(number, []).append(record)
+    items, items_seen = source.get("items", {}), set()
+    for number, found in sorted(by_number.items()):
+        ids = {":".join(record["id"].split(":")[:2]) for record in found}
+        if len(ids) != 1:
+            problems.append("collections: item %s has entries with ids of %s" % (number, ", ".join(sorted(ids))))
+            continue
+        iid = ids.pop()
+        rows = member_rows(found, "heritage")
+        if len(rows) < 2:
+            if number in items:
+                problems.append("collections: item %s has fewer than two entries on the map, so no page" % number)
+            continue
+        latest = max(found, key=lambda record: (record.get("since") or 0, record["id"]))
+        name = re.sub(r"（.*$", "", latest["title"])
+        for row in rows:
+            part = re.fullmatch(re.escape(name) + r"（(.+)）", row["title"])
+            if part:
+                row["part"] = part.group(1)
+        absent = items.get(number, {}).get("absent", [])
+        for one in absent:
+            if not one.get("title") or not one.get("by") or not isinstance(one.get("since"), int):
+                problems.append("collections: a part of item %s not on the map needs a title, by and since" % number)
+        years = sorted({row["since"] for row in rows if row.get("since")} | {one.get("since") for one in absent if one.get("since")})
+        category = re.match(r"[ⅦⅧⅨⅩ]", number)
+        if not category:
+            problems.append("collections: item %s is in a category with no name in the text table" % number)
+        # The international collections the item is part of: those all its entries are in, which
+        # its page names as their pages do. An element names whole register items, so an item is
+        # wholly in one or not at all.
+        shared = set.intersection(*(set(record.get("collections", [])) for record in found))
+        partly = set().union(*(set(record.get("collections", [])) for record in found)) - shared
+        if partly:
+            problems.append("collections: only some entries of item %s are in %s" % (number, ", ".join(sorted(partly))))
+        elements[iid] = {
+            "number": number, "zh": name, "category": "ⅦⅧⅨⅩ".index(category.group(0)) + 7 if category else None,
+            "years": years, "sources": [REGISTER] + [elements[cid]["work"] for cid in sorted(shared)], "layer": "heritage",
+            "count": len(rows), "provinces": len({row["region"] for row in rows}),
+        }
+        if shared:
+            elements[iid]["collections"] = sorted(shared)
+        # The item's kind, where all its entries share one, for its page and its row in the
+        # overview. An item of several kinds is named so in data/collections.json, with the reason,
+        # because an entry of another kind than its item's is most often one sorted wrongly; its
+        # kinds are named, most entries first, and its page gives each entry's.
+        counts = collections.Counter(row["kind"] for row in rows)
+        declared = items.get(number, {}).get("kinds")
+        if len(counts) == 1:
+            elements[iid]["kind"] = next(iter(counts))
+            if declared:
+                problems.append("collections: item %s is given as of several kinds, but all its entries are %s" % (number, next(iter(counts))))
+        else:
+            elements[iid]["kinds"] = sorted(counts, key=lambda kind: (-counts[kind], HERITAGE_KINDS.index(kind)))
+            if not declared:
+                problems.append("collections: item %s has entries of several kinds (%s): correct one, or give the reason under its \"kinds\" in data/collections.json"
+                                % (number, ", ".join("%s %d" % (kind, n) for kind, n in counts.most_common())))
+        members[iid] = {"members": rows, "absent": absent}
+        items_seen.add(number)
+    for number in items:
+        if number not in items_seen:
+            problems.append("collections: item %s is not a register item with a page" % number)
+
+    # Each batch of the farm heritage list has a page too, with the id its entries' ids start with
+    # (farm:2 for farm:2-13), named in "batches" in data/collections.json.
+    batches = source.get("batches", {})
+    by_batch = {}
+    for record in farm:
+        by_batch.setdefault(record.get("batch"), []).append(record)
+    for batch, found in sorted(by_batch.items(), key=lambda pair: pair[0] or 0):
+        named = batches.get(str(batch))
+        if not isinstance(batch, int) or not named or not named.get("zh") or not named.get("en") or not named.get("by") or named.get("work") not in works:
+            problems.append("collections: farm heritage batch %r needs zh, en, by and a known work in batches" % batch)
+            continue
+        bid = "farm:%d" % batch
+        if any(not record["id"].startswith(bid + "-") for record in found):
+            problems.append("collections: batch %d has entries whose ids do not start with %s-" % (batch, bid))
+        if any(not any(ref["w"] == named["work"] for ref in record["refs"]) for record in found):
+            problems.append("collections: batch %d has entries that do not cite %s" % (batch, named["work"]))
+        years = sorted({record.get("since") for record in found})
+        if len(years) != 1 or not isinstance(years[0], int):
+            problems.append("collections: batch %d has entries of the years %r" % (batch, years))
+        rows = member_rows(found, "farm")
+        # A batch is only partly on an international list, so each row names the lists its entry
+        # is on, for its tag.
+        tag_rows(rows, found)
+        elements[bid] = {
+            "batch": batch, "zh": named["zh"], "en": named["en"], "by": named["by"], "year": years[0],
+            "sources": [named["work"]], "layer": "farm", "count": len(rows), "provinces": len({row["region"] for row in rows}),
+        }
+        members[bid] = {"members": rows, "absent": []}
+    for key in batches:
+        if not key.isdigit() or int(key) not in by_batch:
+            problems.append("collections: batch %s has no entries" % key)
+
+    # An overview of heritage and of farm heritage: their own collections (register items, batches)
+    # and the entries in none, in the order of their sources' numbers, in a section for each
+    # source; then the international collections with entries of the category, and how many.
+    def number_key(number):
+        roman, _, n = number.partition("-")
+        return ("ⅦⅧⅨⅩ".index(roman) if roman in "ⅦⅧⅨⅩ" else 9, int(n) if n.isdigit() else 0)
+
+    def single(record, layer, number=None):
+        row = member_rows([record], layer)[0]
+        tag_rows([row], [record])
+        if number:
+            row["number"] = number
+        return row
+
+    national = []
+    for number, found in sorted(by_number.items(), key=lambda pair: number_key(pair[0])):
+        iid = ":".join(found[0]["id"].split(":")[:2])
+        if iid in elements:
+            national.append({"collection": iid})
+        else:
+            for row in tag_rows(member_rows(found, "heritage"), found):
+                row["number"] = number
+                national.append(row)
+    regional = {"hk": [], "mo": [], "tw": []}
+    for record in heritage:
+        part = record["id"].split(":")[1]
+        if part in regional:
+            regional[part].append(record)
+    heritage_sections = [{"key": "national", "rows": national}]
+    for part, found in regional.items():
+        if part == "hk":
+            found.sort(key=lambda record: tuple(int(n) for n in record["id"].split(":")[2].split(".")))
+        elif part == "mo":
+            found.sort(key=lambda record: int(record["id"].split(":")[2]))
+        else:
+            found.sort(key=lambda record: record["id"])
+        heritage_sections.append({"key": part, "rows": [single(record, "heritage", record["id"].split(":")[2] if part != "tw" else None) for record in found]})
+    farm_sections = [{"key": "batches", "rows": [{"collection": "farm:%d" % batch} for batch in sorted(b for b in by_batch if isinstance(b, int)) if "farm:%d" % batch in elements]}]
+    list_order = list(source["lists"])
+    # The records in the order of the sections, so that the sources follow it too.
+    heritage_order = [record for _, found in sorted(by_number.items(), key=lambda pair: number_key(pair[0])) for record in found] + [record for found in regional.values() for record in found]
+    farm_order = sorted(farm, key=lambda record: (record.get("batch") or 0, record["id"]))
+    for layer, sections, records in (("heritage", heritage_sections, heritage_order), ("farm", farm_sections, farm_order)):
+        total = len({record.get("group") or record["id"] for record in records})
+        # Each entry once, though an entry whose places were listed in two batches is in both.
+        held = len({member["id"] for section in sections for row in section["rows"] if "collection" in row for member in members[row["collection"]]["members"]})
+        singles = sum(1 for section in sections for row in section["rows"] if "collection" not in row)
+        owned = sum(1 for section in sections for row in section["rows"] if "collection" in row)
+        if held + singles != total:
+            problems.append("collections: the overview of %s shows %d entries in collections and %d alone, not its %d" % (layer, held, singles, total))
+        international = [{"collection": eid, "n": element["count"]} for eid, element in elements.items() if element.get("list") and element["layer"] == layer]
+        international.sort(key=lambda row: (list_order.index(elements[row["collection"]]["list"]), elements[row["collection"]]["year"] or 0))
+        sources = []
+        for record in records:
+            for ref in record["refs"]:
+                if ref["w"] not in sources and not any(ref["w"] == elements[row["collection"]]["work"] for row in international):
+                    sources.append(ref["w"])
+        elements[layer] = {
+            "overview": layer, "layer": layer, "count": total, "collections": owned, "held": held, "single": singles,
+            "sources": sources,
+        }
+        members[layer] = {"sections": sections, "international": international}
     return lists, elements, members
 
 
@@ -1181,6 +1501,12 @@ def build_search(data, divisions):
              readings), matched but never shown. "English kind" is how the English name stands, a
              position in englishKinds (ENGLISH_KINDS), left out for a translation, the commonest:
              the Chinese interfaces show an official one too, beside a result it matched.
+             Then the product's other names, [[name, English name, pinyin], ...]: an AGI's name and
+             an earlier notice's, where it differs from the title and is not part of it. Each is
+             matched and shown beside a result it matched; the English name (a translation) only
+             in the English interface.
+    items    [[id, name, number, English name, pinyin, English kind], ...]: the national register
+             items with a page of their own, matched as records are; a result opens the item's page.
     """
     tags = english_tags(divisions)
     provinces, places = {}, []
@@ -1202,10 +1528,31 @@ def build_search(data, divisions):
             run = readings if len(readings) > 1 else readings[0]
             kind = data["english"].get(rid, {}).get("kind", "translated")
             row = [record["title"], index, rid, others, english, run, "" if kind == "translated" else ENGLISH_KINDS.index(kind)]
+            also = []
+            for other in data["other_names"].get(rid, []):
+                if other["title"] in record["title"] or other["title"] in [name[0] for name in also]:
+                    continue
+                readings = [one.replace(" ", "") for one in [data["pinyin"].get(other["id"], "")] + data["pinyin_also"].get(other["id"], [])]
+                name = [other["title"], data["english"].get(other["id"], {}).get("en", ""), readings if len(readings) > 1 else readings[0]]
+                also.append(name)
+            if also:
+                row.append(also)
             while row[-1] == "":
                 row.pop()
             records.setdefault(record["region"], []).append(row)
-    return {"kinds": list(RECORD_KEYS), "englishKinds": list(ENGLISH_KINDS), "provinces": provinces, "places": places, "records": records}
+    items = []
+    for cid, element in sorted(data["collections"].items()):
+        if not element.get("number"):
+            continue
+        readings = [one.replace(" ", "") for one in [data["pinyin"].get(cid, "")] + data["pinyin_also"].get(cid, [])]
+        english = element.get("english", {})
+        kind = english.get("kind", "translated")
+        row = [cid, element["zh"], element["number"], english.get("en", ""), readings if len(readings) > 1 else readings[0],
+               "" if kind == "translated" else ENGLISH_KINDS.index(kind)]
+        while row[-1] == "":
+            row.pop()
+        items.append(row)
+    return {"kinds": list(RECORD_KEYS), "englishKinds": list(ENGLISH_KINDS), "provinces": provinces, "places": places, "records": records, "items": items}
 
 
 HAN = re.compile("[㐀-鿿\U00020000-\U0003ffff]")
@@ -1420,6 +1767,9 @@ def build_text(converters, names):
         asked.update(re.findall(r"data-t(?:-[a-z-]+)?=\"([\w.-]+)\"", text))
     for key in sorted(asked - set(source["text"])):
         problems.append("text %s: asked for by the page but not in data/text.json" % key)
+    for kind in HERITAGE_KINDS:
+        if "heritage.kind." + kind not in source["text"]:
+            problems.append("text heritage.kind.%s: a heritage kind with no name in data/text.json" % kind)
 
     languages = []
     for language in source["languages"]:
@@ -1486,6 +1836,16 @@ def main():
 
     details = data.pop("details")
     as_written = build_as_written(data.pop("as_written"), divisions)
+    # The places of a collection's rows, as an entry's Traditional source writes them.
+    def move_where(rows):
+        for row in rows:
+            for one in [row] + row.get("parts", []):
+                if "where_hant" in one:
+                    as_written.setdefault(one["id"], {})["where"] = one.pop("where_hant")
+    for own in data["members"].values():
+        move_where(own.get("members", []))
+        for part in own.get("sections", []):
+            move_where([row for row in part["rows"] if "id" in row])
     record_outputs, counts = build_record_files(data, region_ids, strings)
     search = build_search(data, divisions)
     chinese_strings([regions, search, data["works"], data["indicators"], data["supply"], data["lists"], data["collections"], data["members"]], strings)
@@ -1625,6 +1985,7 @@ def main():
         len(data["english"]), ", ".join("%d %s" % (kinds[k], k) for k in ENGLISH_KINDS), len(data["pinyin"])))
     if skipped:
         print("products left out as not food: %d" % len(skipped))
+    print("related entries: %d links" % data["related_links"])
     if replaced:
         print("earlier entries left out, replaced by a later notice: %d (%s)" % (len(replaced), "、".join(replaced)))
     if grouped:

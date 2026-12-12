@@ -1,5 +1,5 @@
 {
-  "note": "English names of entries, shown on an entry's page in the English interface and searched in every interface. kind \"official\": the name the source w gives for the entry. kind \"partial\": a name built on part, the official English name the source w gives for what the entry is about, the rest translated for this map. kind \"translated\": not official.",
+  "note": "English names of entries, shown on an entry's page in the English interface and searched in every interface. kind \"official\": the name the source w gives for the entry. kind \"partial\": a name built on part, the official English name the source w gives for what the entry is about, the rest translated for this map. kind \"translated\": not official. A national register item with a page of its own has one too, by its id (heritage:VIII-148): the name its entries' English names give before the brackets, official where theirs is.",
   "names": {
     "dish:cca2018-110000-1": {
       "en": "Yipin Tofu",
@@ -13613,8 +13613,9 @@
       "kind": "translated"
     },
     "gi:677-38": {
-      "en": "Jingyang Fu Brick Tea",
-      "kind": "translated"
+      "en": "Jingyang Brick Tea",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
     },
     "gi:677-4": {
       "en": "Yichun Black Fungus",
@@ -17225,9 +17226,8 @@
       "kind": "translated"
     },
     "gi:2013-137-3": {
-      "en": "Jingyang Brick Tea",
-      "kind": "official",
-      "w": "eu-china-gi-agreement"
+      "en": "Jingyang Fu Brick Tea",
+      "kind": "translated"
     },
     "gi:2013-137-4": {
       "en": "Yijun Walnut",
@@ -22035,6 +22035,145 @@
     "tw-mark:02435309": {
       "en": "Fengbin Rice",
       "kind": "translated"
+    },
+    "heritage:IX-10": {
+      "en": "Traditional Chinese Medicine Health Preservation",
+      "kind": "translated"
+    },
+    "heritage:IX-21": {
+      "en": "Uyghur Medicine",
+      "kind": "translated"
+    },
+    "heritage:VII-53": {
+      "en": "Dough Flowers",
+      "kind": "translated"
+    },
+    "heritage:VII-88": {
+      "en": "Sugar Sculpture",
+      "kind": "translated"
+    },
+    "heritage:VIII-144": {
+      "en": "Traditional Distilled Liquor Brewing Techniques",
+      "kind": "translated"
+    },
+    "heritage:VIII-145": {
+      "en": "Traditional Fermented Alcoholic Beverage Brewing Techniques",
+      "kind": "translated"
+    },
+    "heritage:VIII-147": {
+      "en": "Flower-Scented Tea Processing Techniques",
+      "kind": "official",
+      "w": "unesco-01884"
+    },
+    "heritage:VIII-148": {
+      "en": "Green Tea Processing Techniques",
+      "kind": "official",
+      "w": "unesco-01884"
+    },
+    "heritage:VIII-149": {
+      "en": "Black Tea Processing Techniques",
+      "kind": "official",
+      "w": "unesco-01884"
+    },
+    "heritage:VIII-150": {
+      "en": "Oolong Tea Processing Techniques",
+      "kind": "official",
+      "w": "unesco-01884"
+    },
+    "heritage:VIII-151": {
+      "en": "Pu’er Tea Processing Techniques",
+      "kind": "official",
+      "w": "unesco-01884"
+    },
+    "heritage:VIII-152": {
+      "en": "Dark Tea Processing Techniques",
+      "kind": "official",
+      "w": "unesco-01884"
+    },
+    "heritage:VIII-153": {
+      "en": "Salt Making Techniques",
+      "kind": "translated"
+    },
+    "heritage:VIII-154": {
+      "en": "Soy Sauce Brewing Techniques",
+      "kind": "translated"
+    },
+    "heritage:VIII-156": {
+      "en": "Fermented Soybean Making Techniques",
+      "kind": "official",
+      "w": "unesco-02444"
+    },
+    "heritage:VIII-160": {
+      "en": "Traditional Noodle and Pastry Making Techniques",
+      "kind": "official",
+      "w": "unesco-02444"
+    },
+    "heritage:VIII-163": {
+      "en": "Traditional Mooncake Making Techniques",
+      "kind": "official",
+      "w": "unesco-02444"
+    },
+    "heritage:VIII-164": {
+      "en": "Vegetarian Food Making Techniques",
+      "kind": "official",
+      "w": "unesco-02444"
+    },
+    "heritage:VIII-166": {
+      "en": "Ham Making Techniques",
+      "kind": "official",
+      "w": "unesco-02444"
+    },
+    "heritage:VIII-167": {
+      "en": "Duck Roasting Techniques",
+      "kind": "official",
+      "w": "unesco-02444"
+    },
+    "heritage:VIII-168": {
+      "en": "Culinary Techniques of Beef and Mutton",
+      "kind": "official",
+      "w": "unesco-02444"
+    },
+    "heritage:VIII-169": {
+      "en": "Sauce-Marinated Meat Making Techniques",
+      "kind": "official",
+      "w": "unesco-02444"
+    },
+    "heritage:VIII-232": {
+      "en": "Traditional Tofu Making Techniques",
+      "kind": "official",
+      "w": "unesco-02444"
+    },
+    "heritage:VIII-274": {
+      "en": "Preserved and Candied Fruit Making Techniques",
+      "kind": "translated"
+    },
+    "heritage:VIII-276": {
+      "en": "Snack Making Techniques",
+      "kind": "official",
+      "w": "unesco-02444"
+    },
+    "heritage:VIII-277": {
+      "en": "Rice Noodle Making Techniques",
+      "kind": "official",
+      "w": "unesco-02444"
+    },
+    "heritage:VIII-61": {
+      "en": "Vinegar Brewing Techniques",
+      "kind": "translated"
+    },
+    "heritage:VIII-89": {
+      "en": "Chinese Herb Tea",
+      "kind": "translated"
+    },
+    "heritage:X-107": {
+      "en": "Tea Drinking Practices",
+      "kind": "official",
+      "w": "unesco-01884"
+    },
+    "heritage:X-72": {
+      "en": "Fishermen’s Kaiyang and Xieyang Festivals",
+      "kind": "official",
+      "w": "unesco-02444"
     }
   }
 }

@@ -36,9 +36,20 @@ KINDS = [
 # Ⅷ-85 (fish-skin clothing) and Ⅷ-143 (plant-ash alkali).
 FOOD_ITEMS = set(list(range(57, 65)) + [89] + list(range(144, 174)) + list(range(203, 208))
                  + list(range(226, 236)) + list(range(266, 281)))
-# Kinds for items whose titles the word rules above cannot sort.
-ITEM_KINDS = {63: "tea", 171: "staple", 172: "cuisine", 173: "cuisine", 204: "cuisine", 229: "condiment",
-              235: "staple", 278: "staple"}
+# Kinds for items whose titles the word rules above cannot sort, or sort wrongly: pickles (159 榨菜,
+# 228 泡菜) are condiments, as 酱菜 is; snacks (276 小吃) are staples and snacks; 168 牛羊肉烹制
+# is meat, not cooking, though its title says 烹制.
+ITEM_KINDS = {63: "tea", 159: "condiment", 168: "meat", 171: "staple", 172: "cuisine", 173: "cuisine", 204: "cuisine",
+              228: "condiment", 229: "condiment", 235: "staple", 276: "staple", 278: "staple"}
+# Kinds for single entries the word rules or their item's kind sort wrongly, because an earlier rule
+# matches a word that is not what the entry is: (item number, a word the title must hold, kind).
+ENTRY_KINDS = [
+    ("Ⅷ-168", "鸿宾楼全羊席", "cuisine"),    # a banquet, not a meat food
+    ("Ⅷ-160", "兰州牛肉面", "staple"),       # noodles
+    ("Ⅷ-160", "羊肉泡馍", "staple"),         # bread in broth
+    ("Ⅷ-165", "牛羊肉泡馍", "staple"),       # bread in broth
+    ("Ⅷ-160", "熏肉大饼", "staple"),         # flatbread
+]
 # The feed's own codes (beginning 99) for places renamed after its code table was made, with
 # their official codes, for the ids. Its codes for national bodies and the Corps (990121, 990122)
 # stand for declarers with no place and are not here.
@@ -105,6 +116,9 @@ def kind_of(title, num):
     item = item_number(num)
     if item not in FOOD_ITEMS:
         return None
+    for other, word, kind in ENTRY_KINDS:
+        if num == other and word in title:
+            return kind
     if item in ITEM_KINDS:
         return ITEM_KINDS[item]
     for kind, pattern in KINDS:
