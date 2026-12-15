@@ -2,7 +2,9 @@
   {
     "id": "gi:539-1",
     "title": "黄骅梭子蟹",
-    "kind": "aquatic",
+    "kinds": [
+      "sea-crab"
+    ],
     "region": "cn:130000",
     "areas": [
       "cn:130983"
@@ -26,7 +28,9 @@
   {
     "id": "gi:539-2",
     "title": "柞水（黑）木耳",
-    "kind": "vegetable",
+    "kinds": [
+      "wood-ear"
+    ],
     "region": "cn:610000",
     "areas": [
       "cn:611026"

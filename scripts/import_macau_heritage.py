@@ -29,32 +29,33 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import DATA_DIR, read_json, write_json  # noqa: E402
 from import_taiwan import T2S, simplified_chinese  # noqa: E402
+from kinds import of_entry  # noqa: E402
 
 MACAU = "cn:820000"
 
-# Number on the page -> (name, year entered, kind).
+# Number on the page -> (name, year entered). Their kinds are in data/overrides/kinds.json.
 ITEMS = {
-    62: ("土生葡人美食烹飪技藝－牛油糕製作技藝", 2020, "staple"),
-    63: ("葡撻製作技藝", 2020, "staple"),
-    64: ("龍鬚糖製作技藝", 2020, "staple"),
-    65: ("唐餅製作技藝", 2020, "staple"),
-    66: ("杏仁餅製作技藝", 2020, "staple"),
-    67: ("嫁喜禮餅製作技藝", 2020, "staple"),
-    68: ("醬料釀造技藝", 2020, "condiment"),
-    69: ("涼果製作技藝", 2020, "staple"),
-    70: ("竹昇麵製作技藝", 2020, "staple"),
-    76: ("土生葡人肥茶習俗", 2026, "tea"),
-    77: ("飲茶習俗", 2026, "tea"),
-    85: ("燒味製作技藝", 2026, "meat"),
-    86: ("糉製作技藝", 2026, "staple"),
-    87: ("花生糖製作技藝", 2026, "staple"),
-    88: ("西餅製作技藝", 2026, "staple"),
-    89: ("緬甸麵食製作技藝", 2026, "staple"),
-    90: ("印尼糕點小食製作技藝", 2026, "staple"),
-    91: ("客家茶粿製作技藝", 2026, "staple"),
-    92: ("冷糕製作技藝", 2026, "staple"),
-    93: ("豬扒包製作技藝", 2026, "staple"),
-    94: ("奶茶製作技藝", 2026, "tea"),
+    62: ("土生葡人美食烹飪技藝－牛油糕製作技藝", 2020),
+    63: ("葡撻製作技藝", 2020),
+    64: ("龍鬚糖製作技藝", 2020),
+    65: ("唐餅製作技藝", 2020),
+    66: ("杏仁餅製作技藝", 2020),
+    67: ("嫁喜禮餅製作技藝", 2020),
+    68: ("醬料釀造技藝", 2020),
+    69: ("涼果製作技藝", 2020),
+    70: ("竹昇麵製作技藝", 2020),
+    76: ("土生葡人肥茶習俗", 2026),
+    77: ("飲茶習俗", 2026),
+    85: ("燒味製作技藝", 2026),
+    86: ("糉製作技藝", 2026),
+    87: ("花生糖製作技藝", 2026),
+    88: ("西餅製作技藝", 2026),
+    89: ("緬甸麵食製作技藝", 2026),
+    90: ("印尼糕點小食製作技藝", 2026),
+    91: ("客家茶粿製作技藝", 2026),
+    92: ("冷糕製作技藝", 2026),
+    93: ("豬扒包製作技藝", 2026),
+    94: ("奶茶製作技藝", 2026),
 }
 
 # Items also on Macau's list (名錄), by the Chief Executive's order 114/2025.
@@ -69,7 +70,7 @@ def main():
             if len(parts) >= 2:
                 table[parts[0]] = parts[1]
     records = []
-    for number, (name, year, kind) in sorted(ITEMS.items()):
+    for number, (name, year) in sorted(ITEMS.items()):
         loc = "清单第%d项（%d年）" % (number, year)
         if number in LISTED:
             loc += "；2025年列入名录"
@@ -77,7 +78,7 @@ def main():
             "id": "heritage:mo:%d" % number,
             "title": simplified_chinese(name, table),
             "hant": {"title": name},
-            "kind": kind,
+            **of_entry("heritage:mo:%d" % number),
             "level": "regional",
             "region": MACAU,
             "areas": [MACAU],

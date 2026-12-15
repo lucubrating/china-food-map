@@ -8,7 +8,7 @@ read, and the food items are typed in below by their number, because the numberi
 text is broken in places.
 
 Taken: the main items about making food and drink, food customs, two medicine-like drinks, and
-catching, farming and harvest, which take the kind "farming". Sub-items (飛機欖 under 涼果,
+catching, farming and harvest. Sub-items (飛機欖 under 涼果,
 灰水糭 under 糭) are not listed separately, except 蛇酒 and 甘和茶/盒仔茶, whose main items
 (傳統中醫藥文化, 中醫傳統製劑方法) are not about food.
 
@@ -33,70 +33,71 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import DATA_DIR, write_json  # noqa: E402
 from import_taiwan import T2S, simplified_chinese  # noqa: E402
+from kinds import of_entry  # noqa: E402
 
 HONG_KONG = "cn:810000"
 
-# Number in the inventory -> (name, kind).
+# Number in the inventory -> name. Their kinds are in data/overrides/kinds.json.
 ITEMS = {
-    "3.57": ("菜茶", "cuisine"),
-    "3.58": ("食山頭", "cuisine"),
-    "3.59": ("盆菜", "cuisine"),
-    "3.79": ("坐月薑醋", "cuisine"),
-    "4.1.2": ("蛇酒", "liquor"),
-    "4.1.4.1": ("甘和茶/盒仔茶", "tea"),
-    "5.1": ("豆豉製作技藝", "condiment"),
-    "5.2": ("豆品製作技藝", "staple"),
-    "5.3": ("海鮮醬製作技藝", "condiment"),
-    "5.4": ("涼果製作技藝", "staple"),
-    "5.5": ("豉油釀製技藝（本地醬園）", "condiment"),
-    "5.6": ("麻油製作技藝", "condiment"),
-    "5.7": ("魚膠製作技藝", "meat"),
-    "5.8": ("蝦膏蝦醬製作技藝", "condiment"),
-    "5.9": ("醃菜製作技藝", "condiment"),
-    "5.10": ("醬油釀製技藝（福建醬園）", "condiment"),
-    "5.11": ("臘味製作技藝", "meat"),
-    "5.12": ("糯米酒釀製技藝", "liquor"),
-    "5.13": ("蠔豉蠔油製作技藝", "condiment"),
-    "5.14": ("麵豉製作技藝", "condiment"),
-    "5.15": ("鹹魚製作技藝", "meat"),
-    "5.16": ("月餅製作技藝", "staple"),
-    "5.17": ("瓜子製作技藝", "staple"),
-    "5.18": ("婚嫁禮餅製作技藝", "staple"),
-    "5.19": ("潮州食品製作技藝", "staple"),
-    "5.21": ("糭製作技藝", "staple"),
-    "5.22": ("手粉製作技藝", "staple"),
-    "5.23": ("石榴仔製作技藝", "staple"),
-    "5.24": ("茶粿製作技藝", "staple"),
-    "5.25": ("清明仔製作技藝", "staple"),
-    "5.26": ("蕃薯餅製作技藝", "staple"),
-    "5.27": ("客家菜菜式", "cuisine"),
-    "5.28": ("粵菜菜式", "cuisine"),
-    "5.29": ("茶樓點心製作技藝", "staple"),
-    "5.30": ("潮州滷水食品製作技藝", "cuisine"),
-    "5.31": ("水餃製作技藝", "staple"),
-    "5.32": ("打麵技藝", "staple"),
-    "5.33": ("蛋撻製作技藝", "staple"),
-    "5.34": ("菠蘿包製作技藝", "staple"),
-    "5.35": ("雲吞製作技藝", "staple"),
-    "5.36": ("港式奶茶製作技藝", "tea"),
-    "5.37": ("鴛鴦製作技藝", "tea"),
-    "5.38": ("叮叮糖製作技藝", "staple"),
-    "5.39": ("吹糖技藝", "staple"),
-    "5.40": ("龍鬚糖技藝", "staple"),
-    "5.89": ("捕魚技藝", "farming"),
-    "5.91": ("海水魚養殖技藝", "farming"),
-    "5.92": ("基圍操作技藝", "farming"),
-    "5.93": ("淡水魚養殖技藝", "farming"),
-    "5.94": ("蠔養殖技藝", "farming"),
-    "5.95": ("稻米種植技藝", "farming"),
-    "5.96": ("蔬菜種植技藝", "farming"),
-    "5.97": ("鹽曬製技藝", "farming"),
-    "5.98": ("蜂蜜製作技藝", "farming"),
-    "5.99": ("豬隻飼養技藝", "farming"),
-    "5.100": ("雞隻飼養技藝", "farming"),
-    "5.102": ("炒米餅製作技藝", "staple"),
-    "5.103": ("炒米通製作技藝", "staple"),
-    "5.104": ("潮州工夫茶藝", "tea"),
+    "3.57": "菜茶",
+    "3.58": "食山頭",
+    "3.59": "盆菜",
+    "3.79": "坐月薑醋",
+    "4.1.2": "蛇酒",
+    "4.1.4.1": "甘和茶/盒仔茶",
+    "5.1": "豆豉製作技藝",
+    "5.2": "豆品製作技藝",
+    "5.3": "海鮮醬製作技藝",
+    "5.4": "涼果製作技藝",
+    "5.5": "豉油釀製技藝（本地醬園）",
+    "5.6": "麻油製作技藝",
+    "5.7": "魚膠製作技藝",
+    "5.8": "蝦膏蝦醬製作技藝",
+    "5.9": "醃菜製作技藝",
+    "5.10": "醬油釀製技藝（福建醬園）",
+    "5.11": "臘味製作技藝",
+    "5.12": "糯米酒釀製技藝",
+    "5.13": "蠔豉蠔油製作技藝",
+    "5.14": "麵豉製作技藝",
+    "5.15": "鹹魚製作技藝",
+    "5.16": "月餅製作技藝",
+    "5.17": "瓜子製作技藝",
+    "5.18": "婚嫁禮餅製作技藝",
+    "5.19": "潮州食品製作技藝",
+    "5.21": "糭製作技藝",
+    "5.22": "手粉製作技藝",
+    "5.23": "石榴仔製作技藝",
+    "5.24": "茶粿製作技藝",
+    "5.25": "清明仔製作技藝",
+    "5.26": "蕃薯餅製作技藝",
+    "5.27": "客家菜菜式",
+    "5.28": "粵菜菜式",
+    "5.29": "茶樓點心製作技藝",
+    "5.30": "潮州滷水食品製作技藝",
+    "5.31": "水餃製作技藝",
+    "5.32": "打麵技藝",
+    "5.33": "蛋撻製作技藝",
+    "5.34": "菠蘿包製作技藝",
+    "5.35": "雲吞製作技藝",
+    "5.36": "港式奶茶製作技藝",
+    "5.37": "鴛鴦製作技藝",
+    "5.38": "叮叮糖製作技藝",
+    "5.39": "吹糖技藝",
+    "5.40": "龍鬚糖技藝",
+    "5.89": "捕魚技藝",
+    "5.91": "海水魚養殖技藝",
+    "5.92": "基圍操作技藝",
+    "5.93": "淡水魚養殖技藝",
+    "5.94": "蠔養殖技藝",
+    "5.95": "稻米種植技藝",
+    "5.96": "蔬菜種植技藝",
+    "5.97": "鹽曬製技藝",
+    "5.98": "蜂蜜製作技藝",
+    "5.99": "豬隻飼養技藝",
+    "5.100": "雞隻飼養技藝",
+    "5.102": "炒米餅製作技藝",
+    "5.103": "炒米通製作技藝",
+    "5.104": "潮州工夫茶藝",
 }
 
 # Entered by the update of 2024; the rest date from the first inventory, of 2014.
@@ -121,7 +122,7 @@ def main():
     # inventory writes the same title with 糉, so the two cannot share one Simplified title.
     records = []
     for number in sorted(ITEMS, key=number_key):
-        name, kind = ITEMS[number]
+        name = ITEMS[number]
         year = 2024 if number in NEW_IN_2024 else 2014
         loc = "清单第%s项" % number
         if number in LISTED:
@@ -130,7 +131,7 @@ def main():
             "id": "heritage:hk:" + number,
             "title": simplified_chinese(name, table),
             "hant": {"title": name},
-            "kind": kind,
+            **of_entry("heritage:hk:" + number),
             "level": "regional",
             "region": HONG_KONG,
             "areas": [HONG_KONG],

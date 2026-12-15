@@ -2,7 +2,9 @@
   {
     "id": "gi:555-1",
     "title": "如皋火腿",
-    "kind": "meat",
+    "kinds": [
+      "pork"
+    ],
     "region": "cn:320000",
     "areas": [
       "cn:320682"

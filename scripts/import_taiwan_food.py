@@ -38,7 +38,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import DATA_DIR, DOWNLOADS_DIR, read_json, write_json  # noqa: E402
 from import_taiwan import T2S, simplified_chinese  # noqa: E402
-from product_kinds import classify  # noqa: E402
+from kinds import of_entry, of_title  # noqa: E402
 
 SOURCE = os.path.join(DOWNLOADS_DIR, "taiwan-food")
 TAIWAN = "cn:710000"
@@ -71,30 +71,30 @@ PLACES = {
     "西衛手作澎湖麵線": [("澎湖縣", "馬公市")],  # held by the county; made in 西衛里 of 馬公市
 }
 
-# Heritage entries chosen by name: the register's case number -> the kind of food. Entries about
-# catching and harvest take the kind "farming".
+# Heritage entries chosen by name, by the register's case number. Their kinds are in
+# data/overrides/kinds.json.
 HERITAGE = {
     # 傳統知識與實踐
-    "20190418000001": "tea",      # 傳統手工製茶-名間埔中茶
-    "20220619000001": "tea",      # 傳統手工製茶-鹿谷烏龍茶
-    "20251211000002": "liquor",   # 馬祖老酒文化
-    "20191220000004": "farming",     # 臺東新港鏢旗魚
-    "20200723000001": "farming",     # 芳苑潮間帶牛車採蚵
-    "20260302000002": "farming",     # 竹南后厝仔牽罟
+    "20190418000001",  # 傳統手工製茶-名間埔中茶
+    "20220619000001",  # 傳統手工製茶-鹿谷烏龍茶
+    "20251211000002",  # 馬祖老酒文化
+    "20191220000004",  # 臺東新港鏢旗魚
+    "20200723000001",  # 芳苑潮間帶牛車採蚵
+    "20260302000002",  # 竹南后厝仔牽罟
     # 民俗
-    "20141111000001": "cuisine",  # 馬鳴山五年千歲吃飯擔
-    "20180102000001": "cuisine",  # 新化大坑尾擔飯擔
-    "20090115000001": "staple",   # 永康廣興宮境內擔餅節
-    "20131021000001": "meat",     # 太陽公生及九豬十六羊祭品
-    "20160203000004": "cuisine",  # 忠順聖王會食祖佛酒迎陳聖祖
-    "20090902000002": "cuisine",  # 竹山社寮紫南宮吃丁酒
-    "20150116000002": "staple",   # 大路關四孤搶粄(高樹)
-    "20111215000003": "staple",   # 中秋搏餅
-    "20250716000001": "staple",   # 澎湖上元乞龜
-    "20111213000001": "farming",     # 雅美(達悟)族飛魚祭
-    "20121226000005": "farming",     # 卑南族婦女工團小米祭
-    "20220110000001": "farming",     # 卡那卡那富族Mikongu（米貢祭）
-    "20150916000001": "farming",     # 金山磺火捕魚蹦火仔
+    "20141111000001",  # 馬鳴山五年千歲吃飯擔
+    "20180102000001",  # 新化大坑尾擔飯擔
+    "20090115000001",  # 永康廣興宮境內擔餅節
+    "20131021000001",  # 太陽公生及九豬十六羊祭品
+    "20160203000004",  # 忠順聖王會食祖佛酒迎陳聖祖
+    "20090902000002",  # 竹山社寮紫南宮吃丁酒
+    "20150116000002",  # 大路關四孤搶粄(高樹)
+    "20111215000003",  # 中秋搏餅
+    "20250716000001",  # 澎湖上元乞龜
+    "20111213000001",  # 雅美(達悟)族飛魚祭
+    "20121226000005",  # 卑南族婦女工團小米祭
+    "20220110000001",  # 卡那卡那富族Mikongu（米貢祭）
+    "20150916000001",  # 金山磺火捕魚蹦火仔
 }
 CATEGORY = {"5.1": "民俗", "5.3": "传统知识与实践"}
 
@@ -189,7 +189,7 @@ def main():
             "id": "tw-mark:" + re.sub(r"\D", "", entry["numbers"][0]),
             "title": simp(title),
             "hant": {"title": title, "applicant": entry["holder"]},
-            "kind": classify(simp(title)),
+            **of_title(simp(title)),
             "region": TAIWAN,
             "areas": areas,
             "placed_by": placed_by,
@@ -226,8 +226,7 @@ def main():
                 "title": simp(title),
                 "hant": {"title": title, "listed_by": case["govInstitutionName"]},
             }
-            if HERITAGE[case["caseId"]]:
-                item["kind"] = HERITAGE[case["caseId"]]
+            item.update(of_entry(item["id"]))
             item.update({
                 "level": "local",
                 "listed_by": simp(case["govInstitutionName"]),
@@ -239,7 +238,7 @@ def main():
                 "approx": True,
             })
             heritage.append(item)
-    missing = set(HERITAGE) - seen
+    missing = HERITAGE - seen
     if missing:
         sys.exit("heritage entries not found in the register files: %s" % sorted(missing))
     write_json(os.path.join(DATA_DIR, "heritage_taiwan.json"), heritage)
@@ -247,10 +246,10 @@ def main():
     print("marks: %d in the list, %d domestic, %d food, %d not food" % (len(rows), len(domestic), sum(len(e["marks"]) for e in products.values()), len(NOT_FOOD)))
     print("products: %d" % len(out))
     for record in out:
-        print("  %-10s %s  %s  %d  %s" % (record["kind"], record["title"], "、".join(units.by_id[a]["name"] for a in record["areas"]), record["since"], record["placed_by"]))
+        print("  %-10s %s  %s  %d  %s" % ("、".join(record.get("kinds", ["-"])), record["title"], "、".join(units.by_id[a]["name"] for a in record["areas"]), record["since"], record["placed_by"]))
     print("heritage entries: %d" % len(heritage))
     for record in heritage:
-        print("  %-8s %s  %s  %d" % (record.get("kind", "-"), record["title"], "、".join(units.by_id[a]["name"] for a in record["areas"]), record["since"]))
+        print("  %-8s %s  %s  %d" % ("、".join(record.get("kinds", ["-"])), record["title"], "、".join(units.by_id[a]["name"] for a in record["areas"]), record["since"]))
 
 
 if __name__ == "__main__":

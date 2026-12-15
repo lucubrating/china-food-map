@@ -5,7 +5,9 @@
     "hant": {
       "title": "菜茶"
     },
-    "kind": "cuisine",
+    "kinds": [
+      "custom"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -25,7 +27,9 @@
     "hant": {
       "title": "食山頭"
     },
-    "kind": "cuisine",
+    "kinds": [
+      "custom"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -45,7 +49,9 @@
     "hant": {
       "title": "盆菜"
     },
-    "kind": "cuisine",
+    "kinds": [
+      "dish"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -65,7 +71,9 @@
     "hant": {
       "title": "坐月薑醋"
     },
-    "kind": "cuisine",
+    "kinds": [
+      "dish"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -85,7 +93,9 @@
     "hant": {
       "title": "蛇酒"
     },
-    "kind": "liquor",
+    "kinds": [
+      "infused-liquor"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -105,7 +115,9 @@
     "hant": {
       "title": "甘和茶/盒仔茶"
     },
-    "kind": "tea",
+    "kinds": [
+      "medicinal-tea"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -125,7 +137,9 @@
     "hant": {
       "title": "豆豉製作技藝"
     },
-    "kind": "condiment",
+    "kinds": [
+      "douchi"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -145,7 +159,9 @@
     "hant": {
       "title": "豆品製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "tofu"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -165,7 +181,9 @@
     "hant": {
       "title": "海鮮醬製作技藝"
     },
-    "kind": "condiment",
+    "kinds": [
+      "seafood-sauce"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -185,7 +203,9 @@
     "hant": {
       "title": "涼果製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "preserved-fruit"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -205,7 +225,9 @@
     "hant": {
       "title": "豉油釀製技藝（本地醬園）"
     },
-    "kind": "condiment",
+    "kinds": [
+      "soy-sauce"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -225,7 +247,9 @@
     "hant": {
       "title": "麻油製作技藝"
     },
-    "kind": "condiment",
+    "kinds": [
+      "sesame-oil"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -245,7 +269,9 @@
     "hant": {
       "title": "魚膠製作技藝"
     },
-    "kind": "meat",
+    "kinds": [
+      "aquatic-animal"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -265,7 +291,9 @@
     "hant": {
       "title": "蝦膏蝦醬製作技藝"
     },
-    "kind": "condiment",
+    "kinds": [
+      "seafood-sauce"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -285,7 +313,9 @@
     "hant": {
       "title": "醃菜製作技藝"
     },
-    "kind": "condiment",
+    "kinds": [
+      "pickle"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -305,7 +335,9 @@
     "hant": {
       "title": "醬油釀製技藝（福建醬園）"
     },
-    "kind": "condiment",
+    "kinds": [
+      "soy-sauce"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -325,7 +357,9 @@
     "hant": {
       "title": "臘味製作技藝"
     },
-    "kind": "meat",
+    "kinds": [
+      "pork"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -345,7 +379,9 @@
     "hant": {
       "title": "糯米酒釀製技藝"
     },
-    "kind": "liquor",
+    "kinds": [
+      "huangjiu"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -365,7 +401,10 @@
     "hant": {
       "title": "蠔豉蠔油製作技藝"
     },
-    "kind": "condiment",
+    "kinds": [
+      "oyster",
+      "seafood-sauce"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -385,7 +424,9 @@
     "hant": {
       "title": "麵豉製作技藝"
     },
-    "kind": "condiment",
+    "kinds": [
+      "bean-paste"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -405,7 +446,9 @@
     "hant": {
       "title": "鹹魚製作技藝"
     },
-    "kind": "meat",
+    "kinds": [
+      "marine-fish"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -425,7 +468,9 @@
     "hant": {
       "title": "月餅製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "mooncake"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -445,7 +490,9 @@
     "hant": {
       "title": "瓜子製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "melon-seed"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -465,7 +512,9 @@
     "hant": {
       "title": "婚嫁禮餅製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "pastry"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -485,7 +534,9 @@
     "hant": {
       "title": "潮州食品製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "snack"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -505,7 +556,9 @@
     "hant": {
       "title": "糭製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "dumpling"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -525,7 +578,9 @@
     "hant": {
       "title": "手粉製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "rice-noodles"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -545,7 +600,9 @@
     "hant": {
       "title": "石榴仔製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "rice-cake"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -565,7 +622,9 @@
     "hant": {
       "title": "茶粿製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "rice-cake"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -585,7 +644,9 @@
     "hant": {
       "title": "清明仔製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "rice-cake"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -605,7 +666,9 @@
     "hant": {
       "title": "蕃薯餅製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "pastry"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -625,7 +688,9 @@
     "hant": {
       "title": "客家菜菜式"
     },
-    "kind": "cuisine",
+    "kinds": [
+      "cuisine"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -645,7 +710,9 @@
     "hant": {
       "title": "粵菜菜式"
     },
-    "kind": "cuisine",
+    "kinds": [
+      "cuisine"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -665,7 +732,9 @@
     "hant": {
       "title": "茶樓點心製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "dumpling"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -685,7 +754,9 @@
     "hant": {
       "title": "潮州滷水食品製作技藝"
     },
-    "kind": "cuisine",
+    "kinds": [
+      "dish"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -705,7 +776,9 @@
     "hant": {
       "title": "水餃製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "dumpling"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -725,7 +798,9 @@
     "hant": {
       "title": "打麵技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "noodles"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -745,7 +820,9 @@
     "hant": {
       "title": "蛋撻製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "western-pastry"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -765,7 +842,9 @@
     "hant": {
       "title": "菠蘿包製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "bread"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -785,7 +864,9 @@
     "hant": {
       "title": "雲吞製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "dumpling"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -805,7 +886,9 @@
     "hant": {
       "title": "港式奶茶製作技藝"
     },
-    "kind": "tea",
+    "kinds": [
+      "milk-tea"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -825,7 +908,10 @@
     "hant": {
       "title": "鴛鴦製作技藝"
     },
-    "kind": "tea",
+    "kinds": [
+      "milk-tea",
+      "coffee"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -845,7 +931,9 @@
     "hant": {
       "title": "叮叮糖製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "sweet"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -865,7 +953,9 @@
     "hant": {
       "title": "吹糖技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "sweet"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -885,7 +975,9 @@
     "hant": {
       "title": "龍鬚糖技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "sweet"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -905,7 +997,8 @@
     "hant": {
       "title": "捕魚技藝"
     },
-    "kind": "farming",
+    "kinds": [],
+    "farming": "fishing",
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -925,7 +1018,8 @@
     "hant": {
       "title": "海水魚養殖技藝"
     },
-    "kind": "farming",
+    "kinds": [],
+    "farming": "fishing",
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -945,7 +1039,8 @@
     "hant": {
       "title": "基圍操作技藝"
     },
-    "kind": "farming",
+    "kinds": [],
+    "farming": "fishing",
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -965,7 +1060,8 @@
     "hant": {
       "title": "淡水魚養殖技藝"
     },
-    "kind": "farming",
+    "kinds": [],
+    "farming": "fishing",
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -985,7 +1081,8 @@
     "hant": {
       "title": "蠔養殖技藝"
     },
-    "kind": "farming",
+    "kinds": [],
+    "farming": "fishing",
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -1005,7 +1102,8 @@
     "hant": {
       "title": "稻米種植技藝"
     },
-    "kind": "farming",
+    "kinds": [],
+    "farming": "crops",
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -1025,7 +1123,8 @@
     "hant": {
       "title": "蔬菜種植技藝"
     },
-    "kind": "farming",
+    "kinds": [],
+    "farming": "crops",
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -1045,7 +1144,9 @@
     "hant": {
       "title": "鹽曬製技藝"
     },
-    "kind": "farming",
+    "kinds": [
+      "salt"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -1065,7 +1166,8 @@
     "hant": {
       "title": "蜂蜜製作技藝"
     },
-    "kind": "farming",
+    "kinds": [],
+    "farming": "silk-bees",
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -1085,7 +1187,8 @@
     "hant": {
       "title": "豬隻飼養技藝"
     },
-    "kind": "farming",
+    "kinds": [],
+    "farming": "livestock",
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -1105,7 +1208,8 @@
     "hant": {
       "title": "雞隻飼養技藝"
     },
-    "kind": "farming",
+    "kinds": [],
+    "farming": "livestock",
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -1125,7 +1229,9 @@
     "hant": {
       "title": "炒米餅製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "pastry"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -1145,7 +1251,9 @@
     "hant": {
       "title": "炒米通製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "sweet"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -1165,7 +1273,9 @@
     "hant": {
       "title": "潮州工夫茶藝"
     },
-    "kind": "tea",
+    "kinds": [
+      "tea-custom"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [

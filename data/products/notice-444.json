@@ -2,7 +2,9 @@
   {
     "id": "gi:444-1",
     "title": "潮州手拉朱泥壶",
-    "kind": "not-food",
+    "kinds": [
+      "not-food"
+    ],
     "region": "cn:440000",
     "areas": [
       "cn:445103",
@@ -27,7 +29,9 @@
   {
     "id": "gi:444-2",
     "title": "陆川铁锅",
-    "kind": "not-food",
+    "kinds": [
+      "not-food"
+    ],
     "region": "cn:450000",
     "areas": [
       "cn:450922"
@@ -51,7 +55,9 @@
   {
     "id": "gi:444-3",
     "title": "老厂竹根水",
-    "kind": "drink",
+    "kinds": [
+      "water"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:520281"
@@ -75,7 +81,9 @@
   {
     "id": "gi:444-4",
     "title": "普洱咖啡",
-    "kind": "tea",
+    "kinds": [
+      "coffee"
+    ],
     "region": "cn:530000",
     "areas": [
       "cn:530800"

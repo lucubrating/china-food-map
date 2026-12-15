@@ -2,7 +2,9 @@
   {
     "id": "gi:414-1",
     "title": "贯头山酒",
-    "kind": "drink",
+    "kinds": [
+      "baijiu"
+    ],
     "region": "cn:130000",
     "areas": [
       "cn:130283"
@@ -26,7 +28,9 @@
   {
     "id": "gi:414-2",
     "title": "赫章红花山茶油",
-    "kind": "condiment",
+    "kinds": [
+      "camellia-oil"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:520527"

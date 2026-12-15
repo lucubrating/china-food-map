@@ -2,7 +2,9 @@
   {
     "id": "gi:494-1",
     "title": "亳菊",
-    "kind": "herb",
+    "kinds": [
+      "chrysanthemum"
+    ],
     "region": "cn:340000",
     "areas": [
       "cn:341602",
@@ -28,7 +30,9 @@
   {
     "id": "gi:494-2",
     "title": "即墨黄酒",
-    "kind": "drink",
+    "kinds": [
+      "huangjiu"
+    ],
     "region": "cn:370000",
     "areas": [
       "cn:370215"

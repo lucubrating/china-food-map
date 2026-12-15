@@ -2,7 +2,9 @@
   {
     "id": "gi:589-1",
     "title": "阜城鸭梨",
-    "kind": "fruit",
+    "kinds": [
+      "pear"
+    ],
     "region": "cn:130000",
     "areas": [
       "cn:131128"
@@ -26,7 +28,9 @@
   {
     "id": "gi:589-2",
     "title": "阿尔山矿泉水",
-    "kind": "drink",
+    "kinds": [
+      "water"
+    ],
     "region": "cn:150000",
     "areas": [
       "cn:152202"

@@ -2,7 +2,9 @@
   {
     "id": "gi:663-1",
     "title": "长林岛龙垦杏",
-    "kind": "fruit",
+    "kinds": [
+      "apricot"
+    ],
     "region": "cn:230000",
     "areas": [
       "cn:230523"
@@ -32,7 +34,9 @@
   {
     "id": "gi:663-2",
     "title": "兰西玉米",
-    "kind": "grain",
+    "kinds": [
+      "maize"
+    ],
     "region": "cn:230000",
     "areas": [
       "cn:231222"
@@ -61,7 +65,9 @@
   {
     "id": "gi:663-3",
     "title": "兰西亚麻",
-    "kind": "not-food",
+    "kinds": [
+      "not-food"
+    ],
     "region": "cn:230000",
     "areas": [
       "cn:231222"
@@ -90,7 +96,9 @@
   {
     "id": "gi:663-4",
     "title": "黄岩蜜桔",
-    "kind": "fruit",
+    "kinds": [
+      "mandarin"
+    ],
     "region": "cn:330000",
     "areas": [
       "cn:331003"
@@ -115,7 +123,9 @@
   {
     "id": "gi:663-5",
     "title": "三门青蟹",
-    "kind": "aquatic",
+    "kinds": [
+      "sea-crab"
+    ],
     "region": "cn:330000",
     "areas": [
       "cn:331022"
@@ -140,7 +150,9 @@
   {
     "id": "gi:663-6",
     "title": "老龙河西瓜",
-    "kind": "fruit",
+    "kinds": [
+      "watermelon"
+    ],
     "region": "cn:650000",
     "areas": [
       "cn:652301"

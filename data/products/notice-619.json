@@ -2,7 +2,9 @@
   {
     "id": "gi:619-1",
     "title": "行唐大枣",
-    "kind": "fruit",
+    "kinds": [
+      "jujube"
+    ],
     "region": "cn:130000",
     "areas": [
       "cn:130125"
@@ -26,7 +28,9 @@
   {
     "id": "gi:619-2",
     "title": "安达奶酪",
-    "kind": "meat",
+    "kinds": [
+      "cheese"
+    ],
     "region": "cn:230000",
     "areas": [
       "cn:231281"
@@ -50,7 +54,9 @@
   {
     "id": "gi:619-3",
     "title": "益阳松花皮蛋",
-    "kind": "meat",
+    "kinds": [
+      "century-egg"
+    ],
     "region": "cn:430000",
     "areas": [
       "cn:430903"

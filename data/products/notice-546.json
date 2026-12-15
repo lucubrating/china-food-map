@@ -2,7 +2,9 @@
   {
     "id": "gi:546-1",
     "title": "歙县珠兰花茶",
-    "kind": "tea",
+    "kinds": [
+      "scented-tea"
+    ],
     "region": "cn:340000",
     "areas": [
       "cn:341021"
@@ -26,7 +28,9 @@
   {
     "id": "gi:546-2",
     "title": "常德茶油",
-    "kind": "condiment",
+    "kinds": [
+      "camellia-oil"
+    ],
     "region": "cn:430000",
     "areas": [
       "cn:430702",

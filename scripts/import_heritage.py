@@ -22,34 +22,12 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import DATA_DIR, DOWNLOADS_DIR, PROVINCES, read_json, region_id, write_json  # noqa: E402
 from divisions import Divisions  # noqa: E402
+from kinds import of_entry  # noqa: E402
 
-# Kind of food or drink, tested in this order against the title.
-KINDS = [
-    ("tea", r"茶(?!具|壶|罐|盘)"),
-    ("liquor", r"酒(?!具|器)|酿造技艺（.*酒|蒸馏酒|黄酒"),
-    ("condiment", r"醋|酱油|豆豉|豆瓣|腐乳|酱(?!釉)|制盐|晒盐|井盐|盐(?=制作|生产)|食用油|香油|麻油|茶油|榨油|糖(?!画|塑|人)"),
-    ("cuisine", r"烹饪|烹制|菜(?!刀)|宴|素食|小吃|火锅"),
-    ("meat", r"火腿|烤鸭|烧鸡|扒鸡|板鸭|牛肉|羊肉|肉(?!桂)|腊味|熏鱼|鱼(?=制作|烹)"),
-    ("staple", r"面食|面条|拉面|饸饹|刀削|米粉|粉丝|粉条|饼|糕|月饼|粽|汤圆|元宵|饺|馍|馒头|包子|豆腐|泡菜|榨菜|酸菜|咸菜|奶|乳(?!胶)|蜜饯|凉果"),
-]
 # Item numbers in category Ⅷ that are food or drink. Left out on purpose: Ⅷ-47 (a water mill),
 # Ⅷ-85 (fish-skin clothing) and Ⅷ-143 (plant-ash alkali).
 FOOD_ITEMS = set(list(range(57, 65)) + [89] + list(range(144, 174)) + list(range(203, 208))
                  + list(range(226, 236)) + list(range(266, 281)))
-# Kinds for items whose titles the word rules above cannot sort, or sort wrongly: pickles (159 榨菜,
-# 228 泡菜) are condiments, as 酱菜 is; snacks (276 小吃) are staples and snacks; 168 牛羊肉烹制
-# is meat, not cooking, though its title says 烹制.
-ITEM_KINDS = {63: "tea", 159: "condiment", 168: "meat", 171: "staple", 172: "cuisine", 173: "cuisine", 204: "cuisine",
-              228: "condiment", 229: "condiment", 235: "staple", 276: "staple", 278: "staple"}
-# Kinds for single entries the word rules or their item's kind sort wrongly, because an earlier rule
-# matches a word that is not what the entry is: (item number, a word the title must hold, kind).
-ENTRY_KINDS = [
-    ("Ⅷ-168", "鸿宾楼全羊席", "cuisine"),    # a banquet, not a meat food
-    ("Ⅷ-160", "兰州牛肉面", "staple"),       # noodles
-    ("Ⅷ-160", "羊肉泡馍", "staple"),         # bread in broth
-    ("Ⅷ-165", "牛羊肉泡馍", "staple"),       # bread in broth
-    ("Ⅷ-160", "熏肉大饼", "staple"),         # flatbread
-]
 # The feed's own codes (beginning 99) for places renamed after its code table was made, with
 # their official codes, for the ids. Its codes for national bodies and the Corps (990121, 990122)
 # stand for declarers with no place and are not here.
@@ -65,32 +43,32 @@ ROMAN = {"Ⅰ": "I", "Ⅱ": "II", "Ⅲ": "III", "Ⅳ": "IV", "Ⅴ": "V", "Ⅵ": 
 
 
 # Entries outside category Ⅷ: (item number, a word the title must hold or "" for every entry of
-# the item, kind). In four groups: food and drink customs (Ⅹ), customs of catching, growing or
+# the item). In four groups: food and drink customs (Ⅹ), customs of catching, growing or
 # harvesting food (Ⅹ), edible things listed as fine art (Ⅶ), and food-like things listed as
 # medicine (Ⅸ).
 OTHER_ENTRIES = [
-    ("Ⅹ-107", "", "tea"),            # 潮州工夫茶艺, 白族三道茶, 瑶族油茶习俗
-    ("Ⅹ-140", "", "tea"),            # 径山茶宴
-    ("Ⅹ-84", "赶茶场", "tea"),
-    ("Ⅹ-150", "", "cuisine"),        # 仡佬族三幺台习俗
-    ("Ⅹ-179", "", "cuisine"),        # 徐州伏羊食俗
-    ("Ⅹ-180", "", "cuisine"),        # 德都蒙古全席
-    ("Ⅹ-181", "", "cuisine"),        # 尖扎达顿宴
-    ("Ⅹ-71", "敛巧饭", "cuisine"),
-    ("Ⅹ-72", "", "farming"),        # 渔民开洋、谢洋节
-    ("Ⅹ-93", "", "farming"),        # 长白山采参习俗
-    ("Ⅹ-94", "", "farming"),        # 查干淖尔冬捕习俗
-    ("Ⅹ-141", "", "farming"),       # 装泥鱼习俗
-    ("Ⅹ-145", "", "farming"),       # 望果节
-    ("Ⅹ-149", "", "farming"),       # 稻作习俗
-    ("Ⅶ-53", "", "staple"),          # 面花, ritual breads
-    ("Ⅶ-88", "", "staple"),          # 糖塑, sugar figures
-    ("Ⅸ-10", "药膳八珍汤", "cuisine"),
-    ("Ⅸ-10", "万应茶", "tea"),        # 灵源万应茶, 永定万应茶
-    ("Ⅸ-3", "新会陈皮", "condiment"),
-    ("Ⅸ-21", "食物疗法", "cuisine"),
-    ("Ⅸ-21", "和田药茶", "tea"),
-    ("Ⅸ-15", "九节茶药", "tea"),
+    ("Ⅹ-107", ""),            # 潮州工夫茶艺, 白族三道茶, 瑶族油茶习俗
+    ("Ⅹ-140", ""),            # 径山茶宴
+    ("Ⅹ-84", "赶茶场"),
+    ("Ⅹ-150", ""),        # 仡佬族三幺台习俗
+    ("Ⅹ-179", ""),        # 徐州伏羊食俗
+    ("Ⅹ-180", ""),        # 德都蒙古全席
+    ("Ⅹ-181", ""),        # 尖扎达顿宴
+    ("Ⅹ-71", "敛巧饭"),
+    ("Ⅹ-72", ""),        # 渔民开洋、谢洋节
+    ("Ⅹ-93", ""),        # 长白山采参习俗
+    ("Ⅹ-94", ""),        # 查干淖尔冬捕习俗
+    ("Ⅹ-141", ""),       # 装泥鱼习俗
+    ("Ⅹ-145", ""),       # 望果节
+    ("Ⅹ-149", ""),       # 稻作习俗
+    ("Ⅶ-53", ""),          # 面花, ritual breads
+    ("Ⅶ-88", ""),          # 糖塑, sugar figures
+    ("Ⅸ-10", "药膳八珍汤"),
+    ("Ⅸ-10", "万应茶"),        # 灵源万应茶, 永定万应茶
+    ("Ⅸ-3", "新会陈皮"),
+    ("Ⅸ-21", "食物疗法"),
+    ("Ⅸ-21", "和田药茶"),
+    ("Ⅸ-15", "九节茶药"),
 ]
 OTHER_COUNT = 37  # how many entries the list above should find; the run stops if it differs
 
@@ -108,23 +86,10 @@ def item_number(num):
     return int(match.group(1)) if match else None
 
 
-def kind_of(title, num):
-    """The kind of a register entry, or None if its item is not food or drink."""
-    for other, word, kind in OTHER_ENTRIES:
-        if num == other and word in title:
-            return kind
-    item = item_number(num)
-    if item not in FOOD_ITEMS:
-        return None
-    for other, word, kind in ENTRY_KINDS:
-        if num == other and word in title:
-            return kind
-    if item in ITEM_KINDS:
-        return ITEM_KINDS[item]
-    for kind, pattern in KINDS:
-        if re.search(pattern, title):
-            return kind
-    sys.exit("no kind for %s %s: add it to ITEM_KINDS" % (num, title))
+def is_food(title, num):
+    """Whether a register entry is food or drink, or about producing it. The kinds of those that
+    are, by id, are in data/overrides/kinds.json."""
+    return any(num == other and word in title for other, word in OTHER_ENTRIES) or item_number(num) in FOOD_ITEMS
 
 
 def is_code(value):
@@ -145,8 +110,7 @@ def main():
     by_hand = set()
     for row in rows:
         title = re.sub(r"\s+", "", row.get("title") or "")
-        kind = kind_of(title, row.get("num"))
-        if not kind:
+        if not is_food(title, row.get("num")):
             continue
         if not is_code(row.get("address")):
             # Two rows have no province code but do have a city code, which begins with it.
@@ -188,7 +152,6 @@ def main():
         record = {
             "id": rid,
             "title": title,
-            "kind": kind,
             "level": "national",
             "region": region_id(row["address"]),
             "place": re.sub(r"\s+", "", row.get("unit") or row.get("province") or ""),
@@ -239,10 +202,13 @@ def main():
                 record["id"] = plain
                 seen.add(plain)
     records.sort(key=lambda r: r["id"])
+    # An entry new to the register has no kinds yet, and the build stops on it until it has.
+    records = [dict([("id", r["id"]), ("title", r["title"])] + list(of_entry(r["id"]).items()) + list(r.items())[2:]) for r in records]
     out = write_json(os.path.join(DATA_DIR, "heritage.json"), records)
     by_kind = {}
     for r in records:
-        by_kind[r["kind"]] = by_kind.get(r["kind"], 0) + 1
+        for kind in r.get("kinds", ["none yet"]):
+            by_kind[kind] = by_kind.get(kind, 0) + 1
     print("register rows read: %d | food and drink entries kept: %d" % (len(rows), len(records)))
     print("by kind:", by_kind)
     depth = {}

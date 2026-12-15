@@ -2,7 +2,9 @@
   {
     "id": "gi:512-1",
     "title": "紫云春茶",
-    "kind": "tea",
+    "kinds": [
+      "green-tea"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:520425"
@@ -26,7 +28,9 @@
   {
     "id": "gi:512-2",
     "title": "故城龙凤贡面",
-    "kind": "prepared",
+    "kinds": [
+      "noodles"
+    ],
     "region": "cn:130000",
     "areas": [
       "cn:131126"

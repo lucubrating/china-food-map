@@ -2,7 +2,9 @@
   {
     "id": "gi:557-1",
     "title": "洪江雪峰乌骨鸡",
-    "kind": "meat",
+    "kinds": [
+      "chicken"
+    ],
     "region": "cn:430000",
     "areas": [
       "cn:431202",
@@ -33,7 +35,9 @@
   {
     "id": "gi:557-2",
     "title": "北镇葡萄",
-    "kind": "fruit",
+    "kinds": [
+      "grape"
+    ],
     "region": "cn:210000",
     "areas": [
       "cn:210782"
@@ -57,7 +61,9 @@
   {
     "id": "gi:557-3",
     "title": "镇坪黄连",
-    "kind": "herb",
+    "kinds": [
+      "coptis"
+    ],
     "region": "cn:610000",
     "areas": [
       "cn:610927"

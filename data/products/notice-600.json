@@ -2,7 +2,9 @@
   {
     "id": "gi:600-1",
     "title": "金寨天麻",
-    "kind": "herb",
+    "kinds": [
+      "gastrodia"
+    ],
     "region": "cn:340000",
     "areas": [
       "cn:341524"
@@ -26,7 +28,9 @@
   {
     "id": "gi:600-2",
     "title": "龙川山茶油",
-    "kind": "condiment",
+    "kinds": [
+      "camellia-oil"
+    ],
     "region": "cn:440000",
     "areas": [
       "cn:441622"
@@ -50,7 +54,9 @@
   {
     "id": "gi:600-3",
     "title": "苍梧迟熟荔枝",
-    "kind": "fruit",
+    "kinds": [
+      "lychee"
+    ],
     "region": "cn:450000",
     "areas": [
       "cn:450421"

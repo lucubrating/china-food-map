@@ -2,7 +2,9 @@
   {
     "id": "gi:2001-43-1",
     "title": "镇江香醋",
-    "kind": "condiment",
+    "kinds": [
+      "vinegar"
+    ],
     "region": "cn:320000",
     "areas": [
       "cn:321100"
@@ -27,7 +29,9 @@
   {
     "id": "gi:2001-28-1",
     "title": "龙井茶",
-    "kind": "tea",
+    "kinds": [
+      "green-tea"
+    ],
     "region": "cn:330000",
     "areas": [
       "cn:330106",
@@ -64,7 +68,10 @@
   {
     "id": "gi:2001-35-1",
     "title": "蒙顶山茶",
-    "kind": "tea",
+    "kinds": [
+      "green-tea",
+      "yellow-tea"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:511803",
@@ -90,7 +97,9 @@
   {
     "id": "gi:2001-36-1",
     "title": "水井坊酒",
-    "kind": "drink",
+    "kinds": [
+      "baijiu"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:510100"
@@ -115,7 +124,9 @@
   {
     "id": "gi:2001-34-1",
     "title": "宣威火腿",
-    "kind": "meat",
+    "kinds": [
+      "pork"
+    ],
     "region": "cn:530000",
     "areas": [
       "cn:530381"

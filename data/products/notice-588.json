@@ -2,7 +2,9 @@
   {
     "id": "gi:588-1",
     "title": "介休绵芪",
-    "kind": "herb",
+    "kinds": [
+      "astragalus"
+    ],
     "region": "cn:140000",
     "areas": [
       "cn:140781"
@@ -26,7 +28,9 @@
   {
     "id": "gi:588-2",
     "title": "龙江小米",
-    "kind": "grain",
+    "kinds": [
+      "foxtail-millet"
+    ],
     "region": "cn:230000",
     "areas": [
       "cn:230221"
@@ -50,7 +54,9 @@
   {
     "id": "gi:588-3",
     "title": "大圩葡萄",
-    "kind": "fruit",
+    "kinds": [
+      "grape"
+    ],
     "region": "cn:340000",
     "areas": [
       "cn:340111"
@@ -74,7 +80,9 @@
   {
     "id": "gi:588-4",
     "title": "颍上大米",
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:340000",
     "areas": [
       "cn:341226"
@@ -98,7 +106,9 @@
   {
     "id": "gi:588-5",
     "title": "黟山石墨茶（黟县石墨茶）",
-    "kind": "tea",
+    "kinds": [
+      "green-tea"
+    ],
     "region": "cn:340000",
     "areas": [
       "cn:341023"
@@ -122,7 +132,9 @@
   {
     "id": "gi:588-6",
     "title": "金溪蜜梨",
-    "kind": "fruit",
+    "kinds": [
+      "pear"
+    ],
     "region": "cn:360000",
     "areas": [
       "cn:361027"
@@ -146,7 +158,9 @@
   {
     "id": "gi:588-7",
     "title": "安化小籽花生",
-    "kind": "nut",
+    "kinds": [
+      "peanut"
+    ],
     "region": "cn:430000",
     "areas": [
       "cn:430923"
@@ -170,7 +184,9 @@
   {
     "id": "gi:588-8",
     "title": "中江柚",
-    "kind": "fruit",
+    "kinds": [
+      "pomelo"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:510623"
@@ -194,7 +210,9 @@
   {
     "id": "gi:588-9",
     "title": "横山大明绿豆",
-    "kind": "grain",
+    "kinds": [
+      "mung-bean"
+    ],
     "region": "cn:610000",
     "areas": [
       "cn:610803"

@@ -18,7 +18,7 @@ notice's file, and only the products the recognition notice names are kept. See 
 
 Each product gets:
   areas  the units its production area names, as specific as the text allows
-  kind   the kind of food, from its name (see product_kinds.py)
+  kinds  the kinds of food, from its name (see kinds.py); ["not-food"] where it is not food
   coord  the middle of its stated coordinate range when that lies in one of its units, moved just
          inside them when it lies a little outside, and otherwise, or when no range is stated, the
          centre of its areas
@@ -42,7 +42,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import DATA_DIR, DOWNLOADS_DIR, province_code, read_json, region_id, write_json  # noqa: E402
 from divisions import Divisions  # noqa: E402
 from towns import Towns  # noqa: E402
-from product_kinds import classify, load_overrides  # noqa: E402
+from kinds import is_food, load_overrides, of_title  # noqa: E402
 from shapes import Shapes  # noqa: E402
 import aqsiq_notices  # noqa: E402
 
@@ -620,7 +620,7 @@ def make_records(rows, record_id, ref, year, divisions, shapes, towns, kind_fixe
         record = {
             "id": record_id(row),
             "title": row["name"],
-            "kind": classify(row["name"], kind_fixes),
+            **of_title(row["name"], kind_fixes),
             "region": region,
             "areas": areas,
             "placed_by": how,
@@ -739,7 +739,7 @@ def import_aqsiq(divisions, shapes, towns, kind_fixes):
         rows, lambda row: "gi:%s-%s" % (row["key"], row["seq"]),
         lambda row: dict({"w": "aqsiq-%s" % row["key"]}, **({"loc": "第%s项" % row["seq"]} if row["many"] else {})),
         lambda row: row["year"], divisions, shapes, towns, kind_fixes)
-    write_aqsiq_works(rows, {re.match(r"gi:(\d{4}-\d+)-", r["id"]).group(1) for r in records if r["kind"] != "not-food"})
+    write_aqsiq_works(rows, {re.match(r"gi:(\d{4}-\d+)-", r["id"]).group(1) for r in records if is_food(r)})
     skipped = sum(len(n[3]) for n in read) - len(rows) - len(again)
     print("notices: %d | left out: %d | products read: %d | already in a later notice of the office: %d | "
           "published again by the former authority, kept once: %d" % (
@@ -1011,7 +1011,7 @@ def main():
     else:
         out = write_json(name if os.path.isabs(name) else os.path.join(DATA_DIR, "products", name), records)
     depth = collections.Counter(max(divisions.get(a)["depth"] for a in r["areas"]) for r in records)
-    kinds = collections.Counter(r["kind"] for r in records)
+    kinds = collections.Counter("、".join(r.get("kinds", ["none"])) for r in records)
     print("rows: %d | placed at third level: %d, second level: %d, province only: %d" % (len(rows), depth[3], depth[2], depth[1]))
     print("placed by: " + ", ".join("%s %d" % item for item in collections.Counter(r["placed_by"] for r in records).most_common()))
     print("with a stated position: %d | at a unit's centre: %d | no dot: %d" % (

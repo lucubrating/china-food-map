@@ -22,6 +22,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import DATA_DIR, DOWNLOADS_DIR, PROVINCES, province_code, region_id, write_json  # noqa: E402
 from divisions import Divisions  # noqa: E402
+from kinds import of_entry  # noqa: E402
 from shapes import Shapes  # noqa: E402
 
 SOURCE_DIR = os.path.join(DOWNLOADS_DIR, "moa-farm-heritage")
@@ -119,6 +120,7 @@ def main():
             record = {
                 "id": "farm:%d-%d" % (batch, i),
                 "title": name,
+                **of_entry("farm:%d-%d" % (batch, i)),
                 "region": region,
                 "batch": batch,
                 "since": year,

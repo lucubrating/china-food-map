@@ -2,7 +2,9 @@
   {
     "id": "gi:459-1",
     "title": "望江风酿酱油",
-    "kind": "condiment",
+    "kinds": [
+      "soy-sauce"
+    ],
     "region": "cn:340000",
     "areas": [
       "cn:340827"
@@ -26,7 +28,9 @@
   {
     "id": "gi:459-2",
     "title": "乳山牡蛎",
-    "kind": "aquatic",
+    "kinds": [
+      "oyster"
+    ],
     "region": "cn:370000",
     "areas": [
       "cn:371083"
@@ -50,7 +54,9 @@
   {
     "id": "gi:459-3",
     "title": "比德大米",
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:520204"

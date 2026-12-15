@@ -280,8 +280,8 @@
       "zh": "农业农村部农产品地理标志"
     },
     "layer.agi.one": {
-      "en": "Agricultural product geographical indication",
-      "zh": "农产品地理标志"
+      "en": "Agricultural product geographical indication only",
+      "zh": "仅为农产品地理标志"
     },
     "layer.agi.short": {
       "en": "Agri-GI",
@@ -293,6 +293,13 @@
         "other": "{n} agricultural product geographical indications"
       },
       "zh": "{n} 项农产品地理标志"
+    },
+    "layer.agi.countOnly": {
+      "en": {
+        "one": "{n} agricultural product geographical indication only",
+        "other": "{n} agricultural product geographical indications only"
+      },
+      "zh": "{n} 项仅为农产品地理标志"
     },
     "layer.heritage.label": {
       "en": "Heritage food traditions",
@@ -368,33 +375,1785 @@
       "en": "The region's own inventory",
       "zh": "特区非遗清单"
     },
-    "heritage.kind.tea": {
-      "en": "Tea",
-      "zh": "茶"
+    "kind.family.grain": {
+      "en": "Grain",
+      "zh": "粮食类"
     },
-    "heritage.kind.liquor": {
-      "en": "Liquor",
-      "zh": "酒"
+    "kind.family.veg": {
+      "en": "Vegetables",
+      "zh": "蔬菜类"
     },
-    "heritage.kind.condiment": {
-      "en": "Condiments",
-      "zh": "调味品"
+    "kind.family.mushroom": {
+      "en": "Mushrooms and fungi",
+      "zh": "食用菌类"
     },
-    "heritage.kind.cuisine": {
-      "en": "Cooking",
-      "zh": "烹饪"
+    "kind.family.fruit": {
+      "en": "Fruit",
+      "zh": "水果类"
     },
-    "heritage.kind.meat": {
+    "kind.family.nut": {
+      "en": "Nuts and seeds",
+      "zh": "坚果与籽实类"
+    },
+    "kind.family.oil": {
+      "en": "Oils and fats",
+      "zh": "油脂类"
+    },
+    "kind.family.meat": {
       "en": "Meat",
-      "zh": "肉制品"
+      "zh": "肉类"
     },
-    "heritage.kind.staple": {
-      "en": "Staples and snacks",
-      "zh": "主食与小吃"
+    "kind.family.egg": {
+      "en": "Eggs",
+      "zh": "蛋类"
     },
-    "heritage.kind.farming": {
-      "en": "Farming and fishing",
-      "zh": "农渔生产"
+    "kind.family.dairy": {
+      "en": "Dairy",
+      "zh": "奶类"
+    },
+    "kind.family.fish": {
+      "en": "Fish and seafood",
+      "zh": "水产类"
+    },
+    "kind.family.sugar": {
+      "en": "Sugar and honey",
+      "zh": "糖与蜂蜜类"
+    },
+    "kind.family.condiment": {
+      "en": "Condiments",
+      "zh": "调味品类"
+    },
+    "kind.family.tea": {
+      "en": "Tea",
+      "zh": "茶类"
+    },
+    "kind.family.alcohol": {
+      "en": "Alcoholic drinks",
+      "zh": "酒类"
+    },
+    "kind.family.drink": {
+      "en": "Soft drinks",
+      "zh": "无酒精饮料类"
+    },
+    "kind.family.herb": {
+      "en": "Herbs",
+      "zh": "药材类"
+    },
+    "kind.family.prepared": {
+      "en": "Prepared foods",
+      "zh": "加工食品类"
+    },
+    "kind.family.culture": {
+      "en": "Food culture",
+      "zh": "饮食文化类"
+    },
+    "kind.entries.grain": {
+      "en": "grain",
+      "zh": "粮食类"
+    },
+    "kind.entries.veg": {
+      "en": "vegetable",
+      "zh": "蔬菜类"
+    },
+    "kind.entries.mushroom": {
+      "en": "mushroom",
+      "zh": "食用菌类"
+    },
+    "kind.entries.fruit": {
+      "en": "fruit",
+      "zh": "水果类"
+    },
+    "kind.entries.nut": {
+      "en": "nut and seed",
+      "zh": "坚果与籽实类"
+    },
+    "kind.entries.oil": {
+      "en": "oil and fat",
+      "zh": "油脂类"
+    },
+    "kind.entries.meat": {
+      "en": "meat",
+      "zh": "肉类"
+    },
+    "kind.entries.egg": {
+      "en": "egg",
+      "zh": "蛋类"
+    },
+    "kind.entries.dairy": {
+      "en": "dairy",
+      "zh": "奶类"
+    },
+    "kind.entries.fish": {
+      "en": "fish and seafood",
+      "zh": "水产类"
+    },
+    "kind.entries.sugar": {
+      "en": "sugar and honey",
+      "zh": "糖与蜂蜜类"
+    },
+    "kind.entries.condiment": {
+      "en": "condiment",
+      "zh": "调味品类"
+    },
+    "kind.entries.tea": {
+      "en": "tea",
+      "zh": "茶类"
+    },
+    "kind.entries.alcohol": {
+      "en": "alcoholic drink",
+      "zh": "酒类"
+    },
+    "kind.entries.drink": {
+      "en": "soft drink",
+      "zh": "无酒精饮料类"
+    },
+    "kind.entries.herb": {
+      "en": "herb",
+      "zh": "药材类"
+    },
+    "kind.entries.prepared": {
+      "en": "prepared food",
+      "zh": "加工食品类"
+    },
+    "kind.entries.culture": {
+      "en": "food culture",
+      "zh": "饮食文化类"
+    },
+    "kind.rice": {
+      "en": "Rice",
+      "zh": "稻米"
+    },
+    "kind.wheat": {
+      "en": "Wheat",
+      "zh": "小麦"
+    },
+    "kind.maize": {
+      "en": "Maize",
+      "zh": "玉米"
+    },
+    "kind.foxtail-millet": {
+      "en": "Foxtail millet",
+      "zh": "小米"
+    },
+    "kind.buckwheat": {
+      "en": "Buckwheat",
+      "zh": "荞麦"
+    },
+    "kind.barley": {
+      "en": "Barley",
+      "zh": "大麦与青稞"
+    },
+    "kind.coix": {
+      "en": "Coix seed and other grains",
+      "zh": "薏米与其他谷物"
+    },
+    "kind.oats": {
+      "en": "Oats",
+      "zh": "燕麦"
+    },
+    "kind.sorghum": {
+      "en": "Sorghum",
+      "zh": "高粱"
+    },
+    "kind.other-millet": {
+      "en": "Broomcorn and finger millet",
+      "zh": "黍子与䅟子"
+    },
+    "kind.soybean": {
+      "en": "Soybeans",
+      "zh": "大豆"
+    },
+    "kind.mung-bean": {
+      "en": "Mung beans",
+      "zh": "绿豆"
+    },
+    "kind.broad-bean": {
+      "en": "Broad beans",
+      "zh": "蚕豆"
+    },
+    "kind.kidney-bean": {
+      "en": "Kidney beans",
+      "zh": "芸豆"
+    },
+    "kind.adzuki-bean": {
+      "en": "Adzuki beans",
+      "zh": "红小豆"
+    },
+    "kind.pea": {
+      "en": "Peas",
+      "zh": "豌豆"
+    },
+    "kind.chickpea": {
+      "en": "Chickpeas",
+      "zh": "鹰嘴豆"
+    },
+    "kind.potato": {
+      "en": "Potatoes",
+      "zh": "马铃薯"
+    },
+    "kind.sweet-potato": {
+      "en": "Sweet potatoes",
+      "zh": "甘薯"
+    },
+    "kind.yam": {
+      "en": "Yams",
+      "zh": "山药"
+    },
+    "kind.taro": {
+      "en": "Taro",
+      "zh": "芋头"
+    },
+    "kind.konjac": {
+      "en": "Konjac",
+      "zh": "魔芋"
+    },
+    "kind.kudzu": {
+      "en": "Kudzu root",
+      "zh": "葛根"
+    },
+    "kind.silverweed": {
+      "en": "Silverweed root",
+      "zh": "蕨麻"
+    },
+    "kind.other-tuber": {
+      "en": "Other roots and tubers",
+      "zh": "其他薯芋"
+    },
+    "kind.chinese-cabbage": {
+      "en": "Chinese cabbage",
+      "zh": "大白菜"
+    },
+    "kind.cabbage": {
+      "en": "Cabbage, cauliflower and broccoli",
+      "zh": "甘蓝与花菜"
+    },
+    "kind.choy-sum": {
+      "en": "Choy sum and flowering stems",
+      "zh": "菜心与菜薹"
+    },
+    "kind.water-spinach": {
+      "en": "Water spinach",
+      "zh": "空心菜"
+    },
+    "kind.bok-choy": {
+      "en": "Bok choy and other small cabbages",
+      "zh": "青菜与小白菜"
+    },
+    "kind.coriander": {
+      "en": "Coriander",
+      "zh": "香菜"
+    },
+    "kind.watercress": {
+      "en": "Watercress",
+      "zh": "西洋菜"
+    },
+    "kind.spinach": {
+      "en": "Spinach",
+      "zh": "菠菜"
+    },
+    "kind.crown-daisy": {
+      "en": "Garland chrysanthemum",
+      "zh": "茼蒿"
+    },
+    "kind.mustard": {
+      "en": "Mustard greens and stems",
+      "zh": "芥菜"
+    },
+    "kind.lettuce": {
+      "en": "Lettuce and celtuce",
+      "zh": "生菜与莴苣"
+    },
+    "kind.celery": {
+      "en": "Celery",
+      "zh": "芹菜"
+    },
+    "kind.chinese-toon": {
+      "en": "Chinese toon",
+      "zh": "香椿"
+    },
+    "kind.garlic": {
+      "en": "Garlic",
+      "zh": "大蒜"
+    },
+    "kind.chinese-chive": {
+      "en": "Chinese chives",
+      "zh": "韭菜"
+    },
+    "kind.chinese-onion": {
+      "en": "Chinese onions",
+      "zh": "葱"
+    },
+    "kind.onion": {
+      "en": "Onions and shallots",
+      "zh": "洋葱与红葱头"
+    },
+    "kind.rakkyo": {
+      "en": "Rakkyo",
+      "zh": "藠头"
+    },
+    "kind.ginger": {
+      "en": "Ginger",
+      "zh": "生姜"
+    },
+    "kind.radish": {
+      "en": "Radishes",
+      "zh": "萝卜"
+    },
+    "kind.carrot": {
+      "en": "Carrots",
+      "zh": "胡萝卜"
+    },
+    "kind.turnip": {
+      "en": "Turnips and rutabagas",
+      "zh": "芜菁"
+    },
+    "kind.burdock": {
+      "en": "Burdock",
+      "zh": "牛蒡"
+    },
+    "kind.lotus-root": {
+      "en": "Lotus root",
+      "zh": "莲藕"
+    },
+    "kind.water-bamboo": {
+      "en": "Water bamboo",
+      "zh": "茭白"
+    },
+    "kind.water-chestnut": {
+      "en": "Water chestnuts",
+      "zh": "荸荠"
+    },
+    "kind.water-caltrop": {
+      "en": "Water caltrops",
+      "zh": "菱角"
+    },
+    "kind.water-shield": {
+      "en": "Water shield",
+      "zh": "莼菜"
+    },
+    "kind.arrowhead": {
+      "en": "Arrowhead",
+      "zh": "慈姑"
+    },
+    "kind.cattail": {
+      "en": "Cattail shoots",
+      "zh": "蒲菜"
+    },
+    "kind.water-snowflake": {
+      "en": "Water snowflake",
+      "zh": "野莲"
+    },
+    "kind.bamboo": {
+      "en": "Bamboo shoots",
+      "zh": "竹笋"
+    },
+    "kind.asparagus": {
+      "en": "Asparagus",
+      "zh": "芦笋"
+    },
+    "kind.lily": {
+      "en": "Lily bulbs",
+      "zh": "百合"
+    },
+    "kind.daylily": {
+      "en": "Daylily buds",
+      "zh": "黄花菜"
+    },
+    "kind.chilli": {
+      "en": "Chillies and peppers",
+      "zh": "辣椒"
+    },
+    "kind.tomato": {
+      "en": "Tomatoes",
+      "zh": "番茄"
+    },
+    "kind.eggplant": {
+      "en": "Eggplants",
+      "zh": "茄子"
+    },
+    "kind.cucumber": {
+      "en": "Cucumbers",
+      "zh": "黄瓜"
+    },
+    "kind.wax-gourd": {
+      "en": "Wax gourds",
+      "zh": "冬瓜"
+    },
+    "kind.luffa": {
+      "en": "Luffas",
+      "zh": "丝瓜"
+    },
+    "kind.bitter-gourd": {
+      "en": "Bitter gourds",
+      "zh": "苦瓜"
+    },
+    "kind.chayote": {
+      "en": "Chayote",
+      "zh": "佛手瓜"
+    },
+    "kind.spaghetti-squash": {
+      "en": "Spaghetti squash",
+      "zh": "金丝瓜"
+    },
+    "kind.pumpkin": {
+      "en": "Pumpkins",
+      "zh": "南瓜"
+    },
+    "kind.fresh-bean": {
+      "en": "Fresh beans and pea shoots",
+      "zh": "鲜豆菜"
+    },
+    "kind.wild-vegetable": {
+      "en": "Wild vegetables",
+      "zh": "野菜"
+    },
+    "kind.other-vegetable": {
+      "en": "Other fresh vegetables",
+      "zh": "其他新鲜蔬菜"
+    },
+    "kind.wood-ear": {
+      "en": "Wood ear",
+      "zh": "木耳"
+    },
+    "kind.shiitake": {
+      "en": "Shiitake",
+      "zh": "香菇"
+    },
+    "kind.wild-mushroom": {
+      "en": "Wild mushrooms",
+      "zh": "野生菌"
+    },
+    "kind.bamboo-fungus": {
+      "en": "Bamboo fungus",
+      "zh": "竹荪"
+    },
+    "kind.white-fungus": {
+      "en": "White fungus",
+      "zh": "银耳"
+    },
+    "kind.farmed-mushroom": {
+      "en": "Other farmed mushrooms",
+      "zh": "其他人工菌"
+    },
+    "kind.mandarin": {
+      "en": "Mandarins and hybrids",
+      "zh": "柑与橘"
+    },
+    "kind.pomelo": {
+      "en": "Pomelos",
+      "zh": "柚子"
+    },
+    "kind.orange": {
+      "en": "Oranges",
+      "zh": "橙子"
+    },
+    "kind.kumquat": {
+      "en": "Kumquats",
+      "zh": "金橘"
+    },
+    "kind.lemon": {
+      "en": "Lemons",
+      "zh": "柠檬"
+    },
+    "kind.apple": {
+      "en": "Apples",
+      "zh": "苹果"
+    },
+    "kind.pear": {
+      "en": "Pears",
+      "zh": "梨"
+    },
+    "kind.grape": {
+      "en": "Grapes",
+      "zh": "葡萄"
+    },
+    "kind.banana": {
+      "en": "Bananas",
+      "zh": "香蕉"
+    },
+    "kind.peach": {
+      "en": "Peaches",
+      "zh": "桃子"
+    },
+    "kind.plum": {
+      "en": "Plums",
+      "zh": "李子"
+    },
+    "kind.apricot": {
+      "en": "Apricots",
+      "zh": "杏"
+    },
+    "kind.mei": {
+      "en": "Mei",
+      "zh": "梅子"
+    },
+    "kind.jujube": {
+      "en": "Jujubes",
+      "zh": "枣"
+    },
+    "kind.persimmon": {
+      "en": "Persimmons",
+      "zh": "柿子"
+    },
+    "kind.lychee": {
+      "en": "Lychees",
+      "zh": "荔枝"
+    },
+    "kind.longan": {
+      "en": "Longans",
+      "zh": "龙眼"
+    },
+    "kind.cherry": {
+      "en": "Cherries",
+      "zh": "樱桃"
+    },
+    "kind.kiwifruit": {
+      "en": "Kiwifruit",
+      "zh": "猕猴桃"
+    },
+    "kind.loquat": {
+      "en": "Loquats",
+      "zh": "枇杷"
+    },
+    "kind.strawberry": {
+      "en": "Strawberries",
+      "zh": "草莓"
+    },
+    "kind.bayberry": {
+      "en": "Bayberries",
+      "zh": "杨梅"
+    },
+    "kind.pomegranate": {
+      "en": "Pomegranates",
+      "zh": "石榴"
+    },
+    "kind.hawthorn": {
+      "en": "Hawthorn",
+      "zh": "山楂"
+    },
+    "kind.mango": {
+      "en": "Mangoes",
+      "zh": "芒果"
+    },
+    "kind.mulberry": {
+      "en": "Mulberries",
+      "zh": "桑葚"
+    },
+    "kind.blueberry": {
+      "en": "Blueberries",
+      "zh": "蓝莓"
+    },
+    "kind.raspberry": {
+      "en": "Raspberries and blackberries",
+      "zh": "树莓与黑莓"
+    },
+    "kind.sea-buckthorn": {
+      "en": "Sea buckthorn",
+      "zh": "沙棘"
+    },
+    "kind.ground-cherry": {
+      "en": "Ground cherries",
+      "zh": "菇娘"
+    },
+    "kind.fig": {
+      "en": "Figs",
+      "zh": "无花果"
+    },
+    "kind.quince": {
+      "en": "Chinese quince",
+      "zh": "木瓜"
+    },
+    "kind.crabapple": {
+      "en": "Crab apples",
+      "zh": "沙果与海棠果"
+    },
+    "kind.roxburgh-rose": {
+      "en": "Roxburgh rose fruit",
+      "zh": "刺梨"
+    },
+    "kind.pineapple": {
+      "en": "Pineapples",
+      "zh": "菠萝"
+    },
+    "kind.dragon-fruit": {
+      "en": "Dragon fruit",
+      "zh": "火龙果"
+    },
+    "kind.passion-fruit": {
+      "en": "Passion fruit",
+      "zh": "百香果"
+    },
+    "kind.chinese-olive": {
+      "en": "Chinese olives and emblic",
+      "zh": "橄榄与余甘子"
+    },
+    "kind.wampee": {
+      "en": "Wampees",
+      "zh": "黄皮"
+    },
+    "kind.coconut": {
+      "en": "Coconuts",
+      "zh": "椰子"
+    },
+    "kind.papaya": {
+      "en": "Papayas",
+      "zh": "番木瓜"
+    },
+    "kind.tropical-fruit": {
+      "en": "Other tropical fruit",
+      "zh": "其他热带水果"
+    },
+    "kind.other-fruit": {
+      "en": "Other fruit",
+      "zh": "其他水果"
+    },
+    "kind.watermelon": {
+      "en": "Watermelons",
+      "zh": "西瓜"
+    },
+    "kind.muskmelon": {
+      "en": "Melons",
+      "zh": "甜瓜"
+    },
+    "kind.walnut": {
+      "en": "Walnuts",
+      "zh": "核桃"
+    },
+    "kind.chestnut": {
+      "en": "Chestnuts",
+      "zh": "栗子"
+    },
+    "kind.ginkgo": {
+      "en": "Ginkgo nuts",
+      "zh": "白果"
+    },
+    "kind.pine-nut": {
+      "en": "Pine nuts",
+      "zh": "松子"
+    },
+    "kind.torreya": {
+      "en": "Torreya nuts",
+      "zh": "香榧"
+    },
+    "kind.hazelnut": {
+      "en": "Hazelnuts",
+      "zh": "榛子"
+    },
+    "kind.hickory": {
+      "en": "Chinese hickory nuts",
+      "zh": "山核桃"
+    },
+    "kind.almond": {
+      "en": "Almonds and apricot kernels",
+      "zh": "巴旦木与杏仁"
+    },
+    "kind.other-nut": {
+      "en": "Other nuts",
+      "zh": "其他坚果"
+    },
+    "kind.peanut": {
+      "en": "Peanuts",
+      "zh": "花生"
+    },
+    "kind.melon-seed": {
+      "en": "Melon and pumpkin seeds",
+      "zh": "瓜子"
+    },
+    "kind.sunflower": {
+      "en": "Sunflower seeds",
+      "zh": "葵花籽"
+    },
+    "kind.flaxseed": {
+      "en": "Flaxseed",
+      "zh": "胡麻籽"
+    },
+    "kind.rapeseed": {
+      "en": "Rapeseed",
+      "zh": "油菜籽"
+    },
+    "kind.sesame": {
+      "en": "Sesame seeds",
+      "zh": "芝麻"
+    },
+    "kind.olive": {
+      "en": "Olives",
+      "zh": "油橄榄"
+    },
+    "kind.other-oilseed": {
+      "en": "Other oilseeds",
+      "zh": "其他油料"
+    },
+    "kind.lotus-seed": {
+      "en": "Lotus seeds",
+      "zh": "莲子"
+    },
+    "kind.gorgon-nut": {
+      "en": "Gorgon nuts",
+      "zh": "芡实"
+    },
+    "kind.camellia-oil": {
+      "en": "Camellia oil",
+      "zh": "茶油"
+    },
+    "kind.flax-oil": {
+      "en": "Linseed oil",
+      "zh": "胡麻油"
+    },
+    "kind.sesame-oil": {
+      "en": "Sesame oil",
+      "zh": "芝麻油"
+    },
+    "kind.rapeseed-oil": {
+      "en": "Rapeseed oil",
+      "zh": "菜籽油"
+    },
+    "kind.olive-oil": {
+      "en": "Olive oil",
+      "zh": "橄榄油"
+    },
+    "kind.other-oil": {
+      "en": "Other vegetable oils",
+      "zh": "其他植物油"
+    },
+    "kind.animal-fat": {
+      "en": "Animal fats",
+      "zh": "动物油脂"
+    },
+    "kind.butter": {
+      "en": "Butter and ghee",
+      "zh": "黄油酥油"
+    },
+    "kind.pork": {
+      "en": "Pork",
+      "zh": "猪肉"
+    },
+    "kind.beef": {
+      "en": "Beef",
+      "zh": "牛肉"
+    },
+    "kind.yak": {
+      "en": "Yak",
+      "zh": "牦牛肉"
+    },
+    "kind.sheep": {
+      "en": "Lamb and mutton",
+      "zh": "绵羊肉"
+    },
+    "kind.goat": {
+      "en": "Goat",
+      "zh": "山羊肉"
+    },
+    "kind.chicken": {
+      "en": "Chicken",
+      "zh": "鸡肉"
+    },
+    "kind.duck": {
+      "en": "Duck",
+      "zh": "鸭肉"
+    },
+    "kind.goose": {
+      "en": "Goose",
+      "zh": "鹅肉"
+    },
+    "kind.pigeon": {
+      "en": "Pigeon and pheasant",
+      "zh": "鸽与雉"
+    },
+    "kind.rabbit": {
+      "en": "Rabbit",
+      "zh": "兔肉"
+    },
+    "kind.donkey": {
+      "en": "Donkey",
+      "zh": "驴肉"
+    },
+    "kind.camel": {
+      "en": "Camel",
+      "zh": "骆驼肉"
+    },
+    "kind.deer": {
+      "en": "Venison",
+      "zh": "鹿肉"
+    },
+    "kind.other-meat": {
+      "en": "Other meat",
+      "zh": "其他肉食"
+    },
+    "kind.chicken-egg": {
+      "en": "Chicken eggs",
+      "zh": "鸡蛋"
+    },
+    "kind.duck-egg": {
+      "en": "Duck eggs",
+      "zh": "鸭蛋"
+    },
+    "kind.salted-egg": {
+      "en": "Salted eggs",
+      "zh": "咸蛋"
+    },
+    "kind.century-egg": {
+      "en": "Century eggs",
+      "zh": "皮蛋"
+    },
+    "kind.cow-milk": {
+      "en": "Cow and buffalo milk",
+      "zh": "牛奶与水牛奶"
+    },
+    "kind.yak-milk": {
+      "en": "Yak milk",
+      "zh": "牦牛奶"
+    },
+    "kind.goat-milk": {
+      "en": "Goat milk",
+      "zh": "山羊奶"
+    },
+    "kind.cheese": {
+      "en": "Cheese and other dairy",
+      "zh": "奶酪等奶制品"
+    },
+    "kind.carp": {
+      "en": "Common carp",
+      "zh": "鲤鱼"
+    },
+    "kind.bighead-carp": {
+      "en": "Bighead carp",
+      "zh": "鳙鱼"
+    },
+    "kind.silver-carp": {
+      "en": "Silver carp",
+      "zh": "鲢鱼"
+    },
+    "kind.grass-carp": {
+      "en": "Grass carp",
+      "zh": "草鱼"
+    },
+    "kind.black-carp": {
+      "en": "Black carp",
+      "zh": "青鱼"
+    },
+    "kind.crucian": {
+      "en": "Crucian carp",
+      "zh": "鲫鱼"
+    },
+    "kind.mandarin-fish": {
+      "en": "Mandarin fish",
+      "zh": "鳜鱼"
+    },
+    "kind.snakehead": {
+      "en": "Snakeheads",
+      "zh": "乌鳢"
+    },
+    "kind.salmon": {
+      "en": "Salmon, trout, sturgeon and pike",
+      "zh": "鲑鳟、鲟与狗鱼"
+    },
+    "kind.culter": {
+      "en": "Culters",
+      "zh": "鲌鱼"
+    },
+    "kind.fish-product": {
+      "en": "Fish balls, roe and cured fish",
+      "zh": "鱼制品"
+    },
+    "kind.catfish": {
+      "en": "Catfish",
+      "zh": "鲇鱼"
+    },
+    "kind.icefish": {
+      "en": "Icefish",
+      "zh": "银鱼"
+    },
+    "kind.eel": {
+      "en": "Eels and loaches",
+      "zh": "鳗鱼与泥鳅"
+    },
+    "kind.other-freshwater-fish": {
+      "en": "Other freshwater fish",
+      "zh": "其他淡水鱼"
+    },
+    "kind.marine-fish": {
+      "en": "Marine fish",
+      "zh": "海水鱼"
+    },
+    "kind.shrimp": {
+      "en": "Shrimp",
+      "zh": "虾"
+    },
+    "kind.crayfish": {
+      "en": "Crayfish",
+      "zh": "小龙虾"
+    },
+    "kind.mitten-crab": {
+      "en": "Mitten crabs",
+      "zh": "河蟹"
+    },
+    "kind.sea-crab": {
+      "en": "Sea crabs",
+      "zh": "海蟹"
+    },
+    "kind.clam": {
+      "en": "Clams and cockles",
+      "zh": "蛤与蚶"
+    },
+    "kind.razor-clam": {
+      "en": "Razor clams",
+      "zh": "蛏"
+    },
+    "kind.oyster": {
+      "en": "Oysters",
+      "zh": "牡蛎"
+    },
+    "kind.abalone": {
+      "en": "Abalone",
+      "zh": "鲍鱼"
+    },
+    "kind.snail": {
+      "en": "Snails and whelks",
+      "zh": "螺"
+    },
+    "kind.scallop": {
+      "en": "Scallops and mussels",
+      "zh": "扇贝与贻贝"
+    },
+    "kind.octopus": {
+      "en": "Octopus and cuttlefish",
+      "zh": "章鱼与乌贼"
+    },
+    "kind.sea-cucumber": {
+      "en": "Sea cucumbers",
+      "zh": "海参"
+    },
+    "kind.softshell-turtle": {
+      "en": "Softshell turtles",
+      "zh": "甲鱼"
+    },
+    "kind.turtle": {
+      "en": "Turtles",
+      "zh": "龟"
+    },
+    "kind.salamander": {
+      "en": "Giant salamanders",
+      "zh": "大鲵"
+    },
+    "kind.jellyfish": {
+      "en": "Jellyfish",
+      "zh": "海蜇"
+    },
+    "kind.sea-urchin": {
+      "en": "Sea urchins",
+      "zh": "海胆"
+    },
+    "kind.marine-worm": {
+      "en": "Peanut worms and spoon worms",
+      "zh": "沙虫与海肠"
+    },
+    "kind.aquatic-animal": {
+      "en": "Other aquatic animals",
+      "zh": "其他水生动物"
+    },
+    "kind.seaweed": {
+      "en": "Seaweed",
+      "zh": "海藻"
+    },
+    "kind.freshwater-algae": {
+      "en": "Freshwater algae",
+      "zh": "淡水藻"
+    },
+    "kind.sugarcane": {
+      "en": "Sugarcane and sweet sorghum",
+      "zh": "甘蔗与芦稷"
+    },
+    "kind.sugar": {
+      "en": "Sugar",
+      "zh": "食糖"
+    },
+    "kind.sugar-beet": {
+      "en": "Sugar beets",
+      "zh": "甜菜"
+    },
+    "kind.sweet": {
+      "en": "Sweets",
+      "zh": "糖果"
+    },
+    "kind.honey": {
+      "en": "Honey",
+      "zh": "蜂蜜"
+    },
+    "kind.bee-product": {
+      "en": "Other bee products",
+      "zh": "其他蜂产品"
+    },
+    "kind.sichuan-pepper": {
+      "en": "Sichuan pepper",
+      "zh": "花椒"
+    },
+    "kind.fennel-cumin": {
+      "en": "Fennel and cumin",
+      "zh": "茴香与孜然"
+    },
+    "kind.anise-cassia": {
+      "en": "Star anise and cassia",
+      "zh": "八角与肉桂"
+    },
+    "kind.hops": {
+      "en": "Hops",
+      "zh": "啤酒花"
+    },
+    "kind.pepper": {
+      "en": "Pepper",
+      "zh": "胡椒"
+    },
+    "kind.chenpi": {
+      "en": "Dried tangerine peel",
+      "zh": "陈皮"
+    },
+    "kind.other-spice": {
+      "en": "Other spices",
+      "zh": "其他香辛料"
+    },
+    "kind.salt": {
+      "en": "Salt",
+      "zh": "盐"
+    },
+    "kind.vinegar": {
+      "en": "Vinegar",
+      "zh": "醋"
+    },
+    "kind.bean-paste": {
+      "en": "Bean and chilli pastes",
+      "zh": "豆酱与辣酱"
+    },
+    "kind.fermented-tofu": {
+      "en": "Fermented tofu",
+      "zh": "腐乳"
+    },
+    "kind.soy-sauce": {
+      "en": "Soy sauce",
+      "zh": "酱油"
+    },
+    "kind.douchi": {
+      "en": "Fermented black beans",
+      "zh": "豆豉"
+    },
+    "kind.seafood-sauce": {
+      "en": "Seafood sauces and pastes",
+      "zh": "海鲜酱"
+    },
+    "kind.pickle": {
+      "en": "Pickles",
+      "zh": "腌渍菜"
+    },
+    "kind.green-tea": {
+      "en": "Green tea",
+      "zh": "绿茶"
+    },
+    "kind.black-tea": {
+      "en": "Black tea",
+      "zh": "红茶"
+    },
+    "kind.oolong": {
+      "en": "Oolong tea",
+      "zh": "乌龙茶"
+    },
+    "kind.dark-tea": {
+      "en": "Dark and Pu'er tea",
+      "zh": "黑茶与普洱茶"
+    },
+    "kind.yellow-tea": {
+      "en": "Yellow tea",
+      "zh": "黄茶"
+    },
+    "kind.white-tea": {
+      "en": "White tea",
+      "zh": "白茶"
+    },
+    "kind.scented-tea": {
+      "en": "Scented tea",
+      "zh": "花茶"
+    },
+    "kind.other-tea": {
+      "en": "Other tea",
+      "zh": "其他茶"
+    },
+    "kind.milk-tea": {
+      "en": "Milk tea and mixed tea drinks",
+      "zh": "奶茶与调饮茶"
+    },
+    "kind.herbal-tea": {
+      "en": "Herbal and grain teas",
+      "zh": "代用茶"
+    },
+    "kind.medicinal-tea": {
+      "en": "Cooling and medicinal teas",
+      "zh": "凉茶与药茶"
+    },
+    "kind.baijiu": {
+      "en": "Baijiu",
+      "zh": "白酒"
+    },
+    "kind.infused-liquor": {
+      "en": "Infused liquors",
+      "zh": "配制酒"
+    },
+    "kind.huangjiu": {
+      "en": "Huangjiu and rice wine",
+      "zh": "黄酒与米酒"
+    },
+    "kind.wine": {
+      "en": "Grape and fruit wine",
+      "zh": "葡萄酒与果酒"
+    },
+    "kind.beer": {
+      "en": "Beer",
+      "zh": "啤酒"
+    },
+    "kind.water": {
+      "en": "Mineral water",
+      "zh": "矿泉水"
+    },
+    "kind.juice": {
+      "en": "Juices and other drinks",
+      "zh": "果汁等饮料"
+    },
+    "kind.coffee": {
+      "en": "Coffee",
+      "zh": "咖啡"
+    },
+    "kind.schisandra": {
+      "en": "Schisandra",
+      "zh": "五味子"
+    },
+    "kind.forsythia": {
+      "en": "Forsythia",
+      "zh": "连翘"
+    },
+    "kind.gardenia": {
+      "en": "Gardenia",
+      "zh": "栀子"
+    },
+    "kind.cornus": {
+      "en": "Cornus",
+      "zh": "山茱萸"
+    },
+    "kind.trichosanthes": {
+      "en": "Trichosanthes",
+      "zh": "瓜蒌与天花粉"
+    },
+    "kind.zhiqiao": {
+      "en": "Bitter orange",
+      "zh": "枳壳"
+    },
+    "kind.amomum": {
+      "en": "Amomum",
+      "zh": "砂仁"
+    },
+    "kind.juhong": {
+      "en": "Pomelo peel",
+      "zh": "橘红"
+    },
+    "kind.yizhi": {
+      "en": "Sharp-leaf galangal",
+      "zh": "益智"
+    },
+    "kind.evodia": {
+      "en": "Evodia",
+      "zh": "吴茱萸"
+    },
+    "kind.fupenzi": {
+      "en": "Chinese raspberry",
+      "zh": "覆盆子"
+    },
+    "kind.monk-fruit": {
+      "en": "Monk fruit",
+      "zh": "罗汉果"
+    },
+    "kind.honey-locust": {
+      "en": "Chinese honey locust",
+      "zh": "皂荚"
+    },
+    "kind.buddhas-hand": {
+      "en": "Buddha's hand",
+      "zh": "佛手"
+    },
+    "kind.chebula": {
+      "en": "Chebula",
+      "zh": "诃子"
+    },
+    "kind.sour-jujube-seed": {
+      "en": "Sour jujube seed",
+      "zh": "酸枣仁"
+    },
+    "kind.areca": {
+      "en": "Areca nut",
+      "zh": "槟榔"
+    },
+    "kind.cistanche": {
+      "en": "Cistanche",
+      "zh": "肉苁蓉"
+    },
+    "kind.mugwort": {
+      "en": "Mugwort",
+      "zh": "艾"
+    },
+    "kind.cynomorium": {
+      "en": "Cynomorium",
+      "zh": "锁阳"
+    },
+    "kind.selfheal": {
+      "en": "Self-heal",
+      "zh": "夏枯草"
+    },
+    "kind.stevia": {
+      "en": "Stevia",
+      "zh": "甜叶菊"
+    },
+    "kind.jewel-orchid": {
+      "en": "Jewel orchid",
+      "zh": "金线莲"
+    },
+    "kind.touhualiao": {
+      "en": "Pinkhead knotweed",
+      "zh": "头花蓼"
+    },
+    "kind.jiaogulan": {
+      "en": "Jiaogulan",
+      "zh": "绞股蓝"
+    },
+    "kind.dandelion": {
+      "en": "Dandelion",
+      "zh": "蒲公英"
+    },
+    "kind.mesona": {
+      "en": "Mesona",
+      "zh": "仙草"
+    },
+    "kind.sarcandra": {
+      "en": "Sarcandra",
+      "zh": "草珊瑚"
+    },
+    "kind.xihuangcao": {
+      "en": "Xihuangcao",
+      "zh": "溪黄草"
+    },
+    "kind.rabdosia": {
+      "en": "Rabdosia",
+      "zh": "冬凌草"
+    },
+    "kind.andrographis": {
+      "en": "Andrographis",
+      "zh": "穿心莲"
+    },
+    "kind.sweet-wormwood": {
+      "en": "Sweet wormwood",
+      "zh": "青蒿"
+    },
+    "kind.blumea": {
+      "en": "Blumea",
+      "zh": "艾纳香"
+    },
+    "kind.perilla": {
+      "en": "Perilla",
+      "zh": "紫苏"
+    },
+    "kind.clinopodium": {
+      "en": "Clinopodium",
+      "zh": "断血流"
+    },
+    "kind.hedyotis": {
+      "en": "Hedyotis",
+      "zh": "白花蛇舌草"
+    },
+    "kind.plume-poppy": {
+      "en": "Plume poppy",
+      "zh": "博落回"
+    },
+    "kind.penthorum": {
+      "en": "Penthorum",
+      "zh": "赶黄草"
+    },
+    "kind.mulberry-leaf": {
+      "en": "Mulberry leaf",
+      "zh": "桑叶"
+    },
+    "kind.erigeron": {
+      "en": "Erigeron",
+      "zh": "灯盏花"
+    },
+    "kind.mint": {
+      "en": "Mint",
+      "zh": "薄荷"
+    },
+    "kind.epimedium": {
+      "en": "Epimedium",
+      "zh": "淫羊藿"
+    },
+    "kind.apocynum": {
+      "en": "Apocynum",
+      "zh": "罗布麻"
+    },
+    "kind.eucommia": {
+      "en": "Eucommia",
+      "zh": "杜仲"
+    },
+    "kind.magnolia-bark": {
+      "en": "Magnolia bark",
+      "zh": "厚朴"
+    },
+    "kind.acanthopanax": {
+      "en": "Siberian ginseng",
+      "zh": "刺五加"
+    },
+    "kind.phellodendron": {
+      "en": "Phellodendron bark",
+      "zh": "黄柏"
+    },
+    "kind.uncaria": {
+      "en": "Uncaria",
+      "zh": "钩藤"
+    },
+    "kind.dictamnus": {
+      "en": "Dictamnus root bark",
+      "zh": "白鲜皮"
+    },
+    "kind.borneol": {
+      "en": "Borneol",
+      "zh": "龙脑"
+    },
+    "kind.chinese-gall": {
+      "en": "Chinese gall",
+      "zh": "五倍子"
+    },
+    "kind.gastrodia": {
+      "en": "Gastrodia",
+      "zh": "天麻"
+    },
+    "kind.dendrobium": {
+      "en": "Dendrobium",
+      "zh": "石斛"
+    },
+    "kind.astragalus": {
+      "en": "Astragalus",
+      "zh": "黄芪"
+    },
+    "kind.codonopsis": {
+      "en": "Codonopsis",
+      "zh": "党参"
+    },
+    "kind.ginseng": {
+      "en": "Ginseng",
+      "zh": "人参与西洋参"
+    },
+    "kind.pinellia": {
+      "en": "Pinellia",
+      "zh": "半夏"
+    },
+    "kind.danshen": {
+      "en": "Danshen",
+      "zh": "丹参"
+    },
+    "kind.huangjing": {
+      "en": "Solomon's seal",
+      "zh": "黄精"
+    },
+    "kind.yuzhu": {
+      "en": "Fragrant Solomon's seal",
+      "zh": "玉竹"
+    },
+    "kind.rhubarb": {
+      "en": "Rhubarb",
+      "zh": "大黄"
+    },
+    "kind.fritillary": {
+      "en": "Fritillary",
+      "zh": "贝母"
+    },
+    "kind.coptis": {
+      "en": "Coptis",
+      "zh": "黄连"
+    },
+    "kind.bupleurum": {
+      "en": "Bupleurum",
+      "zh": "柴胡"
+    },
+    "kind.danggui": {
+      "en": "Danggui",
+      "zh": "当归"
+    },
+    "kind.platycodon": {
+      "en": "Balloon flower root",
+      "zh": "桔梗"
+    },
+    "kind.duhuo": {
+      "en": "Duhuo",
+      "zh": "独活"
+    },
+    "kind.mingshen": {
+      "en": "Chuanmingshen",
+      "zh": "川明参"
+    },
+    "kind.niuxi": {
+      "en": "Achyranthes and cyathula",
+      "zh": "牛膝"
+    },
+    "kind.morinda": {
+      "en": "Morinda",
+      "zh": "巴戟天"
+    },
+    "kind.aconite": {
+      "en": "Aconite",
+      "zh": "附子"
+    },
+    "kind.ophiopogon": {
+      "en": "Ophiopogon",
+      "zh": "麦冬"
+    },
+    "kind.qinjiao": {
+      "en": "Qinjiao",
+      "zh": "秦艽"
+    },
+    "kind.peony-root": {
+      "en": "Peony root",
+      "zh": "白芍与赤芍"
+    },
+    "kind.peony-bark": {
+      "en": "Tree peony bark",
+      "zh": "牡丹皮"
+    },
+    "kind.heshouwu": {
+      "en": "Fleeceflower root",
+      "zh": "何首乌"
+    },
+    "kind.bletilla": {
+      "en": "Bletilla",
+      "zh": "白及"
+    },
+    "kind.scutellaria": {
+      "en": "Baikal skullcap",
+      "zh": "黄芩"
+    },
+    "kind.licorice": {
+      "en": "Licorice",
+      "zh": "甘草"
+    },
+    "kind.paris": {
+      "en": "Paris",
+      "zh": "重楼"
+    },
+    "kind.angelica-dahurica": {
+      "en": "Dahurian angelica",
+      "zh": "白芷"
+    },
+    "kind.baizhu": {
+      "en": "Atractylodes",
+      "zh": "白术"
+    },
+    "kind.cangzhu": {
+      "en": "Cangzhu",
+      "zh": "苍术"
+    },
+    "kind.figwort": {
+      "en": "Figwort",
+      "zh": "玄参"
+    },
+    "kind.gentian": {
+      "en": "Gentian",
+      "zh": "龙胆"
+    },
+    "kind.niudali": {
+      "en": "Niudali",
+      "zh": "牛大力"
+    },
+    "kind.polygala": {
+      "en": "Polygala",
+      "zh": "远志"
+    },
+    "kind.sanyeqing": {
+      "en": "Sanyeqing",
+      "zh": "三叶青"
+    },
+    "kind.asarum": {
+      "en": "Asarum",
+      "zh": "细辛"
+    },
+    "kind.yujin": {
+      "en": "Curcuma root",
+      "zh": "郁金"
+    },
+    "kind.peucedanum": {
+      "en": "Peucedanum",
+      "zh": "前胡"
+    },
+    "kind.glehnia": {
+      "en": "Glehnia",
+      "zh": "北沙参"
+    },
+    "kind.taizishen": {
+      "en": "Taizishen",
+      "zh": "太子参"
+    },
+    "kind.yinchaihu": {
+      "en": "Yinchaihu",
+      "zh": "银柴胡"
+    },
+    "kind.aster-root": {
+      "en": "Tatarian aster root",
+      "zh": "紫菀"
+    },
+    "kind.belamcanda": {
+      "en": "Blackberry lily",
+      "zh": "射干"
+    },
+    "kind.knotweed": {
+      "en": "Japanese knotweed",
+      "zh": "虎杖"
+    },
+    "kind.shield-yam": {
+      "en": "Shield-leaf yam",
+      "zh": "盾叶薯蓣"
+    },
+    "kind.sophora-root": {
+      "en": "Sophora root",
+      "zh": "苦参"
+    },
+    "kind.lindera": {
+      "en": "Lindera root",
+      "zh": "乌药"
+    },
+    "kind.yanhusuo": {
+      "en": "Yanhusuo",
+      "zh": "延胡索"
+    },
+    "kind.xiatianwu": {
+      "en": "Decumbent corydalis",
+      "zh": "夏天无"
+    },
+    "kind.dipsacus": {
+      "en": "Dipsacus",
+      "zh": "续断"
+    },
+    "kind.saposhnikovia": {
+      "en": "Saposhnikovia",
+      "zh": "防风"
+    },
+    "kind.alisma": {
+      "en": "Alisma",
+      "zh": "泽泻"
+    },
+    "kind.acorus": {
+      "en": "Grass-leaf sweet flag",
+      "zh": "石菖蒲"
+    },
+    "kind.baishouwu": {
+      "en": "Baishouwu",
+      "zh": "白首乌"
+    },
+    "kind.chuanxiong": {
+      "en": "Chuanxiong",
+      "zh": "川芎"
+    },
+    "kind.notoginseng": {
+      "en": "Notoginseng",
+      "zh": "三七"
+    },
+    "kind.rehmannia": {
+      "en": "Rehmannia",
+      "zh": "地黄"
+    },
+    "kind.typhonium": {
+      "en": "Typhonium",
+      "zh": "白附子"
+    },
+    "kind.arisaema": {
+      "en": "Arisaema",
+      "zh": "天南星"
+    },
+    "kind.rhodiola": {
+      "en": "Rhodiola",
+      "zh": "红景天"
+    },
+    "kind.ornithogalum": {
+      "en": "Pregnant onion",
+      "zh": "虎眼万年青"
+    },
+    "kind.goji": {
+      "en": "Goji",
+      "zh": "枸杞"
+    },
+    "kind.chrysanthemum": {
+      "en": "Chrysanthemums",
+      "zh": "菊花"
+    },
+    "kind.honeysuckle": {
+      "en": "Honeysuckle",
+      "zh": "金银花"
+    },
+    "kind.rose": {
+      "en": "Roses",
+      "zh": "玫瑰"
+    },
+    "kind.other-flower": {
+      "en": "Other flowers",
+      "zh": "其他花卉"
+    },
+    "kind.lingzhi": {
+      "en": "Lingzhi",
+      "zh": "灵芝"
+    },
+    "kind.poria": {
+      "en": "Poria",
+      "zh": "茯苓"
+    },
+    "kind.zhuling": {
+      "en": "Zhuling",
+      "zh": "猪苓"
+    },
+    "kind.cordyceps": {
+      "en": "Cordyceps",
+      "zh": "虫草"
+    },
+    "kind.animal-medicine": {
+      "en": "Animal medicines",
+      "zh": "动物药材"
+    },
+    "kind.noodles": {
+      "en": "Noodles",
+      "zh": "面条"
+    },
+    "kind.rice-noodles": {
+      "en": "Rice noodles",
+      "zh": "米粉"
+    },
+    "kind.glass-noodles": {
+      "en": "Starch noodles",
+      "zh": "粉条与粉丝"
+    },
+    "kind.root-starch": {
+      "en": "Root starches",
+      "zh": "藕粉与葛粉"
+    },
+    "kind.bread": {
+      "en": "Breads, buns and flatbreads",
+      "zh": "面饼馒头"
+    },
+    "kind.dumpling": {
+      "en": "Dumplings and wrapped foods",
+      "zh": "饺子包子等包馅食品"
+    },
+    "kind.rice-cake": {
+      "en": "Rice cakes",
+      "zh": "米糕与粿"
+    },
+    "kind.pastry": {
+      "en": "Chinese pastries",
+      "zh": "糕饼"
+    },
+    "kind.mooncake": {
+      "en": "Mooncakes",
+      "zh": "月饼"
+    },
+    "kind.western-pastry": {
+      "en": "Western pastries",
+      "zh": "西点"
+    },
+    "kind.tofu": {
+      "en": "Tofu and soy foods",
+      "zh": "豆制品"
+    },
+    "kind.preserved-fruit": {
+      "en": "Preserved fruit",
+      "zh": "果干蜜饯"
+    },
+    "kind.dried-vegetable": {
+      "en": "Dried vegetables",
+      "zh": "干菜"
+    },
+    "kind.snack": {
+      "en": "Other snacks",
+      "zh": "其他小吃"
+    },
+    "kind.dish": {
+      "en": "Dishes",
+      "zh": "菜肴"
+    },
+    "kind.cuisine": {
+      "en": "Banquets and cuisines",
+      "zh": "宴席与菜系"
+    },
+    "kind.custom": {
+      "en": "Food customs",
+      "zh": "饮食习俗"
+    },
+    "kind.tea-custom": {
+      "en": "Tea arts and customs",
+      "zh": "茶艺与茶俗"
+    },
+    "farming.terraces": {
+      "en": "Terraces",
+      "zh": "梯田"
+    },
+    "farming.irrigation": {
+      "en": "Irrigation and water works",
+      "zh": "灌溉水利"
+    },
+    "farming.polders": {
+      "en": "Raised fields and polders",
+      "zh": "垛田圩田"
+    },
+    "farming.dyke-ponds": {
+      "en": "Dyke-ponds",
+      "zh": "基塘"
+    },
+    "farming.rice-fish": {
+      "en": "Rice–fish and rice–duck farming",
+      "zh": "稻田养鱼养鸭"
+    },
+    "farming.rotation": {
+      "en": "Rotation and intercropping",
+      "zh": "轮作间作"
+    },
+    "farming.dryland": {
+      "en": "Dryland farming",
+      "zh": "旱作"
+    },
+    "farming.grazing": {
+      "en": "Grazing and herding",
+      "zh": "放牧"
+    },
+    "farming.livestock": {
+      "en": "Livestock and poultry raising",
+      "zh": "畜禽养殖"
+    },
+    "farming.fishing": {
+      "en": "Fishing and fish farming",
+      "zh": "捕捞与水产养殖"
+    },
+    "farming.orchards": {
+      "en": "Orchards and tree crops",
+      "zh": "果园与林果"
+    },
+    "farming.tea-gardens": {
+      "en": "Tea gardens",
+      "zh": "茶园"
+    },
+    "farming.forest": {
+      "en": "Forest and understorey farming",
+      "zh": "林业与林下种养"
+    },
+    "farming.crops": {
+      "en": "Crop growing",
+      "zh": "作物种植"
+    },
+    "farming.silk-bees": {
+      "en": "Silkworms and bees",
+      "zh": "养蚕养蜂"
+    },
+    "farming.mountain": {
+      "en": "Mixed mountain farming",
+      "zh": "山地复合农业"
+    },
+    "farming.gathering": {
+      "en": "Gathering and harvest customs",
+      "zh": "采集与收获习俗"
     },
     "unit.kind.prefecture-level-city": {
       "en": "Prefecture-level city",
@@ -628,6 +2387,10 @@
       "en": "Filed under",
       "zh": "申报地区或单位"
     },
+    "item.produces": {
+      "en": "Produces",
+      "zh": "出产"
+    },
     "item.applicant": {
       "en": "Applicant",
       "zh": "申请人"
@@ -770,6 +2533,54 @@
       "en": "Batch of the national list",
       "zh": "国家级名录批次"
     },
+    "collection.kind": {
+      "en": "Food kind",
+      "zh": "食物种类"
+    },
+    "collection.kind.categories": {
+      "en": "By category",
+      "zh": "各类别"
+    },
+    "collection.kind.products": {
+      "en": {
+        "one": "{n} geographical indication product ({part})",
+        "other": "{n} geographical indication products ({part})"
+      },
+      "zh": "{n} 项地理标志产品（{part}）"
+    },
+    "collection.kind.dual": {
+      "en": {
+        "one": "1 of them also an Agri-GI",
+        "other": "{n} of them also Agri-GIs"
+      },
+      "zh": "其中{n}项亦为农产地标"
+    },
+    "collection.kind.dualAll": {
+      "en": {
+        "one": "also an Agri-GI",
+        "other": "all also Agri-GIs"
+      },
+      "zh": {
+        "one": "亦为农产地标",
+        "other": "均亦为农产地标"
+      }
+    },
+    "collection.onmap.kindOne": {
+      "en": "One entry",
+      "zh": "1个条目"
+    },
+    "collection.hint.kind": {
+      "en": "Kinds are the map's own, sorted by what the food is, not taken from a source.",
+      "zh": "种类为本图按食物本身划分，并非取自来源。"
+    },
+    "kinds.title": {
+      "en": "Food kinds",
+      "zh": "食物种类"
+    },
+    "kinds.stat": {
+      "en": "kinds of food",
+      "zh": "食物种类"
+    },
     "collection.announced": {
       "en": "Announced",
       "zh": "公布年份"
@@ -835,11 +2646,25 @@
       "zh": "{n}个标为{tag}"
     },
     "collection.overview.entries": {
-      "en": "{n} entries",
+      "en": {
+        "one": "{n} entry",
+        "other": "{n} entries"
+      },
       "zh": "{n}个条目"
+    },
+    "collection.overview.note.kind": {
+      "en": "{n} entries in {kinds} kinds of food, in {families} families. A kind's page lists its entries and rings them on the map; an entry of several kinds is listed under each.",
+      "zh": "{n}个条目分属{families}个大类的{kinds}个食物种类。种类的页面列出其条目，并在地图上圈出；属于几个种类的条目，在每个种类下都列出。"
     },
     "item.batch.link": {
       "en": "Page of {name}, {n} entries in all",
+      "zh": "{name}的页面，共{n}个条目"
+    },
+    "item.kind.link": {
+      "en": {
+        "one": "Page of {name}, {n} entry in all",
+        "other": "Page of {name}, {n} entries in all"
+      },
       "zh": "{name}的页面，共{n}个条目"
     },
     "collection.item": {
@@ -1075,6 +2900,18 @@
       "en": "Same kind in {place}",
       "zh": "{place}的同类条目"
     },
+    "item.alike.family": {
+      "en": "More {family} entries in {place}",
+      "zh": "{place}的更多{family}条目"
+    },
+    "item.alike.farming": {
+      "en": "Same way of farming in {place}",
+      "zh": "{place}农业生产方式相同的条目"
+    },
+    "item.alike.dishes": {
+      "en": "Other dishes in {place}",
+      "zh": "{place}的其他名菜"
+    },
     "item.more": {
       "en": "and {n} more",
       "zh": "另有 {n} 项"
@@ -1121,6 +2958,10 @@
       "en": "The number on a province counts its heritage food traditions, farm heritage systems, geographical indication products and agricultural product geographical indications, each entry once. Click the province to open it: the entries appear as dots, with its signature dishes and what people there eat beside the map. An open province shows its cities, and a city opens into its districts and counties in the same way. Scroll or pinch to zoom.",
       "zh": "省份上的数字是该省饮食类非遗项目、重要农业文化遗产、地理标志产品和农产品地理标志的条目数，每个条目只计一次。点击省份将其展开：条目以圆点显示在地图上，该省的经典名菜和居民食品消费情况列在地图旁。展开的省份显示其下辖的市，市也可以同样展开为区县。滚动或双指开合可缩放地图。",
       "zh-hant": "省份上的數字是該省飲食類非遺項目、重要農業文化遺產、地理標誌產品和農產品地理標誌的條目數，每個條目只計一次。點選省份將其展開：條目以圓點顯示在地圖上，該省的經典名菜和居民食品消費情況列在地圖旁。展開的省份顯示其下轄的市，市也可以同樣展開為區縣。捲動或雙指開合可縮放地圖。"
+    },
+    "overview.dual": {
+      "en": "Of the {gi} geographical indication products, {dual} are also Agri-GIs and are counted in both.",
+      "zh": "{gi} 项地理标志产品中，{dual} 项亦为农产地标，两处均计入。"
     },
     "overview.metric.title": {
       "en": "{food} eaten per person, {year}",

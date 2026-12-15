@@ -104,13 +104,33 @@ window.FoodMapText.ready.then(function () {
     else if (PHONE.addListener) PHONE.addListener(listener);
   }
 
-  /**
-   * The name of a kind, as the data spells it: what a heritage entry makes ('heritage', 'tea'),
-   * or what sort of unit a place is ('unit', 'county'). Empty for a kind with no name.
-   */
-  function kindName(group, kind) {
-    const key = group + '.kind.' + kind;
+  /** What sort of unit a place is ('county'), in words. Empty for one with no name. */
+  function unitKind(kind) {
+    const key = 'unit.kind.' + kind;
     return kind && TEXT.has(key) ? t(key) : '';
+  }
+
+  /**
+   * The names of kinds of food (scripts/kinds.py): "Pork, Duck & Goose". "&" stands between kinds
+   * because "and" is part of some names ("Grass and black carp").
+   */
+  function kindNames(kinds) {
+    const names = (kinds || []).map((kind) => t('kind.' + kind));
+    if (CHINESE || names.length < 2) return names.join('、');
+    return names.slice(0, -1).join(', ') + ' & ' + names[names.length - 1];
+  }
+
+  /** Nodes for kinds, joined as kindNames joins their names. */
+  function joinKinds(nodes) {
+    return nodes.flatMap((node, i) => (!i ? [node] : [CHINESE ? '、' : i === nodes.length - 1 ? ' & ' : ', ', node]));
+  }
+
+  /**
+   * What an entry is: its way of farming, for a farm system or a tradition of growing, catching or
+   * gathering, whose kinds would be what it produces; its kinds of food for any other.
+   */
+  function sortOf(record) {
+    return record.farming ? t('farming.' + record.farming) : kindNames(record.kinds);
   }
 
   // ---------- small helpers ----------
@@ -1084,13 +1104,13 @@ window.FoodMapText.ready.then(function () {
     refreshCounts(); // none on a collection's page
     layoutLabels();
     if (!id || COLLECTIONS[id].overview) return; // an overview would ring its whole category
-    loadCollections().then(function (file) {
-      if (state.collection !== id || ringsFor === id || !file[id]) return;
+    membersOf(id).then(function (own) {
+      if (state.collection !== id || ringsFor === id || !own) return;
       ringsFor = id;
       ringsOpen = open();
       gRings.setAttribute('class', 'layer-' + ringLayer().key);
       refreshPoints();
-      drawRings(file[id].members);
+      drawRings(own.members);
     }, () => null);
   }
 
@@ -1938,14 +1958,14 @@ window.FoodMapText.ready.then(function () {
   /**
    * The line under an entry's name in a list: where it is and who stands behind it. Every list
    * uses this, so an entry reads the same wherever it is met. `options.top` is the unit the
-   * place is named from; `options.lead` goes in front; `options.kind` false leaves the kind out,
-   * for a list whose entries are all of one kind.
+   * place is named from; `options.lead` goes in front; `options.kind` false leaves out the kind
+   * of food or way of farming, for a list whose entries share it.
    * A product's applicant is left out when it is the government of the place just named.
    */
   function detailLine(record, layer, options) {
     const o = options || {};
     const parts = [o.lead];
-    if (layer && layer.key === 'heritage' && o.kind !== false) parts.push(kindName('heritage', record.kind));
+    if (layer && o.kind !== false) parts.push(sortOf(record));
     if (layer && o.top) parts.push(whereText(record, o.top));
     // A product's year is the earliest the sources give: the notice it replaces, or its own.
     if (layer && layer.key === 'products') parts.push(record.gov ? '' : record.applicant, record.earlier || record.since);
@@ -2376,6 +2396,11 @@ window.FoodMapText.ready.then(function () {
 
   const LISTS = DATA.lists || {}; // international lists, each with its full name and short tag
   const COLLECTIONS = DATA.collections || {}; // collections that have a page of their own, by id
+  // Each kind of food has a page too, kind:<number> in COLLECTIONS, with `kind` its id. Its
+  // address writes the number with four digits and no family (collection=kind:1544). A number in
+  // another form, or after a family (kind:fruit:1544), opens the same page and is written anew. A
+  // former number (DATA.kindNumbers) opens the kind that took its entries.
+  const KIND_PAGES = new Map(Object.keys(COLLECTIONS).filter((id) => COLLECTIONS[id].kind).map((id) => [COLLECTIONS[id].kind, id]));
 
   /** A text given in both languages ({en, zh}), in the interface's language. */
   function bilingual(value) {
@@ -2388,6 +2413,8 @@ window.FoodMapText.ready.then(function () {
    * overview is named by its category.
    */
   function collectionName(collection) {
+    if (collection.kind) return t('kind.' + collection.kind);
+    if (collection.overview === 'kind') return t('kinds.title');
     return collection.number ? collection.zh : collection.overview ? LAYER[collection.overview].label : bilingual(collection);
   }
 
@@ -2446,7 +2473,21 @@ window.FoodMapText.ready.then(function () {
     const overview = at.get('overview');
     if (overview && COLLECTIONS[overview] && COLLECTIONS[overview].overview) return overview;
     const collection = at.get('collection');
-    return collection && COLLECTIONS[collection] && !COLLECTIONS[collection].overview ? collection : null;
+    if (collection && collection.slice(0, 5) === 'kind:') return kindPageFrom(collection);
+    return collection && COLLECTIONS[collection] && !COLLECTIONS[collection].overview && !COLLECTIONS[collection].kind ? collection : null;
+  }
+
+  /** The page of a kind that `kind:<number>` names (also with a family before it), or null. */
+  function kindPageFrom(value) {
+    const found = /^kind:(?:[a-z-]+:)?(\d{1,6})$/i.exec(value);
+    const kind = found && (DATA.kindNumbers || {})[String(Number(found[1]))];
+    return (kind && KIND_PAGES.get(kind)) || null;
+  }
+
+  /** A page's id as its address writes it: a kind's number with four digits (kind:0001). */
+  function pageValue(id) {
+    const collection = COLLECTIONS[id];
+    return collection && collection.kind ? 'kind:' + id.split(':')[1].padStart(4, '0') : id;
   }
 
   /**
@@ -2667,6 +2708,30 @@ window.FoodMapText.ready.then(function () {
     return collectionsLoad;
   }
 
+  const kindLoads = new Map(); // family -> the promise of its entries
+
+  /** The entries of a family of kinds, one row each, as a collection's members are. */
+  function loadKindFamily(family) {
+    if (!kindLoads.has(family)) {
+      const load = loadScript('js/data/kinds/' + family + '.js?v=' + DATA.kindsVersion).then(function () {
+        const rows = (window.FOODMAP_KINDS || {})[family];
+        if (!rows) throw new Error('nothing for ' + family + ' in js/data/kinds');
+        TEXT.localise(rows);
+        return rows;
+      });
+      load.catch(() => kindLoads.delete(family)); // tried again next time
+      kindLoads.set(family, load);
+    }
+    return kindLoads.get(family);
+  }
+
+  /** A collection's entries and its parts not on the map, { members, absent }, once they are in. */
+  function membersOf(id) {
+    const kind = COLLECTIONS[id].kind;
+    if (kind) return loadKindFamily(DATA.kindFamilies[kind]).then((rows) => ({ members: rows.filter((row) => row.kinds.indexOf(kind) !== -1), absent: [] }));
+    return loadCollections().then((file) => file[id]);
+  }
+
   /** Open a collection's page, remembering where from, unless one is already open. */
   function openCollection(id) {
     if (!COLLECTIONS[id]) return;
@@ -2712,7 +2777,7 @@ window.FoodMapText.ready.then(function () {
    * collection of sites the year its site was designated, worded so that it is not taken for the
    * entry's own year. `item` is the register item whose page it is, if it is one: its rows give
    * an entry's own name in the brackets after the item's, where it has one, and its kind only
-   * where the item's entries differ in kind.
+   * where the item's entries differ in kind (the item is not `alike`).
    */
   function memberRow(member, designated, annex, item) {
     // Only a batch's rows carry `collections`: a batch is partly on an international list.
@@ -2723,11 +2788,24 @@ window.FoodMapText.ready.then(function () {
       button,
       el('span', {
         class: 'meta',
-        text: [member.kind && !(item && item.kind) ? kindName('heritage', member.kind) : '', member.where, member.since, designated ? t('collection.designatedIn', { year: designated }) : '', annex ? t('collection.inForce.' + annex) : '']
+        text: [item && item.alike ? '' : sortOf(member), member.where, member.since, designated ? t('collection.designatedIn', { year: designated }) : '', annex ? t('collection.inForce.' + annex) : '']
           .filter(Boolean)
           .join(' · '),
       })
     );
+  }
+
+  /**
+   * A row for an entry of a kind's page, whose entries are of every category: its name, then its
+   * kinds where it has several, its category, its places below the province and its year, the
+   * earliest its sources give.
+   */
+  function kindRow(member) {
+    const button = el('button', { type: 'button', class: 'rec', title: t('record.show'), onclick: () => openMember(member) }, member.title, ...listTags(member));
+    const ours = (text) => el('span', { lang: TEXT.tag, text: text });
+    const year = member.earlier || member.since;
+    const parts = [member.kinds.length > 1 ? ours(kindNames(member.kinds)) : null, ours((LAYER[member.layer] || LAYER.products).one), member.where, year ? String(year) : null];
+    return el('li', null, button, el('span', { class: 'meta' }, ...parts.filter(Boolean).flatMap((part, i) => (i ? [' · ', part] : [part]))));
   }
 
   /** The annex an entry is named in, for a collection of an agreement's names; otherwise none. */
@@ -2765,20 +2843,43 @@ window.FoodMapText.ready.then(function () {
     const title = el('div', { class: 'panel-title' });
     title.append(backLine(back, closeCollection));
     title.append(el('h2', { lang: collectionLang(collection), text: collectionName(collection) }));
-    // A register item whose entries share a kind names it, as an entry's page names the entry's.
-    const itemLine = collection.number ? [t('collection.item'), collection.kind ? kindName('heritage', collection.kind) : ''].filter(Boolean).join(' · ') : '';
-    title.append(el('p', { class: 'kind', lang: TEXT.tag, text: collection.number ? itemLine : collection.batch ? t('collection.batch') : collection.overview ? t('collection.overview') : bilingual(LISTS[collection.list]) }));
+    // A register item whose entries share a kind, or a family of kinds, names it, as an entry's
+    // page names the entry's.
+    const itemLine = collection.number ? [t('collection.item'), collection.alike ? sortOf(collection) : collection.family ? t('kind.family.' + collection.family) : ''].filter(Boolean).join(' · ') : '';
+    const kindLine = collection.kind ? t('collection.kind') + ' · ' + t('kind.family.' + DATA.kindFamilies[collection.kind]) : '';
+    title.append(el('p', { class: 'kind', lang: TEXT.tag, text: collection.kind ? kindLine : collection.number ? itemLine : collection.batch ? t('collection.batch') : collection.overview ? t('collection.overview') : bilingual(LISTS[collection.list]) }));
     panel.append(
       el('div', { class: 'panel-head' }, title, el('button', { type: 'button', class: 'close', 'aria-label': t('back.to', { place: back }), title: t('tip.key', { label: t('back.to', { place: back }), key: 'X' }), onclick: closeCollection }, crossIcon()))
     );
 
     const facts = el('dl', { class: 'facts' });
     const fact = (label, value) => facts.append(el('dt', { text: label }), el('dd', { text: value }));
+    if (collection.overview === 'kind') {
+      renderKindsOverview(collection);
+      return;
+    }
     if (collection.overview) {
       renderOverviewOf(id, collection);
       return;
     }
-    if (collection.batch) {
+    if (collection.kind) {
+      // A kind of food: how many entries it has, in how many provinces, and of which categories.
+      const where = collection.count === 1 ? 'collection.onmap.kindOne' : collection.provinces === 1 ? 'collection.onmap.itemOne' : 'collection.onmap.item';
+      fact(t('collection.onmap'), t(where, { n: collection.count, provinces: collection.provinces }));
+      // Products that are also Agri-GIs count as products, and the products' line says how many
+      // they are, so the Agri-GI line counts only the rest.
+      const countLine = (layer) => {
+        const n = collection.by[layer.key];
+        if (layer.key === 'agi') return t('layer.agi.countOnly', { n: n });
+        if (layer.key !== 'products' || !collection.dual) return t('layer.' + layer.key + '.count', { n: n });
+        const part = collection.dual === n ? t('collection.kind.dualAll', { n: n }) : t('collection.kind.dual', { n: collection.dual });
+        return t('collection.kind.products', { n: n, part: part });
+      };
+      const by = LAYERS.filter((layer) => collection.by[layer.key]).map((layer) => el('span', { class: 'line', text: countLine(layer) }));
+      facts.append(el('dt', { text: t('collection.kind.categories') }), el('dd', null, ...by));
+      panel.append(facts);
+      panel.append(el('p', { class: 'hint', text: t('collection.hint.kind') }));
+    } else if (collection.batch) {
       // A batch of the national list of farm heritage: when and by whom it was announced, and its
       // entries on the map.
       fact(t('item.batch'), t('item.batch.value', { n: collection.batch }));
@@ -2826,17 +2927,19 @@ window.FoodMapText.ready.then(function () {
       panel.append(el('p', { class: 'hint', text: t('collection.hint') }));
     }
 
-    // The entries and the parts not on the map arrive with the collections' file.
+    // The entries and the parts not on the map arrive with the collections' file (a kind's, with
+    // its family's). A kind is the map's own, so its page names no source.
     const more = el('div', null, el('p', { class: 'hint', text: t('common.loading') }));
     panel.append(more);
 
-    const src = section(t('sources.title'), null);
-    src.append(sourceList(collection.sources));
-    panel.append(src);
+    if (!collection.kind) {
+      const src = section(t('sources.title'), null);
+      src.append(sourceList(collection.sources));
+      panel.append(src);
+    }
 
-    loadCollections().then(
-      function (file) {
-        const own = file[id];
+    membersOf(id).then(
+      function (own) {
         if (state.collection !== id || !more.isConnected || !own) return;
         more.textContent = '';
         const shown = own.members; // one row for each entry
@@ -2851,7 +2954,7 @@ window.FoodMapText.ready.then(function () {
           if (!rows) continue;
           members.append(el('h4', null, el('span', { text: fullName(province) }), el('span', { class: 'count', text: String(rows.length) })));
           const list = el('ul', { class: 'records', lang: NAMES_TAG });
-          for (const member of rows) list.append(memberRow(member, designatedYear(collection, member.id), annexOf(collection, member.id), collection.number ? collection : null));
+          for (const member of rows) list.append(collection.kind ? kindRow(member) : memberRow(member, designatedYear(collection, member.id), annexOf(collection, member.id), collection.number ? collection : null));
           members.append(list);
         }
         more.append(members);
@@ -2927,14 +3030,61 @@ window.FoodMapText.ready.then(function () {
     );
   }
 
+  // The families of kinds whose lists on the overview of kinds are open: none at first.
+  const openFamilies = new Set();
+
+  /**
+   * The overview of kinds (overview=kind): each family of kinds, folded, with how many entries
+   * it has, opening to its kinds, each a link to its page with its count. An entry of several
+   * kinds counts in each, and once in a family.
+   */
+  function renderKindsOverview(collection) {
+    panel.append(el('p', { class: 'hint', text: t('collection.overview.note.kind', { n: collection.count, kinds: collection.kinds, families: Object.keys(collection.families).length }) }));
+    for (const family of Object.keys(collection.families)) {
+      const body = el('div', { class: 'fold-body', id: 'fold-family-' + family });
+      body.hidden = !openFamilies.has(family);
+      const button = el(
+        'button',
+        { type: 'button', class: 'fold', 'aria-expanded': String(!body.hidden), 'aria-controls': body.id },
+        el('span', { class: 'fold-title', text: t('kind.family.' + family) }),
+        el('span', { class: 'count', text: String(collection.families[family]) })
+      );
+      button.addEventListener('click', function () {
+        body.hidden = !body.hidden;
+        button.setAttribute('aria-expanded', String(!body.hidden));
+        if (body.hidden) openFamilies.delete(family);
+        else openFamilies.add(family);
+      });
+      const list = el('ul', { class: 'records' });
+      for (const kind of Object.keys(DATA.kindFamilies)) {
+        const id = DATA.kindFamilies[kind] === family && KIND_PAGES.get(kind);
+        if (!id) continue;
+        const link = collectionLink(id);
+        link.className = 'rec';
+        list.append(el('li', null, link, el('span', { class: 'meta', text: t('collection.overview.entries', { n: COLLECTIONS[id].count }) })));
+      }
+      body.append(list);
+      panel.append(el('section', { class: 'panel-section is-foldable' }, el('h3', null, button), body));
+    }
+  }
+
+  /** A link to a kind's page, named by the kind, with how many entries it has on hover. */
+  function kindLink(kind) {
+    const id = KIND_PAGES.get(kind);
+    if (!id) return el('span', { text: t('kind.' + kind) });
+    const link = collectionLink(id);
+    link.title = t('item.kind.link', { name: t('kind.' + kind), n: COLLECTIONS[id].count });
+    return link;
+  }
+
   /** A collection on an overview: its name, then its number or year, and how many entries. */
   function collectionRow(cid, file) {
     const collection = COLLECTIONS[cid];
     const link = collectionLink(cid);
     link.className = 'rec';
-    // A register item's kind, or its kinds, most entries first, where its entries differ.
-    const kinds = collection.kind ? [collection.kind] : collection.kinds || [];
-    const kindText = kinds.length ? joinNodes(kinds.map((kind) => kindName('heritage', kind))).textContent : '';
+    // A register item's kind; where its entries differ, their family, or else their kinds, most
+    // entries first.
+    const kindText = collection.family ? t('kind.family.' + collection.family) : sortOf(collection);
     const meta = [collection.number || (collection.batch ? String(collection.year) : ''), kindText, t('collection.overview.entries', { n: collection.count })];
     // A register item wholly in an element carries its tag; a batch, partly on a list, says how
     // many of its entries are on it.
@@ -2959,7 +3109,7 @@ window.FoodMapText.ready.then(function () {
       { lang: NAMES_TAG },
       el('button', { type: 'button', class: 'rec', title: t('record.show'), onclick: () => openMember(member) }, member.title, ...listTags(member)),
       // The kind is in the interface's language, the rest of the line in the names'.
-      el('span', { class: 'meta' }, ...[member.number, member.kind ? el('span', { lang: TEXT.tag, text: kindName('heritage', member.kind) }) : null, where, member.since ? String(member.since) : null]
+      el('span', { class: 'meta' }, ...[member.number, sortOf(member) ? el('span', { lang: TEXT.tag, text: sortOf(member) }) : null, where, member.since ? String(member.since) : null]
         .filter(Boolean)
         .flatMap((part, i) => (i ? [' · ', part] : [part])))
     );
@@ -2975,6 +3125,17 @@ window.FoodMapText.ready.then(function () {
       })
     );
     const stats = el('ul', { class: 'stats' });
+    // The kinds of food first, opening their overview, then the categories.
+    const kinds = COLLECTIONS.kind;
+    if (kinds) {
+      const link = collectionLink('kind');
+      link.className = 'stat-link';
+      link.removeAttribute('lang');
+      link.textContent = '';
+      link.title = t('collection.overview.of', { name: t('kinds.title') });
+      link.append(el('strong', { text: String(kinds.kinds) }), el('span', { text: t('kinds.stat') }), chevronIcon());
+      stats.append(el('li', { class: 'has-link' }, link));
+    }
     // Same names and the same order as the legend, with dishes first.
     const figures = [[nationalCount('dishes'), DISHES.label]].concat(LAYERS.map((layer) => [nationalCount(layer.key), layer.label]));
     for (const f of figures) {
@@ -2993,6 +3154,9 @@ window.FoodMapText.ready.then(function () {
       } else stats.append(el('li', null, ...body));
     }
     panel.append(stats);
+    // GI products that are also Agri-GIs are in both figures above, so the two do not add up.
+    const dual = provinces.reduce((n, p) => n + dualOf(p), 0);
+    if (dual) panel.append(el('p', { class: 'hint', text: t('overview.dual', { gi: nationalCount('products'), dual: dual }) }));
 
     const metric = currentMetric();
     if (metric) {
@@ -3118,7 +3282,7 @@ window.FoodMapText.ready.then(function () {
       title.append(backLine(fullName(up), () => selectRegion(up.id, { fly: true })));
     }
     title.append(el('h2', null, el('span', { lang: NAMES_TAG, text: unit.name }), unit.en && !CHINESE ? el('span', { class: 'en', text: englishName(unit.en, unit.tag) }) : null));
-    if (kindName('unit', unit.kind)) title.append(el('p', { class: 'kind', text: kindName('unit', unit.kind) }));
+    if (unitKind(unit.kind)) title.append(el('p', { class: 'kind', text: unitKind(unit.kind) }));
     panel.append(
       el('div', { class: 'panel-head' }, title, el('button', { type: 'button', class: 'close', 'aria-label': t('place.close'), title: t('tip.key', { label: t('place.close'), key: 'X' }), onclick: closePlace }, crossIcon()))
     );
@@ -3275,14 +3439,69 @@ window.FoodMapText.ready.then(function () {
     return r.approx ? t('item.dot.centre') : '';
   }
 
-  /** A list of other entries, the first few of them, under a heading with their number. */
-  function relatedSection(title, records, metaOf) {
+  // The lists shown in full by "and 12 more", as the entry's id and the list's key, so that a list
+  // is still whole when its page is drawn again. Forgotten on a reload.
+  const wholeLists = new Set();
+
+  /**
+   * A list of other entries under a heading with their number: the first few, and a button that
+   * adds the rest. `key` names the list among those of the entry's page.
+   */
+  function relatedSection(key, title, records, metaOf) {
     const sec = section(title, records.length);
     const list = el('ul', { class: 'records', lang: NAMES_TAG });
-    for (const r of records.slice(0, RELATED_SHOWN)) list.append(recordButton(r, metaOf ? metaOf(r) : ''));
+    const add = (some) => list.append(...some.map((r) => recordButton(r, metaOf(r))));
+    const id = state.item + ' ' + key;
+    const rest = wholeLists.has(id) ? [] : records.slice(RELATED_SHOWN);
+    add(records.slice(0, records.length - rest.length));
     sec.append(list);
-    if (records.length > RELATED_SHOWN) sec.append(el('p', { class: 'hint', text: t('item.more', { n: records.length - RELATED_SHOWN }) }));
+    if (rest.length) {
+      const more = el('p', { class: 'hint' });
+      const button = el('button', { type: 'button', class: 'rec', text: t('item.more', { n: rest.length }) });
+      button.addEventListener('click', function () {
+        wholeLists.add(id);
+        add(rest);
+        more.remove();
+        // The button is gone, so a keyboard goes on from the first entry it added.
+        list.children[RELATED_SHOWN].querySelector('button').focus({ preventScroll: true });
+      });
+      more.append(button);
+      sec.append(more);
+    }
     return sec;
+  }
+
+  /** The year the lists show for an entry, for sorting: those without one go last. */
+  const listedYear = (x) => x.earlier || x.since || 9999;
+
+  /**
+   * The lists of others of an entry's category in its province, leaving out those already
+   * `shown`: those of the same kind, earliest first, then the rest of the kind's family, kind by
+   * kind; for an entry with a way of farming, those of the same way; for a dish, the other dishes.
+   */
+  function alikeSections(r, layer, own, shown) {
+    const others = own[layer ? layer.key : 'dishes'].filter((x) => x !== r && !shown.has(x) && (!layer || timeline.accepts(x)));
+    const place = regionName(r.region);
+    const byYear = (a, b) => listedYear(a) - listedYear(b);
+    // A list, if it has entries; `named` says whether an entry's line names its kinds.
+    const list = (key, title, records, named) => (records.length ? [relatedSection(key, title, records, (x) => detailLine(x, layer, { top: x.region, kind: named(x) }))] : []);
+    const never = () => false;
+    if (!layer) return list('dishes', t('item.alike.dishes', { place: place }), others, never);
+    if (r.farming) return list('farming', t('item.alike.farming', { place: place }), others.filter((x) => x.farming === r.farming).sort(byYear), never);
+    const kinds = r.kinds || [];
+    const foods = others.filter((x) => !x.farming && (x.kinds || []).length);
+    const isSame = (x) => x.kinds.some((kind) => kinds.indexOf(kind) !== -1);
+    const families = Array.from(new Set(kinds.map((kind) => DATA.kindFamilies[kind])));
+    // Where an entry goes in the family: the place, in the order of kinds, of its first kind there.
+    const order = Object.keys(DATA.kindFamilies).filter((kind) => families.indexOf(DATA.kindFamilies[kind]) !== -1);
+    const placeOf = (x) => order.indexOf(x.kinds.find((kind) => order.indexOf(kind) !== -1));
+    const rest = foods.filter((x) => !isSame(x) && placeOf(x) !== -1).sort((a, b) => placeOf(a) - placeOf(b) || byYear(a, b));
+    const family = families.map((one) => t('kind.entries.' + one)).join(CHINESE ? '、' : ' & ');
+    return [
+      // Kinds are named only where an entry has several, to show which of them is shared.
+      ...list('kind', t('item.alike', { place: place }), foods.filter(isSame).sort(byYear), (x) => kinds.length > 1 || x.kinds.length > 1),
+      ...list('family', t('item.alike.family', { family: family, place: place }), rest, () => true),
+    ];
   }
 
   // How an entry's English name stands: the name its source gives the entry; built on part, the
@@ -3307,7 +3526,7 @@ window.FoodMapText.ready.then(function () {
     const layer = entry.layer;
     const own = store.get(r.region);
     const category = layer ? layer.one : DISHES.one;
-    const kind = layer && layer.key === 'heritage' ? kindName('heritage', r.kind) : '';
+    const kind = sortOf(r);
 
     // Back to the place it is shown at, or to the collection's page it was opened from.
     const opener = entryFromCollection();
@@ -3316,7 +3535,10 @@ window.FoodMapText.ready.then(function () {
     const title = el('div', { class: 'panel-title' });
     title.append(backLine(back, closeItem));
     title.append(el('h2', null, el('span', { lang: NAMES_TAG, text: r.title }), ...listTags(r)));
-    title.append(el('p', { class: 'kind', text: kind ? category + ' · ' + kind : category }));
+    // Each kind of food is a link to its page; a way of farming is plain text.
+    const kinds = !r.farming && (r.kinds || []).filter((one) => KIND_PAGES.has(one));
+    if (kinds && kinds.length) title.append(el('p', { class: 'kind' }, category + ' · ', ...joinKinds(kinds.map(kindLink))));
+    else title.append(el('p', { class: 'kind', text: kind ? category + ' · ' + kind : category }));
     panel.append(
       el('div', { class: 'panel-head' }, title, el('button', { type: 'button', class: 'close', 'aria-label': t('back.to', { place: back }), title: t('tip.key', { label: t('back.to', { place: back }), key: 'X' }), onclick: closeItem }, crossIcon()))
     );
@@ -3381,6 +3603,8 @@ window.FoodMapText.ready.then(function () {
       fact(t('item.place'), placeButtons(r));
       if (r.place) fact(t('item.filed'), r.place);
     }
+    // What it produces, when that has been filled in; it is empty for every entry so far.
+    if (r.farming && (r.kinds || []).length) fact(t('item.produces'), el('span', { text: kindNames(r.kinds) }));
     if (r.applicant) fact(t(r.id.indexOf('tw-mark:') === 0 ? 'item.holder' : 'item.applicant'), r.applicant);
     if (r.holder) fact(t('item.agi.holder'), r.holder);
     const written = sourceNames.get(r.id);
@@ -3437,10 +3661,10 @@ window.FoodMapText.ready.then(function () {
     const shown = new Set(related.map((x) => x.record));
     if (related.length) {
       const lines = new Map(related.map((x) => [x.record, detailLine(x.record, x.layer, { lead: t('item.related.' + x.role) + ' · ' + (x.layer ? x.layer.one : DISHES.one), top: samePlaces(x.record) ? null : r.region })]));
-      panel.append(relatedSection(t('item.related'), related.map((x) => x.record), (x) => lines.get(x)));
+      panel.append(relatedSection('related', t('item.related'), related.map((x) => x.record), (x) => lines.get(x)));
     }
 
-    // Other entries in the same places, and of the same kind in the province.
+    // Other entries in the same places.
     const here = (r.areas || []).filter((area) => area !== r.region);
     if (layer && here.length) {
       const near = [];
@@ -3451,14 +3675,9 @@ window.FoodMapText.ready.then(function () {
       }
       // The category leads, as the list mixes them.
       const lines = new Map(near.map((x) => [x.record, detailLine(x.record, x.layer, { lead: x.layer.one, top: samePlaces(x.record) ? null : r.region })]));
-      if (near.length) panel.append(relatedSection(t('item.near', { place: whereText(r, r.region) }), near.map((x) => x.record), (x) => lines.get(x)));
+      if (near.length) panel.append(relatedSection('near', t('item.near', { place: whereText(r, r.region) }), near.map((x) => x.record), (x) => lines.get(x)));
     }
-    const key = layer ? layer.key : 'dishes';
-    if (!layer || r.kind) {
-      const alike = own[key].filter((x) => x !== r && !shown.has(x) && (!layer || (x.kind === r.kind && timeline.accepts(x))));
-      const where = (x) => detailLine(x, layer, { top: x.region, kind: false });
-      if (alike.length) panel.append(relatedSection(t('item.alike', { place: regionName(r.region) }), alike, where));
-    }
+    panel.append(...alikeSections(r, layer, own, shown));
 
     const src = section(t('sources.title'), null);
     const sources = el('div');
@@ -4103,7 +4322,7 @@ window.FoodMapText.ready.then(function () {
    */
   function addressFor(view) {
     const q = new URLSearchParams();
-    if (view.collection) q.set(pageKey(view.collection), view.collection);
+    if (view.collection) q.set(pageKey(view.collection), pageValue(view.collection));
     if (view.region) q.set('region', view.region);
     if (view.item) q.set('item', view.item);
     if (view.metric) q.set('metric', view.metric);

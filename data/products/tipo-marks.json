@@ -6,7 +6,9 @@
       "title": "池上米",
       "applicant": "臺東縣池上鄉公所"
     },
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10014060"
@@ -37,7 +39,9 @@
       "title": "西螺濁水米",
       "applicant": "雲林縣西螺鎮公所"
     },
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10009040"
@@ -67,7 +71,9 @@
       "title": "三星米",
       "applicant": "宜蘭縣三星鄉公所"
     },
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10002100"
@@ -97,7 +103,9 @@
       "title": "關山米",
       "applicant": "臺東縣關山鎮公所"
     },
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10014030"
@@ -127,7 +135,9 @@
       "title": "玉里米",
       "applicant": "花蓮縣玉里鎮公所"
     },
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10015030"
@@ -157,7 +167,9 @@
       "title": "鹿野米",
       "applicant": "臺東縣鹿野鄉公所"
     },
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10014050"
@@ -188,7 +200,9 @@
       "title": "富里米",
       "applicant": "花蓮縣富里鄉公所"
     },
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10015100"
@@ -218,7 +232,9 @@
       "title": "長濱米",
       "applicant": "臺東縣長濱鄉公所"
     },
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10014080"
@@ -248,7 +264,9 @@
       "title": "光復米",
       "applicant": "花蓮縣光復鄉公所"
     },
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10015070"
@@ -278,7 +296,9 @@
       "title": "豐濱米",
       "applicant": "花蓮縣豐濱鄉公所"
     },
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10015080"
@@ -308,7 +328,9 @@
       "title": "霧峰香米",
       "applicant": "臺中市霧峰區農會"
     },
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:66000260"
@@ -338,7 +360,9 @@
       "title": "竹塘米",
       "applicant": "彰化縣竹塘鄉農會"
     },
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10007250"
@@ -368,7 +392,9 @@
       "title": "恆春米",
       "applicant": "屏東縣恆春鎮農會"
     },
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10013040"
@@ -398,7 +424,9 @@
       "title": "鹿谷凍頂烏龍茶",
       "applicant": "南投縣鹿谷鄉公所"
     },
-    "kind": "tea",
+    "kinds": [
+      "oolong"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10008070"
@@ -428,7 +456,9 @@
       "title": "阿里山高山茶",
       "applicant": "嘉義縣政府"
     },
-    "kind": "tea",
+    "kinds": [
+      "oolong"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10010"
@@ -458,7 +488,9 @@
       "title": "文山包種茶",
       "applicant": "新北市政府"
     },
-    "kind": "tea",
+    "kinds": [
+      "oolong"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:65000"
@@ -488,7 +520,9 @@
       "title": "杉林溪茶",
       "applicant": "南投縣竹山鎮公所"
     },
-    "kind": "tea",
+    "kinds": [
+      "oolong"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10008040"
@@ -518,7 +552,9 @@
       "title": "北埔膨風茶",
       "applicant": "新竹縣北埔鄉公所"
     },
-    "kind": "tea",
+    "kinds": [
+      "oolong"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10004090"
@@ -548,7 +584,9 @@
       "title": "日月潭紅茶",
       "applicant": "南投縣魚池鄉公所"
     },
-    "kind": "tea",
+    "kinds": [
+      "black-tea"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10008090"
@@ -579,7 +617,9 @@
       "title": "合歡山高冷茶",
       "applicant": "南投縣政府"
     },
-    "kind": "tea",
+    "kinds": [
+      "oolong"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10008"
@@ -609,7 +649,9 @@
       "title": "鹿野紅烏龍茶",
       "applicant": "臺東縣鹿野鄉公所"
     },
-    "kind": "tea",
+    "kinds": [
+      "oolong"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10014050"
@@ -639,7 +681,9 @@
       "title": "南投市青山茶",
       "applicant": "南投市公所"
     },
-    "kind": "tea",
+    "kinds": [
+      "oolong"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10008010"
@@ -669,7 +713,9 @@
       "title": "苗栗縣東方美人茶",
       "applicant": "苗栗縣政府"
     },
-    "kind": "tea",
+    "kinds": [
+      "oolong"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10005"
@@ -699,7 +745,9 @@
       "title": "峨眉東方美人茶",
       "applicant": "新竹縣峨眉鄉公所"
     },
-    "kind": "tea",
+    "kinds": [
+      "oolong"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10004110"
@@ -729,7 +777,9 @@
       "title": "梨山茶",
       "applicant": "臺中市和平區公所"
     },
-    "kind": "tea",
+    "kinds": [
+      "oolong"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:66000290"
@@ -759,7 +809,9 @@
       "title": "瑞穗天鶴茶",
       "applicant": "花蓮縣瑞穗鄉農會"
     },
-    "kind": "tea",
+    "kinds": [
+      "black-tea"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10015090"
@@ -789,7 +841,9 @@
       "title": "拉拉山高山茶",
       "applicant": "桃園市復興區農會"
     },
-    "kind": "tea",
+    "kinds": [
+      "oolong"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:68000130"
@@ -819,7 +873,9 @@
       "title": "南投梅",
       "applicant": "南投縣政府"
     },
-    "kind": "fruit",
+    "kinds": [
+      "mei"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10008"
@@ -849,7 +905,9 @@
       "title": "太麻里鄉釋迦",
       "applicant": "臺東縣太麻里鄉公所"
     },
-    "kind": "fruit",
+    "kinds": [
+      "tropical-fruit"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10014090"
@@ -879,7 +937,9 @@
       "title": "三灣梨",
       "applicant": "苗栗縣三灣鄉農會"
     },
-    "kind": "fruit",
+    "kinds": [
+      "pear"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10005160"
@@ -909,7 +969,9 @@
       "title": "拉拉山水蜜桃",
       "applicant": "桃園市復興區農會"
     },
-    "kind": "fruit",
+    "kinds": [
+      "peach"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:68000130"
@@ -939,7 +1001,9 @@
       "title": "關廟鳳梨",
       "applicant": "臺南市關廟區農會"
     },
-    "kind": "fruit",
+    "kinds": [
+      "pineapple"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:67000290"
@@ -970,7 +1034,9 @@
       "title": "鶴岡文旦",
       "applicant": "花蓮縣瑞穗鄉農會"
     },
-    "kind": "fruit",
+    "kinds": [
+      "pomelo"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10015090"
@@ -1000,7 +1066,9 @@
       "title": "麻豆文旦",
       "applicant": "臺南市麻豆區農會"
     },
-    "kind": "fruit",
+    "kinds": [
+      "pomelo"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:67000070"
@@ -1031,7 +1099,9 @@
       "title": "玉井芒果",
       "applicant": "臺南市玉井區農會"
     },
-    "kind": "fruit",
+    "kinds": [
+      "mango"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:67000230"
@@ -1061,7 +1131,9 @@
       "title": "斗六文旦",
       "applicant": "雲林縣斗六市農會"
     },
-    "kind": "fruit",
+    "kinds": [
+      "pomelo"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10009010"
@@ -1091,7 +1163,9 @@
       "title": "枋山芒果",
       "applicant": "屏東縣枋山地區農會"
     },
-    "kind": "fruit",
+    "kinds": [
+      "mango"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10013250"
@@ -1121,7 +1195,9 @@
       "title": "獅子芒果",
       "applicant": "屏東縣枋山地區農會"
     },
-    "kind": "fruit",
+    "kinds": [
+      "mango"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10013320"
@@ -1151,7 +1227,9 @@
       "title": "下營文旦",
       "applicant": "臺南市下營區農會"
     },
-    "kind": "fruit",
+    "kinds": [
+      "pomelo"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:67000080"
@@ -1181,7 +1259,9 @@
       "title": "國姓咖啡",
       "applicant": "南投縣國姓鄉公所"
     },
-    "kind": "tea",
+    "kinds": [
+      "coffee"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10008100"
@@ -1211,7 +1291,9 @@
       "title": "日月潭精品咖啡",
       "applicant": "南投縣魚池鄉公所"
     },
-    "kind": "tea",
+    "kinds": [
+      "coffee"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10008090"
@@ -1241,7 +1323,9 @@
       "title": "東山咖啡",
       "applicant": "臺南市東山區公所"
     },
-    "kind": "tea",
+    "kinds": [
+      "coffee"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:67000060"
@@ -1271,7 +1355,9 @@
       "title": "古坑咖啡",
       "applicant": "雲林縣古坑鄉農會"
     },
-    "kind": "tea",
+    "kinds": [
+      "coffee"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10009070"
@@ -1301,7 +1387,9 @@
       "title": "澎湖優鮮水產品",
       "applicant": "澎湖縣政府"
     },
-    "kind": "aquatic",
+    "kinds": [
+      "marine-fish"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10016"
@@ -1331,7 +1419,9 @@
       "title": "金門酒糟牛",
       "applicant": "金門縣農會"
     },
-    "kind": "meat",
+    "kinds": [
+      "beef"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:09020"
@@ -1361,7 +1451,9 @@
       "title": "金門酒糟牛肉",
       "applicant": "金門縣農會"
     },
-    "kind": "meat",
+    "kinds": [
+      "beef"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:09020"
@@ -1391,7 +1483,9 @@
       "title": "竹山甘藷",
       "applicant": "南投縣竹山鎮公所"
     },
-    "kind": "vegetable",
+    "kinds": [
+      "sweet-potato"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10008040"
@@ -1421,7 +1515,9 @@
       "title": "西衛手作澎湖麵線",
       "applicant": "澎湖縣政府"
     },
-    "kind": "prepared",
+    "kinds": [
+      "noodles"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10016010"
@@ -1451,7 +1547,9 @@
       "title": "苗栗芋頭",
       "applicant": "苗栗縣政府"
     },
-    "kind": "vegetable",
+    "kinds": [
+      "taro"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10005"
@@ -1481,7 +1579,9 @@
       "title": "五峰鄉桂竹筍",
       "applicant": "新竹縣五峰鄉公所"
     },
-    "kind": "vegetable",
+    "kinds": [
+      "bamboo"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10004130"
@@ -1511,7 +1611,9 @@
       "title": "水林番薯",
       "applicant": "雲林縣水林鄉公所"
     },
-    "kind": "vegetable",
+    "kinds": [
+      "sweet-potato"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10009200"
@@ -1541,7 +1643,9 @@
       "title": "苗栗泰安桂竹筍",
       "applicant": "苗栗縣泰安鄉公所"
     },
-    "kind": "vegetable",
+    "kinds": [
+      "bamboo"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10005180"
@@ -1571,7 +1675,9 @@
       "title": "臺東南迴小米",
       "applicant": "臺東縣政府"
     },
-    "kind": "grain",
+    "kinds": [
+      "foxtail-millet"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10014090",
@@ -1604,7 +1710,9 @@
       "title": "善化胡麻",
       "applicant": "臺南市善化區公所"
     },
-    "kind": "nut",
+    "kinds": [
+      "sesame"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:67000190"
@@ -1634,7 +1742,9 @@
       "title": "西港胡麻",
       "applicant": "臺南市西港區公所"
     },
-    "kind": "nut",
+    "kinds": [
+      "sesame"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:67000140"
@@ -1664,7 +1774,9 @@
       "title": "官田菱角",
       "applicant": "臺南市官田區農會"
     },
-    "kind": "vegetable",
+    "kinds": [
+      "water-caltrop"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:67000100"
@@ -1694,7 +1806,9 @@
       "title": "大甲芋頭",
       "applicant": "臺中市大甲區農會"
     },
-    "kind": "vegetable",
+    "kinds": [
+      "taro"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:66000110"
@@ -1724,7 +1838,9 @@
       "title": "白河蓮子",
       "applicant": "臺南市白河區農會"
     },
-    "kind": "nut",
+    "kinds": [
+      "lotus-seed"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:67000030"
@@ -1754,7 +1870,9 @@
       "title": "銅鑼杭菊",
       "applicant": "苗栗縣銅鑼鄉農會"
     },
-    "kind": "herb",
+    "kinds": [
+      "chrysanthemum"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10005100"
@@ -1784,7 +1902,9 @@
       "title": "公館紅棗",
       "applicant": "苗栗縣公館鄉農會"
     },
-    "kind": "fruit",
+    "kinds": [
+      "jujube"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10005090"
@@ -1814,7 +1934,9 @@
       "title": "白河蓮藕粉",
       "applicant": "臺南市白河區農會"
     },
-    "kind": "prepared",
+    "kinds": [
+      "root-starch"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:67000030"
@@ -1844,7 +1966,9 @@
       "title": "大安蔥",
       "applicant": "臺中市大安區農會"
     },
-    "kind": "vegetable",
+    "kinds": [
+      "chinese-onion"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:66000220"
@@ -1874,7 +1998,9 @@
       "title": "公館芋頭",
       "applicant": "苗栗縣公館鄉農會"
     },
-    "kind": "vegetable",
+    "kinds": [
+      "taro"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10005090"
@@ -1904,7 +2030,9 @@
       "title": "萬丹紅豆",
       "applicant": "屏東縣萬丹鄉農會"
     },
-    "kind": "grain",
+    "kinds": [
+      "adzuki-bean"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10013050"
@@ -1934,7 +2062,9 @@
       "title": "下營黑豆",
       "applicant": "臺南市下營區農會"
     },
-    "kind": "grain",
+    "kinds": [
+      "soybean"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:67000080"
@@ -1964,7 +2094,9 @@
       "title": "滿州黑豆",
       "applicant": "屏東縣滿州鄉農會"
     },
-    "kind": "grain",
+    "kinds": [
+      "soybean"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10013240"
@@ -1994,7 +2126,10 @@
       "title": "美濃豆",
       "applicant": "高雄市美濃區農會"
     },
-    "kind": "grain",
+    "kinds": [
+      "adzuki-bean",
+      "soybean"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:64000310"
@@ -2024,7 +2159,9 @@
       "title": "恆春洋蔥",
       "applicant": "屏東縣恆春鎮農會"
     },
-    "kind": "vegetable",
+    "kinds": [
+      "onion"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10013040"
@@ -2054,7 +2191,9 @@
       "title": "車城洋蔥",
       "applicant": "屏東縣車城地區農會"
     },
-    "kind": "vegetable",
+    "kinds": [
+      "onion"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10013230"
@@ -2084,7 +2223,9 @@
       "title": "枋山洋蔥",
       "applicant": "屏東縣枋山地區農會"
     },
-    "kind": "vegetable",
+    "kinds": [
+      "onion"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10013250"
@@ -2114,7 +2255,9 @@
       "title": "恆春胡麻",
       "applicant": "屏東縣恆春鎮農會"
     },
-    "kind": "nut",
+    "kinds": [
+      "sesame"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:10013040"
@@ -2144,7 +2287,9 @@
       "title": "美濃野蓮",
       "applicant": "高雄市美濃區農會"
     },
-    "kind": "vegetable",
+    "kinds": [
+      "water-snowflake"
+    ],
     "region": "cn:710000",
     "areas": [
       "tw:64000310"

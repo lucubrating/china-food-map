@@ -2,7 +2,9 @@
   {
     "id": "gi:473-1",
     "title": "滦南虾酱",
-    "kind": "condiment",
+    "kinds": [
+      "seafood-sauce"
+    ],
     "region": "cn:130000",
     "areas": [
       "cn:130224"
@@ -26,7 +28,9 @@
   {
     "id": "gi:473-2",
     "title": "滦南虾油",
-    "kind": "condiment",
+    "kinds": [
+      "seafood-sauce"
+    ],
     "region": "cn:130000",
     "areas": [
       "cn:130224"
@@ -50,7 +54,9 @@
   {
     "id": "gi:473-3",
     "title": "祥云红梨",
-    "kind": "fruit",
+    "kinds": [
+      "pear"
+    ],
     "region": "cn:530000",
     "areas": [
       "cn:532923"

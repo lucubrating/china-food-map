@@ -2,7 +2,9 @@
   {
     "id": "gi:452-1",
     "title": "阜平大枣",
-    "kind": "fruit",
+    "kinds": [
+      "jujube"
+    ],
     "region": "cn:130000",
     "areas": [
       "cn:130624"
@@ -26,7 +28,9 @@
   {
     "id": "gi:452-2",
     "title": "怀仁陶瓷",
-    "kind": "not-food",
+    "kinds": [
+      "not-food"
+    ],
     "region": "cn:140000",
     "areas": [
       "cn:140681"
@@ -50,7 +54,9 @@
   {
     "id": "gi:452-3",
     "title": "鹤岗白酒",
-    "kind": "drink",
+    "kinds": [
+      "baijiu"
+    ],
     "region": "cn:230000",
     "areas": [
       "cn:230400"
@@ -74,7 +80,9 @@
   {
     "id": "gi:452-4",
     "title": "顺德红米酒",
-    "kind": "drink",
+    "kinds": [
+      "baijiu"
+    ],
     "region": "cn:440000",
     "areas": [
       "cn:440606"
@@ -98,7 +106,9 @@
   {
     "id": "gi:452-5",
     "title": "且末红枣",
-    "kind": "fruit",
+    "kinds": [
+      "jujube"
+    ],
     "region": "cn:650000",
     "areas": [
       "cn:652825"

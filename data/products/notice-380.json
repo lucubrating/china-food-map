@@ -2,7 +2,9 @@
   {
     "id": "gi:380-1",
     "title": "东宁冰酒",
-    "kind": "drink",
+    "kinds": [
+      "wine"
+    ],
     "region": "cn:230000",
     "areas": [
       "cn:231086"
@@ -26,7 +28,9 @@
   {
     "id": "gi:380-2",
     "title": "宜春夏布",
-    "kind": "not-food",
+    "kinds": [
+      "not-food"
+    ],
     "region": "cn:360000",
     "areas": [
       "cn:360902",

@@ -6,7 +6,9 @@
       "title": "傳統手工製茶-名間埔中茶",
       "listed_by": "南投縣政府"
     },
-    "kind": "tea",
+    "kinds": [
+      "oolong"
+    ],
     "level": "local",
     "listed_by": "南投县政府",
     "region": "cn:710000",
@@ -33,7 +35,8 @@
       "title": "臺東新港鏢旗魚",
       "listed_by": "臺東縣政府"
     },
-    "kind": "farming",
+    "kinds": [],
+    "farming": "fishing",
     "level": "local",
     "listed_by": "台东县政府",
     "region": "cn:710000",
@@ -60,7 +63,8 @@
       "title": "芳苑潮間帶牛車採蚵",
       "listed_by": "彰化縣政府"
     },
-    "kind": "farming",
+    "kinds": [],
+    "farming": "fishing",
     "level": "local",
     "listed_by": "彰化县政府",
     "region": "cn:710000",
@@ -87,7 +91,9 @@
       "title": "傳統手工製茶-鹿谷烏龍茶",
       "listed_by": "南投縣政府"
     },
-    "kind": "tea",
+    "kinds": [
+      "oolong"
+    ],
     "level": "local",
     "listed_by": "南投县政府",
     "region": "cn:710000",
@@ -114,7 +120,9 @@
       "title": "馬祖老酒文化",
       "listed_by": "連江縣政府"
     },
-    "kind": "liquor",
+    "kinds": [
+      "huangjiu"
+    ],
     "level": "local",
     "listed_by": "连江县政府",
     "region": "cn:710000",
@@ -144,7 +152,8 @@
       "title": "竹南后厝仔牽罟",
       "listed_by": "苗栗縣政府"
     },
-    "kind": "farming",
+    "kinds": [],
+    "farming": "fishing",
     "level": "local",
     "listed_by": "苗栗县政府",
     "region": "cn:710000",
@@ -171,7 +180,9 @@
       "title": "馬鳴山五年千歲吃飯擔",
       "listed_by": "雲林縣政府"
     },
-    "kind": "cuisine",
+    "kinds": [
+      "custom"
+    ],
     "level": "local",
     "listed_by": "云林县政府",
     "region": "cn:710000",
@@ -198,7 +209,9 @@
       "title": "大路關四孤搶粄(高樹)",
       "listed_by": "屏東縣政府"
     },
-    "kind": "staple",
+    "kinds": [
+      "rice-cake"
+    ],
     "level": "local",
     "listed_by": "屏东县政府",
     "region": "cn:710000",
@@ -225,7 +238,9 @@
       "title": "中秋搏餅",
       "listed_by": "金門縣政府"
     },
-    "kind": "staple",
+    "kinds": [
+      "mooncake"
+    ],
     "level": "local",
     "listed_by": "金门县政府",
     "region": "cn:710000",
@@ -252,7 +267,9 @@
       "title": "竹山社寮紫南宮吃丁酒",
       "listed_by": "南投縣政府"
     },
-    "kind": "cuisine",
+    "kinds": [
+      "custom"
+    ],
     "level": "local",
     "listed_by": "南投县政府",
     "region": "cn:710000",
@@ -279,7 +296,10 @@
       "title": "太陽公生及九豬十六羊祭品",
       "listed_by": "臺南市政府"
     },
-    "kind": "meat",
+    "kinds": [
+      "pork",
+      "sheep"
+    ],
     "level": "local",
     "listed_by": "台南市政府",
     "region": "cn:710000",
@@ -306,7 +326,9 @@
       "title": "永康廣興宮境內擔餅節",
       "listed_by": "臺南市政府"
     },
-    "kind": "staple",
+    "kinds": [
+      "pastry"
+    ],
     "level": "local",
     "listed_by": "台南市政府",
     "region": "cn:710000",
@@ -333,7 +355,8 @@
       "title": "雅美(達悟)族飛魚祭",
       "listed_by": "臺東縣政府"
     },
-    "kind": "farming",
+    "kinds": [],
+    "farming": "fishing",
     "level": "local",
     "listed_by": "台东县政府",
     "region": "cn:710000",
@@ -360,7 +383,8 @@
       "title": "卑南族婦女工團小米祭",
       "listed_by": "臺東縣政府"
     },
-    "kind": "farming",
+    "kinds": [],
+    "farming": "gathering",
     "level": "local",
     "listed_by": "台东县政府",
     "region": "cn:710000",
@@ -388,7 +412,9 @@
       "title": "忠順聖王會食祖佛酒迎陳聖祖",
       "listed_by": "臺南市政府"
     },
-    "kind": "cuisine",
+    "kinds": [
+      "custom"
+    ],
     "level": "local",
     "listed_by": "台南市政府",
     "region": "cn:710000",
@@ -422,7 +448,8 @@
       "title": "金山磺火捕魚蹦火仔",
       "listed_by": "新北市政府"
     },
-    "kind": "farming",
+    "kinds": [],
+    "farming": "fishing",
     "level": "local",
     "listed_by": "新北市政府",
     "region": "cn:710000",
@@ -449,7 +476,9 @@
       "title": "新化大坑尾擔飯擔",
       "listed_by": "臺南市政府"
     },
-    "kind": "cuisine",
+    "kinds": [
+      "custom"
+    ],
     "level": "local",
     "listed_by": "台南市政府",
     "region": "cn:710000",
@@ -476,7 +505,8 @@
       "title": "卡那卡那富族Mikongu（米貢祭）",
       "listed_by": "高雄市政府"
     },
-    "kind": "farming",
+    "kinds": [],
+    "farming": "gathering",
     "level": "local",
     "listed_by": "高雄市政府",
     "region": "cn:710000",
@@ -503,7 +533,9 @@
       "title": "澎湖上元乞龜",
       "listed_by": "澎湖縣政府"
     },
-    "kind": "staple",
+    "kinds": [
+      "rice-cake"
+    ],
     "level": "local",
     "listed_by": "澎湖县政府",
     "region": "cn:710000",

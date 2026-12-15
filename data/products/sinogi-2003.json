@@ -2,7 +2,9 @@
   {
     "id": "gi:2003-75-1",
     "title": "沁州黄小米",
-    "kind": "grain",
+    "kinds": [
+      "foxtail-millet"
+    ],
     "region": "cn:140000",
     "areas": [
       "cn:140430",
@@ -39,7 +41,9 @@
   {
     "id": "gi:2003-119-1",
     "title": "平遥牛肉",
-    "kind": "meat",
+    "kinds": [
+      "beef"
+    ],
     "region": "cn:140000",
     "areas": [
       "cn:140728"
@@ -64,7 +68,9 @@
   {
     "id": "gi:2003-46-1",
     "title": "锦州道光廿五贡酒",
-    "kind": "drink",
+    "kinds": [
+      "baijiu"
+    ],
     "region": "cn:210000",
     "areas": [
       "cn:210702",
@@ -90,7 +96,9 @@
   {
     "id": "gi:2003-34-1",
     "title": "吉林长白山中国林蛙油",
-    "kind": "condiment",
+    "kinds": [
+      "animal-medicine"
+    ],
     "region": "cn:220000",
     "areas": [
       "cn:220283",
@@ -129,7 +137,9 @@
   {
     "id": "gi:2003-53-1",
     "title": "露水河红松母林籽仁",
-    "kind": "nut",
+    "kinds": [
+      "pine-nut"
+    ],
     "region": "cn:220000",
     "areas": [
       "cn:220621"
@@ -154,7 +164,9 @@
   {
     "id": "gi:2003-48-1",
     "title": "饶河东北黑蜂",
-    "kind": "sweet",
+    "kinds": [
+      "bee-product"
+    ],
     "region": "cn:230000",
     "areas": [
       "cn:230524"
@@ -179,7 +191,9 @@
   {
     "id": "gi:2003-12-1",
     "title": "常山胡柚",
-    "kind": "fruit",
+    "kinds": [
+      "pomelo"
+    ],
     "region": "cn:330000",
     "areas": [
       "cn:330822"
@@ -204,7 +218,9 @@
   {
     "id": "gi:2003-52-1",
     "title": "新昌小京生",
-    "kind": "nut",
+    "kinds": [
+      "peanut"
+    ],
     "region": "cn:330000",
     "areas": [
       "cn:330624",
@@ -234,7 +250,9 @@
   {
     "id": "gi:2003-27-1",
     "title": "西峡山茱萸",
-    "kind": "herb",
+    "kinds": [
+      "cornus"
+    ],
     "region": "cn:410000",
     "areas": [
       "cn:411323",
@@ -265,7 +283,9 @@
   {
     "id": "gi:2003-72-4",
     "title": "怀山药",
-    "kind": "vegetable",
+    "kinds": [
+      "yam"
+    ],
     "region": "cn:410000",
     "areas": [
       "cn:410825",
@@ -295,7 +315,9 @@
   {
     "id": "gi:2003-72-2",
     "title": "焦作怀菊花",
-    "kind": "herb",
+    "kinds": [
+      "chrysanthemum"
+    ],
     "region": "cn:410000",
     "areas": [
       "cn:410823",
@@ -325,7 +347,9 @@
   {
     "id": "gi:2003-72-1",
     "title": "焦作怀地黄",
-    "kind": "herb",
+    "kinds": [
+      "rehmannia"
+    ],
     "region": "cn:410000",
     "areas": [
       "cn:410825",
@@ -355,7 +379,9 @@
   {
     "id": "gi:2003-72-3",
     "title": "焦作怀牛膝",
-    "kind": "herb",
+    "kinds": [
+      "niuxi"
+    ],
     "region": "cn:410000",
     "areas": [
       "cn:410825",
@@ -385,7 +411,9 @@
   {
     "id": "gi:2003-74-1",
     "title": "平舆白芝麻",
-    "kind": "nut",
+    "kinds": [
+      "sesame"
+    ],
     "region": "cn:410000",
     "areas": [
       "cn:411723"
@@ -410,7 +438,9 @@
   {
     "id": "gi:2003-90-1",
     "title": "方城丹参",
-    "kind": "herb",
+    "kinds": [
+      "danshen"
+    ],
     "region": "cn:410000",
     "areas": [
       "cn:411322"
@@ -435,7 +465,9 @@
   {
     "id": "gi:2003-5-2",
     "title": "南召辛夷",
-    "kind": "herb",
+    "kinds": [
+      "other-flower"
+    ],
     "region": "cn:410000",
     "areas": [
       "cn:411321"
@@ -460,7 +492,9 @@
   {
     "id": "gi:2003-121-1",
     "title": "原阳大米",
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:410000",
     "areas": [
       "cn:410725"
@@ -485,7 +519,9 @@
   {
     "id": "gi:2003-120-1",
     "title": "河源米粉",
-    "kind": "prepared",
+    "kinds": [
+      "rice-noodles"
+    ],
     "region": "cn:440000",
     "areas": [
       "cn:441600"
@@ -510,7 +546,9 @@
   {
     "id": "gi:2003-84-1",
     "title": "古蔺肝苏",
-    "kind": "herb",
+    "kinds": [
+      "penthorum"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:510525"
@@ -535,7 +573,9 @@
   {
     "id": "gi:2003-86-1",
     "title": "西凤酒",
-    "kind": "drink",
+    "kinds": [
+      "baijiu"
+    ],
     "region": "cn:610000",
     "areas": [
       "cn:610305"
@@ -560,7 +600,9 @@
   {
     "id": "gi:2003-91-1",
     "title": "陕西苹果",
-    "kind": "fruit",
+    "kinds": [
+      "apple"
+    ],
     "region": "cn:610000",
     "areas": [
       "cn:610602",
@@ -590,7 +632,9 @@
   {
     "id": "gi:2003-108-1",
     "title": "礼县大黄",
-    "kind": "herb",
+    "kinds": [
+      "rhubarb"
+    ],
     "region": "cn:620000",
     "areas": [
       "cn:621226",
@@ -617,7 +661,9 @@
   {
     "id": "gi:2003-73-1",
     "title": "互助青稞酒",
-    "kind": "drink",
+    "kinds": [
+      "baijiu"
+    ],
     "region": "cn:630000",
     "areas": [
       "cn:630223"
@@ -642,7 +688,9 @@
   {
     "id": "gi:2003-62-2",
     "title": "吐鲁番葡萄",
-    "kind": "fruit",
+    "kinds": [
+      "grape"
+    ],
     "region": "cn:650000",
     "areas": [
       "cn:650400"
@@ -667,7 +715,9 @@
   {
     "id": "gi:2003-5-1",
     "title": "洋河大曲",
-    "kind": "drink",
+    "kinds": [
+      "baijiu"
+    ],
     "region": "cn:320000",
     "areas": [
       "cn:321300"

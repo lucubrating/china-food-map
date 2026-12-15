@@ -2,7 +2,9 @@
   {
     "id": "gi:598-1",
     "title": "天等指天椒酱",
-    "kind": "condiment",
+    "kinds": [
+      "bean-paste"
+    ],
     "region": "cn:450000",
     "areas": [
       "cn:451425"
@@ -26,7 +28,9 @@
   {
     "id": "gi:598-2",
     "title": "宝鸡柴胡",
-    "kind": "herb",
+    "kinds": [
+      "bupleurum"
+    ],
     "region": "cn:610000",
     "areas": [
       "cn:610304"

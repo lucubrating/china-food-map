@@ -2,7 +2,9 @@
   {
     "id": "gi:566-2",
     "title": "东莞腊肠",
-    "kind": "meat",
+    "kinds": [
+      "pork"
+    ],
     "region": "cn:440000",
     "areas": [
       "cn:441900"

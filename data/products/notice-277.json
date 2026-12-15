@@ -2,7 +2,9 @@
   {
     "id": "gi:277-1",
     "title": "毕克齐大葱",
-    "kind": "vegetable",
+    "kinds": [
+      "chinese-onion"
+    ],
     "region": "cn:150000",
     "areas": [
       "cn:150121"
@@ -26,7 +28,9 @@
   {
     "id": "gi:277-2",
     "title": "铁岭大米",
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:210000",
     "areas": [
       "cn:211221",
@@ -55,7 +59,9 @@
   {
     "id": "gi:277-3",
     "title": "南芬虹鳟鱼",
-    "kind": "aquatic",
+    "kinds": [
+      "salmon"
+    ],
     "region": "cn:210000",
     "areas": [
       "cn:210505"
@@ -79,7 +85,9 @@
   {
     "id": "gi:277-4",
     "title": "碱厂红南果",
-    "kind": "fruit",
+    "kinds": [
+      "pear"
+    ],
     "region": "cn:210000",
     "areas": [
       "cn:211481"
@@ -103,7 +111,9 @@
   {
     "id": "gi:277-5",
     "title": "长白虎眼万年青",
-    "kind": "other",
+    "kinds": [
+      "ornithogalum"
+    ],
     "region": "cn:220000",
     "areas": [
       "cn:220623"
@@ -127,7 +137,9 @@
   {
     "id": "gi:277-6",
     "title": "炭泉黑豆",
-    "kind": "grain",
+    "kinds": [
+      "soybean"
+    ],
     "region": "cn:220000",
     "areas": [
       "cn:220722"
@@ -151,7 +163,9 @@
   {
     "id": "gi:277-7",
     "title": "乾安羊肉",
-    "kind": "meat",
+    "kinds": [
+      "sheep"
+    ],
     "region": "cn:220000",
     "areas": [
       "cn:220723"
@@ -175,7 +189,9 @@
   {
     "id": "gi:277-8",
     "title": "嘉荫木耳",
-    "kind": "vegetable",
+    "kinds": [
+      "wood-ear"
+    ],
     "region": "cn:230000",
     "areas": [
       "cn:230722"
@@ -199,7 +215,9 @@
   {
     "id": "gi:277-9",
     "title": "佳木斯大米",
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:230000",
     "areas": [
       "cn:230800"
@@ -223,7 +241,9 @@
   {
     "id": "gi:277-10",
     "title": "崇义南酸枣糕",
-    "kind": "prepared",
+    "kinds": [
+      "preserved-fruit"
+    ],
     "region": "cn:360000",
     "areas": [
       "cn:360725"
@@ -247,7 +267,9 @@
   {
     "id": "gi:277-11",
     "title": "湖口豆豉",
-    "kind": "condiment",
+    "kinds": [
+      "douchi"
+    ],
     "region": "cn:360000",
     "areas": [
       "cn:360429"
@@ -271,7 +293,9 @@
   {
     "id": "gi:277-12",
     "title": "丰城麻鸭",
-    "kind": "meat",
+    "kinds": [
+      "duck"
+    ],
     "region": "cn:360000",
     "areas": [
       "cn:360981"
@@ -295,7 +319,9 @@
   {
     "id": "gi:277-13",
     "title": "泸溪椪柑",
-    "kind": "fruit",
+    "kinds": [
+      "mandarin"
+    ],
     "region": "cn:430000",
     "areas": [
       "cn:433122"
@@ -319,7 +345,9 @@
   {
     "id": "gi:277-14",
     "title": "北海生蚝",
-    "kind": "aquatic",
+    "kinds": [
+      "oyster"
+    ],
     "region": "cn:450000",
     "areas": [
       "cn:450500"
@@ -343,7 +371,9 @@
   {
     "id": "gi:277-15",
     "title": "灌阳红薯粉",
-    "kind": "prepared",
+    "kinds": [
+      "glass-noodles"
+    ],
     "region": "cn:450000",
     "areas": [
       "cn:450327"
@@ -367,7 +397,9 @@
   {
     "id": "gi:277-16",
     "title": "鲁比葡萄",
-    "kind": "fruit",
+    "kinds": [
+      "grape"
+    ],
     "region": "cn:450000",
     "areas": [
       "cn:450206"
@@ -391,7 +423,9 @@
   {
     "id": "gi:277-17",
     "title": "回龙藠头",
-    "kind": "vegetable",
+    "kinds": [
+      "rakkyo"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:522302"
@@ -415,7 +449,9 @@
   {
     "id": "gi:277-18",
     "title": "阿藏李子",
-    "kind": "fruit",
+    "kinds": [
+      "plum"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:522302"
@@ -439,7 +475,9 @@
   {
     "id": "gi:277-19",
     "title": "大方豆干（大方手撕豆腐）",
-    "kind": "prepared",
+    "kinds": [
+      "tofu"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:520521"
@@ -463,7 +501,9 @@
   {
     "id": "gi:277-20",
     "title": "永寿槐花蜜",
-    "kind": "sweet",
+    "kinds": [
+      "honey"
+    ],
     "region": "cn:610000",
     "areas": [
       "cn:610426"
@@ -487,7 +527,9 @@
   {
     "id": "gi:277-21",
     "title": "石泉蚕丝",
-    "kind": "not-food",
+    "kinds": [
+      "not-food"
+    ],
     "region": "cn:610000",
     "areas": [
       "cn:610922"

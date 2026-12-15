@@ -2,7 +2,9 @@
   {
     "id": "gi:535-1",
     "title": "合阳远志",
-    "kind": "herb",
+    "kinds": [
+      "polygala"
+    ],
     "region": "cn:610000",
     "areas": [
       "cn:610524"

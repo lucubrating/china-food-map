@@ -2,7 +2,9 @@
   {
     "id": "gi:2005-29-1",
     "title": "蠡县麻山药",
-    "kind": "vegetable",
+    "kinds": [
+      "yam"
+    ],
     "region": "cn:130000",
     "areas": [
       "cn:130635"
@@ -27,7 +29,9 @@
   {
     "id": "gi:2005-51-1",
     "title": "山庄老酒",
-    "kind": "drink",
+    "kinds": [
+      "baijiu"
+    ],
     "region": "cn:130000",
     "areas": [
       "cn:130800"
@@ -52,7 +56,9 @@
   {
     "id": "gi:2005-19-1",
     "title": "鞍山南果梨",
-    "kind": "fruit",
+    "kinds": [
+      "pear"
+    ],
     "region": "cn:210000",
     "areas": [
       "cn:210311",
@@ -80,7 +86,9 @@
   {
     "id": "gi:2005-50-1",
     "title": "方正大米",
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:230000",
     "areas": [
       "cn:230124"
@@ -105,7 +113,9 @@
   {
     "id": "gi:2005-13-1",
     "title": "南汇水蜜桃",
-    "kind": "fruit",
+    "kinds": [
+      "peach"
+    ],
     "region": "cn:310000",
     "areas": [
       "cn:310115"
@@ -130,7 +140,9 @@
   {
     "id": "gi:2005-49-1",
     "title": "万年贡米",
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:360000",
     "areas": [
       "cn:361129"
@@ -155,7 +167,9 @@
   {
     "id": "gi:2005-30-1",
     "title": "灵宝大枣",
-    "kind": "fruit",
+    "kinds": [
+      "jujube"
+    ],
     "region": "cn:410000",
     "areas": [
       "cn:411282"
@@ -180,7 +194,9 @@
   {
     "id": "gi:2005-62-1",
     "title": "偃师银条",
-    "kind": "vegetable",
+    "kinds": [
+      "other-vegetable"
+    ],
     "region": "cn:410000",
     "areas": [
       "cn:410307"
@@ -205,7 +221,9 @@
   {
     "id": "gi:2005-25-1",
     "title": "隆回金银花",
-    "kind": "herb",
+    "kinds": [
+      "honeysuckle"
+    ],
     "region": "cn:430000",
     "areas": [
       "cn:430524"
@@ -230,7 +248,9 @@
   {
     "id": "gi:2005-14-1",
     "title": "汉源花椒",
-    "kind": "condiment",
+    "kinds": [
+      "sichuan-pepper"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:511823"
@@ -255,7 +275,9 @@
   {
     "id": "gi:2005-78-1",
     "title": "南江翡翠米",
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:511922"
@@ -280,7 +302,9 @@
   {
     "id": "gi:2005-59-1",
     "title": "太白酒",
-    "kind": "drink",
+    "kinds": [
+      "baijiu"
+    ],
     "region": "cn:610000",
     "areas": [
       "cn:610326"
@@ -305,7 +329,9 @@
   {
     "id": "gi:2005-185-1",
     "title": "吉林梅花鹿",
-    "kind": "herb",
+    "kinds": [
+      "animal-medicine"
+    ],
     "region": "cn:220000",
     "areas": [
       "cn:220281",
@@ -351,7 +377,9 @@
   {
     "id": "gi:2005-188-1",
     "title": "阳春砂仁",
-    "kind": "herb",
+    "kinds": [
+      "amomum"
+    ],
     "region": "cn:440000",
     "areas": [
       "cn:441781"
@@ -375,7 +403,9 @@
   {
     "id": "gi:2005-41-1",
     "title": "宁德大黄鱼",
-    "kind": "aquatic",
+    "kinds": [
+      "marine-fish"
+    ],
     "region": "cn:350000",
     "areas": [
       "cn:350900"

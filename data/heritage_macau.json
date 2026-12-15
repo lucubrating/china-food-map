@@ -5,7 +5,9 @@
     "hant": {
       "title": "土生葡人美食烹飪技藝－牛油糕製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "western-pastry"
+    ],
     "level": "regional",
     "region": "cn:820000",
     "areas": [
@@ -25,7 +27,9 @@
     "hant": {
       "title": "葡撻製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "western-pastry"
+    ],
     "level": "regional",
     "region": "cn:820000",
     "areas": [
@@ -45,7 +49,9 @@
     "hant": {
       "title": "龍鬚糖製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "sweet"
+    ],
     "level": "regional",
     "region": "cn:820000",
     "areas": [
@@ -65,7 +71,9 @@
     "hant": {
       "title": "唐餅製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "pastry"
+    ],
     "level": "regional",
     "region": "cn:820000",
     "areas": [
@@ -85,7 +93,9 @@
     "hant": {
       "title": "杏仁餅製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "pastry"
+    ],
     "level": "regional",
     "region": "cn:820000",
     "areas": [
@@ -105,7 +115,9 @@
     "hant": {
       "title": "嫁喜禮餅製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "pastry"
+    ],
     "level": "regional",
     "region": "cn:820000",
     "areas": [
@@ -125,7 +137,9 @@
     "hant": {
       "title": "醬料釀造技藝"
     },
-    "kind": "condiment",
+    "kinds": [
+      "bean-paste"
+    ],
     "level": "regional",
     "region": "cn:820000",
     "areas": [
@@ -145,7 +159,9 @@
     "hant": {
       "title": "涼果製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "preserved-fruit"
+    ],
     "level": "regional",
     "region": "cn:820000",
     "areas": [
@@ -165,7 +181,9 @@
     "hant": {
       "title": "竹昇麵製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "noodles"
+    ],
     "level": "regional",
     "region": "cn:820000",
     "areas": [
@@ -185,7 +203,9 @@
     "hant": {
       "title": "土生葡人肥茶習俗"
     },
-    "kind": "tea",
+    "kinds": [
+      "tea-custom"
+    ],
     "level": "regional",
     "region": "cn:820000",
     "areas": [
@@ -205,7 +225,9 @@
     "hant": {
       "title": "飲茶習俗"
     },
-    "kind": "tea",
+    "kinds": [
+      "tea-custom"
+    ],
     "level": "regional",
     "region": "cn:820000",
     "areas": [
@@ -225,7 +247,11 @@
     "hant": {
       "title": "燒味製作技藝"
     },
-    "kind": "meat",
+    "kinds": [
+      "pork",
+      "duck",
+      "goose"
+    ],
     "level": "regional",
     "region": "cn:820000",
     "areas": [
@@ -245,7 +271,9 @@
     "hant": {
       "title": "糉製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "dumpling"
+    ],
     "level": "regional",
     "region": "cn:820000",
     "areas": [
@@ -265,7 +293,9 @@
     "hant": {
       "title": "花生糖製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "sweet"
+    ],
     "level": "regional",
     "region": "cn:820000",
     "areas": [
@@ -285,7 +315,9 @@
     "hant": {
       "title": "西餅製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "western-pastry"
+    ],
     "level": "regional",
     "region": "cn:820000",
     "areas": [
@@ -305,7 +337,9 @@
     "hant": {
       "title": "緬甸麵食製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "noodles"
+    ],
     "level": "regional",
     "region": "cn:820000",
     "areas": [
@@ -325,7 +359,9 @@
     "hant": {
       "title": "印尼糕點小食製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "rice-cake"
+    ],
     "level": "regional",
     "region": "cn:820000",
     "areas": [
@@ -345,7 +381,9 @@
     "hant": {
       "title": "客家茶粿製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "rice-cake"
+    ],
     "level": "regional",
     "region": "cn:820000",
     "areas": [
@@ -365,7 +403,9 @@
     "hant": {
       "title": "冷糕製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "rice-cake"
+    ],
     "level": "regional",
     "region": "cn:820000",
     "areas": [
@@ -385,7 +425,9 @@
     "hant": {
       "title": "豬扒包製作技藝"
     },
-    "kind": "staple",
+    "kinds": [
+      "bread"
+    ],
     "level": "regional",
     "region": "cn:820000",
     "areas": [
@@ -405,7 +447,9 @@
     "hant": {
       "title": "奶茶製作技藝"
     },
-    "kind": "tea",
+    "kinds": [
+      "milk-tea"
+    ],
     "level": "regional",
     "region": "cn:820000",
     "areas": [

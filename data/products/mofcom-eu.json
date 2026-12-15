@@ -2,7 +2,9 @@
   {
     "id": "gi:2000-3-1",
     "title": "绍兴酒",
-    "kind": "drink",
+    "kinds": [
+      "huangjiu"
+    ],
     "region": "cn:330000",
     "areas": [
       "cn:330600"
@@ -27,7 +29,9 @@
   {
     "id": "gi:2001-4-1",
     "title": "茅台酒（贵州茅台酒）",
-    "kind": "drink",
+    "kinds": [
+      "baijiu"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:520382"
@@ -52,7 +56,9 @@
   {
     "id": "gi:2001-32-1",
     "title": "五粮液",
-    "kind": "drink",
+    "kinds": [
+      "baijiu"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:511500"
@@ -77,7 +83,9 @@
   {
     "id": "gi:2004-185-1",
     "title": "库尔勒香梨",
-    "kind": "fruit",
+    "kinds": [
+      "pear"
+    ],
     "region": "cn:650000",
     "areas": [
       "cn:652801",
@@ -115,7 +123,9 @@
   {
     "id": "gi:2002-49-1",
     "title": "庆元香菇",
-    "kind": "vegetable",
+    "kinds": [
+      "shiitake"
+    ],
     "region": "cn:330000",
     "areas": [
       "cn:331126"
@@ -140,7 +150,9 @@
   {
     "id": "gi:2002-83-1",
     "title": "烟台葡萄酒",
-    "kind": "drink",
+    "kinds": [
+      "wine"
+    ],
     "region": "cn:370000",
     "areas": [
       "cn:370600"
@@ -165,7 +177,9 @@
   {
     "id": "gi:2002-91-1",
     "title": "盘锦大米",
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:210000",
     "areas": [
       "cn:211100"
@@ -190,7 +204,9 @@
   {
     "id": "gi:2002-125-1",
     "title": "沙城葡萄酒",
-    "kind": "drink",
+    "kinds": [
+      "wine"
+    ],
     "region": "cn:130000",
     "areas": [
       "cn:130730"
@@ -215,7 +231,9 @@
   {
     "id": "gi:2003-44-1",
     "title": "五常大米",
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:230000",
     "areas": [
       "cn:230184"
@@ -240,7 +258,9 @@
   {
     "id": "gi:2003-62-1",
     "title": "吐鲁番葡萄干",
-    "kind": "fruit",
+    "kinds": [
+      "preserved-fruit"
+    ],
     "region": "cn:650000",
     "areas": [
       "cn:650400"
@@ -265,7 +285,9 @@
   {
     "id": "gi:2004-1-1",
     "title": "安岳柠檬",
-    "kind": "fruit",
+    "kinds": [
+      "lemon"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:512021"
@@ -290,7 +312,9 @@
   {
     "id": "gi:2004-91-1",
     "title": "安溪铁观音",
-    "kind": "tea",
+    "kinds": [
+      "oolong"
+    ],
     "region": "cn:350000",
     "areas": [
       "cn:350524"
@@ -315,7 +339,9 @@
   {
     "id": "gi:2004-104-1",
     "title": "山西老陈醋",
-    "kind": "condiment",
+    "kinds": [
+      "vinegar"
+    ],
     "region": "cn:140000",
     "areas": [
       "cn:140121",
@@ -353,7 +379,9 @@
   {
     "id": "gi:2004-136-1",
     "title": "赣南脐橙",
-    "kind": "fruit",
+    "kinds": [
+      "orange"
+    ],
     "region": "cn:360000",
     "areas": [
       "cn:360700"
@@ -378,7 +406,9 @@
   {
     "id": "gi:2005-79-1",
     "title": "剑南春酒",
-    "kind": "drink",
+    "kinds": [
+      "baijiu"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:510683"

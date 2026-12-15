@@ -2645,6 +2645,11 @@ th {
   overflow-wrap: anywhere;
 }
 
+/* A value of several lines, such as a kind's entries by category (js/app.js, renderCollection). */
+.facts dd .line {
+  display: block;
+}
+
 /* Rows that belong together, such as an agricultural product GI's, on a faint tint under a small
    heading; they keep the list's columns (js/app.js, renderItem). */
 .facts-group {

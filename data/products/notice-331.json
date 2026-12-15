@@ -2,7 +2,9 @@
   {
     "id": "gi:331-1",
     "title": "连江海带",
-    "kind": "aquatic",
+    "kinds": [
+      "seaweed"
+    ],
     "region": "cn:350000",
     "areas": [
       "cn:350122"
@@ -26,7 +28,9 @@
   {
     "id": "gi:331-2",
     "title": "汤阴北艾",
-    "kind": "herb",
+    "kinds": [
+      "mugwort"
+    ],
     "region": "cn:410000",
     "areas": [
       "cn:410523"
@@ -50,7 +54,9 @@
   {
     "id": "gi:331-3",
     "title": "溆浦瑶茶",
-    "kind": "tea",
+    "kinds": [
+      "herbal-tea"
+    ],
     "region": "cn:430000",
     "areas": [
       "cn:431224"
@@ -74,7 +80,9 @@
   {
     "id": "gi:331-4",
     "title": "汨罗粽子",
-    "kind": "prepared",
+    "kinds": [
+      "dumpling"
+    ],
     "region": "cn:430000",
     "areas": [
       "cn:430681"
@@ -98,7 +106,9 @@
   {
     "id": "gi:331-5",
     "title": "忻城糯玉米",
-    "kind": "grain",
+    "kinds": [
+      "maize"
+    ],
     "region": "cn:450000",
     "areas": [
       "cn:451321"

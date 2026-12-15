@@ -2,7 +2,9 @@
   {
     "id": "gi:601-1",
     "title": "南阳艾",
-    "kind": "herb",
+    "kinds": [
+      "mugwort"
+    ],
     "region": "cn:410000",
     "areas": [
       "cn:411300"
@@ -26,7 +28,9 @@
   {
     "id": "gi:601-2",
     "title": "彭州蒜薹",
-    "kind": "vegetable",
+    "kinds": [
+      "garlic"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:510182"
@@ -50,7 +54,9 @@
   {
     "id": "gi:601-3",
     "title": "沙雅小刀",
-    "kind": "not-food",
+    "kinds": [
+      "not-food"
+    ],
     "region": "cn:650000",
     "areas": [
       "cn:652924"

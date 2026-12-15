@@ -2,7 +2,9 @@
   {
     "id": "gi:401-1",
     "title": "鸡泽辣椒",
-    "kind": "vegetable",
+    "kinds": [
+      "chilli"
+    ],
     "region": "cn:130000",
     "areas": [
       "cn:130431"
@@ -26,7 +28,9 @@
   {
     "id": "gi:401-2",
     "title": "南陵大米",
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:340000",
     "areas": [
       "cn:340223"
@@ -50,7 +54,9 @@
   {
     "id": "gi:401-3",
     "title": "德源大蒜",
-    "kind": "vegetable",
+    "kinds": [
+      "garlic"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:510117"

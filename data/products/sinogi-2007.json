@@ -2,7 +2,9 @@
   {
     "id": "gi:2007-15-1",
     "title": "响水大米",
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:230000",
     "areas": [
       "cn:231084"

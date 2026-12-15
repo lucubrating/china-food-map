@@ -2,7 +2,9 @@
   {
     "id": "gi:2002-126-1",
     "title": "独流老醋",
-    "kind": "condiment",
+    "kinds": [
+      "vinegar"
+    ],
     "region": "cn:120000",
     "areas": [
       "cn:120118"
@@ -27,7 +29,9 @@
   {
     "id": "gi:2002-50-1",
     "title": "黄骅冬枣",
-    "kind": "fruit",
+    "kinds": [
+      "jujube"
+    ],
     "region": "cn:130000",
     "areas": [
       "cn:130983"
@@ -52,7 +56,9 @@
   {
     "id": "gi:2002-129-1",
     "title": "延边苹果梨",
-    "kind": "fruit",
+    "kinds": [
+      "pear"
+    ],
     "region": "cn:220000",
     "areas": [
       "cn:222401",
@@ -82,7 +88,9 @@
   {
     "id": "gi:2002-130-1",
     "title": "吉林长白山人参",
-    "kind": "herb",
+    "kinds": [
+      "ginseng"
+    ],
     "region": "cn:220000",
     "areas": [
       "cn:220621",
@@ -120,7 +128,9 @@
   {
     "id": "gi:2002-57-1",
     "title": "高邮鸭蛋",
-    "kind": "meat",
+    "kinds": [
+      "duck-egg"
+    ],
     "region": "cn:320000",
     "areas": [
       "cn:321084"
@@ -145,7 +155,9 @@
   {
     "id": "gi:2002-127-1",
     "title": "洞庭山碧螺春",
-    "kind": "tea",
+    "kinds": [
+      "green-tea"
+    ],
     "region": "cn:320000",
     "areas": [
       "cn:320506"
@@ -170,7 +182,9 @@
   {
     "id": "gi:2002-48-1",
     "title": "桐乡杭白菊",
-    "kind": "herb",
+    "kinds": [
+      "chrysanthemum"
+    ],
     "region": "cn:330000",
     "areas": [
       "cn:330483"
@@ -195,7 +209,9 @@
   {
     "id": "gi:2002-84-1",
     "title": "金华火腿",
-    "kind": "meat",
+    "kinds": [
+      "pork"
+    ],
     "region": "cn:330000",
     "areas": [
       "cn:330702",
@@ -234,7 +250,9 @@
   {
     "id": "gi:2002-113-1",
     "title": "口子窖酒",
-    "kind": "drink",
+    "kinds": [
+      "baijiu"
+    ],
     "region": "cn:340000",
     "areas": [
       "cn:340600"
@@ -259,7 +277,9 @@
   {
     "id": "gi:2002-85-1",
     "title": "古井贡酒",
-    "kind": "drink",
+    "kinds": [
+      "baijiu"
+    ],
     "region": "cn:340000",
     "areas": [
       "cn:341602"
@@ -284,7 +304,9 @@
   {
     "id": "gi:2002-92-1",
     "title": "龙口粉丝",
-    "kind": "prepared",
+    "kinds": [
+      "glass-noodles"
+    ],
     "region": "cn:370000",
     "areas": [
       "cn:370681",
@@ -313,7 +335,9 @@
   {
     "id": "gi:2002-124-1",
     "title": "道口烧鸡",
-    "kind": "meat",
+    "kinds": [
+      "chicken"
+    ],
     "region": "cn:410000",
     "areas": [
       "cn:410526"
@@ -338,7 +362,9 @@
   {
     "id": "gi:2002-111-1",
     "title": "文山三七",
-    "kind": "herb",
+    "kinds": [
+      "notoginseng"
+    ],
     "region": "cn:530000",
     "areas": [
       "cn:532600"
@@ -363,7 +389,9 @@
   {
     "id": "gi:2002-73-1",
     "title": "昌黎葡萄酒",
-    "kind": "drink",
+    "kinds": [
+      "wine"
+    ],
     "region": "cn:130000",
     "areas": [
       "cn:130322"
@@ -388,7 +416,9 @@
   {
     "id": "gi:2002-7-1",
     "title": "正山小种",
-    "kind": "tea",
+    "kinds": [
+      "black-tea"
+    ],
     "region": "cn:350000",
     "areas": [
       "cn:350782"
@@ -413,7 +443,9 @@
   {
     "id": "gi:2002-96-1",
     "title": "牛栏山二锅头",
-    "kind": "drink",
+    "kinds": [
+      "baijiu"
+    ],
     "region": "cn:110000",
     "areas": [
       "cn:110113"

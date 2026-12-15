@@ -2,7 +2,9 @@
   {
     "id": "gi:2017-39-1",
     "title": "桥梓尜尜枣",
-    "kind": "fruit",
+    "kinds": [
+      "jujube"
+    ],
     "region": "cn:110000",
     "areas": [
       "cn:110116"
@@ -26,7 +28,9 @@
   {
     "id": "gi:2017-39-2",
     "title": "科左后旗大米",
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:150000",
     "areas": [
       "cn:150522"
@@ -50,7 +54,9 @@
   {
     "id": "gi:2017-39-3",
     "title": "小文公大蒜",
-    "kind": "vegetable",
+    "kinds": [
+      "garlic"
+    ],
     "region": "cn:150000",
     "areas": [
       "cn:150223"
@@ -74,7 +80,9 @@
   {
     "id": "gi:2017-39-4",
     "title": "八虎山山楂",
-    "kind": "fruit",
+    "kinds": [
+      "hawthorn"
+    ],
     "region": "cn:210000",
     "areas": [
       "cn:210124"
@@ -98,7 +106,9 @@
   {
     "id": "gi:2017-39-5",
     "title": "新农寒富苹果",
-    "kind": "fruit",
+    "kinds": [
+      "apple"
+    ],
     "region": "cn:210000",
     "areas": [
       "cn:210181"
@@ -122,7 +132,9 @@
   {
     "id": "gi:2017-39-6",
     "title": "柳河沟香瓜",
-    "kind": "fruit",
+    "kinds": [
+      "muskmelon"
+    ],
     "region": "cn:210000",
     "areas": [
       "cn:210181"
@@ -146,7 +158,9 @@
   {
     "id": "gi:2017-39-7",
     "title": "弓长岭矿泉水",
-    "kind": "drink",
+    "kinds": [
+      "water"
+    ],
     "region": "cn:210000",
     "areas": [
       "cn:211005"
@@ -170,7 +184,9 @@
   {
     "id": "gi:2017-39-8",
     "title": "太保胡萝卜",
-    "kind": "vegetable",
+    "kinds": [
+      "carrot"
+    ],
     "region": "cn:230000",
     "areas": [
       "cn:230505"
@@ -194,7 +210,9 @@
   {
     "id": "gi:2017-39-9",
     "title": "铁力大米",
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:230000",
     "areas": [
       "cn:230781"
@@ -218,7 +236,9 @@
   {
     "id": "gi:2017-39-10",
     "title": "海林猴头菇",
-    "kind": "vegetable",
+    "kinds": [
+      "farmed-mushroom"
+    ],
     "region": "cn:230000",
     "areas": [
       "cn:231083"
@@ -242,7 +262,9 @@
   {
     "id": "gi:2017-39-12",
     "title": "关庙山贡米",
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:420000",
     "areas": [
       "cn:420583"
@@ -266,7 +288,9 @@
   {
     "id": "gi:2017-39-13",
     "title": "郧西山葡萄酒",
-    "kind": "drink",
+    "kinds": [
+      "wine"
+    ],
     "region": "cn:420000",
     "areas": [
       "cn:420322"
@@ -290,7 +314,9 @@
   {
     "id": "gi:2017-39-14",
     "title": "阳新屯鸟",
-    "kind": "other",
+    "kinds": [
+      "duck"
+    ],
     "region": "cn:420000",
     "areas": [
       "cn:420222"
@@ -314,7 +340,9 @@
   {
     "id": "gi:2017-39-15",
     "title": "监利粮酒",
-    "kind": "drink",
+    "kinds": [
+      "baijiu"
+    ],
     "region": "cn:420000",
     "areas": [
       "cn:421088"
@@ -338,7 +366,9 @@
   {
     "id": "gi:2017-39-16",
     "title": "三江茶油",
-    "kind": "condiment",
+    "kinds": [
+      "camellia-oil"
+    ],
     "region": "cn:450000",
     "areas": [
       "cn:450226"
@@ -362,7 +392,9 @@
   {
     "id": "gi:2017-39-17",
     "title": "德保山楂",
-    "kind": "fruit",
+    "kinds": [
+      "hawthorn"
+    ],
     "region": "cn:450000",
     "areas": [
       "cn:451024"
@@ -386,7 +418,9 @@
   {
     "id": "gi:2017-39-18",
     "title": "遵义红茶（遵义红）",
-    "kind": "tea",
+    "kinds": [
+      "black-tea"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:520328",
@@ -414,7 +448,9 @@
   {
     "id": "gi:2017-39-19",
     "title": "湄潭翠芽",
-    "kind": "tea",
+    "kinds": [
+      "green-tea"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:520328",
@@ -443,7 +479,9 @@
   {
     "id": "gi:2017-39-20",
     "title": "桐梓蜂蜜",
-    "kind": "sweet",
+    "kinds": [
+      "honey"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:520322"
@@ -467,7 +505,9 @@
   {
     "id": "gi:2017-39-21",
     "title": "花秋土鸡",
-    "kind": "meat",
+    "kinds": [
+      "chicken"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:520322"
@@ -491,7 +531,9 @@
   {
     "id": "gi:2017-39-22",
     "title": "习水红茶",
-    "kind": "tea",
+    "kinds": [
+      "black-tea"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:520330"
@@ -515,7 +557,9 @@
   {
     "id": "gi:2017-39-23",
     "title": "习水麻羊",
-    "kind": "meat",
+    "kinds": [
+      "goat"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:520330"
@@ -539,7 +583,9 @@
   {
     "id": "gi:2017-39-24",
     "title": "核桃箐核桃",
-    "kind": "nut",
+    "kinds": [
+      "walnut"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:520304"
@@ -563,7 +609,9 @@
   {
     "id": "gi:2017-39-25",
     "title": "普定高脚鸡",
-    "kind": "meat",
+    "kinds": [
+      "chicken"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:520422"
@@ -587,7 +635,9 @@
   {
     "id": "gi:2017-39-27",
     "title": "门源奶皮",
-    "kind": "meat",
+    "kinds": [
+      "cheese"
+    ],
     "region": "cn:630000",
     "areas": [
       "cn:632221"
@@ -611,7 +661,9 @@
   {
     "id": "gi:2017-98-1",
     "title": "赵县雪花梨（赵州雪花梨）",
-    "kind": "fruit",
+    "kinds": [
+      "pear"
+    ],
     "region": "cn:130000",
     "areas": [
       "cn:130100"
@@ -635,7 +687,9 @@
   {
     "id": "gi:2017-98-2",
     "title": "鹿泉香椿",
-    "kind": "vegetable",
+    "kinds": [
+      "chinese-toon"
+    ],
     "region": "cn:130000",
     "areas": [
       "cn:130110"
@@ -659,7 +713,9 @@
   {
     "id": "gi:2017-98-3",
     "title": "正定马家卤鸡",
-    "kind": "meat",
+    "kinds": [
+      "chicken"
+    ],
     "region": "cn:130000",
     "areas": [
       "cn:130123"
@@ -683,7 +739,9 @@
   {
     "id": "gi:2017-98-4",
     "title": "藁城宫面",
-    "kind": "prepared",
+    "kinds": [
+      "noodles"
+    ],
     "region": "cn:130000",
     "areas": [
       "cn:130109"
@@ -707,7 +765,9 @@
   {
     "id": "gi:2017-98-5",
     "title": "天镇胡麻油",
-    "kind": "condiment",
+    "kinds": [
+      "flax-oil"
+    ],
     "region": "cn:140000",
     "areas": [
       "cn:140222"
@@ -731,7 +791,9 @@
   {
     "id": "gi:2017-98-6",
     "title": "平定砂器",
-    "kind": "not-food",
+    "kinds": [
+      "not-food"
+    ],
     "region": "cn:140000",
     "areas": [
       "cn:140321"
@@ -755,7 +817,9 @@
   {
     "id": "gi:2017-98-7",
     "title": "丹东塔醋",
-    "kind": "condiment",
+    "kinds": [
+      "vinegar"
+    ],
     "region": "cn:210000",
     "areas": [
       "cn:210603",
@@ -781,7 +845,9 @@
   {
     "id": "gi:2017-98-8",
     "title": "盘锦碱地柿子（盘锦盐碱地番茄）",
-    "kind": "fruit",
+    "kinds": [
+      "tomato"
+    ],
     "region": "cn:210000",
     "areas": [
       "cn:211100"
@@ -805,7 +871,9 @@
   {
     "id": "gi:2017-98-9",
     "title": "依安大鹅",
-    "kind": "meat",
+    "kinds": [
+      "goose"
+    ],
     "region": "cn:230000",
     "areas": [
       "cn:230223"
@@ -829,7 +897,9 @@
   {
     "id": "gi:2017-98-11",
     "title": "岳西黑猪",
-    "kind": "meat",
+    "kinds": [
+      "pork"
+    ],
     "region": "cn:340000",
     "areas": [
       "cn:340828"
@@ -853,7 +923,9 @@
   {
     "id": "gi:2017-98-12",
     "title": "岵山荔枝",
-    "kind": "fruit",
+    "kinds": [
+      "lychee"
+    ],
     "region": "cn:350000",
     "areas": [
       "cn:350525"
@@ -877,7 +949,9 @@
   {
     "id": "gi:2017-98-14",
     "title": "景阳冈酒",
-    "kind": "drink",
+    "kinds": [
+      "baijiu"
+    ],
     "region": "cn:370000",
     "areas": [
       "cn:371521"
@@ -901,7 +975,9 @@
   {
     "id": "gi:2017-98-15",
     "title": "望天湖胖头鱼",
-    "kind": "aquatic",
+    "kinds": [
+      "bighead-carp"
+    ],
     "region": "cn:420000",
     "areas": [
       "cn:421125"
@@ -925,7 +1001,9 @@
   {
     "id": "gi:2017-98-16",
     "title": "利川工夫红茶",
-    "kind": "tea",
+    "kinds": [
+      "black-tea"
+    ],
     "region": "cn:420000",
     "areas": [
       "cn:422802"
@@ -949,7 +1027,9 @@
   {
     "id": "gi:2017-98-17",
     "title": "南乡萝卜",
-    "kind": "vegetable",
+    "kinds": [
+      "radish"
+    ],
     "region": "cn:420000",
     "areas": [
       "cn:420982"
@@ -973,7 +1053,9 @@
   {
     "id": "gi:2017-98-18",
     "title": "嘉鱼莲藕",
-    "kind": "vegetable",
+    "kinds": [
+      "lotus-root"
+    ],
     "region": "cn:420000",
     "areas": [
       "cn:421221"
@@ -997,7 +1079,9 @@
   {
     "id": "gi:2017-98-19",
     "title": "恩施马铃薯",
-    "kind": "vegetable",
+    "kinds": [
+      "potato"
+    ],
     "region": "cn:420000",
     "areas": [
       "cn:422801"
@@ -1021,7 +1105,9 @@
   {
     "id": "gi:2017-98-20",
     "title": "崇阳麻花",
-    "kind": "prepared",
+    "kinds": [
+      "snack"
+    ],
     "region": "cn:420000",
     "areas": [
       "cn:421223"
@@ -1045,7 +1131,9 @@
   {
     "id": "gi:2017-98-21",
     "title": "祁阳槟榔芋",
-    "kind": "vegetable",
+    "kinds": [
+      "taro"
+    ],
     "region": "cn:430000",
     "areas": [
       "cn:431181"
@@ -1069,7 +1157,9 @@
   {
     "id": "gi:2017-98-22",
     "title": "车田辣椒",
-    "kind": "vegetable",
+    "kinds": [
+      "chilli"
+    ],
     "region": "cn:450000",
     "areas": [
       "cn:450329"
@@ -1093,7 +1183,9 @@
   {
     "id": "gi:2017-98-23",
     "title": "车田西红柿",
-    "kind": "vegetable",
+    "kinds": [
+      "tomato"
+    ],
     "region": "cn:450000",
     "areas": [
       "cn:450329"
@@ -1117,7 +1209,9 @@
   {
     "id": "gi:2017-98-24",
     "title": "米易枇杷",
-    "kind": "fruit",
+    "kinds": [
+      "loquat"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:510421"
@@ -1141,7 +1235,9 @@
   {
     "id": "gi:2017-98-25",
     "title": "金堂羊肚菌",
-    "kind": "vegetable",
+    "kinds": [
+      "farmed-mushroom"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:510121"
@@ -1165,7 +1261,9 @@
   {
     "id": "gi:2017-98-26",
     "title": "平昌青花椒",
-    "kind": "condiment",
+    "kinds": [
+      "sichuan-pepper"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:511923"
@@ -1189,7 +1287,9 @@
   {
     "id": "gi:2017-98-27",
     "title": "扯篼子花生",
-    "kind": "nut",
+    "kinds": [
+      "peanut"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:510812"
@@ -1213,7 +1313,9 @@
   {
     "id": "gi:2017-98-28",
     "title": "施甸水蛭",
-    "kind": "other",
+    "kinds": [
+      "animal-medicine"
+    ],
     "region": "cn:530000",
     "areas": [
       "cn:530521"
@@ -1237,7 +1339,9 @@
   {
     "id": "gi:2017-98-29",
     "title": "博尚菜籽油",
-    "kind": "condiment",
+    "kinds": [
+      "rapeseed-oil"
+    ],
     "region": "cn:530000",
     "areas": [
       "cn:530902"
@@ -1261,7 +1365,9 @@
   {
     "id": "gi:2017-98-30",
     "title": "路南卤腐（路南腐乳）",
-    "kind": "condiment",
+    "kinds": [
+      "fermented-tofu"
+    ],
     "region": "cn:530000",
     "areas": [
       "cn:530126"
@@ -1285,7 +1391,9 @@
   {
     "id": "gi:2017-98-31",
     "title": "庙坝白酒",
-    "kind": "drink",
+    "kinds": [
+      "baijiu"
+    ],
     "region": "cn:530000",
     "areas": [
       "cn:530623"
@@ -1309,7 +1417,9 @@
   {
     "id": "gi:2017-98-32",
     "title": "汤池老酱",
-    "kind": "condiment",
+    "kinds": [
+      "bean-paste"
+    ],
     "region": "cn:530000",
     "areas": [
       "cn:530125"
@@ -1333,7 +1443,9 @@
   {
     "id": "gi:2017-98-33",
     "title": "河口香蕉",
-    "kind": "fruit",
+    "kinds": [
+      "banana"
+    ],
     "region": "cn:530000",
     "areas": [
       "cn:532532"
@@ -1357,7 +1469,9 @@
   {
     "id": "gi:2017-98-34",
     "title": "甘南牦牛奶粉",
-    "kind": "meat",
+    "kinds": [
+      "yak-milk"
+    ],
     "region": "cn:620000",
     "areas": [
       "cn:623000"
@@ -1381,7 +1495,9 @@
   {
     "id": "gi:2017-98-35",
     "title": "通渭苦荞麦",
-    "kind": "grain",
+    "kinds": [
+      "buckwheat"
+    ],
     "region": "cn:620000",
     "areas": [
       "cn:621121"
@@ -1405,7 +1521,9 @@
   {
     "id": "gi:2017-98-36",
     "title": "迭部蕨麻猪肉",
-    "kind": "meat",
+    "kinds": [
+      "pork"
+    ],
     "region": "cn:620000",
     "areas": [
       "cn:623024"
@@ -1429,7 +1547,9 @@
   {
     "id": "gi:2017-98-37",
     "title": "迭部羊肚菌",
-    "kind": "vegetable",
+    "kinds": [
+      "wild-mushroom"
+    ],
     "region": "cn:620000",
     "areas": [
       "cn:623024"
@@ -1453,7 +1573,9 @@
   {
     "id": "gi:2017-98-38",
     "title": "且末羊",
-    "kind": "meat",
+    "kinds": [
+      "sheep"
+    ],
     "region": "cn:650000",
     "areas": [
       "cn:652825"
@@ -1477,7 +1599,9 @@
   {
     "id": "gi:2017-108-1",
     "title": "新乐花生",
-    "kind": "nut",
+    "kinds": [
+      "peanut"
+    ],
     "region": "cn:130000",
     "areas": [
       "cn:130184"
@@ -1501,7 +1625,9 @@
   {
     "id": "gi:2017-108-2",
     "title": "柏各庄大米",
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:130000",
     "areas": [
       "cn:130209"
@@ -1525,7 +1651,9 @@
   {
     "id": "gi:2017-108-3",
     "title": "辽砚",
-    "kind": "not-food",
+    "kinds": [
+      "not-food"
+    ],
     "region": "cn:210000",
     "areas": [
       "cn:210505"
@@ -1549,7 +1677,9 @@
   {
     "id": "gi:2017-108-4",
     "title": "如东泥螺",
-    "kind": "aquatic",
+    "kinds": [
+      "snail"
+    ],
     "region": "cn:320000",
     "areas": [
       "cn:320623"
@@ -1573,7 +1703,9 @@
   {
     "id": "gi:2017-108-5",
     "title": "如皋黄酒",
-    "kind": "drink",
+    "kinds": [
+      "huangjiu"
+    ],
     "region": "cn:320000",
     "areas": [
       "cn:320682"
@@ -1597,7 +1729,9 @@
   {
     "id": "gi:2017-108-6",
     "title": "于都梾木油",
-    "kind": "condiment",
+    "kinds": [
+      "other-oil"
+    ],
     "region": "cn:360000",
     "areas": [
       "cn:360731"
@@ -1621,7 +1755,9 @@
   {
     "id": "gi:2017-108-7",
     "title": "管窑陶器",
-    "kind": "not-food",
+    "kinds": [
+      "not-food"
+    ],
     "region": "cn:420000",
     "areas": [
       "cn:421126"
@@ -1645,7 +1781,9 @@
   {
     "id": "gi:2017-108-8",
     "title": "东安鸡",
-    "kind": "meat",
+    "kinds": [
+      "chicken"
+    ],
     "region": "cn:430000",
     "areas": [
       "cn:431122"
@@ -1669,7 +1807,9 @@
   {
     "id": "gi:2017-108-9",
     "title": "南县小龙虾",
-    "kind": "aquatic",
+    "kinds": [
+      "crayfish"
+    ],
     "region": "cn:430000",
     "areas": [
       "cn:430921"
@@ -1693,7 +1833,9 @@
   {
     "id": "gi:2017-108-10",
     "title": "古丈红茶",
-    "kind": "tea",
+    "kinds": [
+      "black-tea"
+    ],
     "region": "cn:430000",
     "areas": [
       "cn:433126"
@@ -1717,7 +1859,9 @@
   {
     "id": "gi:2017-108-11",
     "title": "张坝桂圆",
-    "kind": "fruit",
+    "kinds": [
+      "longan"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:510502"
@@ -1741,7 +1885,9 @@
   {
     "id": "gi:2017-108-12",
     "title": "西岭佛手瓜",
-    "kind": "vegetable",
+    "kinds": [
+      "chayote"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:510129"
@@ -1765,7 +1911,9 @@
   {
     "id": "gi:2017-108-13",
     "title": "大邑麻羊",
-    "kind": "meat",
+    "kinds": [
+      "goat"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:510129"
@@ -1789,7 +1937,9 @@
   {
     "id": "gi:2017-108-14",
     "title": "曹家梨",
-    "kind": "fruit",
+    "kinds": [
+      "pear"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:511421"
@@ -1813,7 +1963,9 @@
   {
     "id": "gi:2017-108-15",
     "title": "泸县青花椒",
-    "kind": "condiment",
+    "kinds": [
+      "sichuan-pepper"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:510521"
@@ -1837,7 +1989,9 @@
   {
     "id": "gi:2017-108-16",
     "title": "牛滩生姜",
-    "kind": "vegetable",
+    "kinds": [
+      "ginger"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:510521"
@@ -1861,7 +2015,9 @@
   {
     "id": "gi:2017-108-17",
     "title": "煎茶竹丝茄",
-    "kind": "vegetable",
+    "kinds": [
+      "eggplant"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:510100"
@@ -1885,7 +2041,9 @@
   {
     "id": "gi:2017-108-18",
     "title": "芝溪玉液",
-    "kind": "drink",
+    "kinds": [
+      "baijiu"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:510921"
@@ -1909,7 +2067,9 @@
   {
     "id": "gi:2017-108-19",
     "title": "色湾藏香猪",
-    "kind": "meat",
+    "kinds": [
+      "pork"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:513228"
@@ -1933,7 +2093,9 @@
   {
     "id": "gi:2017-108-20",
     "title": "宜宾大头菜",
-    "kind": "vegetable",
+    "kinds": [
+      "pickle"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:511502"
@@ -1957,7 +2119,9 @@
   {
     "id": "gi:2017-108-21",
     "title": "江安黑山羊",
-    "kind": "meat",
+    "kinds": [
+      "goat"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:511523"
@@ -1981,7 +2145,9 @@
   {
     "id": "gi:2017-108-22",
     "title": "观音豆干",
-    "kind": "prepared",
+    "kinds": [
+      "tofu"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:511724"
@@ -2005,7 +2171,9 @@
   {
     "id": "gi:2017-108-23",
     "title": "新民场生菜",
-    "kind": "vegetable",
+    "kinds": [
+      "lettuce"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:510117"
@@ -2029,7 +2197,9 @@
   {
     "id": "gi:2017-108-24",
     "title": "兴文猕猴桃",
-    "kind": "fruit",
+    "kinds": [
+      "kiwifruit"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:511528"
@@ -2053,7 +2223,9 @@
   {
     "id": "gi:2017-108-25",
     "title": "钟山葡萄",
-    "kind": "fruit",
+    "kinds": [
+      "grape"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:520201"
@@ -2077,7 +2249,9 @@
   {
     "id": "gi:2017-108-26",
     "title": "岱瓮杨梅",
-    "kind": "fruit",
+    "kinds": [
+      "bayberry"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:520203"
@@ -2101,7 +2275,9 @@
   {
     "id": "gi:2017-108-27",
     "title": "威宁芸豆",
-    "kind": "grain",
+    "kinds": [
+      "kidney-bean"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:520526"
@@ -2125,7 +2301,9 @@
   {
     "id": "gi:2017-108-28",
     "title": "锦屏腌鱼",
-    "kind": "aquatic",
+    "kinds": [
+      "fish-product"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:522628"
@@ -2149,7 +2327,9 @@
   {
     "id": "gi:2017-108-29",
     "title": "七舍茶",
-    "kind": "tea",
+    "kinds": [
+      "green-tea"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:522301"
@@ -2173,7 +2353,9 @@
   {
     "id": "gi:2017-108-30",
     "title": "九层山茶",
-    "kind": "tea",
+    "kinds": [
+      "green-tea"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:520203"
@@ -2197,7 +2379,9 @@
   {
     "id": "gi:2017-108-31",
     "title": "晴隆绿茶",
-    "kind": "tea",
+    "kinds": [
+      "green-tea"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:522324"
@@ -2221,7 +2405,9 @@
   {
     "id": "gi:2017-117-1",
     "title": "涉县黑枣",
-    "kind": "fruit",
+    "kinds": [
+      "persimmon"
+    ],
     "region": "cn:130000",
     "areas": [
       "cn:130426"
@@ -2245,7 +2431,9 @@
   {
     "id": "gi:2017-117-2",
     "title": "南丰黄酒",
-    "kind": "drink",
+    "kinds": [
+      "huangjiu"
+    ],
     "region": "cn:340000",
     "areas": [
       "cn:341821"
@@ -2269,7 +2457,9 @@
   {
     "id": "gi:2017-117-3",
     "title": "柘城辣椒",
-    "kind": "vegetable",
+    "kinds": [
+      "chilli"
+    ],
     "region": "cn:410000",
     "areas": [
       "cn:411424"
@@ -2293,7 +2483,9 @@
   {
     "id": "gi:2017-117-4",
     "title": "大田柿花",
-    "kind": "fruit",
+    "kinds": [
+      "preserved-fruit"
+    ],
     "region": "cn:440000",
     "areas": [
       "cn:441424"
@@ -2317,7 +2509,9 @@
   {
     "id": "gi:2017-117-5",
     "title": "七畲径茶",
-    "kind": "tea",
+    "kinds": [
+      "green-tea"
+    ],
     "region": "cn:440000",
     "areas": [
       "cn:441424"
@@ -2341,7 +2535,9 @@
   {
     "id": "gi:2017-117-6",
     "title": "都安书画纸",
-    "kind": "not-food",
+    "kinds": [
+      "not-food"
+    ],
     "region": "cn:450000",
     "areas": [
       "cn:451228"
@@ -2365,7 +2561,9 @@
   {
     "id": "gi:2017-117-8",
     "title": "石塘生姜",
-    "kind": "vegetable",
+    "kinds": [
+      "ginger"
+    ],
     "region": "cn:450000",
     "areas": [
       "cn:450324"
@@ -2389,7 +2587,9 @@
   {
     "id": "gi:2017-117-9",
     "title": "百色山茶油",
-    "kind": "condiment",
+    "kinds": [
+      "camellia-oil"
+    ],
     "region": "cn:450000",
     "areas": [
       "cn:451000"
@@ -2413,7 +2613,9 @@
   {
     "id": "gi:2017-117-10",
     "title": "古辣香米",
-    "kind": "grain",
+    "kinds": [
+      "rice"
+    ],
     "region": "cn:450000",
     "areas": [
       "cn:450126"
@@ -2437,7 +2639,9 @@
   {
     "id": "gi:2017-117-11",
     "title": "合浦大月饼",
-    "kind": "prepared",
+    "kinds": [
+      "mooncake"
+    ],
     "region": "cn:450000",
     "areas": [
       "cn:450521"
@@ -2461,7 +2665,9 @@
   {
     "id": "gi:2017-117-12",
     "title": "十万山牛大力",
-    "kind": "other",
+    "kinds": [
+      "niudali"
+    ],
     "region": "cn:450000",
     "areas": [
       "cn:450600"
@@ -2485,7 +2691,9 @@
   {
     "id": "gi:2017-117-13",
     "title": "隆林板栗",
-    "kind": "nut",
+    "kinds": [
+      "chestnut"
+    ],
     "region": "cn:450000",
     "areas": [
       "cn:451031"
@@ -2509,7 +2717,9 @@
   {
     "id": "gi:2017-117-14",
     "title": "那林鱼",
-    "kind": "aquatic",
+    "kinds": [
+      "grass-carp"
+    ],
     "region": "cn:450000",
     "areas": [
       "cn:450923"
@@ -2533,7 +2743,9 @@
   {
     "id": "gi:2017-117-15",
     "title": "清池茶",
-    "kind": "tea",
+    "kinds": [
+      "green-tea"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:520523"
@@ -2557,7 +2769,9 @@
   {
     "id": "gi:2017-117-16",
     "title": "安龙白及",
-    "kind": "herb",
+    "kinds": [
+      "bletilla"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:522328"
@@ -2581,7 +2795,9 @@
   {
     "id": "gi:2017-117-17",
     "title": "安龙石斛",
-    "kind": "herb",
+    "kinds": [
+      "dendrobium"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:522328"
@@ -2605,7 +2821,9 @@
   {
     "id": "gi:2017-117-18",
     "title": "威宁苹果",
-    "kind": "fruit",
+    "kinds": [
+      "apple"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:520526"
@@ -2629,7 +2847,9 @@
   {
     "id": "gi:2017-117-19",
     "title": "锦屏茶油",
-    "kind": "condiment",
+    "kinds": [
+      "camellia-oil"
+    ],
     "region": "cn:520000",
     "areas": [
       "cn:522628"
@@ -2653,7 +2873,9 @@
   {
     "id": "gi:2017-117-20",
     "title": "富平九眼莲",
-    "kind": "nut",
+    "kinds": [
+      "lotus-root"
+    ],
     "region": "cn:610000",
     "areas": [
       "cn:610528"
@@ -2677,7 +2899,9 @@
   {
     "id": "gi:2017-117-21",
     "title": "西乡牛肉干",
-    "kind": "meat",
+    "kinds": [
+      "beef"
+    ],
     "region": "cn:610000",
     "areas": [
       "cn:610724"
@@ -2701,7 +2925,9 @@
   {
     "id": "gi:2017-117-23",
     "title": "洛南核桃",
-    "kind": "nut",
+    "kinds": [
+      "walnut"
+    ],
     "region": "cn:610000",
     "areas": [
       "cn:611021"
@@ -2725,7 +2951,9 @@
   {
     "id": "gi:2017-117-24",
     "title": "略阳黄精",
-    "kind": "herb",
+    "kinds": [
+      "huangjing"
+    ],
     "region": "cn:610000",
     "areas": [
       "cn:610727"
@@ -2749,7 +2977,9 @@
   {
     "id": "gi:2017-117-25",
     "title": "洛南豆腐",
-    "kind": "prepared",
+    "kinds": [
+      "tofu"
+    ],
     "region": "cn:610000",
     "areas": [
       "cn:611021"
@@ -2773,7 +3003,9 @@
   {
     "id": "gi:2017-117-26",
     "title": "云盖寺挂面",
-    "kind": "prepared",
+    "kinds": [
+      "noodles"
+    ],
     "region": "cn:610000",
     "areas": [
       "cn:611025"
@@ -2797,7 +3029,9 @@
   {
     "id": "gi:2017-117-27",
     "title": "华州皮影",
-    "kind": "not-food",
+    "kinds": [
+      "not-food"
+    ],
     "region": "cn:610000",
     "areas": [
       "cn:610503"
@@ -2821,7 +3055,9 @@
   {
     "id": "gi:2017-117-29",
     "title": "靖远文冠果油",
-    "kind": "condiment",
+    "kinds": [
+      "other-oil"
+    ],
     "region": "cn:620000",
     "areas": [
       "cn:620421"
@@ -2845,7 +3081,9 @@
   {
     "id": "gi:2017-117-30",
     "title": "会宁胡麻油",
-    "kind": "condiment",
+    "kinds": [
+      "flax-oil"
+    ],
     "region": "cn:620000",
     "areas": [
       "cn:620422"

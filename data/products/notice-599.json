@@ -2,7 +2,9 @@
   {
     "id": "gi:599-1",
     "title": "迁西栗蘑",
-    "kind": "vegetable",
+    "kinds": [
+      "farmed-mushroom"
+    ],
     "region": "cn:130000",
     "areas": [
       "cn:130227"
@@ -26,7 +28,9 @@
   {
     "id": "gi:599-2",
     "title": "张北马铃薯",
-    "kind": "vegetable",
+    "kinds": [
+      "potato"
+    ],
     "region": "cn:130000",
     "areas": [
       "cn:130722"
@@ -50,7 +54,9 @@
   {
     "id": "gi:599-3",
     "title": "砀山黄桃",
-    "kind": "fruit",
+    "kinds": [
+      "peach"
+    ],
     "region": "cn:340000",
     "areas": [
       "cn:341321"
@@ -74,7 +80,9 @@
   {
     "id": "gi:599-4",
     "title": "黟县香榧",
-    "kind": "nut",
+    "kinds": [
+      "torreya"
+    ],
     "region": "cn:340000",
     "areas": [
       "cn:341023"
@@ -98,7 +106,9 @@
   {
     "id": "gi:599-5",
     "title": "和县辣椒",
-    "kind": "vegetable",
+    "kinds": [
+      "chilli"
+    ],
     "region": "cn:340000",
     "areas": [
       "cn:340523"
@@ -122,7 +132,9 @@
   {
     "id": "gi:599-6",
     "title": "王庄花生",
-    "kind": "nut",
+    "kinds": [
+      "peanut"
+    ],
     "region": "cn:340000",
     "areas": [
       "cn:340323"
@@ -146,7 +158,9 @@
   {
     "id": "gi:599-7",
     "title": "阳信鸭梨",
-    "kind": "fruit",
+    "kinds": [
+      "pear"
+    ],
     "region": "cn:370000",
     "areas": [
       "cn:371622"
@@ -170,7 +184,9 @@
   {
     "id": "gi:599-8",
     "title": "莒南花生",
-    "kind": "nut",
+    "kinds": [
+      "peanut"
+    ],
     "region": "cn:370000",
     "areas": [
       "cn:371327"
@@ -194,7 +210,9 @@
   {
     "id": "gi:599-9",
     "title": "金湾黄立鱼",
-    "kind": "aquatic",
+    "kinds": [
+      "marine-fish"
+    ],
     "region": "cn:440000",
     "areas": [
       "cn:440404"
@@ -223,7 +241,9 @@
   {
     "id": "gi:599-10",
     "title": "德庆巴戟",
-    "kind": "herb",
+    "kinds": [
+      "morinda"
+    ],
     "region": "cn:440000",
     "areas": [
       "cn:441226"
@@ -247,7 +267,9 @@
   {
     "id": "gi:599-11",
     "title": "平南石硖龙眼",
-    "kind": "fruit",
+    "kinds": [
+      "longan"
+    ],
     "region": "cn:450000",
     "areas": [
       "cn:450821"
@@ -271,7 +293,9 @@
   {
     "id": "gi:599-12",
     "title": "北海沙虫",
-    "kind": "aquatic",
+    "kinds": [
+      "marine-worm"
+    ],
     "region": "cn:450000",
     "areas": [
       "cn:450500"
@@ -295,7 +319,9 @@
   {
     "id": "gi:599-13",
     "title": "石棉枇杷",
-    "kind": "fruit",
+    "kinds": [
+      "loquat"
+    ],
     "region": "cn:510000",
     "areas": [
       "cn:511824"

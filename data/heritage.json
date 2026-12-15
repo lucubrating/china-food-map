@@ -2,7 +2,9 @@
   {
     "id": "heritage:IX-10:140100",
     "title": "中医养生（药膳八珍汤）",
-    "kind": "cuisine",
+    "kinds": [
+      "dish"
+    ],
     "level": "national",
     "region": "cn:140000",
     "place": "山西省太原市",
@@ -25,7 +27,9 @@
   {
     "id": "heritage:IX-10:350582",
     "title": "中医养生（灵源万应茶）",
-    "kind": "tea",
+    "kinds": [
+      "medicinal-tea"
+    ],
     "level": "national",
     "region": "cn:350000",
     "place": "福建省晋江市",
@@ -48,7 +52,9 @@
   {
     "id": "heritage:IX-10:350822",
     "title": "中医养生（永定万应茶）",
-    "kind": "tea",
+    "kinds": [
+      "medicinal-tea"
+    ],
     "level": "national",
     "region": "cn:350000",
     "place": "福建省永定县",
@@ -71,7 +77,9 @@
   {
     "id": "heritage:IX-15:520000",
     "title": "苗医药（九节茶药制作工艺）",
-    "kind": "tea",
+    "kinds": [
+      "sarcandra"
+    ],
     "level": "national",
     "region": "cn:520000",
     "place": "贵州省黔东南苗族侗族自治州",
@@ -94,7 +102,9 @@
   {
     "id": "heritage:IX-21:653125",
     "title": "维吾尔医药（食物疗法）",
-    "kind": "cuisine",
+    "kinds": [
+      "custom"
+    ],
     "level": "national",
     "region": "cn:650000",
     "place": "新疆维吾尔自治区莎车县",
@@ -117,7 +127,9 @@
   {
     "id": "heritage:IX-21:653225",
     "title": "维吾尔医药（和田药茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "medicinal-tea"
+    ],
     "level": "national",
     "region": "cn:650000",
     "place": "新疆维吾尔自治区和田地区策勒县",
@@ -140,7 +152,9 @@
   {
     "id": "heritage:IX-3:440705",
     "title": "中药炮制技艺（新会陈皮炮制技艺）",
-    "kind": "condiment",
+    "kinds": [
+      "chenpi"
+    ],
     "level": "national",
     "region": "cn:440000",
     "place": "广东省江门市新会区",
@@ -163,7 +177,9 @@
   {
     "id": "heritage:VII-53:140522",
     "title": "面花（阳城焙面面塑）",
-    "kind": "staple",
+    "kinds": [
+      "bread"
+    ],
     "level": "national",
     "region": "cn:140000",
     "place": "山西省阳城县",
@@ -186,7 +202,9 @@
   {
     "id": "heritage:VII-53:140823",
     "title": "面花（闻喜花馍）",
-    "kind": "staple",
+    "kinds": [
+      "bread"
+    ],
     "level": "national",
     "region": "cn:140000",
     "place": "山西省闻喜县",
@@ -209,7 +227,9 @@
   {
     "id": "heritage:VII-53:140825",
     "title": "面花（新绛面塑）",
-    "kind": "staple",
+    "kinds": [
+      "bread"
+    ],
     "level": "national",
     "region": "cn:140000",
     "place": "山西省新绛县",
@@ -232,7 +252,9 @@
   {
     "id": "heritage:VII-53:140921",
     "title": "面花（定襄面塑）",
-    "kind": "staple",
+    "kinds": [
+      "bread"
+    ],
     "level": "national",
     "region": "cn:140000",
     "place": "山西省定襄县",
@@ -255,7 +277,9 @@
   {
     "id": "heritage:VII-53:141127",
     "title": "面花（岚县面塑）",
-    "kind": "staple",
+    "kinds": [
+      "bread"
+    ],
     "level": "national",
     "region": "cn:140000",
     "place": "山西省岚县",
@@ -278,7 +302,9 @@
   {
     "id": "heritage:VII-53:371525",
     "title": "面花（郎庄面塑）",
-    "kind": "staple",
+    "kinds": [
+      "bread"
+    ],
     "level": "national",
     "region": "cn:370000",
     "place": "山东省冠县",
@@ -301,7 +327,9 @@
   {
     "id": "heritage:VII-53:610632",
     "title": "面花（黄陵面花）",
-    "kind": "staple",
+    "kinds": [
+      "bread"
+    ],
     "level": "national",
     "region": "cn:610000",
     "place": "陕西省黄陵县",
@@ -324,7 +352,9 @@
   {
     "id": "heritage:VII-88:320321",
     "title": "糖塑（丰县糖人贡）",
-    "kind": "staple",
+    "kinds": [
+      "sweet"
+    ],
     "level": "national",
     "region": "cn:320000",
     "place": "江苏省徐州市丰县",
@@ -347,7 +377,9 @@
   {
     "id": "heritage:VII-88:429006",
     "title": "糖塑（天门糖塑）",
-    "kind": "staple",
+    "kinds": [
+      "sweet"
+    ],
     "level": "national",
     "region": "cn:420000",
     "place": "湖北省天门市",
@@ -370,7 +402,9 @@
   {
     "id": "heritage:VII-88:510100",
     "title": "糖塑（成都糖画）",
-    "kind": "staple",
+    "kinds": [
+      "sweet"
+    ],
     "level": "national",
     "region": "cn:510000",
     "place": "四川省成都市",
@@ -393,7 +427,9 @@
   {
     "id": "heritage:VIII-144:110105",
     "title": "蒸馏酒传统酿造技艺（北京二锅头酒传统酿造技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "baijiu"
+    ],
     "level": "national",
     "region": "cn:110000",
     "place": "北京红星股份有限公司",
@@ -416,7 +452,9 @@
   {
     "id": "heritage:VIII-144:110113",
     "title": "蒸馏酒传统酿造技艺（北京二锅头酒传统酿造技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "baijiu"
+    ],
     "level": "national",
     "region": "cn:110000",
     "place": "北京顺鑫农业股份有限公司",
@@ -439,7 +477,9 @@
   {
     "id": "heritage:VIII-144:130821",
     "title": "蒸馏酒传统酿造技艺（板城烧锅酒传统五甑酿造技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "baijiu"
+    ],
     "level": "national",
     "region": "cn:130000",
     "place": "河北省承德县",
@@ -462,7 +502,9 @@
   {
     "id": "heritage:VIII-144:130823",
     "title": "蒸馏酒传统酿造技艺（山庄老酒传统酿造技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "baijiu"
+    ],
     "level": "national",
     "region": "cn:130000",
     "place": "河北省平泉县",
@@ -485,7 +527,9 @@
   {
     "id": "heritage:VIII-144:131100",
     "title": "蒸馏酒传统酿造技艺（衡水老白干传统酿造技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "baijiu"
+    ],
     "level": "national",
     "region": "cn:130000",
     "place": "河北省衡水市",
@@ -508,7 +552,9 @@
   {
     "id": "heritage:VIII-144:140600",
     "title": "蒸馏酒传统酿造技艺（梨花春白酒传统酿造技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "baijiu"
+    ],
     "level": "national",
     "region": "cn:140000",
     "place": "山西省朔州市",
@@ -531,7 +577,9 @@
   {
     "id": "heritage:VIII-144:210100",
     "title": "蒸馏酒传统酿造技艺（老龙口白酒传统酿造技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "baijiu"
+    ],
     "level": "national",
     "region": "cn:210000",
     "place": "辽宁省沈阳市",
@@ -554,7 +602,9 @@
   {
     "id": "heritage:VIII-144:220521",
     "title": "蒸馏酒传统酿造技艺（大泉源酒传统酿造技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "baijiu"
+    ],
     "level": "national",
     "region": "cn:220000",
     "place": "吉林省通化县",
@@ -577,7 +627,9 @@
   {
     "id": "heritage:VIII-144:321300",
     "title": "蒸馏酒传统酿造技艺（洋河酒酿造技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "baijiu"
+    ],
     "level": "national",
     "region": "cn:320000",
     "place": "江苏省宿迁市",
@@ -600,7 +652,9 @@
   {
     "id": "heritage:VIII-144:341600",
     "title": "蒸馏酒传统酿造技艺（古井贡酒酿造技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "baijiu"
+    ],
     "level": "national",
     "region": "cn:340000",
     "place": "安徽省亳州市",
@@ -623,7 +677,9 @@
   {
     "id": "heritage:VIII-144:370784",
     "title": "蒸馏酒传统酿造技艺（景芝酒传统酿造技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "baijiu"
+    ],
     "level": "national",
     "region": "cn:370000",
     "place": "山东省潍坊市安丘市",
@@ -646,7 +702,9 @@
   {
     "id": "heritage:VIII-144:410421",
     "title": "蒸馏酒传统酿造技艺（宝丰酒传统酿造技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "baijiu"
+    ],
     "level": "national",
     "region": "cn:410000",
     "place": "河南省宝丰县",
@@ -669,7 +727,9 @@
   {
     "id": "heritage:VIII-144:510100",
     "title": "蒸馏酒传统酿造技艺（水井坊酒传统酿造技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "baijiu"
+    ],
     "level": "national",
     "region": "cn:510000",
     "place": "四川省成都市",
@@ -692,7 +752,9 @@
   {
     "id": "heritage:VIII-144:510525",
     "title": "蒸馏酒传统酿造技艺（古蔺郎酒传统酿造技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "baijiu"
+    ],
     "level": "national",
     "region": "cn:510000",
     "place": "四川省古蔺县",
@@ -715,7 +777,9 @@
   {
     "id": "heritage:VIII-144:510683",
     "title": "蒸馏酒传统酿造技艺（剑南春酒传统酿造技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "baijiu"
+    ],
     "level": "national",
     "region": "cn:510000",
     "place": "四川省绵竹市",
@@ -738,7 +802,9 @@
   {
     "id": "heritage:VIII-144:510922",
     "title": "蒸馏酒传统酿造技艺（沱牌曲酒传统酿造技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "baijiu"
+    ],
     "level": "national",
     "region": "cn:510000",
     "place": "四川省射洪县",
@@ -761,7 +827,9 @@
   {
     "id": "heritage:VIII-144:511500",
     "title": "蒸馏酒传统酿造技艺（五粮液酒传统酿造技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "baijiu"
+    ],
     "level": "national",
     "region": "cn:510000",
     "place": "四川省宜宾市",
@@ -784,7 +852,9 @@
   {
     "id": "heritage:VIII-144:520303",
     "title": "蒸馏酒传统酿造技艺（董酒酿制技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "baijiu"
+    ],
     "level": "national",
     "region": "cn:520000",
     "place": "贵州省遵义市汇川区",
@@ -807,7 +877,9 @@
   {
     "id": "heritage:VIII-144:610322",
     "title": "蒸馏酒传统酿造技艺（西凤酒酿造技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "baijiu"
+    ],
     "level": "national",
     "region": "cn:610000",
     "place": "陕西省宝鸡市凤翔区",
@@ -830,7 +902,9 @@
   {
     "id": "heritage:VIII-144:630223",
     "title": "蒸馏酒传统酿造技艺（青海青稞酒传统酿造技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "baijiu"
+    ],
     "level": "national",
     "region": "cn:630000",
     "place": "青海省海东市互助土族自治县",
@@ -853,7 +927,9 @@
   {
     "id": "heritage:VIII-145:130625",
     "title": "酿造酒传统酿造技艺（刘伶醉酒酿造技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "baijiu"
+    ],
     "level": "national",
     "region": "cn:130000",
     "place": "河北省保定市徐水区",
@@ -876,7 +952,9 @@
   {
     "id": "heritage:VIII-145:320482",
     "title": "酿造酒传统酿造技艺（封缸酒传统酿造技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "huangjiu"
+    ],
     "level": "national",
     "region": "cn:320000",
     "place": "江苏省金坛市",
@@ -899,7 +977,9 @@
   {
     "id": "heritage:VIII-145:321181",
     "title": "酿造酒传统酿造技艺（封缸酒传统酿造技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "huangjiu"
+    ],
     "level": "national",
     "region": "cn:320000",
     "place": "江苏省丹阳市",
@@ -922,7 +1002,9 @@
   {
     "id": "heritage:VIII-145:330700",
     "title": "酿造酒传统酿造技艺（金华酒传统酿造技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "huangjiu"
+    ],
     "level": "national",
     "region": "cn:330000",
     "place": "浙江省金华市",
@@ -945,7 +1027,9 @@
   {
     "id": "heritage:VIII-145:350923",
     "title": "酿造酒传统酿造技艺（红粬黄酒酿造技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "huangjiu"
+    ],
     "level": "national",
     "region": "cn:350000",
     "place": "福建省宁德市屏南县",
@@ -968,7 +1052,9 @@
   {
     "id": "heritage:VIII-146:110111",
     "title": "配制酒传统酿造技艺（菊花白酒传统酿造技艺）",
-    "kind": "liquor",
+    "kinds": [
+      "infused-liquor"
+    ],
     "level": "national",
     "region": "cn:110000",
     "place": "北京仁和酒业有限责任公司",
@@ -991,7 +1077,9 @@
   {
     "id": "heritage:VIII-147:110101",
     "title": "花茶制作技艺（吴裕泰茉莉花茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "scented-tea"
+    ],
     "level": "national",
     "region": "cn:110000",
     "place": "北京市东城区",
@@ -1014,7 +1102,9 @@
   {
     "id": "heritage:VIII-147:110102",
     "title": "花茶制作技艺（张一元茉莉花茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "scented-tea"
+    ],
     "level": "national",
     "region": "cn:110000",
     "place": "北京张一元茶叶有限责任公司",
@@ -1037,7 +1127,9 @@
   {
     "id": "heritage:VIII-147:350104",
     "title": "花茶制作技艺（福州茉莉花茶窨制工艺）",
-    "kind": "tea",
+    "kinds": [
+      "scented-tea"
+    ],
     "level": "national",
     "region": "cn:350000",
     "place": "福建省福州市仓山区",
@@ -1060,7 +1152,9 @@
   {
     "id": "heritage:VIII-148:320100",
     "title": "绿茶制作技艺（雨花茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "green-tea"
+    ],
     "level": "national",
     "region": "cn:320000",
     "place": "江苏省南京市",
@@ -1083,7 +1177,9 @@
   {
     "id": "heritage:VIII-148:320506",
     "title": "绿茶制作技艺（碧螺春制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "green-tea"
+    ],
     "level": "national",
     "region": "cn:320000",
     "place": "江苏省苏州市吴中区",
@@ -1106,7 +1202,9 @@
   {
     "id": "heritage:VIII-148:330100",
     "title": "绿茶制作技艺（西湖龙井）",
-    "kind": "tea",
+    "kinds": [
+      "green-tea"
+    ],
     "level": "national",
     "region": "cn:330000",
     "place": "浙江省杭州市",
@@ -1129,7 +1227,9 @@
   {
     "id": "heritage:VIII-148:330522",
     "title": "绿茶制作技艺（紫笋茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "green-tea"
+    ],
     "level": "national",
     "region": "cn:330000",
     "place": "浙江省长兴县",
@@ -1152,7 +1252,9 @@
   {
     "id": "heritage:VIII-148:330523",
     "title": "绿茶制作技艺（安吉白茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "green-tea"
+    ],
     "level": "national",
     "region": "cn:330000",
     "place": "浙江省安吉县",
@@ -1175,7 +1277,9 @@
   {
     "id": "heritage:VIII-148:330700",
     "title": "绿茶制作技艺（婺州举岩）",
-    "kind": "tea",
+    "kinds": [
+      "green-tea"
+    ],
     "level": "national",
     "region": "cn:330000",
     "place": "浙江省金华市",
@@ -1198,7 +1302,9 @@
   {
     "id": "heritage:VIII-148:341003",
     "title": "绿茶制作技艺（太平猴魁）",
-    "kind": "tea",
+    "kinds": [
+      "green-tea"
+    ],
     "level": "national",
     "region": "cn:340000",
     "place": "安徽省黄山市黄山区",
@@ -1221,7 +1327,9 @@
   {
     "id": "heritage:VIII-148:341004",
     "title": "绿茶制作技艺（黄山毛峰）",
-    "kind": "tea",
+    "kinds": [
+      "green-tea"
+    ],
     "level": "national",
     "region": "cn:340000",
     "place": "安徽省黄山市徽州区",
@@ -1244,7 +1352,9 @@
   {
     "id": "heritage:VIII-148:341503",
     "title": "绿茶制作技艺（六安瓜片）",
-    "kind": "tea",
+    "kinds": [
+      "green-tea"
+    ],
     "level": "national",
     "region": "cn:340000",
     "place": "安徽省六安市裕安区",
@@ -1267,7 +1377,9 @@
   {
     "id": "heritage:VIII-148:360729",
     "title": "绿茶制作技艺（赣南客家擂茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "milk-tea"
+    ],
     "level": "national",
     "region": "cn:360000",
     "place": "江西省全南县",
@@ -1290,7 +1402,9 @@
   {
     "id": "heritage:VIII-148:361130",
     "title": "绿茶制作技艺（婺源绿茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "green-tea"
+    ],
     "level": "national",
     "region": "cn:360000",
     "place": "江西省婺源县",
@@ -1313,7 +1427,9 @@
   {
     "id": "heritage:VIII-148:411500",
     "title": "绿茶制作技艺（信阳毛尖茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "green-tea"
+    ],
     "level": "national",
     "region": "cn:410000",
     "place": "河南省信阳市",
@@ -1336,7 +1452,9 @@
   {
     "id": "heritage:VIII-148:422801",
     "title": "绿茶制作技艺（恩施玉露制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "green-tea"
+    ],
     "level": "national",
     "region": "cn:420000",
     "place": "湖北省恩施市",
@@ -1359,7 +1477,9 @@
   {
     "id": "heritage:VIII-148:511800",
     "title": "绿茶制作技艺（蒙山茶传统制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "green-tea"
+    ],
     "level": "national",
     "region": "cn:510000",
     "place": "四川省雅安市",
@@ -1382,7 +1502,9 @@
   {
     "id": "heritage:VIII-148:522701",
     "title": "绿茶制作技艺（都匀毛尖茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "green-tea"
+    ],
     "level": "national",
     "region": "cn:520000",
     "place": "贵州省都匀市",
@@ -1405,7 +1527,9 @@
   {
     "id": "heritage:VIII-149:341024",
     "title": "红茶制作技艺（祁门红茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "black-tea"
+    ],
     "level": "national",
     "region": "cn:340000",
     "place": "安徽省祁门县",
@@ -1428,7 +1552,9 @@
   {
     "id": "heritage:VIII-149:350981",
     "title": "红茶制作技艺（坦洋工夫茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "black-tea"
+    ],
     "level": "national",
     "region": "cn:350000",
     "place": "福建省宁德市福安市",
@@ -1451,7 +1577,9 @@
   {
     "id": "heritage:VIII-149:360424",
     "title": "红茶制作技艺（宁红茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "black-tea"
+    ],
     "level": "national",
     "region": "cn:360000",
     "place": "江西省九江市修水县",
@@ -1474,7 +1602,9 @@
   {
     "id": "heritage:VIII-149:530921",
     "title": "红茶制作技艺（滇红茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "black-tea"
+    ],
     "level": "national",
     "region": "cn:530000",
     "place": "云南省凤庆县",
@@ -1497,7 +1627,9 @@
   {
     "id": "heritage:VIII-150:350524",
     "title": "乌龙茶制作技艺（铁观音制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "oolong"
+    ],
     "level": "national",
     "region": "cn:350000",
     "place": "福建省安溪县",
@@ -1520,7 +1652,9 @@
   {
     "id": "heritage:VIII-150:350800",
     "title": "乌龙茶制作技艺（漳平水仙茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "oolong"
+    ],
     "level": "national",
     "region": "cn:350000",
     "place": "福建省龙岩市",
@@ -1543,7 +1677,9 @@
   {
     "id": "heritage:VIII-151:530821",
     "title": "普洱茶制作技艺（贡茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "dark-tea"
+    ],
     "level": "national",
     "region": "cn:530000",
     "place": "云南省宁洱哈尼族彝族自治县",
@@ -1566,7 +1702,9 @@
   {
     "id": "heritage:VIII-151:532822",
     "title": "普洱茶制作技艺（大益茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "dark-tea"
+    ],
     "level": "national",
     "region": "cn:530000",
     "place": "云南省勐海县",
@@ -1589,7 +1727,9 @@
   {
     "id": "heritage:VIII-152:420503",
     "title": "黑茶制作技艺（长盛川青砖茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "dark-tea"
+    ],
     "level": "national",
     "region": "cn:420000",
     "place": "湖北省宜昌市伍家岗区",
@@ -1612,7 +1752,9 @@
   {
     "id": "heritage:VIII-152:421281",
     "title": "黑茶制作技艺（赵李桥砖茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "dark-tea"
+    ],
     "level": "national",
     "region": "cn:420000",
     "place": "湖北省赤壁市",
@@ -1635,7 +1777,9 @@
   {
     "id": "heritage:VIII-152:430900",
     "title": "黑茶制作技艺（茯砖茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "dark-tea"
+    ],
     "level": "national",
     "region": "cn:430000",
     "place": "湖南省益阳市",
@@ -1658,7 +1802,9 @@
   {
     "id": "heritage:VIII-152:430923",
     "title": "黑茶制作技艺（千两茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "dark-tea"
+    ],
     "level": "national",
     "region": "cn:430000",
     "place": "湖南省安化县",
@@ -1681,7 +1827,9 @@
   {
     "id": "heritage:VIII-152:450421",
     "title": "黑茶制作技艺（六堡茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "dark-tea"
+    ],
     "level": "national",
     "region": "cn:450000",
     "place": "广西壮族自治区苍梧县",
@@ -1704,7 +1852,9 @@
   {
     "id": "heritage:VIII-152:511800",
     "title": "黑茶制作技艺（南路边茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "dark-tea"
+    ],
     "level": "national",
     "region": "cn:510000",
     "place": "四川省雅安市",
@@ -1727,7 +1877,9 @@
   {
     "id": "heritage:VIII-152:532900",
     "title": "黑茶制作技艺（下关沱茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "dark-tea"
+    ],
     "level": "national",
     "region": "cn:530000",
     "place": "云南省大理白族自治州",
@@ -1750,7 +1902,9 @@
   {
     "id": "heritage:VIII-152:610400",
     "title": "黑茶制作技艺（咸阳茯茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "dark-tea"
+    ],
     "level": "national",
     "region": "cn:610000",
     "place": "陕西省咸阳市",
@@ -1773,7 +1927,9 @@
   {
     "id": "heritage:VIII-153:140800",
     "title": "晒盐技艺（运城河东制盐技艺）",
-    "kind": "condiment",
+    "kinds": [
+      "salt"
+    ],
     "level": "national",
     "region": "cn:140000",
     "place": "山西省运城市",
@@ -1796,7 +1952,9 @@
   {
     "id": "heritage:VIII-153:320700",
     "title": "晒盐技艺（淮盐制作技艺）",
-    "kind": "condiment",
+    "kinds": [
+      "salt"
+    ],
     "level": "national",
     "region": "cn:320000",
     "place": "江苏省连云港市",
@@ -1819,7 +1977,9 @@
   {
     "id": "heritage:VIII-153:330225",
     "title": "晒盐技艺（海盐晒制技艺）",
-    "kind": "condiment",
+    "kinds": [
+      "salt"
+    ],
     "level": "national",
     "region": "cn:330000",
     "place": "浙江省象山县",
@@ -1842,7 +2002,9 @@
   {
     "id": "heritage:VIII-153:370783",
     "title": "晒盐技艺（卤水制盐技艺）",
-    "kind": "condiment",
+    "kinds": [
+      "salt"
+    ],
     "level": "national",
     "region": "cn:370000",
     "place": "山东省寿光市",
@@ -1865,7 +2027,9 @@
   {
     "id": "heritage:VIII-153:469003",
     "title": "晒盐技艺（海盐晒制技艺）",
-    "kind": "condiment",
+    "kinds": [
+      "salt"
+    ],
     "level": "national",
     "region": "cn:460000",
     "place": "海南省儋州市",
@@ -1888,7 +2052,9 @@
   {
     "id": "heritage:VIII-153:542129",
     "title": "晒盐技艺（井盐晒制技艺）",
-    "kind": "condiment",
+    "kinds": [
+      "salt"
+    ],
     "level": "national",
     "region": "cn:540000",
     "place": "西藏自治区芒康县",
@@ -1911,7 +2077,9 @@
   {
     "id": "heritage:VIII-154:310115",
     "title": "酱油酿造技艺（钱万隆酱油酿造技艺）",
-    "kind": "condiment",
+    "kinds": [
+      "soy-sauce"
+    ],
     "level": "national",
     "region": "cn:310000",
     "place": "上海市浦东新区",
@@ -1934,7 +2102,9 @@
   {
     "id": "heritage:VIII-154:510522",
     "title": "酱油酿造技艺（先市酱油酿造技艺）",
-    "kind": "condiment",
+    "kinds": [
+      "soy-sauce"
+    ],
     "level": "national",
     "region": "cn:510000",
     "place": "四川省合江县",
@@ -1957,7 +2127,9 @@
   {
     "id": "heritage:VIII-155:510124",
     "title": "豆瓣传统制作技艺（郫县豆瓣传统制作技艺）",
-    "kind": "condiment",
+    "kinds": [
+      "bean-paste"
+    ],
     "level": "national",
     "region": "cn:510000",
     "place": "四川省郫县",
@@ -1980,7 +2152,9 @@
   {
     "id": "heritage:VIII-156:500000",
     "title": "豆豉酿制技艺（永川豆豉酿制技艺）",
-    "kind": "condiment",
+    "kinds": [
+      "douchi"
+    ],
     "level": "national",
     "region": "cn:500000",
     "place": "重庆市",
@@ -2003,7 +2177,9 @@
   {
     "id": "heritage:VIII-156:510722",
     "title": "豆豉酿制技艺（潼川豆豉酿制技艺）",
-    "kind": "condiment",
+    "kinds": [
+      "douchi"
+    ],
     "level": "national",
     "region": "cn:510000",
     "place": "四川省三台县",
@@ -2026,7 +2202,9 @@
   {
     "id": "heritage:VIII-157:110108",
     "title": "腐乳酿造技艺（王致和腐乳酿造技艺）",
-    "kind": "condiment",
+    "kinds": [
+      "fermented-tofu"
+    ],
     "level": "national",
     "region": "cn:110000",
     "place": "北京市海淀区",
@@ -2049,7 +2227,9 @@
   {
     "id": "heritage:VIII-158:110102",
     "title": "酱菜制作技艺（六必居酱菜制作技艺）",
-    "kind": "condiment",
+    "kinds": [
+      "pickle"
+    ],
     "level": "national",
     "region": "cn:110000",
     "place": "北京六必居食品有限公司",
@@ -2072,7 +2252,9 @@
   {
     "id": "heritage:VIII-159:500102",
     "title": "榨菜传统制作技艺（涪陵榨菜传统制作技艺）",
-    "kind": "condiment",
+    "kinds": [
+      "pickle"
+    ],
     "level": "national",
     "region": "cn:500000",
     "place": "重庆市涪陵区",
@@ -2095,7 +2277,9 @@
   {
     "id": "heritage:VIII-160:120101",
     "title": "传统面食制作技艺（天津“狗不理”包子制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "dumpling"
+    ],
     "level": "national",
     "region": "cn:120000",
     "place": "天津市和平区",
@@ -2118,7 +2302,9 @@
   {
     "id": "heritage:VIII-160:120103",
     "title": "传统面食制作技艺（桂发祥十八街麻花制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "snack"
+    ],
     "level": "national",
     "region": "cn:120000",
     "place": "天津市河西区",
@@ -2141,7 +2327,9 @@
   {
     "id": "heritage:VIII-160:140000",
     "title": "传统面食制作技艺（龙须拉面和刀削面制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "noodles"
+    ],
     "level": "national",
     "region": "cn:140000",
     "place": "山西省全晋会馆",
@@ -2159,7 +2347,9 @@
   {
     "id": "heritage:VIII-160:140000:14643",
     "title": "传统面食制作技艺（抿尖面和猫耳朵制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "noodles"
+    ],
     "level": "national",
     "region": "cn:140000",
     "place": "山西省晋韵楼",
@@ -2177,7 +2367,9 @@
   {
     "id": "heritage:VIII-160:140726",
     "title": "传统面食制作技艺（太谷饼制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "pastry"
+    ],
     "level": "national",
     "region": "cn:140000",
     "place": "山西省晋中市太谷区",
@@ -2200,7 +2392,9 @@
   {
     "id": "heritage:VIII-160:140824",
     "title": "传统面食制作技艺（稷山传统面点制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "bread"
+    ],
     "level": "national",
     "region": "cn:140000",
     "place": "山西省稷山县",
@@ -2223,7 +2417,9 @@
   {
     "id": "heritage:VIII-160:220300",
     "title": "传统面食制作技艺（李连贵熏肉大饼制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "bread"
+    ],
     "level": "national",
     "region": "cn:220000",
     "place": "吉林省四平市",
@@ -2246,7 +2442,9 @@
   {
     "id": "heritage:VIII-160:310114",
     "title": "传统面食制作技艺（南翔小笼馒头制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "dumpling"
+    ],
     "level": "national",
     "region": "cn:310000",
     "place": "上海市嘉定区",
@@ -2269,7 +2467,9 @@
   {
     "id": "heritage:VIII-160:330802",
     "title": "传统面食制作技艺（邵永丰麻饼制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "pastry"
+    ],
     "level": "national",
     "region": "cn:330000",
     "place": "浙江省衢州市柯城区",
@@ -2292,7 +2492,9 @@
   {
     "id": "heritage:VIII-160:331122",
     "title": "传统面食制作技艺（缙云烧饼制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "bread"
+    ],
     "level": "national",
     "region": "cn:330000",
     "place": "浙江省丽水市缙云县",
@@ -2315,7 +2517,9 @@
   {
     "id": "heritage:VIII-160:610000",
     "title": "传统面食制作技艺（西安贾三灌汤包子制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "dumpling"
+    ],
     "level": "national",
     "region": "cn:610000",
     "place": "陕西省",
@@ -2338,7 +2542,9 @@
   {
     "id": "heritage:VIII-160:610000:23792",
     "title": "传统面食制作技艺（老孙家羊肉泡馍制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "bread"
+    ],
     "level": "national",
     "region": "cn:610000",
     "place": "陕西省",
@@ -2356,7 +2562,9 @@
   {
     "id": "heritage:VIII-160:620100",
     "title": "传统面食制作技艺（兰州牛肉面制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "noodles"
+    ],
     "level": "national",
     "region": "cn:620000",
     "place": "甘肃省兰州市",
@@ -2379,7 +2587,9 @@
   {
     "id": "heritage:VIII-160:640521",
     "title": "传统面食制作技艺（中宁蒿子面制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "noodles"
+    ],
     "level": "national",
     "region": "cn:640000",
     "place": "宁夏回族自治区中卫市中宁县",
@@ -2402,7 +2612,9 @@
   {
     "id": "heritage:VIII-160:650000",
     "title": "传统面食制作技艺（馕制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "bread"
+    ],
     "level": "national",
     "region": "cn:650000",
     "place": "新疆维吾尔自治区",
@@ -2420,7 +2632,9 @@
   {
     "id": "heritage:VIII-160:654201",
     "title": "传统面食制作技艺（塔塔尔族传统糕点制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "pastry"
+    ],
     "level": "national",
     "region": "cn:650000",
     "place": "新疆维吾尔自治区塔城地区塔城市",
@@ -2443,7 +2657,9 @@
   {
     "id": "heritage:VIII-161:321000",
     "title": "茶点制作技艺（富春茶点制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "dumpling"
+    ],
     "level": "national",
     "region": "cn:320000",
     "place": "江苏省扬州市",
@@ -2466,7 +2682,9 @@
   {
     "id": "heritage:VIII-162:370300",
     "title": "周村烧饼制作技艺",
-    "kind": "staple",
+    "kinds": [
+      "bread"
+    ],
     "level": "national",
     "region": "cn:370000",
     "place": "山东省淄博市",
@@ -2489,7 +2707,9 @@
   {
     "id": "heritage:VIII-163:140100",
     "title": "月饼传统制作技艺（郭杜林晋式月饼制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "mooncake"
+    ],
     "level": "national",
     "region": "cn:140000",
     "place": "山西省太原市",
@@ -2512,7 +2732,9 @@
   {
     "id": "heritage:VIII-163:440100",
     "title": "月饼传统制作技艺（安琪广式月饼制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "mooncake"
+    ],
     "level": "national",
     "region": "cn:440000",
     "place": "广东省安琪食品有限公司",
@@ -2535,7 +2757,9 @@
   {
     "id": "heritage:VIII-164:310101",
     "title": "素食制作技艺（功德林素食制作技艺）",
-    "kind": "cuisine",
+    "kinds": [
+      "cuisine"
+    ],
     "level": "national",
     "region": "cn:310000",
     "place": "上海功德林素食有限公司",
@@ -2558,7 +2782,9 @@
   {
     "id": "heritage:VIII-164:320100",
     "title": "素食制作技艺（绿柳居素食烹制技艺）",
-    "kind": "cuisine",
+    "kinds": [
+      "cuisine"
+    ],
     "level": "national",
     "region": "cn:320000",
     "place": "江苏省南京市",
@@ -2581,7 +2807,9 @@
   {
     "id": "heritage:VIII-165:610100",
     "title": "同盛祥牛羊肉泡馍制作技艺",
-    "kind": "staple",
+    "kinds": [
+      "bread"
+    ],
     "level": "national",
     "region": "cn:610000",
     "place": "陕西省西安市",
@@ -2604,7 +2832,9 @@
   {
     "id": "heritage:VIII-166:330700",
     "title": "火腿制作技艺（金华火腿腌制技艺）",
-    "kind": "meat",
+    "kinds": [
+      "pork"
+    ],
     "level": "national",
     "region": "cn:330000",
     "place": "浙江省金华市",
@@ -2627,7 +2857,9 @@
   {
     "id": "heritage:VIII-166:530381",
     "title": "火腿制作技艺（宣威火腿制作技艺）",
-    "kind": "meat",
+    "kinds": [
+      "pork"
+    ],
     "level": "national",
     "region": "cn:530000",
     "place": "云南省宣威县",
@@ -2650,7 +2882,9 @@
   {
     "id": "heritage:VIII-167:110101",
     "title": "烤鸭技艺（便宜坊焖炉烤鸭技艺）",
-    "kind": "meat",
+    "kinds": [
+      "duck"
+    ],
     "level": "national",
     "region": "cn:110000",
     "place": "北京便宜坊烤鸭集团有限公司",
@@ -2673,7 +2907,9 @@
   {
     "id": "heritage:VIII-167:110102",
     "title": "烤鸭技艺（全聚德挂炉烤鸭技艺）",
-    "kind": "meat",
+    "kinds": [
+      "duck"
+    ],
     "level": "national",
     "region": "cn:110000",
     "place": "北京市全聚德（集团）股份有限公司",
@@ -2696,7 +2932,9 @@
   {
     "id": "heritage:VIII-168:110100",
     "title": "牛羊肉烹制技艺（鸿宾楼全羊席制作技艺）",
-    "kind": "cuisine",
+    "kinds": [
+      "cuisine"
+    ],
     "level": "national",
     "region": "cn:110000",
     "place": "北京市鸿宾楼餐饮有限责任公司",
@@ -2714,7 +2952,10 @@
   {
     "id": "heritage:VIII-168:110100:14660",
     "title": "牛羊肉烹制技艺（北京烤肉制作技艺）",
-    "kind": "meat",
+    "kinds": [
+      "beef",
+      "sheep"
+    ],
     "level": "national",
     "region": "cn:110000",
     "place": "北京市聚德华天控股有限公司",
@@ -2732,7 +2973,9 @@
   {
     "id": "heritage:VIII-168:110101",
     "title": "牛羊肉烹制技艺（东来顺涮羊肉制作技艺）",
-    "kind": "meat",
+    "kinds": [
+      "sheep"
+    ],
     "level": "national",
     "region": "cn:110000",
     "place": "北京市东来顺集团有限责任公司",
@@ -2755,7 +2998,10 @@
   {
     "id": "heritage:VIII-168:110106",
     "title": "牛羊肉烹制技艺（月盛斋酱烧牛羊肉制作技艺）",
-    "kind": "meat",
+    "kinds": [
+      "beef",
+      "sheep"
+    ],
     "level": "national",
     "region": "cn:110000",
     "place": "北京月盛斋清真食品有限公司",
@@ -2778,7 +3024,9 @@
   {
     "id": "heritage:VIII-168:140728",
     "title": "牛羊肉烹制技艺（冠云平遥牛肉传统加工技艺）",
-    "kind": "meat",
+    "kinds": [
+      "beef"
+    ],
     "level": "national",
     "region": "cn:140000",
     "place": "山西省冠云平遥牛肉集团有限公司",
@@ -2801,7 +3049,9 @@
   {
     "id": "heritage:VIII-168:152900",
     "title": "牛羊肉烹制技艺（烤全羊技艺）",
-    "kind": "meat",
+    "kinds": [
+      "sheep"
+    ],
     "level": "national",
     "region": "cn:150000",
     "place": "内蒙古自治区阿拉善盟",
@@ -2824,7 +3074,9 @@
   {
     "id": "heritage:VIII-168:640300",
     "title": "牛羊肉烹制技艺（宁夏手抓羊肉制作技艺）",
-    "kind": "meat",
+    "kinds": [
+      "sheep"
+    ],
     "level": "national",
     "region": "cn:640000",
     "place": "宁夏回族自治区吴忠市",
@@ -2847,7 +3099,9 @@
   {
     "id": "heritage:VIII-169:110113",
     "title": "天福号酱肘子制作技艺",
-    "kind": "condiment",
+    "kinds": [
+      "pork"
+    ],
     "level": "national",
     "region": "cn:110000",
     "place": "北京天福号食品有限公司",
@@ -2870,7 +3124,9 @@
   {
     "id": "heritage:VIII-169:371202",
     "title": "酱肉制作技艺（亓氏酱香源肉食酱制技艺）",
-    "kind": "condiment",
+    "kinds": [
+      "pork"
+    ],
     "level": "national",
     "region": "cn:370000",
     "place": "山东省莱芜市莱城区",
@@ -2893,7 +3149,9 @@
   {
     "id": "heritage:VIII-170:140100",
     "title": "六味斋酱肉传统制作技艺",
-    "kind": "condiment",
+    "kinds": [
+      "pork"
+    ],
     "level": "national",
     "region": "cn:140000",
     "place": "山西省太原六味斋实业有限公司",
@@ -2916,7 +3174,9 @@
   {
     "id": "heritage:VIII-171:110101",
     "title": "都一处烧麦制作技艺",
-    "kind": "staple",
+    "kinds": [
+      "dumpling"
+    ],
     "level": "national",
     "region": "cn:110000",
     "place": "北京便宜坊烤鸭集团有限公司",
@@ -2939,7 +3199,9 @@
   {
     "id": "heritage:VIII-172:350100",
     "title": "聚春园佛跳墙制作技艺",
-    "kind": "cuisine",
+    "kinds": [
+      "dish"
+    ],
     "level": "national",
     "region": "cn:350000",
     "place": "福建省福州市",
@@ -2962,7 +3224,9 @@
   {
     "id": "heritage:VIII-173:410300",
     "title": "真不同洛阳水席制作技艺",
-    "kind": "cuisine",
+    "kinds": [
+      "cuisine"
+    ],
     "level": "national",
     "region": "cn:410000",
     "place": "河南省洛阳市",
@@ -2985,7 +3249,9 @@
   {
     "id": "heritage:VIII-203:350982",
     "title": "白茶制作技艺（福鼎白茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "white-tea"
+    ],
     "level": "national",
     "region": "cn:350000",
     "place": "福建省福鼎市",
@@ -3008,7 +3274,9 @@
   {
     "id": "heritage:VIII-204:110102",
     "title": "仿膳（清廷御膳）制作技艺",
-    "kind": "cuisine",
+    "kinds": [
+      "cuisine"
+    ],
     "level": "national",
     "region": "cn:110000",
     "place": "北京市西城区",
@@ -3031,7 +3299,9 @@
   {
     "id": "heritage:VIII-205:130600",
     "title": "直隶官府菜烹饪技艺",
-    "kind": "cuisine",
+    "kinds": [
+      "cuisine"
+    ],
     "level": "national",
     "region": "cn:130000",
     "place": "河北省保定市",
@@ -3054,7 +3324,9 @@
   {
     "id": "heritage:VIII-206:370881",
     "title": "孔府菜烹饪技艺",
-    "kind": "cuisine",
+    "kinds": [
+      "cuisine"
+    ],
     "level": "national",
     "region": "cn:370000",
     "place": "山东省曲阜市",
@@ -3077,7 +3349,9 @@
   {
     "id": "heritage:VIII-207:330400",
     "title": "五芳斋粽子制作技艺",
-    "kind": "staple",
+    "kinds": [
+      "dumpling"
+    ],
     "level": "national",
     "region": "cn:330000",
     "place": "浙江省嘉兴市",
@@ -3100,7 +3374,9 @@
   {
     "id": "heritage:VIII-226:152530",
     "title": "奶制品制作技艺（察干伊德）",
-    "kind": "staple",
+    "kinds": [
+      "cheese"
+    ],
     "level": "national",
     "region": "cn:150000",
     "place": "内蒙古自治区正蓝旗",
@@ -3123,7 +3399,9 @@
   {
     "id": "heritage:VIII-227:210100",
     "title": "辽菜传统烹饪技艺",
-    "kind": "cuisine",
+    "kinds": [
+      "cuisine"
+    ],
     "level": "national",
     "region": "cn:210000",
     "place": "辽宁省沈阳市",
@@ -3146,7 +3424,9 @@
   {
     "id": "heritage:VIII-228:222401",
     "title": "泡菜制作技艺（朝鲜族泡菜制作技艺）",
-    "kind": "condiment",
+    "kinds": [
+      "pickle"
+    ],
     "level": "national",
     "region": "cn:220000",
     "place": "吉林省延吉市",
@@ -3169,7 +3449,9 @@
   {
     "id": "heritage:VIII-229:230112",
     "title": "老汤精配制",
-    "kind": "condiment",
+    "kinds": [
+      "other-spice"
+    ],
     "level": "national",
     "region": "cn:230000",
     "place": "黑龙江省哈尔滨市阿城区",
@@ -3192,7 +3474,9 @@
   {
     "id": "heritage:VIII-230:310101",
     "title": "上海本帮菜肴传统烹饪技艺",
-    "kind": "cuisine",
+    "kinds": [
+      "cuisine"
+    ],
     "level": "national",
     "region": "cn:310000",
     "place": "上海市黄浦区",
@@ -3215,7 +3499,9 @@
   {
     "id": "heritage:VIII-231:330782",
     "title": "传统制糖技艺（义乌红糖制作技艺）",
-    "kind": "condiment",
+    "kinds": [
+      "sugar"
+    ],
     "level": "national",
     "region": "cn:330000",
     "place": "浙江省义乌市",
@@ -3238,7 +3524,9 @@
   {
     "id": "heritage:VIII-232:340400",
     "title": "豆腐传统制作技艺",
-    "kind": "staple",
+    "kinds": [
+      "tofu"
+    ],
     "level": "national",
     "region": "cn:340000",
     "place": "安徽省淮南市",
@@ -3261,7 +3549,9 @@
   {
     "id": "heritage:VIII-232:341521",
     "title": "豆腐传统制作技艺",
-    "kind": "staple",
+    "kinds": [
+      "tofu"
+    ],
     "level": "national",
     "region": "cn:340000",
     "place": "安徽省寿县",
@@ -3284,7 +3574,9 @@
   {
     "id": "heritage:VIII-232:370902",
     "title": "豆腐传统制作技艺",
-    "kind": "staple",
+    "kinds": [
+      "tofu"
+    ],
     "level": "national",
     "region": "cn:370000",
     "place": "山东省泰安市泰山区",
@@ -3307,7 +3599,9 @@
   {
     "id": "heritage:VIII-233:371400",
     "title": "德州扒鸡制作技艺",
-    "kind": "meat",
+    "kinds": [
+      "chicken"
+    ],
     "level": "national",
     "region": "cn:370000",
     "place": "山东省德州市",
@@ -3330,7 +3624,9 @@
   {
     "id": "heritage:VIII-234:370685",
     "title": "龙口粉丝传统制作技艺",
-    "kind": "staple",
+    "kinds": [
+      "glass-noodles"
+    ],
     "level": "national",
     "region": "cn:370000",
     "place": "山东省招远市",
@@ -3353,7 +3649,9 @@
   {
     "id": "heritage:VIII-235:532503",
     "title": "蒙自过桥米线制作技艺",
-    "kind": "staple",
+    "kinds": [
+      "rice-noodles"
+    ],
     "level": "national",
     "region": "cn:530000",
     "place": "云南省蒙自市",
@@ -3376,7 +3674,9 @@
   {
     "id": "heritage:VIII-266:330182",
     "title": "严东关五加皮酿酒技艺",
-    "kind": "liquor",
+    "kinds": [
+      "infused-liquor"
+    ],
     "level": "national",
     "region": "cn:330000",
     "place": "浙江省杭州市建德市",
@@ -3399,7 +3699,9 @@
   {
     "id": "heritage:VIII-267:430611",
     "title": "黄茶制作技艺（君山银针茶制作技艺）",
-    "kind": "tea",
+    "kinds": [
+      "yellow-tea"
+    ],
     "level": "national",
     "region": "cn:430000",
     "place": "湖南省岳阳市君山区",
@@ -3422,7 +3724,9 @@
   {
     "id": "heritage:VIII-268:533103",
     "title": "德昂族酸茶制作技艺",
-    "kind": "tea",
+    "kinds": [
+      "other-tea"
+    ],
     "level": "national",
     "region": "cn:530000",
     "place": "云南省德宏傣族景颇族自治州芒市",
@@ -3445,7 +3749,9 @@
   {
     "id": "heritage:VIII-270:340000",
     "title": "徽菜烹饪技艺",
-    "kind": "cuisine",
+    "kinds": [
+      "cuisine"
+    ],
     "level": "national",
     "region": "cn:340000",
     "place": "安徽省",
@@ -3463,7 +3769,9 @@
   {
     "id": "heritage:VIII-271:445100",
     "title": "潮州菜烹饪技艺",
-    "kind": "cuisine",
+    "kinds": [
+      "cuisine"
+    ],
     "level": "national",
     "region": "cn:440000",
     "place": "广东省潮州市",
@@ -3486,7 +3794,9 @@
   {
     "id": "heritage:VIII-272:510000",
     "title": "川菜烹饪技艺",
-    "kind": "cuisine",
+    "kinds": [
+      "cuisine"
+    ],
     "level": "national",
     "region": "cn:510000",
     "place": "四川省",
@@ -3504,7 +3814,9 @@
   {
     "id": "heritage:VIII-273:130425",
     "title": "食用油传统制作技艺（大名小磨香油制作技艺）",
-    "kind": "condiment",
+    "kinds": [
+      "sesame-oil"
+    ],
     "level": "national",
     "region": "cn:130000",
     "place": "河北省邯郸市大名县",
@@ -3527,7 +3839,9 @@
   {
     "id": "heritage:VIII-274:110116",
     "title": "果脯蜜饯制作技艺（北京果脯传统制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "preserved-fruit"
+    ],
     "level": "national",
     "region": "cn:110000",
     "place": "北京市怀柔区",
@@ -3550,7 +3864,9 @@
   {
     "id": "heritage:VIII-274:431229",
     "title": "果脯蜜饯制作技艺（雕花蜜饯制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "preserved-fruit"
+    ],
     "level": "national",
     "region": "cn:430000",
     "place": "湖南省怀化市靖州苗族侗族自治县",
@@ -3573,7 +3889,9 @@
   {
     "id": "heritage:VIII-275:310101",
     "title": "梨膏糖制作技艺（上海梨膏糖制作技艺）",
-    "kind": "condiment",
+    "kinds": [
+      "sweet"
+    ],
     "level": "national",
     "region": "cn:310000",
     "place": "上海市黄浦区",
@@ -3596,7 +3914,9 @@
   {
     "id": "heritage:VIII-276:350400",
     "title": "小吃制作技艺（沙县小吃制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "snack"
+    ],
     "level": "national",
     "region": "cn:350000",
     "place": "福建省三明市",
@@ -3619,7 +3939,9 @@
   {
     "id": "heritage:VIII-276:411622",
     "title": "小吃制作技艺（逍遥胡辣汤制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "snack"
+    ],
     "level": "national",
     "region": "cn:410000",
     "place": "河南省周口市西华县",
@@ -3642,7 +3964,9 @@
   {
     "id": "heritage:VIII-276:430100",
     "title": "小吃制作技艺（火宫殿臭豆腐制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "tofu"
+    ],
     "level": "national",
     "region": "cn:430000",
     "place": "湖南省长沙市",
@@ -3665,7 +3989,9 @@
   {
     "id": "heritage:VIII-277:440100",
     "title": "米粉制作技艺（沙河粉传统制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "rice-noodles"
+    ],
     "level": "national",
     "region": "cn:440000",
     "place": "广东省广州市",
@@ -3688,7 +4014,9 @@
   {
     "id": "heritage:VIII-277:450200",
     "title": "米粉制作技艺（柳州螺蛳粉制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "rice-noodles"
+    ],
     "level": "national",
     "region": "cn:450000",
     "place": "广西壮族自治区柳州市",
@@ -3711,7 +4039,9 @@
   {
     "id": "heritage:VIII-277:450300",
     "title": "米粉制作技艺（桂林米粉制作技艺）",
-    "kind": "staple",
+    "kinds": [
+      "rice-noodles"
+    ],
     "level": "national",
     "region": "cn:450000",
     "place": "广西壮族自治区桂林市",
@@ -3734,7 +4064,9 @@
   {
     "id": "heritage:VIII-278:450400",
     "title": "龟苓膏配制技艺",
-    "kind": "staple",
+    "kinds": [
+      "snack"
+    ],
     "level": "national",
     "region": "cn:450000",
     "place": "广西壮族自治区梧州市",
@@ -3757,7 +4089,9 @@
   {
     "id": "heritage:VIII-279:522601",
     "title": "凯里酸汤鱼制作技艺",
-    "kind": "meat",
+    "kinds": [
+      "dish"
+    ],
     "level": "national",
     "region": "cn:520000",
     "place": "贵州省黔东南苗族侗族自治州凯里市",
@@ -3780,7 +4114,9 @@
   {
     "id": "heritage:VIII-280:820000",
     "title": "土生葡人美食烹饪技艺",
-    "kind": "cuisine",
+    "kinds": [
+      "cuisine"
+    ],
     "level": "national",
     "region": "cn:820000",
     "place": "澳门特别行政区",
@@ -3798,7 +4134,9 @@
   {
     "id": "heritage:VIII-57:520000",
     "title": "茅台酒酿制技艺",
-    "kind": "liquor",
+    "kinds": [
+      "baijiu"
+    ],
     "level": "national",
     "region": "cn:520000",
     "place": "贵州省",
@@ -3816,7 +4154,9 @@
   {
     "id": "heritage:VIII-58:510500",
     "title": "泸州老窖酒酿制技艺",
-    "kind": "liquor",
+    "kinds": [
+      "baijiu"
+    ],
     "level": "national",
     "region": "cn:510000",
     "place": "四川省泸州市",
@@ -3839,7 +4179,9 @@
   {
     "id": "heritage:VIII-59:141182",
     "title": "杏花村汾酒酿制技艺",
-    "kind": "liquor",
+    "kinds": [
+      "baijiu"
+    ],
     "level": "national",
     "region": "cn:140000",
     "place": "山西省汾阳市",
@@ -3862,7 +4204,9 @@
   {
     "id": "heritage:VIII-60:330600",
     "title": "绍兴黄酒酿制技艺",
-    "kind": "liquor",
+    "kinds": [
+      "huangjiu"
+    ],
     "level": "national",
     "region": "cn:330000",
     "place": "浙江省绍兴市",
@@ -3885,7 +4229,9 @@
   {
     "id": "heritage:VIII-61:120223",
     "title": "酿醋技艺（独流老醋酿造技艺）",
-    "kind": "condiment",
+    "kinds": [
+      "vinegar"
+    ],
     "level": "national",
     "region": "cn:120000",
     "place": "天津市静海区",
@@ -3908,7 +4254,9 @@
   {
     "id": "heritage:VIII-61:140100",
     "title": "老陈醋酿制技艺（美和居老陈醋酿制技艺）",
-    "kind": "condiment",
+    "kinds": [
+      "vinegar"
+    ],
     "level": "national",
     "region": "cn:140000",
     "place": "山西省太原市",
@@ -3931,7 +4279,9 @@
   {
     "id": "heritage:VIII-61:140121",
     "title": "清徐老陈醋酿制技艺",
-    "kind": "condiment",
+    "kinds": [
+      "vinegar"
+    ],
     "level": "national",
     "region": "cn:140000",
     "place": "山西省清徐县",
@@ -3954,7 +4304,9 @@
   {
     "id": "heritage:VIII-61:141023",
     "title": "酿醋技艺（小米醋酿造技艺）",
-    "kind": "condiment",
+    "kinds": [
+      "vinegar"
+    ],
     "level": "national",
     "region": "cn:140000",
     "place": "山西省襄汾县",
@@ -3977,7 +4329,9 @@
   {
     "id": "heritage:VIII-61:511300",
     "title": "酿醋技艺（保宁醋传统酿造工艺）",
-    "kind": "condiment",
+    "kinds": [
+      "vinegar"
+    ],
     "level": "national",
     "region": "cn:510000",
     "place": "四川省南充市",
@@ -4000,7 +4354,9 @@
   {
     "id": "heritage:VIII-61:520381",
     "title": "酿醋技艺（赤水晒醋制作技艺）",
-    "kind": "condiment",
+    "kinds": [
+      "vinegar"
+    ],
     "level": "national",
     "region": "cn:520000",
     "place": "贵州省遵义市赤水市",
@@ -4023,7 +4379,9 @@
   {
     "id": "heritage:VIII-61:640300",
     "title": "酿醋技艺（吴忠老醋酿制技艺）",
-    "kind": "condiment",
+    "kinds": [
+      "vinegar"
+    ],
     "level": "national",
     "region": "cn:640000",
     "place": "宁夏回族自治区吴忠市",
@@ -4046,7 +4404,9 @@
   {
     "id": "heritage:VIII-62:321100",
     "title": "镇江恒顺香醋酿制技艺",
-    "kind": "condiment",
+    "kinds": [
+      "vinegar"
+    ],
     "level": "national",
     "region": "cn:320000",
     "place": "江苏省镇江市",
@@ -4069,7 +4429,9 @@
   {
     "id": "heritage:VIII-63:350782",
     "title": "武夷岩茶（大红袍）制作技艺",
-    "kind": "tea",
+    "kinds": [
+      "oolong"
+    ],
     "level": "national",
     "region": "cn:350000",
     "place": "福建省武夷山市",
@@ -4092,7 +4454,9 @@
   {
     "id": "heritage:VIII-64:510300",
     "title": "自贡井盐深钻汲制技艺",
-    "kind": "condiment",
+    "kinds": [
+      "salt"
+    ],
     "level": "national",
     "region": "cn:510000",
     "place": "四川省自贡市",
@@ -4115,7 +4479,9 @@
   {
     "id": "heritage:VIII-64:510923",
     "title": "自贡井盐深钻汲制技艺",
-    "kind": "condiment",
+    "kinds": [
+      "salt"
+    ],
     "level": "national",
     "region": "cn:510000",
     "place": "四川省大英县",
@@ -4138,7 +4504,9 @@
   {
     "id": "heritage:VIII-89:440100",
     "title": "凉茶",
-    "kind": "tea",
+    "kinds": [
+      "medicinal-tea"
+    ],
     "level": "national",
     "region": "cn:440000",
     "place": "广东省文化厅",
@@ -4161,7 +4529,9 @@
   {
     "id": "heritage:VIII-89:810000",
     "title": "凉茶",
-    "kind": "tea",
+    "kinds": [
+      "medicinal-tea"
+    ],
     "level": "national",
     "region": "cn:810000",
     "place": "香港特别行政区民政事务局",
@@ -4179,7 +4549,9 @@
   {
     "id": "heritage:VIII-89:820000",
     "title": "凉茶",
-    "kind": "tea",
+    "kinds": [
+      "medicinal-tea"
+    ],
     "level": "national",
     "region": "cn:820000",
     "place": "澳门特别行政区文化局",
@@ -4197,7 +4569,9 @@
   {
     "id": "heritage:X-107:445100",
     "title": "茶艺（潮州工夫茶艺）",
-    "kind": "tea",
+    "kinds": [
+      "tea-custom"
+    ],
     "level": "national",
     "region": "cn:440000",
     "place": "广东省潮州市",
@@ -4220,7 +4594,9 @@
   {
     "id": "heritage:X-107:450332",
     "title": "茶俗（瑶族油茶习俗）",
-    "kind": "tea",
+    "kinds": [
+      "tea-custom"
+    ],
     "level": "national",
     "region": "cn:450000",
     "place": "广西壮族自治区桂林市恭城瑶族自治县",
@@ -4243,7 +4619,9 @@
   {
     "id": "heritage:X-107:532901",
     "title": "茶俗（白族三道茶）",
-    "kind": "tea",
+    "kinds": [
+      "tea-custom"
+    ],
     "level": "national",
     "region": "cn:530000",
     "place": "云南省大理市",
@@ -4266,7 +4644,9 @@
   {
     "id": "heritage:X-140:330110",
     "title": "径山茶宴",
-    "kind": "tea",
+    "kinds": [
+      "tea-custom"
+    ],
     "level": "national",
     "region": "cn:330000",
     "place": "浙江省杭州市余杭区",
@@ -4289,7 +4669,8 @@
   {
     "id": "heritage:X-141:440403",
     "title": "装泥鱼习俗",
-    "kind": "farming",
+    "kinds": [],
+    "farming": "fishing",
     "level": "national",
     "region": "cn:440000",
     "place": "广东省珠海市斗门区",
@@ -4312,7 +4693,8 @@
   {
     "id": "heritage:X-145:540000",
     "title": "望果节",
-    "kind": "farming",
+    "kinds": [],
+    "farming": "gathering",
     "level": "national",
     "region": "cn:540000",
     "place": "西藏自治区",
@@ -4330,7 +4712,8 @@
   {
     "id": "heritage:X-149:361129",
     "title": "稻作习俗",
-    "kind": "farming",
+    "kinds": [],
+    "farming": "gathering",
     "level": "national",
     "region": "cn:360000",
     "place": "江西省万年县",
@@ -4353,7 +4736,9 @@
   {
     "id": "heritage:X-150:520325",
     "title": "仡佬族三幺台习俗",
-    "kind": "cuisine",
+    "kinds": [
+      "custom"
+    ],
     "level": "national",
     "region": "cn:520000",
     "place": "贵州省道真仡佬族苗族自治县",
@@ -4376,7 +4761,9 @@
   {
     "id": "heritage:X-179:320300",
     "title": "徐州伏羊食俗",
-    "kind": "cuisine",
+    "kinds": [
+      "custom"
+    ],
     "level": "national",
     "region": "cn:320000",
     "place": "江苏省徐州市",
@@ -4399,7 +4786,9 @@
   {
     "id": "heritage:X-180:632802",
     "title": "德都蒙古全席",
-    "kind": "cuisine",
+    "kinds": [
+      "cuisine"
+    ],
     "level": "national",
     "region": "cn:630000",
     "place": "青海省海西蒙古族藏族自治州德令哈市",
@@ -4422,7 +4811,9 @@
   {
     "id": "heritage:X-181:632322",
     "title": "尖扎达顿宴",
-    "kind": "cuisine",
+    "kinds": [
+      "cuisine"
+    ],
     "level": "national",
     "region": "cn:630000",
     "place": "青海省黄南藏族自治州尖扎县",
@@ -4445,7 +4836,9 @@
   {
     "id": "heritage:X-71:110116",
     "title": "元宵节（敛巧饭习俗）",
-    "kind": "cuisine",
+    "kinds": [
+      "custom"
+    ],
     "level": "national",
     "region": "cn:110000",
     "place": "北京市怀柔区",
@@ -4468,7 +4861,8 @@
   {
     "id": "heritage:X-72:330225",
     "title": "渔民开洋、谢洋节",
-    "kind": "farming",
+    "kinds": [],
+    "farming": "fishing",
     "level": "national",
     "region": "cn:330000",
     "place": "浙江省象山县",
@@ -4491,7 +4885,8 @@
   {
     "id": "heritage:X-72:330921",
     "title": "渔民开洋、谢洋节",
-    "kind": "farming",
+    "kinds": [],
+    "farming": "fishing",
     "level": "national",
     "region": "cn:330000",
     "place": "浙江省岱山县",
@@ -4514,7 +4909,8 @@
   {
     "id": "heritage:X-72:370282",
     "title": "渔民开洋、谢洋节",
-    "kind": "farming",
+    "kinds": [],
+    "farming": "fishing",
     "level": "national",
     "region": "cn:370000",
     "place": "山东省即墨市",
@@ -4537,7 +4933,8 @@
   {
     "id": "heritage:X-72:371082",
     "title": "渔民开洋、谢洋节",
-    "kind": "farming",
+    "kinds": [],
+    "farming": "fishing",
     "level": "national",
     "region": "cn:370000",
     "place": "山东省荣成市",
@@ -4560,7 +4957,8 @@
   {
     "id": "heritage:X-72:371100",
     "title": "渔民开洋、谢洋节",
-    "kind": "farming",
+    "kinds": [],
+    "farming": "fishing",
     "level": "national",
     "region": "cn:370000",
     "place": "山东省日照市",
@@ -4583,7 +4981,9 @@
   {
     "id": "heritage:X-84:330727",
     "title": "庙会（赶茶场）",
-    "kind": "tea",
+    "kinds": [
+      "tea-custom"
+    ],
     "level": "national",
     "region": "cn:330000",
     "place": "浙江省磐安县",
@@ -4606,7 +5006,8 @@
   {
     "id": "heritage:X-93:220621",
     "title": "长白山采参习俗",
-    "kind": "farming",
+    "kinds": [],
+    "farming": "gathering",
     "level": "national",
     "region": "cn:220000",
     "place": "吉林省抚松县",
@@ -4629,7 +5030,8 @@
   {
     "id": "heritage:X-94:220721",
     "title": "查干淖尔冬捕习俗",
-    "kind": "farming",
+    "kinds": [],
+    "farming": "fishing",
     "level": "national",
     "region": "cn:220000",
     "place": "吉林省前郭尔罗斯蒙古族自治县",

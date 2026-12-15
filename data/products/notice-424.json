@@ -2,7 +2,9 @@
   {
     "id": "gi:424-1",
     "title": "桐城水芹",
-    "kind": "vegetable",
+    "kinds": [
+      "celery"
+    ],
     "region": "cn:340000",
     "areas": [
       "cn:340881"
@@ -26,7 +28,9 @@
   {
     "id": "gi:424-2",
     "title": "伦教糕",
-    "kind": "prepared",
+    "kinds": [
+      "rice-cake"
+    ],
     "region": "cn:440000",
     "areas": [
       "cn:440606"
@@ -50,7 +54,9 @@
   {
     "id": "gi:424-3",
     "title": "马关草果",
-    "kind": "condiment",
+    "kinds": [
+      "other-spice"
+    ],
     "region": "cn:530000",
     "areas": [
       "cn:532625"
