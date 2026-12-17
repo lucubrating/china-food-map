@@ -182,7 +182,7 @@
       "title": "海鮮醬製作技藝"
     },
     "kinds": [
-      "seafood-sauce"
+      "bean-paste"
     ],
     "level": "regional",
     "region": "cn:810000",
@@ -270,7 +270,7 @@
       "title": "魚膠製作技藝"
     },
     "kinds": [
-      "aquatic-animal"
+      "fish-product"
     ],
     "level": "regional",
     "region": "cn:810000",
@@ -358,7 +358,8 @@
       "title": "臘味製作技藝"
     },
     "kinds": [
-      "pork"
+      "pork",
+      "duck"
     ],
     "level": "regional",
     "region": "cn:810000",
@@ -447,7 +448,7 @@
       "title": "鹹魚製作技藝"
     },
     "kinds": [
-      "marine-fish"
+      "fish-product"
     ],
     "level": "regional",
     "region": "cn:810000",
@@ -579,7 +580,7 @@
       "title": "手粉製作技藝"
     },
     "kinds": [
-      "rice-noodles"
+      "rice-cake"
     ],
     "level": "regional",
     "region": "cn:810000",
@@ -998,7 +999,9 @@
       "title": "捕魚技藝"
     },
     "kinds": [],
-    "farming": "fishing",
+    "farmingWays": [
+      "fishing"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -1019,7 +1022,9 @@
       "title": "海水魚養殖技藝"
     },
     "kinds": [],
-    "farming": "fishing",
+    "farmingWays": [
+      "aquaculture"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -1040,7 +1045,9 @@
       "title": "基圍操作技藝"
     },
     "kinds": [],
-    "farming": "fishing",
+    "farmingWays": [
+      "aquaculture"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -1061,7 +1068,9 @@
       "title": "淡水魚養殖技藝"
     },
     "kinds": [],
-    "farming": "fishing",
+    "farmingWays": [
+      "aquaculture"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -1082,7 +1091,9 @@
       "title": "蠔養殖技藝"
     },
     "kinds": [],
-    "farming": "fishing",
+    "farmingWays": [
+      "aquaculture"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -1103,7 +1114,9 @@
       "title": "稻米種植技藝"
     },
     "kinds": [],
-    "farming": "crops",
+    "farmingWays": [
+      "rice"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -1124,7 +1137,9 @@
       "title": "蔬菜種植技藝"
     },
     "kinds": [],
-    "farming": "crops",
+    "farmingWays": [
+      "vegetables"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -1167,7 +1182,9 @@
       "title": "蜂蜜製作技藝"
     },
     "kinds": [],
-    "farming": "silk-bees",
+    "farmingWays": [
+      "apiculture"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -1188,7 +1205,9 @@
       "title": "豬隻飼養技藝"
     },
     "kinds": [],
-    "farming": "livestock",
+    "farmingWays": [
+      "livestock"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -1209,7 +1228,9 @@
       "title": "雞隻飼養技藝"
     },
     "kinds": [],
-    "farming": "livestock",
+    "farmingWays": [
+      "livestock"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [

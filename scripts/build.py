@@ -47,11 +47,11 @@ ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-"
 # ranges, notes on how a record was placed) stay in data/ and out of what visitors download.
 PAGE_FIELDS = {
     "dishes": ("id", "title", "region", "listed", "refs", "related"),
-    "heritage": ("id", "title", "own", "kinds", "farming", "level", "region", "areas", "place", "body", "since", "refs", "coord", "approx", "collections", "elsewhere", "related"),
-    "products": ("id", "title", "own", "kinds", "region", "areas", "applicant", "gov", "since", "earlier", "earlier_names", "scheme", "refs", "coord", "approx", "pulled", "unused", "toward", "dual", "collections", "related"),
+    "heritage": ("id", "title", "own", "kinds", "farmingWays", "level", "region", "areas", "place", "body", "since", "refs", "coord", "approx", "collections", "elsewhere", "related"),
+    "products": ("id", "title", "own", "kinds", "region", "areas", "applicant", "gov", "since", "earlier", "gi_since", "agi_since", "earlier_names", "scheme", "refs", "coord", "approx", "pulled", "unused", "toward", "dual", "collections", "related"),
     # Agricultural product geographical indications that are not also GI products ("Agri-GIs").
     "agi": ("id", "title", "kinds", "region", "areas", "holder", "gov", "no", "since", "refs", "coord", "approx", "pulled", "unused", "toward", "collections", "related"),
-    "farm": ("id", "title", "kinds", "farming", "region", "areas", "batch", "since", "refs", "coord", "approx", "collections", "related"),
+    "farm": ("id", "title", "kinds", "farmingWays", "region", "areas", "batch", "since", "refs", "coord", "approx", "collections", "related"),
 }
 # What an entry's own page shows beyond that. These are long, and wanted for one entry at a time,
 # so they go in a file of their own for each province (js/data/details/), loaded when an entry's
@@ -462,7 +462,7 @@ def related_role(key, record):
     """What an entry of category `key` is to an entry it is the same food as, or that it uses:
     its making technique, farming tradition, tradition, product or dish."""
     if key == "heritage":
-        if record.get("farming"):
+        if record.get("farmingWays"):
             return "farming"
         return "technique" if any(word in record["title"] for word in TECHNIQUE_WORDS) else "tradition"
     return {"farm": "farming", "products": "product", "agi": "product", "dishes": "dish"}[key]
@@ -568,6 +568,71 @@ def merge_places(records, fields, details, problems):
                 own[group] = joined
         out.append(entry)
     return out
+
+
+def check_kind_names(problems):
+    """The names the search box finds each kind of food by (data/kind_names.json), checked:
+    {kind: {"pinyin", "zh", "en", "forms"}}.
+
+    pinyin  the reading of the kind's Chinese name, toneless syllables, or a list with the reading
+            first and other readings searched as well.
+    zh      its other Chinese names, each with its reading: {"土豆": "tu dou"}. Shown beside a result
+            that one of them matched ("Also named 土豆").
+    en      its other English names, shown so in the English interface ("Also named corn").
+    forms   its English name spelt otherwise or in the singular (chili, cherry): matched, never shown.
+    Another name is never part of the kind's own name, which already finds it, and belongs to one
+    kind only, never being another kind's name.
+
+    The file's "farming" gives the same for each way of farming (kinds.FARMING), whose names are the
+    texts farming.<farming_way>; a name belongs to one kind or way only. Returns (kinds, farming_ways).
+    """
+    source = read_json(os.path.join(DATA_DIR, "kind_names.json"))
+    names = source["kinds"]
+    farming_ways = source.get("farming", {})
+    text = read_json(os.path.join(DATA_DIR, "text.json"))["text"]
+    hans = lambda value: len(HAN.findall(value))  # noqa: E731
+    for kind in sorted(set(kinds.KINDS) - set(names)):
+        problems.append("kind_names: no entry for the kind %s" % kind)
+    for farming_way in sorted(set(kinds.FARMING) - set(farming_ways)):
+        problems.append("kind_names: no entry for the farming_way of farming %s" % farming_way)
+    owner = {}  # every name, folded, to the kind or way it finds
+    for kind in kinds.KINDS:
+        for language in ("zh", "en"):
+            owner[fold(text["kind." + kind][language])] = kind
+    for farming_way in kinds.FARMING:
+        for language in ("zh", "en"):
+            owner[fold(text["farming." + farming_way][language])] = "farming:" + farming_way
+    entries = [(kind, entry, "kind." + kind) for kind, entry in names.items()]
+    for farming_way, entry in farming_ways.items():
+        if farming_way not in kinds.FARMING:
+            problems.append("kind_names: %r is not a farming_way of farming" % farming_way)
+            continue
+        entries.append(("farming:" + farming_way, entry, "farming." + farming_way))
+    for kind, entry, key in entries:
+        if key.startswith("kind.") and kind not in kinds.FAMILY_OF:
+            problems.append("kind_names: %r is not a kind" % kind)
+            continue
+        zh, en = text[key]["zh"], text[key]["en"]
+        for key in sorted(set(entry) - {"pinyin", "zh", "en", "forms"}):
+            problems.append("kind_names %s: unknown field %r" % (kind, key))
+        readings = entry.get("pinyin")
+        readings = [readings] if isinstance(readings, str) else readings or [""]
+        if not all(isinstance(one, str) and SYLLABLES.fullmatch(one) and len(one.split()) == hans(zh) for one in readings):
+            problems.append("kind_names %s: %r is not a reading of %s" % (kind, entry.get("pinyin"), zh))
+        elif len(readings) > 1 and problem_with_also(readings[1:], readings[0]):
+            problems.append("kind_names %s: other readings %r %s" % (kind, readings[1:], problem_with_also(readings[1:], readings[0])))
+        others = [(name, zh) for name in entry.get("zh", {})] + [(name, en) for name in entry.get("en", []) + entry.get("forms", [])]
+        for name, said in entry.get("zh", {}).items():
+            if hans(name) != len(name) or not isinstance(said, str) or not SYLLABLES.fullmatch(said) or len(said.split()) != len(name):
+                problems.append("kind_names %s: %r, read %r, is not a Chinese name and its reading" % (kind, name, said))
+        for name, own in others:
+            if not isinstance(name, str) or not name.strip():
+                problems.append("kind_names %s: an empty name" % kind)
+            elif fold(name) in fold(own):
+                problems.append("kind_names %s: %r is part of the kind's own name, which finds it already" % (kind, name))
+            elif owner.setdefault(fold(name), kind) != kind:
+                problems.append("kind_names %s: %r also names %s" % (kind, name, owner[fold(name)]))
+    return names, farming_ways
 
 
 def read_records(problems):
@@ -732,6 +797,28 @@ def build_records(region_ids, divisions):
     for record in products:
         if record.get("agi"):
             record["dual"] = True
+    # "since" is the year of the notice a product was read from. Where the notice's remark says
+    # it replaces or repeals an earlier notice and gives that notice's year, "earlier" holds it: the earliest
+    # year the sources in hand give for the product, together with the year of an agricultural
+    # product geographical indication it is. Lists show it in place of the notice's year, and an
+    # entry's page leads with it. Worked out before the collections, whose rows carry it.
+    # Where a product that is also an Agri-GI was one before the other, the later year is kept:
+    # "gi_since", the year one that was an Agri-GI first became a geographical indication product,
+    # or "agi_since", the year one that was a geographical indication product first became an
+    # Agri-GI. With the time axis on, it is the first alone until then.
+    for record in products:
+        remark = record.get("remark", "")
+        noticed = [int(year) for year in re.findall(r"(\d{4})年", remark)] if "代替" in remark or "废止" in remark else []
+        noticed = [year for year in noticed if 1995 <= year < record["since"]]
+        registered = [agi["year"] for agi in record.get("agi", []) if agi.get("year")]
+        years = noticed + [year for year in registered if 1995 <= year < record["since"]]
+        if years:
+            record["earlier"] = min(years)
+        became = min(noticed + [record["since"]])
+        if registered and min(registered) < became:
+            record["gi_since"] = became
+        elif registered and min(registered) > became:
+            record["agi_since"] = min(registered)
     agi = check(found["agi"], "agi")
     titles = {record["title"] for record in products}
     for record in agi:
@@ -790,18 +877,6 @@ def build_records(region_ids, divisions):
         named = re.match(r"(.+?)(人民政府|政府|公所)$", record.get("applicant", record.get("holder", "")))
         if named and set(table.locate(named.group(1), record["region"])) & set(record["areas"]):
             record["gov"] = True
-    # "since" is the year of the notice a product was read from. Where the notice's remark says
-    # it replaces or repeals an earlier notice and gives that notice's year, "earlier" holds it: the earliest
-    # year the sources in hand give for the product, together with the year of an agricultural
-    # product geographical indication it is. Lists show it in place of the notice's year, and an
-    # entry's page leads with it.
-    for record in products:
-        remark = record.get("remark", "")
-        years = [int(year) for year in re.findall(r"(\d{4})年", remark)] if "代替" in remark or "废止" in remark else []
-        years += [agi["year"] for agi in record.get("agi", [])]
-        years = [year for year in years if 1995 <= year < record["since"]]
-        if years:
-            record["earlier"] = min(years)
     for record in heritage + products + agi:
         own = record.get("hant", {}).get("title")
         if own and own != record["title"]:
@@ -874,6 +949,7 @@ def build_records(region_ids, divisions):
             problems.append("title_pinyin: other readings for %r, which has no reading" % rid)
         elif problem_with_also(others, pinyin[rid]):
             problems.append("title_pinyin %s: other readings %r %s" % (rid, others, problem_with_also(others, pinyin[rid])))
+    kind_names, farming_names = check_kind_names(problems)
     for rid, intro in intros.items():
         if rid not in known:
             problems.append("intros: no entry %r" % rid)
@@ -902,6 +978,8 @@ def build_records(region_ids, divisions):
         "english": english,
         "pinyin": pinyin,
         "pinyin_also": pinyin_also,
+        "kind_names": kind_names,
+        "farming_names": farming_names,
         # A product's other names, for search only: {record id: [{"id", "title"}, ...]}.
         "other_names": {record["id"]: record["other_names"] for record in products if record.get("other_names")},
         "works": works,
@@ -1015,7 +1093,9 @@ def build_collections(heritage, farm, products, agi, works, divisions, problems)
                     places.append("".join(names))
                     places_hant.append("".join(names_hant))
             one = {"id": record["id"]}
-            for key, value in (("where", "、".join(places)), ("since", record.get("since")), ("coord", record.get("coord")), ("approx", record.get("approx"))):
+            for key, value in (("where", "、".join(places)), ("since", record.get("since")), ("earlier", record.get("earlier")),
+                               ("gi_since", record.get("gi_since")), ("agi_since", record.get("agi_since")),
+                               ("coord", record.get("coord")), ("approx", record.get("approx"))):
                 if value:
                     one[key] = value
             if record.get("hant") and places_hant != places:
@@ -1024,7 +1104,7 @@ def build_collections(heritage, farm, products, agi, works, divisions, problems)
             row = by_group.get(group)
             if row is None:
                 row = {"id": group or record["id"], "title": record["title"], "region": record["region"]}
-                row.update({key: record[key] for key in ("kinds", "farming") if record.get(key)})
+                row.update({key: record[key] for key in ("kinds", "farmingWays") if record.get(key)})
                 # A member of another category than the collection's, drawn in its own colour.
                 if record["id"] in agi_ids:
                     row["layer"] = "agi"
@@ -1217,12 +1297,12 @@ def build_collections(heritage, farm, products, agi, works, divisions, problems)
         # data/collections.json, with the reason, because an entry of another family than its
         # item's is most often one sorted wrongly. Where its entries differ, its page gives each
         # entry's.
-        sorts = collections.Counter(tuple(row.get("kinds", [])) if not row.get("farming") else row["farming"] for row in rows)
+        sorts = collections.Counter((tuple(row.get("kinds", [])), tuple(row.get("farmingWays", []))) for row in rows)
         counts = collections.Counter(kind for row in rows for kind in row.get("kinds", []))
         families = {kinds.FAMILY_OF[kind] for kind in counts if kind in kinds.FAMILY_OF}
         declared = items.get(number, {}).get("kinds")
         if len(sorts) == 1:
-            elements[iid].update({key: rows[0][key] for key in ("kinds", "farming") if rows[0].get(key)})
+            elements[iid].update({key: rows[0][key] for key in ("kinds", "farmingWays") if rows[0].get(key)})
             elements[iid]["alike"] = True
         elif len(families) == 1:
             elements[iid]["family"] = families.pop()
@@ -1334,56 +1414,75 @@ def build_collections(heritage, farm, products, agi, works, divisions, problems)
         }
         members[layer] = {"sections": sections, "international": international}
 
-    # Each kind of food is a collection too, kind:<number> (kind:1544 for Pears), whose page lists and
-    # rings its entries of every category that has kinds: heritage, GI products and Agri-GIs. Its
-    # rows go in a file for each family (js/data/kinds/fruit.js), loaded when a page of the family
-    # opens; each row names its entry's kinds, so a page takes its own. The overview of kinds
-    # (overview=kind) lists the families and their kinds, with how many entries each has.
+    # The map sorts entries two ways, each with a page for every member and an overview of their
+    # families: kinds of food, by what the food is, and ways of farming, by how it is produced.
+    #
+    # Each kind of food is a collection, kind:<number> (kind:1544 for Pears), with the kind in
+    # `kind`; its page lists and rings its entries of every category that has kinds: heritage, GI
+    # products and Agri-GIs. Its rows go in a file for each family (js/data/kinds/fruit.js), loaded
+    # when a page of the family opens; each row names its entry's kinds, so a page takes its own.
     # `dual` counts the products that are also Agri-GIs, which `by` counts as products.
+    #
+    # Each way of farming is a collection, farming:<number> (farming:1, Terraces), with the way in
+    # `farming`; its entries are the farm heritage systems and the heritage traditions of growing,
+    # catching or gathering, which have ways of farming (`farmingWays`, as yet always one) in place
+    # of kinds. Their rows go in one file (js/data/kinds/farming.js), loaded as a family's is.
+    #
+    # The overviews (overview=kind, overview=farming) give how many entries there are, how many
+    # each member (kind or way) has, and how many each family (sector) has, counting an entry once
+    # in a family even where it has two of its members.
     text = read_json(os.path.join(DATA_DIR, "text.json"))["text"]
     heritage_ids = {record.get("group") or record["id"] for record in heritage}
-    by_kind = {}
-    for found in (heritage, products, agi):
-        for record in found:
-            for kind in record.get("kinds") or []:
-                if kind in kinds.FAMILY_OF:
-                    by_kind.setdefault(kind, []).append(record)
-    kind_rows = {}
-    held = {}  # family -> its entries' ids
-    for kind in kinds.KINDS:
-        found = by_kind.get(kind)
-        if not found:
-            continue
-        rows = tag_rows(member_rows(found), found)
-        by_id = {record["id"]: record for record in found}
-        for row in rows:
-            if row["id"] in heritage_ids:
-                row["layer"] = "heritage"
-            # The year a list line shows: for a product, the earliest its sources give.
-            record = by_id.get(row["id"])
-            if record and record.get("earlier"):
-                row["earlier"] = record["earlier"]
-        family = kinds.FAMILY_OF[kind]
-        by_layer = collections.Counter(row.get("layer", "products") for row in rows)
-        elements["kind:%d" % kinds.NUMBER_OF[kind]] = {
-            "kind": kind, "zh": text["kind." + kind]["zh"], "layer": "products", "count": len(rows),
-            "provinces": len({row["region"] for row in rows}),
-            "by": {layer: by_layer[layer] for layer in ("heritage", "products", "agi") if by_layer[layer]},
-        }
-        dual = sum(1 for row in rows if row.get("dual"))
-        if dual:
-            elements["kind:%d" % kinds.NUMBER_OF[kind]]["dual"] = dual
-        own = kind_rows.setdefault(family, {})
-        for row in rows:
-            own.setdefault(row["id"], row)
-        held.setdefault(family, set()).update(row["id"] for row in rows)
     year = lambda row: row.get("earlier") or row.get("since") or 9999
-    kind_rows = {family: sorted(rows.values(), key=lambda row: (row["region"], year(row), row["id"])) for family, rows in kind_rows.items()}
-    elements["kind"] = {
-        "overview": "kind", "count": len(set().union(*held.values())),
-        "kinds": sum(1 for kind in kinds.KINDS if by_kind.get(kind)),
-        "families": {family: len(held[family]) for family in kinds.FAMILIES if family in held},
-    }
+    kind_rows = {}
+
+    def sort_pages(name, field, order, family_of, number_of, found_in, layer, layers, file_of):
+        """The pages of one way of sorting: `name` the overview's id and the pages' prefix, `field`
+        the records' list of members, `order` the members in the order of the list, `layer` the
+        category a row is counted in when it is not heritage, and `file_of` the rows' file."""
+        by_member = {}
+        for found in found_in:
+            for record in found:
+                for member in record.get(field) or []:
+                    if member in family_of:
+                        by_member.setdefault(member, []).append(record)
+        held = {}  # family -> its entries' ids
+        files = {}  # file -> its rows by id
+        for member in order:
+            found = by_member.get(member)
+            if not found:
+                continue
+            rows = tag_rows(member_rows(found), found)
+            for row in rows:
+                if row["id"] in heritage_ids:
+                    row["layer"] = "heritage"
+                elif layer == "farm":
+                    row["layer"] = "farm"
+            by_layer = collections.Counter(row.get("layer", layer) for row in rows)
+            page = elements["%s:%d" % (name, number_of[member])] = {
+                name: member, "zh": text["%s.%s" % (name, member)]["zh"], "layer": layer, "count": len(rows),
+                "provinces": len({row["region"] for row in rows}),
+                "by": {one: by_layer[one] for one in layers if by_layer[one]},
+            }
+            dual = sum(1 for row in rows if row.get("dual"))
+            if dual:
+                page["dual"] = dual
+            own = files.setdefault(file_of(member), {})
+            for row in rows:
+                own.setdefault(row["id"], row)
+            held.setdefault(family_of[member], set()).update(row["id"] for row in rows)
+        for file, rows in files.items():
+            kind_rows[file] = sorted(rows.values(), key=lambda row: (row["region"], year(row), row["id"]))
+        elements[name] = {
+            "overview": name, "count": len(set().union(*held.values())),
+            "members": {member: elements["%s:%d" % (name, number_of[member])]["count"] for member in order if by_member.get(member)},
+            "families": {family: len(held[family]) for family in dict.fromkeys(family_of.values()) if family in held},
+        }
+
+    sort_pages("kind", "kinds", kinds.KINDS, kinds.FAMILY_OF, kinds.NUMBER_OF, (heritage, products, agi),
+               "products", ("heritage", "products", "agi"), lambda kind: kinds.FAMILY_OF[kind])
+    sort_pages("farming", "farmingWays", kinds.FARMING, kinds.FARMING_FAMILY_OF, kinds.FARMING_NUMBER_OF, (heritage, farm),
+               "farm", ("heritage", "farm"), lambda farming_way: "farming")
     return lists, elements, members, kind_rows
 
 
@@ -1564,6 +1663,10 @@ def build_search(data, divisions):
              in the English interface.
     items    [[id, name, number, English name, pinyin, English kind], ...]: the national register
              items with a page of their own, matched as records are; a result opens the item's page.
+    sorts    {"kind": rows, "farming": rows}: the kinds of food and the ways of farming with a page,
+             each row [id, kind or way, name, English name, pinyin, [[other name, its pinyin],
+             ...], [other English names], [English forms]], named as in data/kind_names.json (see
+             check_kind_names); a result opens the kind's or the way's page.
     """
     tags = english_tags(divisions)
     provinces, places = {}, []
@@ -1609,7 +1712,28 @@ def build_search(data, divisions):
         while row[-1] == "":
             row.pop()
         items.append(row)
-    return {"kinds": list(RECORD_KEYS), "englishKinds": list(ENGLISH_KINDS), "provinces": provinces, "places": places, "records": records, "items": items}
+    text = read_json(os.path.join(DATA_DIR, "text.json"))["text"]
+    # Kinds of food and ways of farming, each row [id, member, Chinese name, English name, pinyin,
+    # [[other Chinese name, its pinyin], ...], [other English names], [English forms]], the names
+    # being the texts kind.<kind> and farming.<way>.
+    sorted_by = {"kind": [], "farming": []}
+    for cid, element in data["collections"].items():
+        name = next((one for one in sorted_by if element.get(one)), None)
+        if not name:
+            continue
+        member = element[name]
+        entry = data["kind_names" if name == "kind" else "farming_names"].get(member, {})
+        readings = entry.get("pinyin") or []
+        readings = [one.replace(" ", "") for one in ([readings] if isinstance(readings, str) else readings)]
+        zh = [[other, said.replace(" ", "")] for other, said in entry.get("zh", {}).items()]
+        key = "%s.%s" % (name, member)
+        row = [cid, member, text[key]["zh"], text[key]["en"], readings if len(readings) > 1 else readings[0],
+               zh, entry.get("en", []), entry.get("forms", [])]
+        while row[-1] in ("", []):
+            row.pop()
+        sorted_by[name].append(row)
+    return {"kinds": list(RECORD_KEYS), "englishKinds": list(ENGLISH_KINDS), "provinces": provinces, "places": places, "records": records,
+            "items": items, "sorts": sorted_by}
 
 
 HAN = re.compile("[㐀-鿿\U00020000-\U0003ffff]")
@@ -1789,9 +1913,12 @@ def build_text(converters, names):
     problems = []
     tables = {language["key"]: {} for language in source["languages"]}
 
-    def holes(value):
-        texts = value.values() if isinstance(value, dict) else [value]
-        return set(name for text in texts for name in re.findall(r"\{(\w+)\}", text))
+    # A word in two forms after the name of its number: {n:entry|entries}. A form may hold names.
+    form = r"\{(\w+):(?:[^{}|]|\{\w+\})*\|(?:[^{}|]|\{\w+\})*\}"
+
+    def holes(text):
+        """The names in braces a text needs filled in, a form's number among them."""
+        return set(re.findall(r"\{(\w+)\}", text)) | set(re.findall(form, text))
 
     for key, entry in source["text"].items():
         seen = None
@@ -1801,12 +1928,13 @@ def build_text(converters, names):
                 value, converter = entry[language["key"]], None
             else:
                 value = entry.get(language["from"])
-            if value is None or (isinstance(value, dict) and set(value) != {"one", "other"}):
+            if not isinstance(value, str):
                 problems.append("text %s: no usable text for %s" % (key, language["key"]))
                 continue
+            if len(re.findall(r"\{\w+:", value)) != len(re.findall(form, value)):
+                problems.append("text %s: a word in two forms is not written {name:one|other} in %s" % (key, language["key"]))
             if converter:
-                value = ({form: converter.convert(text) for form, text in value.items()}
-                         if isinstance(value, dict) else converter.convert(value))
+                value = converter.convert(value)
             tables[language["key"]][key] = value
             if "vars" in entry:
                 if not holes(value) <= set(entry["vars"]):
@@ -1824,9 +1952,12 @@ def build_text(converters, names):
         asked.update(re.findall(r"data-t(?:-[a-z-]+)?=\"([\w.-]+)\"", text))
     for key in sorted(asked - set(source["text"])):
         problems.append("text %s: asked for by the page but not in data/text.json" % key)
-    for key in ["kind." + kind for kind in kinds.KINDS] + [key + family for family in kinds.FAMILIES for key in ("kind.family.", "kind.entries.")] + ["farming." + way for way in kinds.FARMING]:
+    named = ["kind." + kind for kind in kinds.KINDS] + [key + family for family in kinds.FAMILIES for key in ("kind.family.", "kind.entries.")]
+    named += ["farming." + farming_way for farming_way in kinds.FARMING]
+    named += [key + family for family in kinds.FARMING_FAMILIES for key in ("farming.family.", "farming.entries.")]
+    for key in named:
         if key not in source["text"]:
-            problems.append("text %s: a kind, a family or a way of farming with no name in data/text.json" % key)
+            problems.append("text %s: a kind, a family or a farming_way of farming with no name in data/text.json" % key)
 
     languages = []
     for language in source["languages"]:
@@ -1996,6 +2127,9 @@ def main():
         # took their entries. The entries of each family's kinds load from js/data/kinds/.
         "kindFamilies": kinds.FAMILY_OF,
         "kindNumbers": kinds.KIND_OF_NUMBER,
+        # The same for the ways of farming: the sector each is in, and the number its page goes by.
+        "farmingFamilies": kinds.FARMING_FAMILY_OF,
+        "farmingNumbers": kinds.FARMING_OF_NUMBER,
         "kindsVersion": digest("".join(kind_outputs[p] for p in sorted(kind_outputs))),
         # The provinces that have a file of details for their entries' own pages.
         "detailed": sorted(details),

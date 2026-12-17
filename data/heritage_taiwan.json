@@ -36,7 +36,9 @@
       "listed_by": "臺東縣政府"
     },
     "kinds": [],
-    "farming": "fishing",
+    "farmingWays": [
+      "fishing"
+    ],
     "level": "local",
     "listed_by": "台东县政府",
     "region": "cn:710000",
@@ -64,7 +66,9 @@
       "listed_by": "彰化縣政府"
     },
     "kinds": [],
-    "farming": "fishing",
+    "farmingWays": [
+      "aquaculture"
+    ],
     "level": "local",
     "listed_by": "彰化县政府",
     "region": "cn:710000",
@@ -153,7 +157,9 @@
       "listed_by": "苗栗縣政府"
     },
     "kinds": [],
-    "farming": "fishing",
+    "farmingWays": [
+      "fishing"
+    ],
     "level": "local",
     "listed_by": "苗栗县政府",
     "region": "cn:710000",
@@ -297,8 +303,8 @@
       "listed_by": "臺南市政府"
     },
     "kinds": [
-      "pork",
-      "sheep"
+      "rice-cake",
+      "pastry"
     ],
     "level": "local",
     "listed_by": "台南市政府",
@@ -356,7 +362,9 @@
       "listed_by": "臺東縣政府"
     },
     "kinds": [],
-    "farming": "fishing",
+    "farmingWays": [
+      "fishing-customs"
+    ],
     "level": "local",
     "listed_by": "台东县政府",
     "region": "cn:710000",
@@ -384,7 +392,9 @@
       "listed_by": "臺東縣政府"
     },
     "kinds": [],
-    "farming": "gathering",
+    "farmingWays": [
+      "customs"
+    ],
     "level": "local",
     "listed_by": "台东县政府",
     "region": "cn:710000",
@@ -449,7 +459,9 @@
       "listed_by": "新北市政府"
     },
     "kinds": [],
-    "farming": "fishing",
+    "farmingWays": [
+      "fishing-customs"
+    ],
     "level": "local",
     "listed_by": "新北市政府",
     "region": "cn:710000",
@@ -506,7 +518,9 @@
       "listed_by": "高雄市政府"
     },
     "kinds": [],
-    "farming": "gathering",
+    "farmingWays": [
+      "customs"
+    ],
     "level": "local",
     "listed_by": "高雄市政府",
     "region": "cn:710000",

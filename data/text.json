@@ -218,7 +218,7 @@
       "zh": "收起"
     },
     "legend.shown": {
-      "en": "{shown} of {total} on the map as clickable dots",
+      "en": "{shown} of {total} on the map as {shown:a clickable dot|clickable dots}",
       "zh": "共 {total} 个，其中 {shown} 个在地图上显示为可点击的圆点",
       "zh-hant": "共 {total} 個，其中 {shown} 個在地圖上顯示為可點選的圓點"
     },
@@ -229,6 +229,10 @@
     "legend.rings": {
       "en": "Entries listed in the panel",
       "zh": "面板中列出的条目"
+    },
+    "legend.others": {
+      "en": "Other entries",
+      "zh": "其他条目"
     },
     "legend.label": {
       "en": "Legend",
@@ -260,6 +264,13 @@
       "en": "Geographical indication products",
       "zh": "地理标志产品"
     },
+    "layer.products.stat": {
+      "en": "{n:geographical indication product|geographical indication products}",
+      "zh": "地理标志产品",
+      "vars": [
+        "n"
+      ]
+    },
     "layer.products.one": {
       "en": "Geographical indication product",
       "zh": "地理标志产品"
@@ -269,15 +280,19 @@
       "zh": "地标产品"
     },
     "layer.products.count": {
-      "en": {
-        "one": "{n} geographical indication product",
-        "other": "{n} geographical indication products"
-      },
+      "en": "{n} geographical indication {n:product|products}",
       "zh": "{n} 项地理标志产品"
     },
     "layer.agi.label": {
       "en": "Agricultural product geographical indications",
       "zh": "农业农村部农产品地理标志"
+    },
+    "layer.agi.stat": {
+      "en": "{n:agricultural product geographical indication|agricultural product geographical indications}",
+      "zh": "农业农村部农产品地理标志",
+      "vars": [
+        "n"
+      ]
     },
     "layer.agi.one": {
       "en": "Agricultural product geographical indication only",
@@ -288,22 +303,23 @@
       "zh": "农产地标"
     },
     "layer.agi.count": {
-      "en": {
-        "one": "{n} agricultural product geographical indication",
-        "other": "{n} agricultural product geographical indications"
-      },
+      "en": "{n} agricultural product geographical {n:indication|indications}",
       "zh": "{n} 项农产品地理标志"
     },
     "layer.agi.countOnly": {
-      "en": {
-        "one": "{n} agricultural product geographical indication only",
-        "other": "{n} agricultural product geographical indications only"
-      },
+      "en": "{n} agricultural product geographical {n:indication|indications} only",
       "zh": "{n} 项仅为农产品地理标志"
     },
     "layer.heritage.label": {
       "en": "Heritage food traditions",
       "zh": "饮食类非遗项目"
+    },
+    "layer.heritage.stat": {
+      "en": "{n:heritage food tradition|heritage food traditions}",
+      "zh": "饮食类非遗项目",
+      "vars": [
+        "n"
+      ]
     },
     "layer.heritage.one": {
       "en": "Heritage food tradition",
@@ -314,15 +330,19 @@
       "zh": "非遗项目"
     },
     "layer.heritage.count": {
-      "en": {
-        "one": "{n} heritage food tradition",
-        "other": "{n} heritage food traditions"
-      },
+      "en": "{n} heritage food {n:tradition|traditions}",
       "zh": "{n} 个饮食类非遗项目"
     },
     "layer.farm.label": {
       "en": "Farm heritage systems",
       "zh": "重要农业文化遗产"
+    },
+    "layer.farm.stat": {
+      "en": "{n:farm heritage system|farm heritage systems}",
+      "zh": "重要农业文化遗产",
+      "vars": [
+        "n"
+      ]
     },
     "layer.farm.one": {
       "en": "Farm heritage system",
@@ -333,10 +353,7 @@
       "zh": "农业遗产"
     },
     "layer.farm.count": {
-      "en": {
-        "one": "{n} farm heritage system",
-        "other": "{n} farm heritage systems"
-      },
+      "en": "{n} farm heritage {n:system|systems}",
       "zh": "{n} 项重要农业文化遗产"
     },
     "dishes.label": {
@@ -360,7 +377,7 @@
       "zh": "农业部（今农业农村部）2008年至2022年登记。"
     },
     "agi.split": {
-      "en": "Agri-GIs here: {all} in all, {only} of them Agri-GIs only (listed below) and {dual} also GI products (listed above, with a purple dot). The legend counts both.",
+      "en": "Agri-GIs here: {all} in all, {only} of them {only:an Agri-GI only|Agri-GIs only} (listed below) and {dual} also {dual:a GI product|GI products} (listed above, with a purple dot). The legend counts both.",
       "zh": "此处农产地标共{all}项：仅为农产地标的{only}项，列于下方；同时为地理标志产品的{dual}项，列于上方，名称后带紫色圆点。图例计入两者。"
     },
     "item.elsewhere": {
@@ -376,7 +393,7 @@
       "zh": "特区非遗清单"
     },
     "kind.family.grain": {
-      "en": "Grain",
+      "en": "Grains, beans and tubers",
       "zh": "粮食类"
     },
     "kind.family.veg": {
@@ -412,7 +429,7 @@
       "zh": "奶类"
     },
     "kind.family.fish": {
-      "en": "Fish and seafood",
+      "en": "Aquatic foods",
       "zh": "水产类"
     },
     "kind.family.sugar": {
@@ -432,11 +449,11 @@
       "zh": "酒类"
     },
     "kind.family.drink": {
-      "en": "Soft drinks",
+      "en": "Non-alcoholic drinks",
       "zh": "无酒精饮料类"
     },
     "kind.family.herb": {
-      "en": "Herbs",
+      "en": "Medicinal materials",
       "zh": "药材类"
     },
     "kind.family.prepared": {
@@ -447,8 +464,96 @@
       "en": "Food culture",
       "zh": "饮食文化类"
     },
+    "kind.families.label": {
+      "en": "Families",
+      "zh": "大类"
+    },
+    "kind.families.all": {
+      "en": "All",
+      "zh": "全部"
+    },
+    "picks.expand": {
+      "en": "Show all buttons",
+      "zh": "展开全部按钮"
+    },
+    "picks.collapse": {
+      "en": "Show one line of buttons",
+      "zh": "只显示一行按钮"
+    },
+    "kind.family.grain.short": {
+      "en": "Grains",
+      "zh": "粮食"
+    },
+    "kind.family.veg.short": {
+      "en": "Vegetables",
+      "zh": "蔬菜"
+    },
+    "kind.family.mushroom.short": {
+      "en": "Mushrooms",
+      "zh": "食用菌"
+    },
+    "kind.family.fruit.short": {
+      "en": "Fruit",
+      "zh": "水果"
+    },
+    "kind.family.nut.short": {
+      "en": "Nuts",
+      "zh": "坚果与籽实"
+    },
+    "kind.family.oil.short": {
+      "en": "Oils",
+      "zh": "油脂"
+    },
+    "kind.family.meat.short": {
+      "en": "Meat",
+      "zh": "肉"
+    },
+    "kind.family.egg.short": {
+      "en": "Eggs",
+      "zh": "蛋"
+    },
+    "kind.family.dairy.short": {
+      "en": "Dairy",
+      "zh": "奶"
+    },
+    "kind.family.fish.short": {
+      "en": "Aquatic",
+      "zh": "水产"
+    },
+    "kind.family.sugar.short": {
+      "en": "Sweeteners",
+      "zh": "糖与蜂蜜"
+    },
+    "kind.family.condiment.short": {
+      "en": "Condiments",
+      "zh": "调味品"
+    },
+    "kind.family.tea.short": {
+      "en": "Tea",
+      "zh": "茶"
+    },
+    "kind.family.alcohol.short": {
+      "en": "Alcohol",
+      "zh": "酒"
+    },
+    "kind.family.drink.short": {
+      "en": "Drinks",
+      "zh": "无酒精饮料"
+    },
+    "kind.family.herb.short": {
+      "en": "Medicinals",
+      "zh": "药材"
+    },
+    "kind.family.prepared.short": {
+      "en": "Prepared",
+      "zh": "加工食品"
+    },
+    "kind.family.culture.short": {
+      "en": "Culture",
+      "zh": "饮食文化"
+    },
     "kind.entries.grain": {
-      "en": "grain",
+      "en": "grain, bean and tuber",
       "zh": "粮食类"
     },
     "kind.entries.veg": {
@@ -484,7 +589,7 @@
       "zh": "奶类"
     },
     "kind.entries.fish": {
-      "en": "fish and seafood",
+      "en": "aquatic food",
       "zh": "水产类"
     },
     "kind.entries.sugar": {
@@ -504,11 +609,11 @@
       "zh": "酒类"
     },
     "kind.entries.drink": {
-      "en": "soft drink",
+      "en": "non-alcoholic drink",
       "zh": "无酒精饮料类"
     },
     "kind.entries.herb": {
-      "en": "herb",
+      "en": "medicinal material",
       "zh": "药材类"
     },
     "kind.entries.prepared": {
@@ -572,7 +677,7 @@
       "zh": "蚕豆"
     },
     "kind.kidney-bean": {
-      "en": "Kidney beans",
+      "en": "Common beans",
       "zh": "芸豆"
     },
     "kind.adzuki-bean": {
@@ -705,11 +810,15 @@
     },
     "kind.turnip": {
       "en": "Turnips and rutabagas",
-      "zh": "芜菁"
+      "zh": "芜菁与芜菁甘蓝"
     },
     "kind.burdock": {
       "en": "Burdock",
       "zh": "牛蒡"
+    },
+    "kind.chinese-artichoke": {
+      "en": "Chinese artichokes",
+      "zh": "甘露子"
     },
     "kind.lotus-root": {
       "en": "Lotus root",
@@ -801,7 +910,7 @@
     },
     "kind.fresh-bean": {
       "en": "Fresh beans and pea shoots",
-      "zh": "鲜豆菜"
+      "zh": "豆类蔬菜"
     },
     "kind.wild-vegetable": {
       "en": "Wild vegetables",
@@ -832,8 +941,8 @@
       "zh": "银耳"
     },
     "kind.farmed-mushroom": {
-      "en": "Other farmed mushrooms",
-      "zh": "其他人工菌"
+      "en": "Other cultivated mushrooms",
+      "zh": "其他栽培菌"
     },
     "kind.mandarin": {
       "en": "Mandarins and hybrids",
@@ -884,7 +993,7 @@
       "zh": "杏"
     },
     "kind.mei": {
-      "en": "Mei",
+      "en": "Mei plums",
       "zh": "梅子"
     },
     "kind.jujube": {
@@ -1096,7 +1205,7 @@
       "zh": "茶油"
     },
     "kind.flax-oil": {
-      "en": "Linseed oil",
+      "en": "Flaxseed oil",
       "zh": "胡麻油"
     },
     "kind.sesame-oil": {
@@ -1121,7 +1230,7 @@
     },
     "kind.butter": {
       "en": "Butter and ghee",
-      "zh": "黄油酥油"
+      "zh": "黄油与酥油"
     },
     "kind.pork": {
       "en": "Pork",
@@ -1176,8 +1285,8 @@
       "zh": "鹿肉"
     },
     "kind.other-meat": {
-      "en": "Other meat",
-      "zh": "其他肉食"
+      "en": "Other meat and insects",
+      "zh": "其他肉食与昆虫"
     },
     "kind.chicken-egg": {
       "en": "Chicken eggs",
@@ -1257,7 +1366,7 @@
     },
     "kind.catfish": {
       "en": "Catfish",
-      "zh": "鲇鱼"
+      "zh": "鲇鱼、鮰鱼与黄颡鱼"
     },
     "kind.icefish": {
       "en": "Icefish",
@@ -1437,7 +1546,7 @@
     },
     "kind.seafood-sauce": {
       "en": "Seafood sauces and pastes",
-      "zh": "海鲜酱"
+      "zh": "水产调味品"
     },
     "kind.pickle": {
       "en": "Pickles",
@@ -1576,7 +1685,7 @@
       "zh": "佛手"
     },
     "kind.chebula": {
-      "en": "Chebula",
+      "en": "Chebulic myrobalan",
       "zh": "诃子"
     },
     "kind.sour-jujube-seed": {
@@ -1636,7 +1745,7 @@
       "zh": "溪黄草"
     },
     "kind.rabdosia": {
-      "en": "Rabdosia",
+      "en": "Donglingcao",
       "zh": "冬凌草"
     },
     "kind.andrographis": {
@@ -1836,7 +1945,7 @@
       "zh": "甘草"
     },
     "kind.paris": {
-      "en": "Paris",
+      "en": "Chonglou",
       "zh": "重楼"
     },
     "kind.angelica-dahurica": {
@@ -1844,7 +1953,7 @@
       "zh": "白芷"
     },
     "kind.baizhu": {
-      "en": "Atractylodes",
+      "en": "Baizhu",
       "zh": "白术"
     },
     "kind.cangzhu": {
@@ -2060,7 +2169,7 @@
       "zh": "豆制品"
     },
     "kind.preserved-fruit": {
-      "en": "Preserved fruit",
+      "en": "Dried and preserved fruit",
       "zh": "果干蜜饯"
     },
     "kind.dried-vegetable": {
@@ -2104,8 +2213,8 @@
       "zh": "基塘"
     },
     "farming.rice-fish": {
-      "en": "Rice–fish and rice–duck farming",
-      "zh": "稻田养鱼养鸭"
+      "en": "Paddy fish and duck farming",
+      "zh": "水田养鱼养鸭"
     },
     "farming.rotation": {
       "en": "Rotation and intercropping",
@@ -2123,9 +2232,13 @@
       "en": "Livestock and poultry raising",
       "zh": "畜禽养殖"
     },
+    "farming.aquaculture": {
+      "en": "Aquaculture",
+      "zh": "水产养殖"
+    },
     "farming.fishing": {
-      "en": "Fishing and fish farming",
-      "zh": "捕捞与水产养殖"
+      "en": "Fishing",
+      "zh": "捕捞"
     },
     "farming.orchards": {
       "en": "Orchards and tree crops",
@@ -2136,24 +2249,132 @@
       "zh": "茶园"
     },
     "farming.forest": {
-      "en": "Forest and understorey farming",
-      "zh": "林业与林下种养"
+      "en": "Silviculture",
+      "zh": "林木培育"
+    },
+    "farming.understorey": {
+      "en": "Understorey farming",
+      "zh": "林下种养"
+    },
+    "farming.rice": {
+      "en": "Rice farming",
+      "zh": "稻作"
     },
     "farming.crops": {
-      "en": "Crop growing",
-      "zh": "作物种植"
+      "en": "Field crop growing",
+      "zh": "大田作物种植"
     },
-    "farming.silk-bees": {
-      "en": "Silkworms and bees",
-      "zh": "养蚕养蜂"
+    "farming.vegetables": {
+      "en": "Vegetable and melon growing",
+      "zh": "蔬菜瓜类种植"
+    },
+    "farming.water-crops": {
+      "en": "Aquatic crop growing",
+      "zh": "水生作物种植"
+    },
+    "farming.flowers": {
+      "en": "Floriculture",
+      "zh": "花卉种植"
+    },
+    "farming.herbs": {
+      "en": "Medicinal herb growing",
+      "zh": "药材种植"
+    },
+    "farming.sericulture": {
+      "en": "Sericulture",
+      "zh": "养蚕"
+    },
+    "farming.apiculture": {
+      "en": "Apiculture",
+      "zh": "养蜂"
     },
     "farming.mountain": {
       "en": "Mixed mountain farming",
       "zh": "山地复合农业"
     },
     "farming.gathering": {
-      "en": "Gathering and harvest customs",
-      "zh": "采集与收获习俗"
+      "en": "Gathering",
+      "zh": "采集"
+    },
+    "farming.customs": {
+      "en": "Farming customs",
+      "zh": "农事习俗"
+    },
+    "farming.salt-making": {
+      "en": "Salt making",
+      "zh": "晒盐"
+    },
+    "farming.fishing-customs": {
+      "en": "Fishing customs",
+      "zh": "渔事习俗"
+    },
+    "farming.family.cropping": {
+      "en": "Crop farming",
+      "zh": "种植业（农）"
+    },
+    "farming.family.forestry": {
+      "en": "Forestry",
+      "zh": "林业（林）"
+    },
+    "farming.family.husbandry": {
+      "en": "Animal husbandry",
+      "zh": "畜牧业（牧）"
+    },
+    "farming.family.sideline": {
+      "en": "Sideline production",
+      "zh": "副业（副）"
+    },
+    "farming.family.fishery": {
+      "en": "Fishery",
+      "zh": "渔业（渔）"
+    },
+    "farming.family.cropping.short": {
+      "en": "Crops",
+      "zh": "种植业（农）"
+    },
+    "farming.family.forestry.short": {
+      "en": "Forestry",
+      "zh": "林业（林）"
+    },
+    "farming.family.husbandry.short": {
+      "en": "Husbandry",
+      "zh": "畜牧业（牧）"
+    },
+    "farming.family.sideline.short": {
+      "en": "Sidelines",
+      "zh": "副业（副）"
+    },
+    "farming.family.fishery.short": {
+      "en": "Fishery",
+      "zh": "渔业（渔）"
+    },
+    "farming.entries.cropping": {
+      "en": "crop farming",
+      "zh": "种植业"
+    },
+    "farming.entries.forestry": {
+      "en": "forestry",
+      "zh": "林业"
+    },
+    "farming.entries.husbandry": {
+      "en": "animal husbandry",
+      "zh": "畜牧业"
+    },
+    "farming.entries.sideline": {
+      "en": "sideline",
+      "zh": "副业"
+    },
+    "farming.entries.fishery": {
+      "en": "fishery",
+      "zh": "渔业"
+    },
+    "farming.families.label": {
+      "en": "Sectors",
+      "zh": "行业"
+    },
+    "farming.families.all": {
+      "en": "All",
+      "zh": "全部"
     },
     "unit.kind.prefecture-level-city": {
       "en": "Prefecture-level city",
@@ -2269,10 +2490,7 @@
       ]
     },
     "bar.place": {
-      "en": {
-        "one": "{name} · {n} entry",
-        "other": "{name} · {n} entries"
-      },
+      "en": "{name} · {n} {n:entry|entries}",
       "zh": "{name} · {n} 个条目"
     },
     "sheet.handle": {
@@ -2514,7 +2732,7 @@
       "zh": "地图上"
     },
     "collection.onmap.value": {
-      "en": "{items} register items, as {n} entries in {provinces} provinces and regions",
+      "en": "{items} register {items:item|items}, as {n} {n:entry|entries} in {provinces} {provinces:province or region|provinces and regions}",
       "zh": "{items}个名录项目，共{n}个条目，分属{provinces}个省级行政区"
     },
     "collection.hint": {
@@ -2537,49 +2755,71 @@
       "en": "Food kind",
       "zh": "食物种类"
     },
+    "collection.farming": {
+      "en": "Way of farming",
+      "zh": "农业生产方式"
+    },
     "collection.kind.categories": {
       "en": "By category",
       "zh": "各类别"
     },
     "collection.kind.products": {
-      "en": {
-        "one": "{n} geographical indication product ({part})",
-        "other": "{n} geographical indication products ({part})"
-      },
+      "en": "{n} geographical indication {n:product|products} ({part})",
       "zh": "{n} 项地理标志产品（{part}）"
     },
     "collection.kind.dual": {
-      "en": {
-        "one": "1 of them also an Agri-GI",
-        "other": "{n} of them also Agri-GIs"
-      },
+      "en": "{n} of them also {n:an Agri-GI|Agri-GIs}",
       "zh": "其中{n}项亦为农产地标"
     },
     "collection.kind.dualAll": {
-      "en": {
-        "one": "also an Agri-GI",
-        "other": "all also Agri-GIs"
-      },
-      "zh": {
-        "one": "亦为农产地标",
-        "other": "均亦为农产地标"
-      }
-    },
-    "collection.onmap.kindOne": {
-      "en": "One entry",
-      "zh": "1个条目"
+      "en": "{n:also an Agri-GI|all also Agri-GIs}",
+      "zh": "{n:亦为农产地标|均亦为农产地标}"
     },
     "collection.hint.kind": {
       "en": "Kinds are the map's own, sorted by what the food is, not taken from a source.",
       "zh": "种类为本图按食物本身划分，并非取自来源。"
     },
+    "collection.hint.farming": {
+      "en": "Ways of farming are the map's own, sorted by how the food is produced, not taken from a source.",
+      "zh": "农业生产方式为本图按食物的生产方式划分，并非取自来源。"
+    },
+    "collection.map.kind": {
+      "en": "On the map, its entries are ringed, the other {family} entries are in colour, and every other entry is grey.",
+      "zh": "地图上圈出其条目，其他{family}条目以彩色显示，其余条目为灰色。"
+    },
+    "collection.map.farming": {
+      "en": "On the map, its entries are ringed, the other {family} entries are in colour, and every other entry is grey.",
+      "zh": "地图上圈出其条目，其他{family}条目以彩色显示，其余条目为灰色。"
+    },
+    "collection.map.kind.overview": {
+      "en": "On the map, the entries of the families opened below, or of every family under “All”, are in colour and every other entry is grey; with nothing chosen (click “All” again), every entry is in colour.",
+      "zh": "地图上，下方展开的大类（选“全部”时为所有大类）的条目以彩色显示，其余条目为灰色；不选任何一项（再点一次“全部”）时，所有条目以彩色显示。"
+    },
+    "collection.map.farming.overview": {
+      "en": "On the map, the entries of the sectors opened below, or of every sector under “All”, are in colour and every other entry is grey; with nothing chosen (click “All” again), every entry is in colour.",
+      "zh": "地图上，下方展开的行业（选“全部”时为所有行业）的条目以彩色显示，其余条目为灰色；不选任何一项（再点一次“全部”）时，所有条目以彩色显示。"
+    },
     "kinds.title": {
       "en": "Food kinds",
       "zh": "食物种类"
     },
+    "farming.title": {
+      "en": "Ways of farming",
+      "zh": "农业生产方式"
+    },
     "kinds.stat": {
-      "en": "kinds of food",
-      "zh": "食物种类"
+      "en": "{n:kind of food|kinds of food}",
+      "zh": "食物种类",
+      "vars": [
+        "n"
+      ]
+    },
+    "farming.stat": {
+      "en": "{n:way of farming|ways of farming}",
+      "zh": "农业生产方式",
+      "vars": [
+        "n"
+      ]
     },
     "collection.announced": {
       "en": "Announced",
@@ -2598,19 +2838,19 @@
       "zh": "{name}总览"
     },
     "collection.overview.note.heritage": {
-      "en": "{collections} register items hold {held} of the {n} entries; the other {single} are listed singly.",
+      "en": "{collections} register {collections:item holds|items hold} {held} of the {n} entries; the other {single} {single:is|are} listed singly.",
       "zh": "{collections}个名录项目包含{n}个条目中的{held}个；其余{single}个条目单独列出。"
     },
     "collection.overview.noteAll.heritage": {
-      "en": "{collections} register items hold all {n} entries.",
+      "en": "{collections} register {collections:item holds|items hold} {n:the only entry|all {n} entries}.",
       "zh": "{collections}个名录项目包含全部{n}个条目。"
     },
     "collection.overview.note.farm": {
-      "en": "{collections} batches hold {held} of the {n} entries; the other {single} are listed singly.",
+      "en": "{collections} {collections:batch holds|batches hold} {held} of the {n} entries; the other {single} {single:is|are} listed singly.",
       "zh": "{collections}个批次包含{n}个条目中的{held}个；其余{single}个条目单独列出。"
     },
     "collection.overview.noteAll.farm": {
-      "en": "{collections} batches hold all {n} entries. An entry whose places were listed in different batches is in each of them.",
+      "en": "{collections} {collections:batch holds|batches hold} {n:the only entry|all {n} entries}. An entry whose places were listed in different batches is in each of them.",
       "zh": "{collections}个批次包含全部{n}个条目。各地点分批列入的条目，在所属各批次中均列出。"
     },
     "collection.overview.section.national": {
@@ -2646,25 +2886,35 @@
       "zh": "{n}个标为{tag}"
     },
     "collection.overview.entries": {
-      "en": {
-        "one": "{n} entry",
-        "other": "{n} entries"
-      },
+      "en": "{n} {n:entry|entries}",
       "zh": "{n}个条目"
     },
     "collection.overview.note.kind": {
-      "en": "{n} entries in {kinds} kinds of food, in {families} families. A kind's page lists its entries and rings them on the map; an entry of several kinds is listed under each.",
-      "zh": "{n}个条目分属{families}个大类的{kinds}个食物种类。种类的页面列出其条目，并在地图上圈出；属于几个种类的条目，在每个种类下都列出。"
+      "en": "{n} {n:entry|entries} in {members} {members:kind|kinds} of food, in {families} {families:family|families}. A kind's page lists its entries and rings them on the map; an entry of several kinds is listed under each.",
+      "zh": "{n}个条目分属{families}个大类的{members}个食物种类。种类的页面列出其条目，并在地图上圈出；属于几个种类的条目，在每个种类下都列出。"
+    },
+    "collection.overview.note.farming": {
+      "en": "{n} {n:entry|entries} in {members} {members:way|ways} of farming, in {families} {families:sector|sectors}: the farm heritage systems and the heritage traditions of farming and fishing. A way's page lists its entries and rings them on the map.",
+      "zh": "{n}个条目分属{families}个行业的{members}种农业生产方式，包括重要农业文化遗产和农业与渔业类非遗项目。生产方式的页面列出其条目，并在地图上圈出。"
+    },
+    "collection.overview.farming.link": {
+      "en": "{name} lists these entries by how the food is produced.",
+      "zh": "{name}按食物的生产方式列出这些条目。"
+    },
+    "collection.overview.heritage.link": {
+      "en": "Each of these entries is classified either by what the food is, in {kinds}, or, for the traditions of farming and fishing, by how it is produced, in {farming}.",
+      "zh": "这些条目中，多数按食物本身归入{kinds}，农业与渔业类条目则按生产方式归入{farming}。"
     },
     "item.batch.link": {
-      "en": "Page of {name}, {n} entries in all",
+      "en": "Page of {name}, {n} {n:entry|entries} in all",
       "zh": "{name}的页面，共{n}个条目"
     },
     "item.kind.link": {
-      "en": {
-        "one": "Page of {name}, {n} entry in all",
-        "other": "Page of {name}, {n} entries in all"
-      },
+      "en": "Page of {name}, {n} {n:entry|entries} in all",
+      "zh": "{name}的页面，共{n}个条目"
+    },
+    "item.farming.link": {
+      "en": "Page of {name}, {n} {n:entry|entries} in all",
       "zh": "{name}的页面，共{n}个条目"
     },
     "collection.item": {
@@ -2704,11 +2954,11 @@
       "zh": "{year}年，{years}年扩展"
     },
     "collection.onmap.item": {
-      "en": "{n} entries in {provinces} provinces and regions",
+      "en": "{n} {n:entry|entries} in {provinces} {provinces:province or region|provinces and regions}",
       "zh": "{n}个条目，分属{provinces}个省级行政区"
     },
     "collection.onmap.itemOne": {
-      "en": "{n} entries, all in one province or region",
+      "en": "{n} {n:entry|entries}, {n:in|all in} one province or region",
       "zh": "{n}个条目，均在同一省级行政区"
     },
     "collection.hint.item": {
@@ -2720,7 +2970,7 @@
       "zh": "与饮食无关，未标在地图上。"
     },
     "item.loc.item": {
-      "en": "Page of the register item {name}, {n} entries in all",
+      "en": "Page of the register item {name}, {n} {n:entry|entries} in all",
       "zh": "名录项目{name}的页面，共{n}个条目"
     },
     "collection.absent.hint": {
@@ -2728,12 +2978,12 @@
       "zh": "由全国性机构申报，没有所在地区，无法标在地图上。"
     },
     "recognition.home.line": {
-      "en": "{year} · {n} entries",
+      "en": "{year} · {n} {n:entry|entries}",
       "zh": "{year}年 · {n}个条目"
     },
     "recognition.home.sites": {
-      "en": "{from} to {to} · {sites} sites, {n} entries",
-      "zh": "{from}至{to}年 · {sites}处遗产地，{n}个条目"
+      "en": "{years} · {sites} {sites:site|sites}, {n} {n:entry|entries}",
+      "zh": "{years} · {sites}处遗产地，{n}个条目"
     },
     "recognition.site": {
       "en": "Designated in {year} as one of {name}",
@@ -2761,8 +3011,12 @@
       "en": "{from} to {to}",
       "zh": "{from}至{to}年"
     },
+    "collection.oneYear": {
+      "en": "{year}",
+      "zh": "{year}年"
+    },
     "collection.onmap.sites": {
-      "en": "{sites} sites, as {n} entries in {provinces} provinces and regions",
+      "en": "{sites} {sites:site|sites}, as {n} {n:entry|entries} in {provinces} {provinces:province or region|provinces and regions}",
       "zh": "{sites}处遗产地，共{n}个条目，分属{provinces}个省级行政区"
     },
     "collection.hint.sites": {
@@ -2786,7 +3040,7 @@
       "zh": "中国和欧盟"
     },
     "collection.onmap.names": {
-      "en": "{names} of its {all} Chinese names, as {n} entries in {provinces} provinces and regions",
+      "en": "{names} of its {all} Chinese names, as {n} {n:entry|entries} in {provinces} {provinces:province or region|provinces and regions}",
       "zh": "协定所列{all}个中国名称中的{names}个，共{n}个条目，分属{provinces}个省级行政区"
     },
     "collection.hint.names": {
@@ -2960,7 +3214,7 @@
       "zh-hant": "省份上的數字是該省飲食類非遺項目、重要農業文化遺產、地理標誌產品和農產品地理標誌的條目數，每個條目只計一次。點選省份將其展開：條目以圓點顯示在地圖上，該省的經典名菜和居民食品消費情況列在地圖旁。展開的省份顯示其下轄的市，市也可以同樣展開為區縣。捲動或雙指開合可縮放地圖。"
     },
     "overview.dual": {
-      "en": "Of the {gi} geographical indication products, {dual} are also Agri-GIs and are counted in both.",
+      "en": "Of the {gi} geographical indication {gi:product|products}, {dual} {dual:is also an Agri-GI and is|are also Agri-GIs and are} counted in both.",
       "zh": "{gi} 项地理标志产品中，{dual} 项亦为农产地标，两处均计入。"
     },
     "overview.metric.title": {
@@ -3085,10 +3339,7 @@
       "zh": "每个数字是该地列出的条目数。跨多地的条目在每一地各计一次。"
     },
     "places.loose": {
-      "en": {
-        "one": "{n} entry is recorded for {place} as a whole.",
-        "other": "{n} entries are recorded for {place} as a whole."
-      },
+      "en": "{n} {n:entry is|entries are} recorded for {place} as a whole.",
       "zh": "另有 {n} 项条目登记在{place}整体名下。"
     },
     "place.close": {

@@ -1,0 +1,2712 @@
+{
+  "kinds": {
+    "rice": {
+      "pinyin": "dao mi",
+      "zh": {
+        "大米": "da mi",
+        "稻谷": "dao gu",
+        "水稻": "shui dao",
+        "稻子": "dao zi",
+        "糯米": "nuo mi"
+      },
+      "en": [
+        "paddy"
+      ]
+    },
+    "foxtail-millet": {
+      "pinyin": "xiao mi",
+      "zh": {
+        "谷子": "gu zi",
+        "粟": "su",
+        "粟米": "su mi"
+      }
+    },
+    "buckwheat": {
+      "pinyin": "qiao mai",
+      "zh": {
+        "荞子": "qiao zi",
+        "苦荞": "ku qiao",
+        "甜荞": "tian qiao"
+      }
+    },
+    "maize": {
+      "pinyin": "yu mi",
+      "zh": {
+        "苞米": "bao mi",
+        "苞谷": "bao gu",
+        "包谷": "bao gu",
+        "玉蜀黍": "yu shu shu",
+        "棒子": "bang zi"
+      },
+      "en": [
+        "corn"
+      ]
+    },
+    "wheat": {
+      "pinyin": "xiao mai",
+      "zh": {
+        "麦子": "mai zi"
+      }
+    },
+    "barley": {
+      "pinyin": "da mai yu qing ke",
+      "zh": {
+        "元麦": "yuan mai",
+        "裸大麦": "luo da mai"
+      },
+      "en": [
+        "highland barley",
+        "hulless barley"
+      ]
+    },
+    "oats": {
+      "pinyin": "yan mai",
+      "zh": {
+        "莜麦": "you mai"
+      }
+    },
+    "sorghum": {
+      "pinyin": "gao liang",
+      "zh": {
+        "蜀黍": "shu shu"
+      },
+      "en": [
+        "kaoliang"
+      ]
+    },
+    "other-millet": {
+      "pinyin": "shu zi yu can zi",
+      "zh": {
+        "糜子": "mei zi",
+        "黍米": "shu mi",
+        "黄米": "huang mi",
+        "稷": "ji",
+        "龙爪稷": "long zhao ji"
+      },
+      "en": [
+        "proso millet",
+        "ragi"
+      ]
+    },
+    "coix": {
+      "pinyin": "yi mi yu qi ta gu wu",
+      "zh": {
+        "薏仁": "yi ren",
+        "薏苡": "yi yi",
+        "薏苡仁": "yi yi ren",
+        "苡仁": "yi ren",
+        "米仁": "mi ren"
+      },
+      "en": [
+        "Job's tears",
+        "adlay"
+      ]
+    },
+    "soybean": {
+      "pinyin": "da dou",
+      "zh": {
+        "黄豆": "huang dou",
+        "黑豆": "hei dou",
+        "青豆": "qing dou",
+        "毛豆": "mao dou"
+      },
+      "en": [
+        "edamame"
+      ],
+      "forms": [
+        "soya beans"
+      ]
+    },
+    "mung-bean": {
+      "pinyin": "lü dou",
+      "en": [
+        "green gram"
+      ]
+    },
+    "broad-bean": {
+      "pinyin": "can dou",
+      "zh": {
+        "胡豆": "hu dou",
+        "罗汉豆": "luo han dou",
+        "佛豆": "fo dou"
+      },
+      "en": [
+        "fava beans"
+      ]
+    },
+    "kidney-bean": {
+      "pinyin": "yun dou",
+      "en": [
+        "kidney beans"
+      ]
+    },
+    "adzuki-bean": {
+      "pinyin": "hong xiao dou",
+      "zh": {
+        "红豆": "hong dou",
+        "赤豆": "chi dou",
+        "赤小豆": "chi xiao dou"
+      },
+      "en": [
+        "red beans"
+      ],
+      "forms": [
+        "azuki beans"
+      ]
+    },
+    "pea": {
+      "pinyin": "wan dou"
+    },
+    "chickpea": {
+      "pinyin": "ying zui dou",
+      "en": [
+        "garbanzo beans"
+      ]
+    },
+    "potato": {
+      "pinyin": "ma ling shu",
+      "zh": {
+        "土豆": "tu dou",
+        "洋芋": "yang yu",
+        "山药蛋": "shan yao dan",
+        "地蛋": "di dan"
+      }
+    },
+    "sweet-potato": {
+      "pinyin": "gan shu",
+      "zh": {
+        "红薯": "hong shu",
+        "番薯": "fan shu",
+        "地瓜": "di gua",
+        "白薯": "bai shu",
+        "红苕": "hong shao",
+        "山芋": "shan yu",
+        "紫薯": "zi shu"
+      }
+    },
+    "yam": {
+      "pinyin": "shan yao",
+      "zh": {
+        "淮山": "huai shan",
+        "怀山": "huai shan",
+        "淮山药": "huai shan yao",
+        "怀山药": "huai shan yao",
+        "薯蓣": "shu yu"
+      },
+      "en": [
+        "Chinese yam"
+      ]
+    },
+    "taro": {
+      "pinyin": "yu tou",
+      "zh": {
+        "芋艿": "yu nai",
+        "毛芋": "mao yu"
+      }
+    },
+    "konjac": {
+      "pinyin": "mo yu",
+      "zh": {
+        "蒟蒻": "ju ruo",
+        "鬼芋": "gui yu",
+        "磨芋": "mo yu"
+      },
+      "en": [
+        "konnyaku"
+      ]
+    },
+    "kudzu": {
+      "pinyin": "ge gen",
+      "zh": {
+        "粉葛": "fen ge"
+      }
+    },
+    "silverweed": {
+      "pinyin": "jue ma",
+      "zh": {
+        "鹅绒委陵菜": "e rong wei ling cai"
+      }
+    },
+    "other-tuber": {
+      "pinyin": "qi ta shu yu"
+    },
+    "chinese-cabbage": {
+      "pinyin": "da bai cai",
+      "zh": {
+        "黄芽白": "huang ya bai",
+        "黄芽菜": "huang ya cai",
+        "结球白菜": "jie qiu bai cai",
+        "绍菜": "shao cai"
+      },
+      "en": [
+        "napa cabbage"
+      ]
+    },
+    "cabbage": {
+      "pinyin": "gan lan yu hua cai",
+      "zh": {
+        "包菜": "bao cai",
+        "卷心菜": "juan xin cai",
+        "圆白菜": "yuan bai cai",
+        "洋白菜": "yang bai cai",
+        "包心菜": "bao xin cai",
+        "莲花白": "lian hua bai",
+        "椰菜": "ye cai",
+        "花椰菜": "hua ye cai",
+        "菜花": "cai hua",
+        "西兰花": "xi lan hua",
+        "西蓝花": "xi lan hua",
+        "松花菜": "song hua cai"
+      }
+    },
+    "choy-sum": {
+      "pinyin": "cai xin yu cai tai",
+      "zh": {
+        "菜苔": "cai tai",
+        "红菜薹": "hong cai tai",
+        "油菜薹": "you cai tai"
+      },
+      "en": [
+        "flowering Chinese cabbage"
+      ],
+      "forms": [
+        "choi sum"
+      ]
+    },
+    "mustard": {
+      "pinyin": "jie cai",
+      "zh": {
+        "雪里蕻": "xue li hong",
+        "雪菜": "xue cai",
+        "青菜头": "qing cai tou",
+        "儿菜": "er cai"
+      }
+    },
+    "bok-choy": {
+      "pinyin": "qing cai yu xiao bai cai",
+      "zh": {
+        "上海青": "shang hai qing",
+        "小油菜": "xiao you cai",
+        "鸡毛菜": "ji mao cai"
+      },
+      "en": [
+        "pak choi"
+      ],
+      "forms": [
+        "bok choi",
+        "pak choy"
+      ]
+    },
+    "celery": {
+      "pinyin": "qin cai",
+      "zh": {
+        "旱芹": "han qin",
+        "西芹": "xi qin"
+      }
+    },
+    "water-spinach": {
+      "pinyin": "kong xin cai",
+      "zh": {
+        "蕹菜": "weng cai",
+        "通菜": "tong cai",
+        "藤藤菜": "teng teng cai"
+      },
+      "en": [
+        "kangkong"
+      ]
+    },
+    "lettuce": {
+      "pinyin": "sheng cai yu wo ju",
+      "zh": {
+        "莴笋": "wo sun",
+        "青笋": "qing sun",
+        "油麦菜": "you mai cai"
+      }
+    },
+    "coriander": {
+      "pinyin": "xiang cai",
+      "zh": {
+        "芫荽": "yan sui",
+        "胡荽": "hu sui",
+        "香荽": "xiang sui"
+      },
+      "en": [
+        "cilantro"
+      ]
+    },
+    "watercress": {
+      "pinyin": "xi yang cai",
+      "zh": {
+        "豆瓣菜": "dou ban cai"
+      }
+    },
+    "spinach": {
+      "pinyin": "bo cai",
+      "zh": {
+        "菠薐菜": "bo leng cai",
+        "赤根菜": "chi gen cai"
+      }
+    },
+    "crown-daisy": {
+      "pinyin": "tong hao",
+      "zh": {
+        "蓬蒿": "peng hao",
+        "皇帝菜": "huang di cai",
+        "春菊": "chun ju"
+      },
+      "en": [
+        "chrysanthemum greens"
+      ]
+    },
+    "garlic": {
+      "pinyin": "da suan",
+      "zh": {
+        "蒜头": "suan tou",
+        "蒜薹": "suan tai",
+        "蒜苔": "suan tai",
+        "蒜苗": "suan miao",
+        "青蒜": "qing suan",
+        "蒜黄": "suan huang"
+      }
+    },
+    "chinese-onion": {
+      "pinyin": "cong",
+      "zh": {
+        "大葱": "da cong",
+        "小葱": "xiao cong",
+        "香葱": "xiang cong",
+        "青葱": "qing cong"
+      },
+      "en": [
+        "scallions",
+        "green onions",
+        "spring onions",
+        "Welsh onions"
+      ]
+    },
+    "chinese-chive": {
+      "pinyin": "jiu cai",
+      "zh": {
+        "韭黄": "jiu huang",
+        "韭菜花": "jiu cai hua"
+      },
+      "en": [
+        "garlic chives"
+      ]
+    },
+    "onion": {
+      "pinyin": "yang cong yu hong cong tou",
+      "zh": {
+        "圆葱": "yuan cong",
+        "玉葱": "yu cong"
+      }
+    },
+    "rakkyo": {
+      "pinyin": "jiao tou",
+      "zh": {
+        "薤": "xie",
+        "荞头": "qiao tou",
+        "藠子": "jiao zi"
+      }
+    },
+    "ginger": {
+      "pinyin": "sheng jiang"
+    },
+    "radish": {
+      "pinyin": "luo bo",
+      "zh": {
+        "莱菔": "lai fu",
+        "白萝卜": "bai luo bo",
+        "青萝卜": "qing luo bo",
+        "水萝卜": "shui luo bo"
+      },
+      "en": [
+        "daikon"
+      ]
+    },
+    "carrot": {
+      "pinyin": "hu luo bo",
+      "zh": {
+        "红萝卜": "hong luo bo",
+        "甘笋": "gan sun",
+        "黄萝卜": "huang luo bo"
+      }
+    },
+    "turnip": {
+      "pinyin": "wu jing yu wu jing gan lan",
+      "zh": {
+        "蔓菁": "man jing",
+        "恰玛古": "qia ma gu",
+        "卜留克": "bu liu ke",
+        "芫根": "yuan gen",
+        "圆根": "yuan gen"
+      },
+      "en": [
+        "swede"
+      ]
+    },
+    "burdock": {
+      "pinyin": "niu bang",
+      "zh": {
+        "东洋参": "dong yang shen"
+      },
+      "en": [
+        "gobo"
+      ]
+    },
+    "chinese-artichoke": {
+      "pinyin": "gan lu zi",
+      "zh": {
+        "草石蚕": "cao shi can",
+        "宝塔菜": "bao ta cai",
+        "螺丝菜": "luo si cai",
+        "地环": "di huan",
+        "芋环": "yu huan"
+      },
+      "en": [
+        "crosnes",
+        "Japanese artichokes"
+      ]
+    },
+    "lotus-root": {
+      "pinyin": "lian ou",
+      "zh": {
+        "藕带": "ou dai",
+        "莲菜": "lian cai"
+      }
+    },
+    "water-bamboo": {
+      "pinyin": "jiao bai",
+      "zh": {
+        "茭笋": "jiao sun",
+        "菰": "gu",
+        "茭瓜": "jiao gua",
+        "高笋": "gao sun"
+      },
+      "en": [
+        "Manchurian wild rice"
+      ]
+    },
+    "water-chestnut": {
+      "pinyin": "bi qi",
+      "zh": {
+        "马蹄": "ma ti",
+        "地栗": "di li",
+        "乌芋": "wu yu"
+      }
+    },
+    "water-caltrop": {
+      "pinyin": "ling jiao"
+    },
+    "water-shield": {
+      "pinyin": "chun cai"
+    },
+    "arrowhead": {
+      "pinyin": "ci gu",
+      "zh": {
+        "茨菇": "ci gu",
+        "茨菰": "ci gu",
+        "慈菇": "ci gu"
+      }
+    },
+    "cattail": {
+      "pinyin": "pu cai",
+      "zh": {
+        "蒲笋": "pu sun",
+        "香蒲": "xiang pu"
+      }
+    },
+    "water-snowflake": {
+      "pinyin": "ye lian"
+    },
+    "bamboo": {
+      "pinyin": "zhu sun",
+      "zh": {
+        "冬笋": "dong sun",
+        "春笋": "chun sun",
+        "笋子": "sun zi"
+      }
+    },
+    "daylily": {
+      "pinyin": "huang hua cai",
+      "zh": {
+        "金针菜": "jin zhen cai",
+        "金针": "jin zhen",
+        "萱草": "xuan cao"
+      }
+    },
+    "chinese-toon": {
+      "pinyin": "xiang chun",
+      "zh": {
+        "椿芽": "chun ya",
+        "香椿芽": "xiang chun ya",
+        "椿头": "chun tou"
+      }
+    },
+    "asparagus": {
+      "pinyin": "lu sun",
+      "zh": {
+        "石刁柏": "shi diao bai"
+      }
+    },
+    "lily": {
+      "pinyin": "bai he"
+    },
+    "chilli": {
+      "pinyin": "la jiao",
+      "zh": {
+        "辣子": "la zi",
+        "海椒": "hai jiao",
+        "青椒": "qing jiao",
+        "甜椒": "tian jiao",
+        "柿子椒": "shi zi jiao",
+        "尖椒": "jian jiao",
+        "菜椒": "cai jiao"
+      },
+      "en": [
+        "capsicums",
+        "bell peppers"
+      ],
+      "forms": [
+        "chili",
+        "chilies"
+      ]
+    },
+    "tomato": {
+      "pinyin": "fan qie",
+      "zh": {
+        "西红柿": "xi hong shi",
+        "圣女果": "sheng nü guo",
+        "洋柿子": "yang shi zi"
+      }
+    },
+    "fresh-bean": {
+      "pinyin": "dou lei shu cai",
+      "zh": {
+        "豆角": "dou jiao",
+        "扁豆": "bian dou",
+        "四季豆": "si ji dou",
+        "豇豆": "jiang dou",
+        "荷兰豆": "he lan dou",
+        "刀豆": "dao dou",
+        "豆苗": "dou miao",
+        "豆芽": "dou ya"
+      },
+      "en": [
+        "green beans",
+        "string beans",
+        "snow peas"
+      ]
+    },
+    "eggplant": {
+      "pinyin": "qie zi",
+      "zh": {
+        "矮瓜": "ai gua",
+        "落苏": "luo su"
+      },
+      "en": [
+        "aubergines",
+        "brinjal"
+      ]
+    },
+    "cucumber": {
+      "pinyin": "huang gua",
+      "zh": {
+        "青瓜": "qing gua",
+        "胡瓜": "hu gua"
+      }
+    },
+    "wax-gourd": {
+      "pinyin": "dong gua",
+      "en": [
+        "winter melons",
+        "ash gourds"
+      ]
+    },
+    "luffa": {
+      "pinyin": "si gua",
+      "zh": {
+        "水瓜": "shui gua",
+        "胜瓜": "sheng gua",
+        "天罗": "tian luo"
+      },
+      "en": [
+        "loofahs",
+        "sponge gourds"
+      ]
+    },
+    "bitter-gourd": {
+      "pinyin": "ku gua",
+      "zh": {
+        "凉瓜": "liang gua",
+        "癞葡萄": "lai pu tao"
+      },
+      "en": [
+        "bitter melons"
+      ]
+    },
+    "chayote": {
+      "pinyin": "fo shou gua",
+      "zh": {
+        "合掌瓜": "he zhang gua",
+        "隼人瓜": "sun ren gua",
+        "洋丝瓜": "yang si gua"
+      }
+    },
+    "spaghetti-squash": {
+      "pinyin": "jin si gua",
+      "zh": {
+        "搅瓜": "jiao gua",
+        "金丝搅瓜": "jin si jiao gua"
+      }
+    },
+    "pumpkin": {
+      "pinyin": "nan gua",
+      "zh": {
+        "倭瓜": "wo gua",
+        "番瓜": "fan gua",
+        "饭瓜": "fan gua"
+      }
+    },
+    "wild-vegetable": {
+      "pinyin": "ye cai",
+      "zh": {
+        "山野菜": "shan ye cai"
+      }
+    },
+    "other-vegetable": {
+      "pinyin": "qi ta xin xian shu cai"
+    },
+    "wood-ear": {
+      "pinyin": "mu er",
+      "zh": {
+        "黑木耳": "hei mu er",
+        "云耳": "yun er"
+      },
+      "en": [
+        "black fungus",
+        "cloud ear"
+      ]
+    },
+    "shiitake": {
+      "pinyin": "xiang gu",
+      "zh": {
+        "冬菇": "dong gu",
+        "花菇": "hua gu",
+        "香蕈": "xiang xun"
+      }
+    },
+    "bamboo-fungus": {
+      "pinyin": "zhu sun",
+      "zh": {
+        "竹笙": "zhu sheng",
+        "竹参": "zhu shen"
+      },
+      "en": [
+        "veiled lady"
+      ]
+    },
+    "white-fungus": {
+      "pinyin": "yin er",
+      "zh": {
+        "白木耳": "bai mu er",
+        "雪耳": "xue er"
+      },
+      "en": [
+        "snow fungus",
+        "tremella"
+      ]
+    },
+    "farmed-mushroom": {
+      "pinyin": "qi ta zai pei jun"
+    },
+    "wild-mushroom": {
+      "pinyin": "ye sheng jun"
+    },
+    "mandarin": {
+      "pinyin": "gan yu ju",
+      "zh": {
+        "橘子": "ju zi",
+        "桔子": "ju zi",
+        "柑橘": "gan ju",
+        "柑桔": "gan ju",
+        "柑子": "gan zi",
+        "蜜橘": "mi ju"
+      },
+      "en": [
+        "tangerines"
+      ]
+    },
+    "pomelo": {
+      "pinyin": "you zi",
+      "zh": {
+        "文旦": "wen dan",
+        "蜜柚": "mi you"
+      },
+      "en": [
+        "shaddocks"
+      ],
+      "forms": [
+        "pummelos"
+      ]
+    },
+    "orange": {
+      "pinyin": "cheng zi",
+      "zh": {
+        "甜橙": "tian cheng",
+        "广柑": "guang gan"
+      }
+    },
+    "kumquat": {
+      "pinyin": "jin ju",
+      "zh": {
+        "金桔": "jin ju",
+        "金柑": "jin gan"
+      },
+      "forms": [
+        "cumquats"
+      ]
+    },
+    "lemon": {
+      "pinyin": "ning meng"
+    },
+    "pear": {
+      "pinyin": "li",
+      "zh": {
+        "梨子": "li zi"
+      }
+    },
+    "apple": {
+      "pinyin": "ping guo"
+    },
+    "loquat": {
+      "pinyin": "pi pa",
+      "zh": {
+        "芦橘": "lu ju"
+      }
+    },
+    "hawthorn": {
+      "pinyin": "shan zha",
+      "zh": {
+        "山里红": "shan li hong",
+        "红果": "hong guo"
+      },
+      "en": [
+        "haws"
+      ]
+    },
+    "quince": {
+      "pinyin": "mu gua",
+      "zh": {
+        "皱皮木瓜": "zhou pi mu gua",
+        "光皮木瓜": "guang pi mu gua"
+      }
+    },
+    "crabapple": {
+      "pinyin": "sha guo yu hai tang guo",
+      "zh": {
+        "花红": "hua hong",
+        "林檎": "lin qin",
+        "海红果": "hai hong guo"
+      }
+    },
+    "peach": {
+      "pinyin": "tao zi"
+    },
+    "cherry": {
+      "pinyin": "ying tao",
+      "zh": {
+        "车厘子": "che li zi"
+      },
+      "forms": [
+        "cherry"
+      ]
+    },
+    "plum": {
+      "pinyin": "li zi"
+    },
+    "apricot": {
+      "pinyin": "xing",
+      "zh": {
+        "杏子": "xing zi"
+      }
+    },
+    "mei": {
+      "pinyin": "mei zi",
+      "zh": {
+        "青梅": "qing mei",
+        "酸梅": "suan mei",
+        "乌梅": "wu mei",
+        "果梅": "guo mei"
+      },
+      "en": [
+        "Chinese plums",
+        "Japanese apricots",
+        "ume"
+      ]
+    },
+    "grape": {
+      "pinyin": "pu tao",
+      "zh": {
+        "提子": "ti zi"
+      }
+    },
+    "jujube": {
+      "pinyin": "zao",
+      "zh": {
+        "枣子": "zao zi",
+        "红枣": "hong zao",
+        "大枣": "da zao"
+      },
+      "en": [
+        "red dates",
+        "Chinese dates"
+      ]
+    },
+    "kiwifruit": {
+      "pinyin": "mi hou tao",
+      "zh": {
+        "奇异果": "qi yi guo"
+      },
+      "en": [
+        "Chinese gooseberries"
+      ]
+    },
+    "persimmon": {
+      "pinyin": "shi zi"
+    },
+    "pomegranate": {
+      "pinyin": "shi liu"
+    },
+    "fig": {
+      "pinyin": "wu hua guo"
+    },
+    "strawberry": {
+      "pinyin": "cao mei",
+      "zh": {
+        "士多啤梨": "shi duo pi li"
+      },
+      "forms": [
+        "strawberry"
+      ]
+    },
+    "blueberry": {
+      "pinyin": "lan mei",
+      "forms": [
+        "blueberry"
+      ]
+    },
+    "mulberry": {
+      "pinyin": "sang shen",
+      "zh": {
+        "桑椹": "sang shen",
+        "桑果": "sang guo"
+      },
+      "forms": [
+        "mulberry"
+      ]
+    },
+    "raspberry": {
+      "pinyin": "shu mei yu hei mei",
+      "zh": {
+        "悬钩子": "xuan gou zi"
+      },
+      "forms": [
+        "raspberry",
+        "blackberry"
+      ]
+    },
+    "sea-buckthorn": {
+      "pinyin": "sha ji",
+      "zh": {
+        "醋柳": "cu liu",
+        "酸刺": "suan ci"
+      }
+    },
+    "ground-cherry": {
+      "pinyin": "gu niang",
+      "zh": {
+        "姑娘果": "gu niang guo",
+        "灯笼果": "deng long guo",
+        "酸浆": "suan jiang"
+      },
+      "en": [
+        "physalis",
+        "goldenberries",
+        "Cape gooseberries"
+      ],
+      "forms": [
+        "ground cherry"
+      ]
+    },
+    "roxburgh-rose": {
+      "pinyin": "ci li",
+      "zh": {
+        "缫丝花": "sao si hua"
+      },
+      "en": [
+        "chestnut rose"
+      ]
+    },
+    "lychee": {
+      "pinyin": "li zhi",
+      "forms": [
+        "litchi",
+        "lichee"
+      ]
+    },
+    "bayberry": {
+      "pinyin": "yang mei",
+      "zh": {
+        "树梅": "shu mei"
+      },
+      "en": [
+        "waxberries"
+      ],
+      "forms": [
+        "bayberry"
+      ]
+    },
+    "mango": {
+      "pinyin": "mang guo"
+    },
+    "longan": {
+      "pinyin": "long yan",
+      "zh": {
+        "桂圆": "gui yuan"
+      },
+      "en": [
+        "dragon eye"
+      ]
+    },
+    "banana": {
+      "pinyin": "xiang jiao",
+      "zh": {
+        "芭蕉": "ba jiao"
+      },
+      "en": [
+        "plantains"
+      ]
+    },
+    "pineapple": {
+      "pinyin": "bo luo",
+      "zh": {
+        "凤梨": "feng li"
+      }
+    },
+    "dragon-fruit": {
+      "pinyin": "huo long guo",
+      "zh": {
+        "红龙果": "hong long guo"
+      },
+      "en": [
+        "pitaya",
+        "pitahaya"
+      ]
+    },
+    "passion-fruit": {
+      "pinyin": "bai xiang guo",
+      "zh": {
+        "鸡蛋果": "ji dan guo",
+        "西番莲": "xi fan lian"
+      }
+    },
+    "chinese-olive": {
+      "pinyin": "gan lan yu yu gan zi",
+      "zh": {
+        "青果": "qing guo",
+        "油甘子": "you gan zi",
+        "油柑": "you gan",
+        "滇橄榄": "dian gan lan"
+      },
+      "en": [
+        "Indian gooseberries",
+        "amla"
+      ]
+    },
+    "wampee": {
+      "pinyin": "huang pi",
+      "zh": {
+        "黄皮果": "huang pi guo"
+      }
+    },
+    "coconut": {
+      "pinyin": "ye zi"
+    },
+    "papaya": {
+      "pinyin": "fan mu gua",
+      "zh": {
+        "万寿果": "wan shou guo"
+      }
+    },
+    "tropical-fruit": {
+      "pinyin": "qi ta re dai shui guo"
+    },
+    "watermelon": {
+      "pinyin": "xi gua"
+    },
+    "muskmelon": {
+      "pinyin": "tian gua",
+      "zh": {
+        "香瓜": "xiang gua",
+        "哈密瓜": "ha mi gua",
+        "蜜瓜": "mi gua"
+      },
+      "en": [
+        "muskmelons",
+        "cantaloupes",
+        "Hami melons"
+      ]
+    },
+    "other-fruit": {
+      "pinyin": "qi ta shui guo"
+    },
+    "walnut": {
+      "pinyin": "he tao",
+      "zh": {
+        "胡桃": "hu tao",
+        "核桃仁": "he tao ren"
+      }
+    },
+    "chestnut": {
+      "pinyin": "li zi",
+      "zh": {
+        "板栗": "ban li",
+        "锥栗": "zhui li"
+      }
+    },
+    "ginkgo": {
+      "pinyin": "bai guo",
+      "zh": {
+        "银杏": "yin xing",
+        "银杏果": "yin xing guo"
+      }
+    },
+    "pine-nut": {
+      "pinyin": "song zi",
+      "zh": {
+        "松仁": "song ren",
+        "松籽": "song zi"
+      }
+    },
+    "torreya": {
+      "pinyin": "xiang fei",
+      "zh": {
+        "榧子": "fei zi",
+        "香榧子": "xiang fei zi"
+      }
+    },
+    "hazelnut": {
+      "pinyin": "zhen zi",
+      "en": [
+        "filberts"
+      ]
+    },
+    "hickory": {
+      "pinyin": "shan he tao",
+      "zh": {
+        "小核桃": "xiao he tao"
+      },
+      "en": [
+        "pecans"
+      ]
+    },
+    "almond": {
+      "pinyin": "ba dan mu yu xing ren",
+      "zh": {
+        "巴旦杏": "ba dan xing",
+        "巴旦姆": "ba dan mu",
+        "扁桃仁": "bian tao ren"
+      }
+    },
+    "other-nut": {
+      "pinyin": "qi ta jian guo"
+    },
+    "peanut": {
+      "pinyin": "hua sheng",
+      "zh": {
+        "落花生": "luo hua sheng",
+        "长生果": "chang sheng guo",
+        "花生米": "hua sheng mi"
+      },
+      "en": [
+        "groundnuts"
+      ]
+    },
+    "melon-seed": {
+      "pinyin": "gua zi",
+      "zh": {
+        "南瓜子": "nan gua zi",
+        "西瓜子": "xi gua zi",
+        "黑瓜子": "hei gua zi",
+        "白瓜子": "bai gua zi"
+      }
+    },
+    "sunflower": {
+      "pinyin": "kui hua zi",
+      "zh": {
+        "葵花子": "kui hua zi",
+        "向日葵": "xiang ri kui"
+      }
+    },
+    "flaxseed": {
+      "pinyin": "hu ma zi",
+      "zh": {
+        "亚麻籽": "ya ma zi"
+      },
+      "en": [
+        "linseed"
+      ]
+    },
+    "rapeseed": {
+      "pinyin": "you cai zi",
+      "en": [
+        "canola"
+      ]
+    },
+    "sesame": {
+      "pinyin": "zhi ma",
+      "zh": {
+        "脂麻": "zhi ma"
+      }
+    },
+    "olive": {
+      "pinyin": "you gan lan",
+      "zh": {
+        "齐墩果": "qi dun guo"
+      }
+    },
+    "other-oilseed": {
+      "pinyin": "qi ta you liao"
+    },
+    "lotus-seed": {
+      "pinyin": "lian zi",
+      "zh": {
+        "莲米": "lian mi",
+        "莲肉": "lian rou"
+      }
+    },
+    "gorgon-nut": {
+      "pinyin": "qian shi",
+      "zh": {
+        "鸡头米": "ji tou mi",
+        "鸡头果": "ji tou guo"
+      },
+      "en": [
+        "fox nuts"
+      ]
+    },
+    "camellia-oil": {
+      "pinyin": "cha you",
+      "zh": {
+        "山茶油": "shan cha you",
+        "茶籽油": "cha zi you"
+      },
+      "en": [
+        "tea seed oil"
+      ]
+    },
+    "flax-oil": {
+      "pinyin": "hu ma you",
+      "zh": {
+        "亚麻籽油": "ya ma zi you"
+      },
+      "en": [
+        "linseed oil"
+      ]
+    },
+    "sesame-oil": {
+      "pinyin": "zhi ma you",
+      "zh": {
+        "香油": "xiang you"
+      }
+    },
+    "rapeseed-oil": {
+      "pinyin": "cai zi you",
+      "zh": {
+        "菜油": "cai you"
+      },
+      "en": [
+        "canola oil"
+      ]
+    },
+    "olive-oil": {
+      "pinyin": "gan lan you"
+    },
+    "other-oil": {
+      "pinyin": "qi ta zhi wu you"
+    },
+    "animal-fat": {
+      "pinyin": "dong wu you zhi"
+    },
+    "butter": {
+      "pinyin": "huang you yu su you"
+    },
+    "pork": {
+      "pinyin": "zhu rou"
+    },
+    "sheep": {
+      "pinyin": "mian yang rou",
+      "zh": {
+        "羔羊肉": "gao yang rou"
+      },
+      "en": [
+        "sheep"
+      ]
+    },
+    "goat": {
+      "pinyin": "shan yang rou",
+      "forms": [
+        "goat meat"
+      ]
+    },
+    "beef": {
+      "pinyin": "niu rou"
+    },
+    "yak": {
+      "pinyin": "mao niu rou"
+    },
+    "chicken": {
+      "pinyin": "ji rou"
+    },
+    "duck": {
+      "pinyin": "ya rou"
+    },
+    "goose": {
+      "pinyin": "e rou",
+      "forms": [
+        "geese"
+      ]
+    },
+    "pigeon": {
+      "pinyin": "ge yu zhi",
+      "zh": {
+        "鸽子": "ge zi",
+        "乳鸽": "ru ge",
+        "雉鸡": "zhi ji",
+        "野鸡": "ye ji"
+      },
+      "en": [
+        "squab"
+      ]
+    },
+    "rabbit": {
+      "pinyin": "tu rou"
+    },
+    "donkey": {
+      "pinyin": "lü rou"
+    },
+    "camel": {
+      "pinyin": "luo tuo rou"
+    },
+    "deer": {
+      "pinyin": "lu rou",
+      "en": [
+        "deer"
+      ]
+    },
+    "other-meat": {
+      "pinyin": "qi ta rou shi yu kun chong"
+    },
+    "chicken-egg": {
+      "pinyin": "ji dan"
+    },
+    "duck-egg": {
+      "pinyin": "ya dan"
+    },
+    "salted-egg": {
+      "pinyin": "xian dan"
+    },
+    "century-egg": {
+      "pinyin": "pi dan",
+      "zh": {
+        "松花蛋": "song hua dan",
+        "变蛋": "bian dan"
+      },
+      "en": [
+        "preserved eggs",
+        "thousand-year eggs"
+      ]
+    },
+    "cow-milk": {
+      "pinyin": "niu nai yu shui niu nai",
+      "zh": {
+        "牛乳": "niu ru"
+      }
+    },
+    "yak-milk": {
+      "pinyin": "mao niu nai",
+      "zh": {
+        "牦牛乳": "mao niu ru"
+      }
+    },
+    "goat-milk": {
+      "pinyin": "shan yang nai",
+      "zh": {
+        "羊乳": "yang ru"
+      }
+    },
+    "cheese": {
+      "pinyin": "nai lao deng nai zhi pin"
+    },
+    "carp": {
+      "pinyin": "li yu"
+    },
+    "bighead-carp": {
+      "pinyin": "yong yu",
+      "zh": {
+        "花鲢": "hua lian",
+        "胖头鱼": "pang tou yu"
+      }
+    },
+    "grass-carp": {
+      "pinyin": "cao yu",
+      "zh": {
+        "鲩鱼": "huan yu",
+        "草鲩": "cao huan"
+      }
+    },
+    "crucian": {
+      "pinyin": "ji yu"
+    },
+    "salmon": {
+      "pinyin": "gui zun xun yu gou yu",
+      "zh": {
+        "三文鱼": "san wen yu",
+        "鲑鱼": "gui yu",
+        "鳟鱼": "zun yu",
+        "虹鳟": "hong zun",
+        "鲟鱼": "xun yu",
+        "大马哈鱼": "da ma ha yu"
+      }
+    },
+    "culter": {
+      "pinyin": "bo yu",
+      "zh": {
+        "白鱼": "bai yu",
+        "翘嘴": "qiao zui"
+      }
+    },
+    "mandarin-fish": {
+      "pinyin": "gui yu",
+      "zh": {
+        "桂鱼": "gui yu",
+        "季花鱼": "ji hua yu"
+      },
+      "en": [
+        "Chinese perch"
+      ]
+    },
+    "catfish": {
+      "pinyin": "nian yu hui yu yu huang sang yu",
+      "zh": {
+        "鲶鱼": "nian yu",
+        "黄辣丁": "huang la ding",
+        "江团": "jiang tuan",
+        "长吻鮠": "chang wen wei"
+      }
+    },
+    "silver-carp": {
+      "pinyin": "lian yu",
+      "zh": {
+        "白鲢": "bai lian"
+      }
+    },
+    "icefish": {
+      "pinyin": "yin yu"
+    },
+    "eel": {
+      "pinyin": "man yu yu ni qiu",
+      "zh": {
+        "黄鳝": "huang shan",
+        "鳝鱼": "shan yu",
+        "河鳗": "he man"
+      }
+    },
+    "snakehead": {
+      "pinyin": "wu li",
+      "zh": {
+        "黑鱼": "hei yu",
+        "生鱼": "sheng yu"
+      }
+    },
+    "black-carp": {
+      "pinyin": "qing yu",
+      "zh": {
+        "黑鲩": "hei huan",
+        "螺蛳青": "luo si qing"
+      }
+    },
+    "other-freshwater-fish": {
+      "pinyin": "qi ta dan shui yu"
+    },
+    "marine-fish": {
+      "pinyin": "hai shui yu"
+    },
+    "fish-product": {
+      "pinyin": "yu zhi pin"
+    },
+    "mitten-crab": {
+      "pinyin": "he xie",
+      "zh": {
+        "大闸蟹": "da zha xie",
+        "毛蟹": "mao xie",
+        "中华绒螯蟹": "zhong hua rong ao xie"
+      },
+      "en": [
+        "hairy crabs"
+      ]
+    },
+    "shrimp": {
+      "pinyin": "xia",
+      "en": [
+        "prawns"
+      ]
+    },
+    "sea-crab": {
+      "pinyin": "hai xie",
+      "zh": {
+        "梭子蟹": "suo zi xie",
+        "青蟹": "qing xie"
+      }
+    },
+    "crayfish": {
+      "pinyin": "xiao long xia",
+      "zh": {
+        "克氏原螯虾": "ke shi yuan ao xia"
+      }
+    },
+    "clam": {
+      "pinyin": "ge yu han",
+      "zh": {
+        "蛤蜊": "ge li",
+        "蚶子": "han zi"
+      }
+    },
+    "oyster": {
+      "pinyin": "mu li",
+      "zh": {
+        "生蚝": "sheng hao",
+        "蚝": "hao",
+        "海蛎子": "hai li zi",
+        "海蛎": "hai li"
+      }
+    },
+    "abalone": {
+      "pinyin": "bao yu"
+    },
+    "snail": {
+      "pinyin": "luo",
+      "zh": {
+        "田螺": "tian luo",
+        "海螺": "hai luo",
+        "螺蛳": "luo si"
+      }
+    },
+    "scallop": {
+      "pinyin": "shan bei yu yi bei",
+      "zh": {
+        "干贝": "gan bei",
+        "瑶柱": "yao zhu",
+        "淡菜": "dan cai",
+        "青口": "qing kou"
+      }
+    },
+    "razor-clam": {
+      "pinyin": "cheng",
+      "zh": {
+        "蛏子": "cheng zi"
+      }
+    },
+    "octopus": {
+      "pinyin": "zhang yu yu wu zei",
+      "zh": {
+        "墨鱼": "mo yu",
+        "八爪鱼": "ba zhua yu",
+        "鱿鱼": "you yu"
+      },
+      "en": [
+        "squid"
+      ]
+    },
+    "softshell-turtle": {
+      "pinyin": "jia yu",
+      "zh": {
+        "鳖": "bie",
+        "团鱼": "tuan yu",
+        "水鱼": "shui yu",
+        "中华鳖": "zhong hua bie"
+      }
+    },
+    "sea-cucumber": {
+      "pinyin": "hai shen",
+      "zh": {
+        "刺参": "ci shen"
+      },
+      "en": [
+        "trepang"
+      ]
+    },
+    "salamander": {
+      "pinyin": "da ni",
+      "zh": {
+        "娃娃鱼": "wa wa yu"
+      }
+    },
+    "turtle": {
+      "pinyin": "gui",
+      "zh": {
+        "乌龟": "wu gui"
+      }
+    },
+    "marine-worm": {
+      "pinyin": "sha chong yu hai chang",
+      "zh": {
+        "方格星虫": "fang ge xing chong"
+      }
+    },
+    "jellyfish": {
+      "pinyin": "hai zhe",
+      "zh": {
+        "水母": "shui mu"
+      }
+    },
+    "sea-urchin": {
+      "pinyin": "hai dan"
+    },
+    "aquatic-animal": {
+      "pinyin": "qi ta shui sheng dong wu"
+    },
+    "seaweed": {
+      "pinyin": "hai zao"
+    },
+    "freshwater-algae": {
+      "pinyin": "dan shui zao"
+    },
+    "sweet": {
+      "pinyin": "tang guo"
+    },
+    "sugarcane": {
+      "pinyin": "gan zhe yu lu ji"
+    },
+    "sugar": {
+      "pinyin": "shi tang"
+    },
+    "sugar-beet": {
+      "pinyin": "tian cai",
+      "zh": {
+        "糖萝卜": "tang luo bo",
+        "菾菜": "tian cai"
+      }
+    },
+    "honey": {
+      "pinyin": "feng mi"
+    },
+    "bee-product": {
+      "pinyin": "qi ta feng chan pin"
+    },
+    "sichuan-pepper": {
+      "pinyin": "hua jiao",
+      "zh": {
+        "川椒": "chuan jiao",
+        "蜀椒": "shu jiao",
+        "麻椒": "ma jiao"
+      },
+      "forms": [
+        "Szechuan pepper"
+      ]
+    },
+    "fennel-cumin": {
+      "pinyin": "hui xiang yu zi ran",
+      "zh": {
+        "小茴香": "xiao hui xiang",
+        "孜然芹": "zi ran qin",
+        "安息茴香": "an xi hui xiang"
+      }
+    },
+    "anise-cassia": {
+      "pinyin": "ba jiao yu rou gui",
+      "zh": {
+        "大料": "da liao",
+        "大茴香": "da hui xiang",
+        "桂皮": "gui pi"
+      },
+      "en": [
+        "Chinese cinnamon"
+      ]
+    },
+    "hops": {
+      "pinyin": "pi jiu hua"
+    },
+    "pepper": {
+      "pinyin": "hu jiao"
+    },
+    "chenpi": {
+      "pinyin": "chen pi",
+      "zh": {
+        "橘皮": "ju pi"
+      }
+    },
+    "other-spice": {
+      "pinyin": "qi ta xiang xin liao"
+    },
+    "vinegar": {
+      "pinyin": "cu"
+    },
+    "salt": {
+      "pinyin": "yan",
+      "zh": {
+        "食盐": "shi yan"
+      }
+    },
+    "bean-paste": {
+      "pinyin": "dou jiang yu la jiang",
+      "zh": {
+        "海鲜酱": "hai xian jiang"
+      },
+      "en": [
+        "hoisin sauce"
+      ]
+    },
+    "fermented-tofu": {
+      "pinyin": "fu ru",
+      "zh": {
+        "豆腐乳": "dou fu ru",
+        "南乳": "nan ru",
+        "霉豆腐": "mei dou fu"
+      },
+      "en": [
+        "sufu"
+      ]
+    },
+    "soy-sauce": {
+      "pinyin": "jiang you",
+      "zh": {
+        "豉油": "chi you",
+        "生抽": "sheng chou",
+        "老抽": "lao chou"
+      },
+      "forms": [
+        "soya sauce"
+      ]
+    },
+    "douchi": {
+      "pinyin": "dou chi"
+    },
+    "seafood-sauce": {
+      "pinyin": "shui chan tiao wei pin",
+      "zh": {
+        "虾酱": "xia jiang",
+        "虾油": "xia you",
+        "蚝油": "hao you",
+        "鱼露": "yu lu"
+      }
+    },
+    "pickle": {
+      "pinyin": "yan zi cai"
+    },
+    "green-tea": {
+      "pinyin": "lü cha"
+    },
+    "black-tea": {
+      "pinyin": "hong cha"
+    },
+    "oolong": {
+      "pinyin": "wu long cha",
+      "zh": {
+        "青茶": "qing cha"
+      }
+    },
+    "dark-tea": {
+      "pinyin": "hei cha yu pu er cha"
+    },
+    "yellow-tea": {
+      "pinyin": "huang cha"
+    },
+    "scented-tea": {
+      "pinyin": "hua cha",
+      "zh": {
+        "香片": "xiang pian"
+      }
+    },
+    "white-tea": {
+      "pinyin": "bai cha"
+    },
+    "other-tea": {
+      "pinyin": "qi ta cha"
+    },
+    "milk-tea": {
+      "pinyin": "nai cha yu tiao yin cha"
+    },
+    "herbal-tea": {
+      "pinyin": "dai yong cha"
+    },
+    "medicinal-tea": {
+      "pinyin": "liang cha yu yao cha"
+    },
+    "baijiu": {
+      "pinyin": "bai jiu",
+      "zh": {
+        "烧酒": "shao jiu",
+        "白干": "bai gan"
+      },
+      "en": [
+        "Chinese liquor"
+      ]
+    },
+    "infused-liquor": {
+      "pinyin": "pei zhi jiu",
+      "zh": {
+        "露酒": "lu jiu"
+      }
+    },
+    "huangjiu": {
+      "pinyin": "huang jiu yu mi jiu",
+      "zh": {
+        "老酒": "lao jiu"
+      },
+      "en": [
+        "yellow wine"
+      ]
+    },
+    "wine": {
+      "pinyin": "pu tao jiu yu guo jiu"
+    },
+    "beer": {
+      "pinyin": "pi jiu"
+    },
+    "water": {
+      "pinyin": "kuang quan shui"
+    },
+    "coffee": {
+      "pinyin": "ka fei"
+    },
+    "juice": {
+      "pinyin": "guo zhi deng yin liao"
+    },
+    "goji": {
+      "pinyin": "gou qi",
+      "en": [
+        "wolfberries"
+      ]
+    },
+    "schisandra": {
+      "pinyin": "wu wei zi",
+      "en": [
+        "magnolia vine"
+      ]
+    },
+    "forsythia": {
+      "pinyin": "lian qiao",
+      "zh": {
+        "青翘": "qing qiao",
+        "黄翘": "huang qiao"
+      }
+    },
+    "gardenia": {
+      "pinyin": "zhi zi",
+      "zh": {
+        "山栀子": "shan zhi zi",
+        "黄栀子": "huang zhi zi"
+      }
+    },
+    "trichosanthes": {
+      "pinyin": "gua lou yu tian hua fen",
+      "zh": {
+        "栝楼": "gua lou"
+      }
+    },
+    "cornus": {
+      "pinyin": "shan zhu yu",
+      "zh": {
+        "山萸肉": "shan yu rou",
+        "枣皮": "zao pi"
+      },
+      "en": [
+        "Asiatic cornelian cherry"
+      ]
+    },
+    "zhiqiao": {
+      "pinyin": "zhi ke",
+      "zh": {
+        "枳实": "zhi shi"
+      }
+    },
+    "amomum": {
+      "pinyin": "sha ren"
+    },
+    "juhong": {
+      "pinyin": "ju hong",
+      "zh": {
+        "化橘红": "hua ju hong"
+      }
+    },
+    "yizhi": {
+      "pinyin": "yi zhi",
+      "zh": {
+        "益智仁": "yi zhi ren"
+      }
+    },
+    "evodia": {
+      "pinyin": "wu zhu yu",
+      "zh": {
+        "吴萸": "wu yu"
+      }
+    },
+    "fupenzi": {
+      "pinyin": "fu pen zi"
+    },
+    "monk-fruit": {
+      "pinyin": "luo han guo"
+    },
+    "honey-locust": {
+      "pinyin": "zao jia",
+      "zh": {
+        "皂角": "zao jiao"
+      }
+    },
+    "buddhas-hand": {
+      "pinyin": "fo shou",
+      "zh": {
+        "佛手柑": "fo shou gan"
+      },
+      "en": [
+        "fingered citron"
+      ]
+    },
+    "chebula": {
+      "pinyin": "he zi",
+      "zh": {
+        "诃黎勒": "he li le"
+      },
+      "en": [
+        "haritaki"
+      ]
+    },
+    "sour-jujube-seed": {
+      "pinyin": "suan zao ren"
+    },
+    "areca": {
+      "pinyin": "bing lang",
+      "en": [
+        "betel nut"
+      ]
+    },
+    "cistanche": {
+      "pinyin": "rou cong rong",
+      "zh": {
+        "大芸": "da yun"
+      }
+    },
+    "mugwort": {
+      "pinyin": "ai",
+      "zh": {
+        "艾草": "ai cao",
+        "艾叶": "ai ye",
+        "艾蒿": "ai hao"
+      }
+    },
+    "cynomorium": {
+      "pinyin": "suo yang"
+    },
+    "selfheal": {
+      "pinyin": "xia ku cao",
+      "en": [
+        "heal-all"
+      ]
+    },
+    "stevia": {
+      "pinyin": "tian ye ju",
+      "zh": {
+        "甜菊": "tian ju"
+      }
+    },
+    "jewel-orchid": {
+      "pinyin": "jin xian lian",
+      "zh": {
+        "金线兰": "jin xian lan"
+      }
+    },
+    "touhualiao": {
+      "pinyin": "tou hua liao"
+    },
+    "jiaogulan": {
+      "pinyin": "jiao gu lan",
+      "zh": {
+        "七叶胆": "qi ye dan"
+      },
+      "en": [
+        "gynostemma"
+      ]
+    },
+    "dandelion": {
+      "pinyin": "pu gong ying",
+      "zh": {
+        "婆婆丁": "po po ding",
+        "黄花地丁": "huang hua di ding"
+      }
+    },
+    "mesona": {
+      "pinyin": "xian cao",
+      "zh": {
+        "凉粉草": "liang fen cao",
+        "仙人草": "xian ren cao"
+      }
+    },
+    "sarcandra": {
+      "pinyin": "cao shan hu",
+      "zh": {
+        "肿节风": "zhong jie feng",
+        "九节茶": "jiu jie cha"
+      }
+    },
+    "xihuangcao": {
+      "pinyin": "xi huang cao"
+    },
+    "rabdosia": {
+      "pinyin": "dong ling cao",
+      "en": [
+        "rabdosia"
+      ]
+    },
+    "andrographis": {
+      "pinyin": "chuan xin lian",
+      "zh": {
+        "一见喜": "yi jian xi"
+      }
+    },
+    "sweet-wormwood": {
+      "pinyin": "qing hao"
+    },
+    "blumea": {
+      "pinyin": "ai na xiang",
+      "zh": {
+        "大风艾": "da feng ai"
+      }
+    },
+    "perilla": {
+      "pinyin": "zi su",
+      "zh": {
+        "苏叶": "su ye",
+        "紫苏叶": "zi su ye"
+      },
+      "en": [
+        "shiso"
+      ]
+    },
+    "clinopodium": {
+      "pinyin": "duan xue liu"
+    },
+    "hedyotis": {
+      "pinyin": "bai hua she she cao"
+    },
+    "plume-poppy": {
+      "pinyin": "bo luo hui"
+    },
+    "penthorum": {
+      "pinyin": "gan huang cao",
+      "zh": {
+        "扯根菜": "che gen cai"
+      }
+    },
+    "mulberry-leaf": {
+      "pinyin": "sang ye"
+    },
+    "erigeron": {
+      "pinyin": "deng zhan hua",
+      "zh": {
+        "灯盏细辛": "deng zhan xi xin"
+      }
+    },
+    "mint": {
+      "pinyin": "bo he"
+    },
+    "epimedium": {
+      "pinyin": "yin yang huo",
+      "zh": {
+        "仙灵脾": "xian ling pi"
+      },
+      "en": [
+        "horny goat weed"
+      ]
+    },
+    "apocynum": {
+      "pinyin": "luo bu ma"
+    },
+    "dendrobium": {
+      "pinyin": "shi hu"
+    },
+    "eucommia": {
+      "pinyin": "du zhong"
+    },
+    "magnolia-bark": {
+      "pinyin": "hou po"
+    },
+    "acanthopanax": {
+      "pinyin": "ci wu jia",
+      "en": [
+        "eleuthero"
+      ]
+    },
+    "phellodendron": {
+      "pinyin": "huang bo",
+      "zh": {
+        "黄檗": "huang bo"
+      }
+    },
+    "uncaria": {
+      "pinyin": "gou teng"
+    },
+    "dictamnus": {
+      "pinyin": "bai xian pi"
+    },
+    "borneol": {
+      "pinyin": "long nao",
+      "zh": {
+        "冰片": "bing pian"
+      }
+    },
+    "chinese-gall": {
+      "pinyin": "wu bei zi"
+    },
+    "gastrodia": {
+      "pinyin": "tian ma"
+    },
+    "astragalus": {
+      "pinyin": "huang qi",
+      "zh": {
+        "黄耆": "huang qi"
+      },
+      "en": [
+        "milkvetch root"
+      ]
+    },
+    "codonopsis": {
+      "pinyin": "dang shen"
+    },
+    "ginseng": {
+      "pinyin": "ren shen yu xi yang shen",
+      "zh": {
+        "花旗参": "hua qi shen"
+      },
+      "en": [
+        "American ginseng"
+      ]
+    },
+    "pinellia": {
+      "pinyin": "ban xia"
+    },
+    "danshen": {
+      "pinyin": "dan shen",
+      "en": [
+        "red sage"
+      ]
+    },
+    "huangjing": {
+      "pinyin": "huang jing"
+    },
+    "rhubarb": {
+      "pinyin": "da huang"
+    },
+    "fritillary": {
+      "pinyin": "bei mu",
+      "forms": [
+        "fritillaria"
+      ]
+    },
+    "coptis": {
+      "pinyin": "huang lian",
+      "en": [
+        "goldthread"
+      ]
+    },
+    "bupleurum": {
+      "pinyin": "chai hu"
+    },
+    "danggui": {
+      "pinyin": "dang gui",
+      "en": [
+        "dong quai",
+        "Chinese angelica"
+      ]
+    },
+    "platycodon": {
+      "pinyin": "jie geng",
+      "en": [
+        "platycodon"
+      ]
+    },
+    "duhuo": {
+      "pinyin": "du huo"
+    },
+    "mingshen": {
+      "pinyin": "chuan ming shen"
+    },
+    "niuxi": {
+      "pinyin": "niu xi"
+    },
+    "morinda": {
+      "pinyin": "ba ji tian"
+    },
+    "aconite": {
+      "pinyin": "fu zi",
+      "zh": {
+        "乌头": "wu tou"
+      },
+      "en": [
+        "monkshood"
+      ]
+    },
+    "ophiopogon": {
+      "pinyin": "mai dong",
+      "zh": {
+        "麦门冬": "mai men dong"
+      }
+    },
+    "qinjiao": {
+      "pinyin": "qin jiao"
+    },
+    "peony-root": {
+      "pinyin": "bai shao yu chi shao",
+      "zh": {
+        "芍药": "shao yao"
+      }
+    },
+    "peony-bark": {
+      "pinyin": "mu dan pi"
+    },
+    "heshouwu": {
+      "pinyin": "he shou wu",
+      "en": [
+        "fo-ti"
+      ]
+    },
+    "bletilla": {
+      "pinyin": "bai ji"
+    },
+    "scutellaria": {
+      "pinyin": "huang qin",
+      "en": [
+        "scutellaria"
+      ]
+    },
+    "licorice": {
+      "pinyin": "gan cao",
+      "forms": [
+        "liquorice"
+      ]
+    },
+    "paris": {
+      "pinyin": "chong lou",
+      "zh": {
+        "七叶一枝花": "qi ye yi zhi hua"
+      }
+    },
+    "angelica-dahurica": {
+      "pinyin": "bai zhi"
+    },
+    "baizhu": {
+      "pinyin": "bai zhu",
+      "en": [
+        "white atractylodes"
+      ]
+    },
+    "cangzhu": {
+      "pinyin": "cang zhu"
+    },
+    "figwort": {
+      "pinyin": "xuan shen",
+      "zh": {
+        "元参": "yuan shen"
+      }
+    },
+    "gentian": {
+      "pinyin": "long dan",
+      "zh": {
+        "龙胆草": "long dan cao"
+      }
+    },
+    "niudali": {
+      "pinyin": "niu da li"
+    },
+    "polygala": {
+      "pinyin": "yuan zhi"
+    },
+    "sanyeqing": {
+      "pinyin": "san ye qing"
+    },
+    "asarum": {
+      "pinyin": "xi xin"
+    },
+    "yujin": {
+      "pinyin": "yu jin"
+    },
+    "peucedanum": {
+      "pinyin": "qian hu"
+    },
+    "glehnia": {
+      "pinyin": "bei sha shen"
+    },
+    "yuzhu": {
+      "pinyin": "yu zhu",
+      "zh": {
+        "葳蕤": "wei rui"
+      }
+    },
+    "taizishen": {
+      "pinyin": "tai zi shen",
+      "zh": {
+        "孩儿参": "hai er shen"
+      }
+    },
+    "yinchaihu": {
+      "pinyin": "yin chai hu"
+    },
+    "aster-root": {
+      "pinyin": "zi wan"
+    },
+    "belamcanda": {
+      "pinyin": "she gan"
+    },
+    "knotweed": {
+      "pinyin": "hu zhang"
+    },
+    "shield-yam": {
+      "pinyin": "dun ye shu yu",
+      "zh": {
+        "黄姜": "huang jiang"
+      }
+    },
+    "sophora-root": {
+      "pinyin": "ku shen"
+    },
+    "lindera": {
+      "pinyin": "wu yao"
+    },
+    "yanhusuo": {
+      "pinyin": "yan hu suo",
+      "zh": {
+        "元胡": "yuan hu"
+      },
+      "en": [
+        "corydalis"
+      ]
+    },
+    "xiatianwu": {
+      "pinyin": "xia tian wu"
+    },
+    "dipsacus": {
+      "pinyin": "xu duan"
+    },
+    "saposhnikovia": {
+      "pinyin": "fang feng"
+    },
+    "alisma": {
+      "pinyin": "ze xie"
+    },
+    "acorus": {
+      "pinyin": "shi chang pu"
+    },
+    "baishouwu": {
+      "pinyin": "bai shou wu"
+    },
+    "chuanxiong": {
+      "pinyin": "chuan xiong"
+    },
+    "notoginseng": {
+      "pinyin": "san qi",
+      "zh": {
+        "田七": "tian qi"
+      }
+    },
+    "rehmannia": {
+      "pinyin": "di huang",
+      "zh": {
+        "生地": "sheng di",
+        "熟地": "shu di"
+      }
+    },
+    "typhonium": {
+      "pinyin": "bai fu zi",
+      "zh": {
+        "禹白附": "yu bai fu"
+      }
+    },
+    "arisaema": {
+      "pinyin": "tian nan xing"
+    },
+    "rhodiola": {
+      "pinyin": "hong jing tian"
+    },
+    "ornithogalum": {
+      "pinyin": "hu yan wan nian qing"
+    },
+    "chrysanthemum": {
+      "pinyin": "ju hua"
+    },
+    "honeysuckle": {
+      "pinyin": "jin yin hua",
+      "zh": {
+        "忍冬": "ren dong",
+        "双花": "shuang hua"
+      }
+    },
+    "rose": {
+      "pinyin": "mei gui"
+    },
+    "other-flower": {
+      "pinyin": "qi ta hua hui"
+    },
+    "lingzhi": {
+      "pinyin": "ling zhi",
+      "en": [
+        "reishi"
+      ]
+    },
+    "poria": {
+      "pinyin": "fu ling"
+    },
+    "zhuling": {
+      "pinyin": "zhu ling"
+    },
+    "cordyceps": {
+      "pinyin": "chong cao",
+      "zh": {
+        "冬虫夏草": "dong chong xia cao"
+      },
+      "en": [
+        "caterpillar fungus"
+      ]
+    },
+    "animal-medicine": {
+      "pinyin": "dong wu yao cai"
+    },
+    "noodles": {
+      "pinyin": "mian tiao"
+    },
+    "rice-noodles": {
+      "pinyin": "mi fen",
+      "zh": {
+        "米线": "mi xian"
+      }
+    },
+    "glass-noodles": {
+      "pinyin": "fen tiao yu fen si",
+      "en": [
+        "glass noodles"
+      ]
+    },
+    "root-starch": {
+      "pinyin": "ou fen yu ge fen"
+    },
+    "bread": {
+      "pinyin": "mian bing man tou"
+    },
+    "dumpling": {
+      "pinyin": "jiao zi bao zi deng bao xian shi pin"
+    },
+    "rice-cake": {
+      "pinyin": "mi gao yu guo"
+    },
+    "pastry": {
+      "pinyin": "gao bing",
+      "zh": {
+        "糕点": "gao dian",
+        "点心": "dian xin"
+      }
+    },
+    "mooncake": {
+      "pinyin": "yue bing"
+    },
+    "western-pastry": {
+      "pinyin": "xi dian"
+    },
+    "tofu": {
+      "pinyin": "dou zhi pin"
+    },
+    "preserved-fruit": {
+      "pinyin": "guo gan mi jian"
+    },
+    "dried-vegetable": {
+      "pinyin": "gan cai"
+    },
+    "snack": {
+      "pinyin": "qi ta xiao chi"
+    },
+    "cuisine": {
+      "pinyin": "yan xi yu cai xi"
+    },
+    "dish": {
+      "pinyin": "cai yao"
+    },
+    "custom": {
+      "pinyin": "yin shi xi su"
+    },
+    "tea-custom": {
+      "pinyin": "cha yi yu cha su"
+    }
+  },
+  "farming": {
+    "terraces": {
+      "pinyin": "ti tian",
+      "en": [
+        "terraced fields"
+      ]
+    },
+    "irrigation": {
+      "pinyin": "guan gai shui li",
+      "zh": {
+        "坎儿井": "kan er jing",
+        "水利工程": "shui li gong cheng"
+      }
+    },
+    "polders": {
+      "pinyin": "duo tian wei tian",
+      "zh": {
+        "围田": "wei tian"
+      }
+    },
+    "rice-fish": {
+      "pinyin": "shui tian yang yu yang ya",
+      "zh": {
+        "稻田养鱼养鸭": "dao tian yang yu yang ya",
+        "稻鱼共生": "dao yu gong sheng",
+        "稻鸭共生": "dao ya gong sheng",
+        "稻渔": "dao yu"
+      },
+      "en": [
+        "rice–fish farming",
+        "rice–duck farming"
+      ]
+    },
+    "rotation": {
+      "pinyin": "lun zuo jian zuo",
+      "zh": {
+        "套种": "tao zhong"
+      }
+    },
+    "dryland": {
+      "pinyin": "han zuo",
+      "zh": {
+        "旱地农业": "han di nong ye"
+      }
+    },
+    "mountain": {
+      "pinyin": "shan di fu he nong ye",
+      "zh": {
+        "山地农业": "shan di nong ye"
+      }
+    },
+    "rice": {
+      "pinyin": "dao zuo",
+      "zh": {
+        "水稻种植": "shui dao zhong zhi"
+      },
+      "en": [
+        "rice growing"
+      ]
+    },
+    "crops": {
+      "pinyin": "da tian zuo wu zhong zhi",
+      "zh": {
+        "种植业": "zhong zhi ye"
+      },
+      "en": [
+        "arable farming",
+        "field crops"
+      ]
+    },
+    "vegetables": {
+      "pinyin": "shu cai gua lei zhong zhi",
+      "zh": {
+        "种菜": "zhong cai",
+        "菜园": "cai yuan"
+      },
+      "en": [
+        "vegetable growing",
+        "vegetables and melons",
+        "market gardening",
+        "olericulture"
+      ]
+    },
+    "water-crops": {
+      "pinyin": "shui sheng zuo wu zhong zhi",
+      "zh": {
+        "水生蔬菜": "shui sheng shu cai",
+        "水八仙": "shui ba xian"
+      },
+      "en": [
+        "aquatic vegetables",
+        "water vegetables",
+        "water crops"
+      ]
+    },
+    "orchards": {
+      "pinyin": "guo yuan yu lin guo",
+      "zh": {
+        "果树": "guo shu"
+      },
+      "en": [
+        "fruit trees"
+      ]
+    },
+    "tea-gardens": {
+      "pinyin": "cha yuan",
+      "zh": {
+        "茶山": "cha shan"
+      }
+    },
+    "flowers": {
+      "pinyin": "hua hui zhong zhi",
+      "zh": {
+        "花卉栽培": "hua hui zai pei",
+        "种花": "zhong hua"
+      },
+      "en": [
+        "flower growing",
+        "flower farming"
+      ]
+    },
+    "herbs": {
+      "pinyin": "yao cai zhong zhi",
+      "zh": {
+        "中药材": "zhong yao cai"
+      },
+      "en": [
+        "medicinal plants",
+        "herbs"
+      ]
+    },
+    "customs": {
+      "pinyin": "nong shi xi su",
+      "zh": {
+        "收获习俗": "shou huo xi su",
+        "农事节庆": "nong shi jie qing"
+      },
+      "en": [
+        "harvest customs",
+        "harvest festivals",
+        "farming festivals"
+      ]
+    },
+    "forest": {
+      "pinyin": "lin mu pei yu",
+      "zh": {
+        "营林": "ying lin",
+        "造林": "zao lin"
+      },
+      "en": [
+        "forestry",
+        "tree growing"
+      ]
+    },
+    "understorey": {
+      "pinyin": "lin xia zhong yang",
+      "zh": {
+        "林下经济": "lin xia jing ji"
+      },
+      "en": [
+        "agroforestry",
+        "forest farming"
+      ],
+      "forms": [
+        "understory farming"
+      ]
+    },
+    "grazing": {
+      "pinyin": "fang mu",
+      "zh": {
+        "游牧": "you mu"
+      },
+      "en": [
+        "pastoralism"
+      ]
+    },
+    "livestock": {
+      "pinyin": "chu qin yang zhi",
+      "zh": {
+        "畜牧": "xu mu"
+      },
+      "en": [
+        "animal husbandry"
+      ]
+    },
+    "sericulture": {
+      "pinyin": "yang can",
+      "zh": {
+        "蚕桑": "can sang"
+      },
+      "en": [
+        "silkworm raising"
+      ]
+    },
+    "apiculture": {
+      "pinyin": "yang feng",
+      "en": [
+        "beekeeping"
+      ]
+    },
+    "gathering": {
+      "pinyin": "cai ji",
+      "zh": {
+        "野生采集": "ye sheng cai ji",
+        "放山": "fang shan"
+      },
+      "en": [
+        "foraging",
+        "wild harvesting"
+      ]
+    },
+    "salt-making": {
+      "pinyin": "shai yan",
+      "zh": {
+        "盐田": "yan tian",
+        "制盐": "zhi yan"
+      },
+      "en": [
+        "salt pans",
+        "salt fields",
+        "salt works"
+      ]
+    },
+    "dyke-ponds": {
+      "pinyin": "ji tang",
+      "zh": {
+        "桑基鱼塘": "sang ji yu tang"
+      },
+      "en": [
+        "mulberry dykes"
+      ]
+    },
+    "aquaculture": {
+      "pinyin": "shui chan yang zhi",
+      "zh": {
+        "养鱼": "yang yu"
+      },
+      "en": [
+        "fish farming",
+        "shellfish farming"
+      ]
+    },
+    "fishing": {
+      "pinyin": "bu lao",
+      "zh": {
+        "渔业": "yu ye",
+        "捕鱼": "bu yu"
+      }
+    },
+    "fishing-customs": {
+      "pinyin": "yu shi xi su",
+      "zh": {
+        "渔俗": "yu su",
+        "开渔节": "kai yu jie",
+        "渔民节": "yu min jie"
+      },
+      "en": [
+        "fishing festivals",
+        "fishermen's festivals",
+        "fishing rites"
+      ]
+    }
+  }
+}

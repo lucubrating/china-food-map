@@ -5,7 +5,8 @@ FAMILIES is a tree of two levels, shared by heritage, farm systems, products and
 figures of the food statistics, which draw their lines in different places, can be made by adding
 whole kinds. An entry has the smallest kinds that fit ("kinds", a list: nearly always one), never a
 family. A farm system, and a heritage entry about growing, catching or gathering food, has a way of
-farming instead ("farming", one of FARMING). Its kinds would be what it produces: they are left empty
+farming instead ("farmingWays", a list of FARMING: as yet always one, but a system that is two ways at
+once may have both). Its kinds would be what it produces: they are left empty
 for now, and the page shows them as a row of their own once they are filled in.
 
 A product name is a place followed by a product word: 五常大米, 洛川苹果, 西湖龙井. The place
@@ -37,8 +38,9 @@ from common import DATA_DIR, read_json, write_json
 # (grain 1-500, veg 501-1000 ...; 8001-8500 and 9501-9999 are free), and none ends in 00. They leave
 # room after each kind, more after a larger or more mixed one, so that a kind divided later can give
 # its parts numbers beside its own. A number is given once and never changes or goes to another kind;
-# a kind that moves to another family keeps it. A new kind takes a free number in its family's block.
-# A kind that is taken away goes into FORMER, with the kind that took its entries.
+# a kind that moves to another family keeps it, and is named in MOVED. A new kind takes a free number
+# in its family's block. A kind that is taken away goes into FORMER, with the kind that took its
+# entries. The build checks all of this, for kinds and ways alike (_numbered).
 FAMILIES = {
     "grain": {"rice": 1, "foxtail-millet": 17, "buckwheat": 26, "maize": 32, "wheat": 37, "barley": 41, "oats": 45, "sorghum": 49,
               "other-millet": 52, "coix": 56, "soybean": 85, "mung-bean": 91, "broad-bean": 95, "kidney-bean": 98,
@@ -47,7 +49,7 @@ FAMILIES = {
     "veg": {"chinese-cabbage": 501, "cabbage": 505, "choy-sum": 512, "mustard": 518, "bok-choy": 524, "celery": 535,
             "water-spinach": 540, "lettuce": 542, "coriander": 546, "watercress": 548, "spinach": 550, "crown-daisy": 552,
             "garlic": 560, "chinese-onion": 568, "chinese-chive": 574, "onion": 579, "rakkyo": 587, "ginger": 602, "radish": 608,
-            "carrot": 614, "turnip": 619, "burdock": 624, "lotus-root": 636, "water-bamboo": 643, "water-chestnut": 646,
+            "carrot": 614, "turnip": 619, "burdock": 624, "chinese-artichoke": 627, "lotus-root": 636, "water-bamboo": 643, "water-chestnut": 646,
             "water-caltrop": 649, "water-shield": 651, "arrowhead": 653, "cattail": 655, "water-snowflake": 657, "bamboo": 668,
             "daylily": 674, "chinese-toon": 679, "asparagus": 683, "lily": 686, "chilli": 698, "tomato": 709, "fresh-bean": 714,
             "eggplant": 720, "cucumber": 733, "wax-gourd": 736, "luffa": 739, "bitter-gourd": 741, "chayote": 743,
@@ -59,12 +61,12 @@ FAMILIES = {
               "apricot": 1619, "mei": 1625, "grape": 1644, "jujube": 1653, "kiwifruit": 1662, "persimmon": 1668,
               "pomegranate": 1673, "fig": 1678, "strawberry": 1695, "blueberry": 1701, "mulberry": 1705, "raspberry": 1708,
               "sea-buckthorn": 1712, "ground-cherry": 1714, "roxburgh-rose": 1716, "lychee": 1726, "bayberry": 1732, "mango": 1737,
-              "longan": 1741, "banana": 1744, "pineapple": 1747, "dragon-fruit": 1749, "passion-fruit": 1751, "chinese-olive": 1753,
+              "longan": 1741, "banana": 1744, "pineapple": 1747, "dragon-fruit": 1749, "passion-fruit": 1751, "chinese-olive": 1753, "olive": 2078,
               "wampee": 1757, "coconut": 1759, "papaya": 1761, "tropical-fruit": 1763, "watermelon": 1779, "muskmelon": 1788,
               "other-fruit": 1809},
     "nut": {"walnut": 2001, "chestnut": 2009, "ginkgo": 2015, "pine-nut": 2019, "torreya": 2022, "hazelnut": 2025, "hickory": 2028,
             "almond": 2030, "other-nut": 2034, "peanut": 2050, "melon-seed": 2058, "sunflower": 2066, "flaxseed": 2069,
-            "rapeseed": 2072, "sesame": 2075, "olive": 2078, "other-oilseed": 2080, "lotus-seed": 2096, "gorgon-nut": 2101},
+            "rapeseed": 2072, "sesame": 2075, "other-oilseed": 2080, "lotus-seed": 2096, "gorgon-nut": 2101},
     "oil": {"camellia-oil": 2501, "flax-oil": 2507, "sesame-oil": 2510, "rapeseed-oil": 2512, "olive-oil": 2514, "other-oil": 2516,
             "animal-fat": 2528, "butter": 2530},
     "meat": {"pork": 3001, "sheep": 3013, "goat": 3023, "beef": 3032, "yak": 3040, "chicken": 3066, "duck": 3077, "goose": 3084,
@@ -79,12 +81,12 @@ FAMILIES = {
              "salamander": 4685, "turtle": 4688, "marine-worm": 4693, "jellyfish": 4697, "sea-urchin": 4699, "aquatic-animal": 4702,
              "seaweed": 4714, "freshwater-algae": 4720},
     "sugar": {"sweet": 5001, "sugarcane": 5010, "sugar": 5016, "sugar-beet": 5019, "honey": 5027, "bee-product": 5036},
-    "condiment": {"sichuan-pepper": 5501, "fennel-cumin": 5508, "anise-cassia": 5513, "hops": 5517, "pepper": 5519, "chenpi": 5521,
+    "condiment": {"sichuan-pepper": 5501, "fennel-cumin": 5508, "anise-cassia": 5513, "pepper": 5519, "chenpi": 5521,
                   "other-spice": 5523, "vinegar": 5536, "salt": 5541, "bean-paste": 5545, "fermented-tofu": 5552, "soy-sauce": 5555,
                   "douchi": 5558, "seafood-sauce": 5561, "pickle": 5575},
     "tea": {"green-tea": 6001, "black-tea": 6017, "oolong": 6025, "dark-tea": 6031, "yellow-tea": 6040, "scented-tea": 6044,
             "white-tea": 6047, "other-tea": 6050, "milk-tea": 6072, "herbal-tea": 6081, "medicinal-tea": 6092},
-    "alcohol": {"baijiu": 6501, "infused-liquor": 6512, "huangjiu": 6529, "wine": 6540, "beer": 6548},
+    "alcohol": {"baijiu": 6501, "infused-liquor": 6512, "huangjiu": 6529, "wine": 6540, "beer": 6548, "hops": 5517},
     "drink": {"water": 7001, "coffee": 7010, "juice": 7014},
     "herb": {"goji": 7501, "schisandra": 7505, "forsythia": 7508, "gardenia": 7511, "trichosanthes": 7514, "cornus": 7517,
              "zhiqiao": 7519, "amomum": 7521, "juhong": 7523, "yizhi": 7525, "evodia": 7527, "fupenzi": 7529, "monk-fruit": 7531,
@@ -113,12 +115,45 @@ FAMILIES = {
     "culture": {"cuisine": 9001, "dish": 9010, "custom": 9020, "tea-custom": 9027},
 }
 FORMER = {}  # former number: the kind that took its entries
+MOVED = {"olive": "nut", "hops": "condiment"}  # a kind in another family than the block its number is in: that family
 KINDS = [kind for kinds in FAMILIES.values() for kind in kinds]
 FAMILY_OF = {kind: family for family, kinds in FAMILIES.items() for kind in kinds}
 NUMBER_OF = {kind: number for kinds in FAMILIES.values() for kind, number in kinds.items()}
-# Ways of farming (farming.terraces).
-FARMING = ["terraces", "irrigation", "polders", "dyke-ponds", "rice-fish", "rotation", "dryland", "grazing", "livestock",
-           "fishing", "orchards", "tea-gardens", "forest", "crops", "silk-bees", "mountain", "gathering"]
+# Ways of farming (farming.terraces), in families (farming.family.cropping): the five sectors of
+# farming, forestry, animal husbandry, sideline production and fishery (农林牧副渔) of the national
+# statistics before 1993. Four of them are those of the national classification of industries
+# (GB/T 4754-2017, section A), which has silkworms and bees under animal husbandry. Sideline
+# production (副业) took the hunting, the gathering of wild plants and the farm households' and
+# villages' own industry; salt making is mining in today's classification. A way whose systems join
+# two sectors goes where what defines it lies: dyke-ponds (fish ponds with dykes of mulberry, cane or
+# fruit) under fishery, rice-fish under crop farming. Heritage entries that their registers file as
+# folk customs (民俗) have a customs way in their sector; the only gathering entry is one of them.
+# Family ids are never ways' ids.
+#
+# Each way has a number, which is its page's id (farming:1) and which the address writes with three
+# digits (collection=farming:001), as a kind's with four. Each sector has a block of 100 (crop farming 1-99,
+# forestry 101-199, animal husbandry 201-299, sideline production 301-399, fishery 401-499;
+# 501-999 are free), so the hundreds name the sector, and none ends in 00. They leave room after
+# each way, more after one with more entries (3 up to 5 entries, 5 up to 15, 8 up to 40, 12 above),
+# so that a way divided later can give its parts numbers beside its own. A number is given once and
+# never changes or goes to another way; a way that moves to another sector keeps it, and is named in
+# FARMING_MOVED. A new way takes a free number in its sector's block. A way that is taken away goes
+# into FARMING_FORMER, with the way that took its entries.
+FARMING_FAMILIES = {
+    "cropping": {"terraces": 1, "irrigation": 6, "polders": 11, "rice-fish": 16, "rotation": 21, "dryland": 26,
+                 "mountain": 31, "rice": 34, "crops": 42, "vegetables": 47, "water-crops": 52, "orchards": 55,
+                 "tea-gardens": 67, "flowers": 75, "herbs": 80, "customs": 88},
+    "forestry": {"forest": 101, "understorey": 106},
+    "husbandry": {"grazing": 201, "livestock": 206, "sericulture": 211, "apiculture": 216},
+    "sideline": {"gathering": 301, "salt-making": 304},
+    "fishery": {"dyke-ponds": 401, "aquaculture": 404, "fishing": 409, "fishing-customs": 412},
+}
+FARMING_FORMER = {}  # former number: the way that took its entries
+FARMING_MOVED = {}  # a way in another sector than the block its number is in: that sector
+FARMING = [farming_way for farming_ways in FARMING_FAMILIES.values() for farming_way in farming_ways]
+FARMING_FAMILY_OF = {farming_way: family for family, farming_ways in FARMING_FAMILIES.items() for farming_way in farming_ways}
+FARMING_NUMBER_OF = {farming_way: number for farming_ways in FARMING_FAMILIES.values() for farming_way, number in farming_ways.items()}
+assert not set(FARMING_FAMILIES) & set(FARMING) and len(FARMING) == len(set(FARMING))
 # What a product that is not food has in place of a kind. The build leaves it off the map.
 NOT_FOOD = "not-food"
 
@@ -171,6 +206,7 @@ ENDINGS = {
     "carrot": "胡萝卜",
     "turnip": "芜菁 芫根 恰玛古 卜留克",
     "burdock": "牛蒡",
+    "chinese-artichoke": "甘露子 草石蚕 宝塔菜 螺丝菜 芋环 地环",
     "lotus-root": "藕 莲藕 藕带 九眼莲",
     "water-bamboo": "茭白",
     "water-chestnut": "荸荠 马蹄",
@@ -514,23 +550,51 @@ ENDINGS = {
 }
 
 
-def _numbers():
-    """Every kind's number, and every former number, to the kind it opens."""
+def _numbered(families, former, moved, size, top, what):
+    """Every member's number, and every former number, to the member it opens; stops on a number
+    that is used twice, ends in 00, is above `top` (the most its address's digits can write) or lies
+    outside its family's block of `size`. A family starts at its block's first number; a member that
+    moved to another family keeps its number, and `moved` names the family whose block it is in."""
+    blocks = {}
+    for family, members in families.items():
+        first = next(iter(members.values()))
+        if (first - 1) % size:
+            raise ValueError("%s family %s starts at %d, not at the first number of a block of %d" % (what, family, first, size))
+        if (first - 1) // size in blocks.values():
+            raise ValueError("%s family %s starts in another family's block" % (what, family))
+        blocks[family] = (first - 1) // size
     found = {}
-    for kind, number in NUMBER_OF.items():
-        if number in found:
-            raise ValueError("kinds %s and %s have the same number %d" % (found[number], kind, number))
-        found[number] = kind
-    for number, kind in FORMER.items():
+    for family, members in families.items():
+        for member, number in members.items():
+            if number in found:
+                raise ValueError("%s %s and %s have the same number %d" % (what, found[number], member, number))
+            if not 0 < number <= top or number % 100 == 0:
+                raise ValueError("%s %s: %d is not a number from 1 to %d that does not end in 00" % (what, member, number, top))
+            home = moved.get(member, family)
+            if home not in blocks or (number - 1) // size != blocks[home]:
+                raise ValueError("%s %s: %d is not in the block of %s; a member that moved is named in the table of moves" % (what, member, number, home))
+            found[number] = member
+    for member, home in moved.items():
+        if member not in found.values() or home == next(f for f, m in families.items() if member in m):
+            raise ValueError("%s %s is listed as moved from %s, which it is in, or is not a member" % (what, member, home))
+    for number, member in former.items():
         if number in found:
             raise ValueError("former number %d is %s's number now" % (number, found[number]))
-        if kind not in NUMBER_OF:
-            raise ValueError("former number %d goes to %s, which is not a kind" % (number, kind))
-        found[number] = kind
+        if member not in found.values():
+            raise ValueError("former number %d goes to %s, which is not a %s" % (number, member, what))
+        found[number] = member
     return found
 
 
-KIND_OF_NUMBER = _numbers()
+KIND_OF_NUMBER = _numbered(FAMILIES, FORMER, MOVED, 500, 9999, "kind")
+FARMING_OF_NUMBER = _numbered(FARMING_FAMILIES, FARMING_FORMER, FARMING_MOVED, 100, 999, "way")
+
+# A family of kinds, or a sector of ways of farming, holds two or more of them, so that it says
+# something beside its one kind or way; a kind or a way may have a single entry.
+for _families, _what in ((FAMILIES, "family of kinds"), (FARMING_FAMILIES, "sector of ways of farming")):
+    for _family, _members in _families.items():
+        if len(_members) < 2:
+            raise ValueError("%s %s has %d: a family needs two or more" % (_what, _family, len(_members)))
 
 
 def _table():
@@ -578,19 +642,22 @@ def is_food(record):
 
 
 def of_entry(rid, overrides=None):
-    """What sorts a heritage entry or a farm system, by id: {"kinds": [...], "farming": ...}, or {}
-    for an id that is not listed, which the build stops on."""
+    """What sorts a heritage entry or a farm system, by id: {"kinds": [...], "farmingWays": [...]}, or
+    {} for an id that is not listed, which the build stops on."""
     entry = (load_overrides() if overrides is None else overrides)["entries"].get(rid)
-    return {key: entry[key] for key in ("kinds", "farming") if key in entry} if entry else {}
+    return {key: entry[key] for key in ("kinds", "farmingWays") if key in entry} if entry else {}
 
 
 def check(record, label):
     """What is wrong with how a record is sorted, as a list of messages."""
-    kinds, farming = record.get("kinds"), record.get("farming")
+    kinds, farming = record.get("kinds"), record.get("farmingWays")
     where = "%s %s (%s)" % (label, record.get("id"), record.get("title"))
     problems = ["%s: %r is not one of the kinds in scripts/kinds.py" % (where, kind) for kind in kinds or [] if kind not in FAMILY_OF]
-    if farming and farming not in FARMING:
-        problems.append("%s: %r is not one of the ways of farming in scripts/kinds.py" % (where, farming))
+    if farming is not None and (not isinstance(farming, list) or not farming or len(set(farming)) != len(farming)):
+        problems.append("%s: farmingWays must be a list of different ways, not empty" % where)
+    problems += ["%s: %r is not one of the ways of farming in scripts/kinds.py" % (where, one) for one in farming or [] if one not in FARMING]
+    if "farming" in record:
+        problems.append("%s: the way of farming goes in farmingWays, a list" % where)
     if kinds is None:
         problems.append("%s: has no kinds: set them in data/overrides/kinds.json and run scripts/kinds.py --write" % where)
     elif not kinds and not farming:
@@ -625,7 +692,7 @@ def main(write):
             for kind in found.get("kinds", []):
                 by_kind.setdefault(kind, set()).add(record["title"])
             # The sorting goes right after the title, where it was before if it was there.
-            rest = [(key, value) for key, value in record.items() if key not in ("kinds", "farming")]
+            rest = [(key, value) for key, value in record.items() if key not in ("kinds", "farming", "farmingWays")]
             at = next(n for n, (key, _v) in enumerate(rest) if key == "title") + 1
             if len(rest) > at and rest[at][0] in ("own", "hant"):
                 at += 1

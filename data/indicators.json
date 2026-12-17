@@ -16,7 +16,7 @@
     { "key": "beef", "zh": "牛肉", "en": "Beef", "partOf": "meat" },
     { "key": "mutton", "zh": "羊肉", "en": "Mutton", "partOf": "meat" },
     { "key": "poultry", "zh": "禽类", "en": "Poultry" },
-    { "key": "aquatic", "zh": "水产品", "en": "Fish and seafood" },
+    { "key": "aquatic", "zh": "水产品", "en": "Aquatic foods" },
     { "key": "eggs", "zh": "蛋类", "en": "Eggs" },
     { "key": "dairy", "zh": "奶类", "en": "Dairy" },
     { "key": "fruit", "zh": "鲜瓜果", "en": "Fresh fruit and melons" },

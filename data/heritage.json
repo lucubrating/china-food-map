@@ -4670,7 +4670,9 @@
     "id": "heritage:X-141:440403",
     "title": "装泥鱼习俗",
     "kinds": [],
-    "farming": "fishing",
+    "farmingWays": [
+      "fishing-customs"
+    ],
     "level": "national",
     "region": "cn:440000",
     "place": "广东省珠海市斗门区",
@@ -4694,7 +4696,9 @@
     "id": "heritage:X-145:540000",
     "title": "望果节",
     "kinds": [],
-    "farming": "gathering",
+    "farmingWays": [
+      "customs"
+    ],
     "level": "national",
     "region": "cn:540000",
     "place": "西藏自治区",
@@ -4713,7 +4717,9 @@
     "id": "heritage:X-149:361129",
     "title": "稻作习俗",
     "kinds": [],
-    "farming": "gathering",
+    "farmingWays": [
+      "customs"
+    ],
     "level": "national",
     "region": "cn:360000",
     "place": "江西省万年县",
@@ -4862,7 +4868,9 @@
     "id": "heritage:X-72:330225",
     "title": "渔民开洋、谢洋节",
     "kinds": [],
-    "farming": "fishing",
+    "farmingWays": [
+      "fishing-customs"
+    ],
     "level": "national",
     "region": "cn:330000",
     "place": "浙江省象山县",
@@ -4886,7 +4894,9 @@
     "id": "heritage:X-72:330921",
     "title": "渔民开洋、谢洋节",
     "kinds": [],
-    "farming": "fishing",
+    "farmingWays": [
+      "fishing-customs"
+    ],
     "level": "national",
     "region": "cn:330000",
     "place": "浙江省岱山县",
@@ -4910,7 +4920,9 @@
     "id": "heritage:X-72:370282",
     "title": "渔民开洋、谢洋节",
     "kinds": [],
-    "farming": "fishing",
+    "farmingWays": [
+      "fishing-customs"
+    ],
     "level": "national",
     "region": "cn:370000",
     "place": "山东省即墨市",
@@ -4934,7 +4946,9 @@
     "id": "heritage:X-72:371082",
     "title": "渔民开洋、谢洋节",
     "kinds": [],
-    "farming": "fishing",
+    "farmingWays": [
+      "fishing-customs"
+    ],
     "level": "national",
     "region": "cn:370000",
     "place": "山东省荣成市",
@@ -4958,7 +4972,9 @@
     "id": "heritage:X-72:371100",
     "title": "渔民开洋、谢洋节",
     "kinds": [],
-    "farming": "fishing",
+    "farmingWays": [
+      "fishing-customs"
+    ],
     "level": "national",
     "region": "cn:370000",
     "place": "山东省日照市",
@@ -5007,7 +5023,9 @@
     "id": "heritage:X-93:220621",
     "title": "长白山采参习俗",
     "kinds": [],
-    "farming": "gathering",
+    "farmingWays": [
+      "gathering"
+    ],
     "level": "national",
     "region": "cn:220000",
     "place": "吉林省抚松县",
@@ -5031,7 +5049,9 @@
     "id": "heritage:X-94:220721",
     "title": "查干淖尔冬捕习俗",
     "kinds": [],
-    "farming": "fishing",
+    "farmingWays": [
+      "fishing-customs"
+    ],
     "level": "national",
     "region": "cn:220000",
     "place": "吉林省前郭尔罗斯蒙古族自治县",

@@ -62,7 +62,8 @@
     "发绣": "髮繡",
     "曹范": "曹范",
     "姜湖": "姜湖",
-    "个中国": "個中國"
+    "个中国": "個中國",
+    "车厘子": "車厘子"
   },
   "why_phrases": {
     "传统": "Stops 传统制作 from being read as 传 + 统制 + 作, which gave 傳統制作.",
@@ -92,7 +93,8 @@
     "发绣": "Hair embroidery, as in 东台发绣, named in a notice's title: hair is 髮, not 發.",
     "曹范": "The town in Zhangqiu. The tables read 范 as 範, a pattern.",
     "姜湖": "The place in Tancheng. The tables read 姜 as ginger.",
-    "个中国": "A count followed by 中国 (100个中国地理标志): the tables read 个中 as 箇中 (therein)."
+    "个中国": "A count followed by 中国 (100个中国地理标志): the tables read 个中 as 箇中 (therein).",
+    "车厘子": "Cherries, a loan from English, written 車厘子 in Taiwan and Hong Kong. The tables give 車釐子."
   },
   "texts": {}
 }

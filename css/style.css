@@ -43,6 +43,8 @@
   --unit-hover: rgba(11, 11, 11, 0.08);
   --unit-lit-hover: rgba(255, 255, 255, 0.55);
   --faint: 0.6; /* how strongly the quiet dots of closed provinces show */
+  --others: #8f8d86; /* the faint dots of entries outside the families singled out */
+  --others-faint: 0.5;
   --radius: 8px;
   --panel-w: 400px; /* the panel beside the map, or the card over it; narrower on a small wide screen */
   --sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -88,6 +90,8 @@
   --unit-hover: rgba(255, 255, 255, 0.08);
   --unit-lit-hover: rgba(255, 255, 255, 0.14);
   --faint: 0.7;
+  --others: #8c8a83;
+  --others-faint: 0.5;
 }
 
 /* Traditional Chinese: the same faces in their Traditional cuts, so characters take the
@@ -497,6 +501,10 @@ a.rec:focus-visible,
   background: var(--series-3);
 }
 
+.swatch-others {
+  background: var(--others);
+}
+
 /* The legend's marks: a hollow dot, and a dot of the collection's category in its ring. */
 .swatch-hollow {
   background: var(--surface);
@@ -514,6 +522,15 @@ a.rec:focus-visible,
 
 .swatch-ring-products {
   background: var(--series-1);
+}
+
+.swatch-ring-agi {
+  background: var(--series-agi);
+}
+
+/* Ringed dots of more than one category: the ring alone, as the lines above give the colours. */
+.swatch-ring-mixed {
+  background: var(--surface);
 }
 
 .swatch-nodata {
@@ -766,6 +783,28 @@ a.rec:focus-visible,
   stroke: var(--series-3);
 }
 
+/* The entries outside the families of kinds the map singles out, grey under the rest; and under
+   each faint dot in colour, a dot of the land's colour that hides a grey one in the same place. */
+#g-faint .others path {
+  stroke: var(--others);
+  opacity: var(--others-faint);
+}
+
+#g-faint .knock path {
+  stroke: var(--land);
+  stroke-width: 3.6px;
+  opacity: 1;
+}
+
+#map.is-far #g-faint .knock path {
+  stroke-width: 3px;
+}
+
+/* On land shaded by a number the land's colour would show as holes, so the grey stays there. */
+#map.has-metric #g-faint .knock {
+  display: none;
+}
+
 .pt path {
   fill: none;
   stroke-linecap: round;
@@ -797,19 +836,25 @@ a.rec:focus-visible,
   pointer-events: none;
 }
 
-.layer-products .pt-dot {
+/* A dot's own category (on the dot itself, as a ring's member of another category than its
+   collection's) comes before its group's, whatever order the rules are in. */
+.layer-products .pt-dot,
+.pt.layer-products .pt-dot {
   stroke: var(--series-1);
 }
 
-.layer-agi .pt-dot {
+.layer-agi .pt-dot,
+.pt.layer-agi .pt-dot {
   stroke: var(--series-agi);
 }
 
-.layer-heritage .pt-dot {
+.layer-heritage .pt-dot,
+.pt.layer-heritage .pt-dot {
   stroke: var(--series-2);
 }
 
-.layer-farm .pt-dot {
+.layer-farm .pt-dot,
+.pt.layer-farm .pt-dot {
   stroke: var(--series-3);
 }
 
@@ -821,6 +866,34 @@ a.rec:focus-visible,
 
 .pt.is-focus .pt-dot {
   stroke-width: 9px;
+}
+
+/* In an open province, an entry outside the families of kinds the map singles out: a grey dot
+   like the faint ones, which cannot be picked. */
+.pt.is-other {
+  cursor: default;
+}
+
+.pt.is-other path {
+  pointer-events: none;
+}
+
+.pt.is-other .pt-hit,
+.pt.is-other .pt-ring,
+.pt.is-other .pt-hole {
+  display: none;
+}
+
+/* stroke-opacity, not opacity: a browser was seen to draw nothing for so small a mark with
+   opacity, which it paints apart, clipped to the mark's bounds. */
+.pt.is-other .pt-dot {
+  stroke: var(--others);
+  stroke-width: 3px;
+  stroke-opacity: var(--others-faint);
+}
+
+#map.is-far .pt.is-other .pt-dot {
+  stroke-width: 2.4px;
 }
 
 /* An entry placed at its province alone (js/app.js, "points"): the dot is hollow. */
@@ -1453,6 +1526,142 @@ a.rec:focus-visible,
 
 .panel-section h3 .fold:hover .fold-title {
   color: var(--text);
+}
+
+/* The overview of kinds: a row of buttons, one per family, above the folds, each pressed while
+   its family is open (js/app.js, renderSortOverview), with "All" first and a thin line after it;
+   the overview of ways of farming has one like it.
+   A pressed button shows a tick and keeps its width, so the row never wraps anew: the tick and its
+   gap (13 px) take the room an unpressed button holds as padding, half on each side. */
+.family-picks {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* The row shows its first line until the arrow at the line's right end opens the rest (js/app.js,
+   pickRow). The arrow is a folded list's (.panel-section h3 .fold::after), at the same place: 12 px
+   in from the right edge, at the middle of the first line, a button as tall as the line's. It lies
+   over the end of the first line, open or folded, so the lines never change; what runs under it
+   fades out into the panel, as the title does when cut short. */
+.picks-bar {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+
+/* The padding keeps the buttons' focus rings inside what is clipped. */
+.family-picks.is-clipped {
+  flex-wrap: nowrap;
+  margin: -3px 0;
+  padding: 3px 0;
+  overflow: hidden;
+}
+
+.family-picks.is-clipped > * {
+  flex: none;
+}
+
+.family-picks > [hidden],
+.picks-more[hidden] {
+  display: none;
+}
+
+.picks-more {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  height: calc(12.5px * 1.5 + 6px);
+  margin: 0;
+  padding: 0 12px 0 36px;
+  border: 0;
+  background: linear-gradient(to right, transparent, var(--surface) 30px);
+  cursor: pointer;
+}
+
+.picks-more::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 4px 0 4px 6px;
+  border-color: transparent transparent transparent var(--muted);
+  transition: transform 0.15s;
+}
+
+.picks-more[aria-expanded="true"]::after {
+  transform: rotate(90deg);
+}
+
+.picks-more:hover::after {
+  border-left-color: var(--text);
+}
+
+.picks-more:focus-visible {
+  outline: 2px solid var(--series-1);
+  outline-offset: -2px;
+}
+
+.family-pick {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 15px;
+  border: 1px solid var(--axis);
+  border-radius: 999px;
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.family-pick .tick {
+  display: none;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-right: 3px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.family-pick:hover {
+  background: var(--page);
+}
+
+.family-pick[aria-pressed="true"] {
+  padding: 2px 10px 2px 7px;
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--on-strong);
+}
+
+.family-pick[aria-pressed="true"] .tick {
+  display: block;
+}
+
+.family-pick:focus-visible {
+  outline: 2px solid var(--series-1);
+  outline-offset: 1px;
+}
+
+.family-sep {
+  width: 1px;
+  height: 16px;
+  margin: 0 2px;
+  background: var(--axis);
 }
 
 /* Notes at the head of a list, before its entries (the Agri-GI list's count of both kinds and
@@ -2154,6 +2363,10 @@ th {
     margin-right: 8px;
   }
 
+  .picks-more {
+    padding-right: 8px;
+  }
+
   /* ---------- phone: the bar between the map and the panel (simple layout) ----------
      It names the place or entry, in its own place between the two; once the panel is scrolled
      to, it is pinned to the head of the screen and leads back to the map. */
@@ -2608,6 +2821,7 @@ th {
 :root.is-legend-off .legend,
 :root.is-bare .legend,
 :root.is-bare .trail,
+:root.is-bare .timeline,
 :root.is-bare .map-tools {
   visibility: hidden;
 }

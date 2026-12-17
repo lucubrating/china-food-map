@@ -78,7 +78,7 @@ MOA_COLUMNS = [
     ("mutton", "肉類/羊肉", "羊肉", "Mutton and goat", "meat"),
     ("poultry", "肉類/家禽肉", "家禽肉", "Poultry", "meat"),
     ("eggs", "蛋類", "蛋类", "Eggs", None),
-    ("aquatic", "水產類", "水产类", "Fish and seafood", None),
+    ("aquatic", "水產類", "水产类", "Aquatic foods", None),
     ("dairy", "乳品類", "乳品类", "Dairy", None),
     ("oil", "油脂類", "油脂类", "Oils and fats", None),
     ("veg_oil", "油脂類/植物油脂", "植物油脂", "Vegetable oils", "oil"),

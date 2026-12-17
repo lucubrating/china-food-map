@@ -97,15 +97,20 @@
     return fill(lang === 'en' ? FILE.text['zh-hans'] : table, key, vars);
   }
 
+  // A word in two forms after the name of the number it goes with, as in {n} {n:entry|entries}:
+  // the first when that number is 1, the second for any other. A form may hold names in braces.
+  const FORMS = /\{(\w+):((?:[^{}|]|\{\w+\})*)\|((?:[^{}|]|\{\w+\})*)\}/g;
+
   function fill(from, key, vars) {
-    let entry = from[key];
+    const entry = from[key];
     if (entry === undefined) {
       console.warn('no text for "' + key + '"');
       return key;
     }
-    if (typeof entry !== 'string') entry = vars && vars.n === 1 ? entry.one : entry.other;
     if (!vars) return entry;
-    return entry.replace(/\{(\w+)\}/g, (whole, name) => (vars[name] == null ? whole : String(vars[name])));
+    return entry
+      .replace(FORMS, (whole, name, one, other) => (vars[name] === 1 ? one : other))
+      .replace(/\{(\w+)\}/g, (whole, name) => (vars[name] == null ? whole : String(vars[name])));
   }
 
   // ---------- the text written into index.html ----------
