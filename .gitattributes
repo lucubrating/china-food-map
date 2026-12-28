@@ -1,6 +1,11 @@
 # Release archives: the site only
-/data export-ignore
-/scripts export-ignore
+/core/README.md export-ignore
+/core/LICENSE* export-ignore
+/core/data export-ignore
+/core/scripts export-ignore
+/topic/data export-ignore
+/topic/scripts export-ignore
+/build.py export-ignore
 /.github export-ignore
 /.gitignore export-ignore
 /.gitattributes export-ignore

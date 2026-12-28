@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-store="foodmap">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,14 +7,15 @@
   <meta name="description" content="A map of regional food across Greater China: signature dishes, heritage food traditions, farm heritage systems, geographical indications and what people eat, by province." />
   <meta name="color-scheme" content="light dark" />
   <!-- Before the styles, so the page is first drawn in the right colours. -->
-  <script src="js/theme.js?v=750e4d0a"></script>
-  <link rel="stylesheet" href="css/style.css?v=e95e396e" />
+  <script src="core/js/theme.js?v=5f74ec09"></script>
+  <link rel="stylesheet" href="core/css/style.css?v=a9c36641" />
+  <link rel="stylesheet" href="topic/css/style.css?v=c626eb29" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <!-- The text in this page is the English text. js/i18n.js replaces it, by the keys in the
-           data-t attributes, with the text of the chosen language from data/text.json. -->
+      <!-- The text in this page is the English text. core/js/i18n.js replaces it, by the keys in the
+           data-t attributes, with the text of the chosen language from core/data/text.json and topic/data/text.json. -->
       <h1><span data-t="site.title">China Food Map</span> <span lang="zh-Hans" data-t="site.titleOther">中国美食地图</span></h1>
     </div>
     <div class="search">
@@ -78,7 +79,7 @@
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8 8 2l6.5 6M3.5 6.5V14h9V6.5M6.5 14v-4h3v4" /></svg>
         </button>
         <!-- Immersive view: the map over the whole page, without the top bar, the options or the
-             panel. Four corners pointing out; js/app.js turns them in while the view is on. -->
+             panel. Four corners pointing out; core/js/app.js turns them in while the view is on. -->
         <button type="button" id="immersive" aria-label="Show only the map" title="Show only the map (M; F for full screen)" data-t-aria-label="map.immersive" data-t-title="map.immersive.tip">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" /></svg>
         </button>
@@ -87,8 +88,8 @@
       <div id="legend" class="legend" aria-label="Legend" data-t-aria-label="legend.label"></div>
       <div id="tooltip" class="tooltip" role="status" hidden></div>
 
-      <!-- The time axis is switched off for now. The code lives in js/timeline.js; set
-           CONFIG.features.timeline in js/app.js, or add ?timeline=1 to the address, to turn it on. -->
+      <!-- The time axis is switched off for now. The code lives in core/js/timeline.js; set
+           CONFIG.features.timeline in core/js/app.js, or add ?timeline=1 to the address, to turn it on. -->
       <div id="timeline" class="timeline" hidden></div>
 
       <!-- The way back out from the selected place: China, its province, the place. -->
@@ -103,13 +104,18 @@
     <aside id="panel" class="panel" aria-live="polite"></aside>
   </main>
 
-  <script src="js/data/regions.js?v=4e7f2a69"></script>
-  <script src="js/data/summary.js?v=a5ce66e0"></script>
-  <script src="js/data/text.js?v=22465896"></script>
-  <script src="js/i18n.js?v=25454ea7"></script>
-  <script src="js/geo.js?v=c382ed9a"></script>
-  <script src="js/areas.js?v=026259a8"></script>
-  <script src="js/timeline.js?v=9549a7bc"></script>
-  <script src="js/app.js?v=87a9464e"></script>
+  <script src="built/regions.js?v=13bfb29b"></script>
+  <script src="built/summary.js?v=9bb2a0e3"></script>
+  <script src="built/text.js?v=018ebf77"></script>
+  <script src="core/js/i18n.js?v=3348e913"></script>
+  <script src="core/js/geo.js?v=9defda18"></script>
+  <script src="core/js/areas.js?v=1b97c4c9"></script>
+  <script src="core/js/timeline.js?v=23827510"></script>
+  <script src="topic/js/settings.js?v=ad98b803"></script>
+  <script src="topic/js/cuisines.js?v=5816b541"></script>
+  <script src="topic/js/eating.js?v=61753cf2"></script>
+  <script src="topic/js/entries.js?v=118866b0"></script>
+  <script src="topic/js/registers.js?v=e1fae183"></script>
+  <script src="core/js/app.js?v=a120a319"></script>
 </body>
 </html>

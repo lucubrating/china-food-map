@@ -1,0 +1,42 @@
+{
+  "datav-geoatlas": {
+    "zh": "DataV.GeoAtlas 行政区划边界",
+    "en": "DataV GeoAtlas administrative boundaries",
+    "kind": "boundaries",
+    "url": "https://datav.aliyun.com/portal/school/atlas/area_selector",
+    "note": "Administrative boundaries at three levels, version of May 2021.",
+    "noteZh": "三级行政区划边界，2021年5月版。"
+  },
+  "nlsc-taiwan-boundaries": {
+    "zh": "台湾内政部门国土测绘中心乡镇市区界线（2023年3月版）",
+    "en": "Township and district boundaries, National Land Surveying and Mapping Center, Taiwan (March 2023)",
+    "kind": "boundaries",
+    "url": "https://data.gov.tw/dataset/7441",
+    "note": "Open Government Data License, version 1. Simplified for this map.",
+    "noteZh": "依政府资料开放授权条款第1版使用，边界经简化。"
+  },
+  "wikidata-place-names": {
+    "zh": "维基数据：行政区英文名称",
+    "en": "Wikidata, English names of places",
+    "kind": "names",
+    "url": "https://www.wikidata.org/",
+    "note": "The English names of the mainland's cities, prefectures, districts and counties, matched by division code; old spellings of place names from their aliases; and former Chinese names from their dated official names and the places they replaced.",
+    "noteZh": "中国大陆地级和县级行政区的英文名称，按行政区划代码匹配；其别名中的旧式拼写；以及据其历年正式名称和所取代的行政区得出的旧称。"
+  },
+  "pinyin-data": {
+    "zh": "pinyin-data 汉字拼音数据",
+    "en": "pinyin-data, readings of Chinese characters",
+    "kind": "names",
+    "url": "https://github.com/mozillazg/pinyin-data",
+    "note": "Readings used to find places and entries by the pinyin of their names.",
+    "noteZh": "用于以拼音查找地名和条目的汉字读音。"
+  },
+  "phrase-pinyin-data": {
+    "zh": "phrase-pinyin-data 词语拼音数据",
+    "en": "phrase-pinyin-data, readings of Chinese words",
+    "kind": "names",
+    "url": "https://github.com/mozillazg/phrase-pinyin-data",
+    "note": "Readings of words, used to find entries by the pinyin of their names.",
+    "noteZh": "用于以拼音查找条目的词语读音。"
+  }
+}

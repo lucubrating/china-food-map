@@ -1,0 +1,238 @@
+/* The styles of this map's topic, food, loaded after core/css/style.css: the colours of the categories, and what the scripts
+   in topic/js/ draw. Colours are variables here too, each with a light and a dark value. */
+
+:root {
+  --cuisine-bar: #dea418; /* beside the name of a branch or an ethnic cuisine: the areas' colours, stronger, as a bar is thin; a cuisine has --area-whole */
+  --cuisine-bar-1: #5d9485;
+  --cuisine-bar-2: #9d84dc;
+  --cuisine-bar-3: #cf6f80;
+  --cuisine-bar-4: #85844d;
+  --brush: #f0e5c8; /* the characters behind the rows of the eight great cuisines; the text over them must stay easy to read */
+}
+
+:root[data-scheme="dark"] {
+  --cuisine-bar: #d9ab45;
+  --cuisine-bar-1: #4f9a94;
+  --cuisine-bar-2: #a294d0;
+  --cuisine-bar-3: #c9747f;
+  --cuisine-bar-4: #7ea47a;
+  --brush: #3b331f;
+}
+
+/* The colours of the categories (topic/js/settings.js), for their dots and marks: an entry's dot has its own category's
+   where it is of another than its group. */
+.layer-products,
+.swatch-products,
+.swatch-ring-products {
+  --dot: var(--series-1);
+}
+
+.layer-heritage,
+.swatch-heritage,
+.swatch-ring-heritage {
+  --dot: var(--series-2);
+}
+
+.layer-farm,
+.swatch-farm,
+.swatch-ring-farm {
+  --dot: var(--series-3);
+}
+
+.layer-agi,
+.swatch-agi,
+.swatch-ring-agi,
+.dual-mark {
+  --dot: var(--series-4);
+}
+
+/* The Chinese name of a cuisine or a food before its English one never breaks inside. */
+.cuisine-zh,
+.zh-name {
+  white-space: nowrap;
+}
+
+/* The second name of a food, after the one in the other language. */
+.second-name {
+  color: var(--text-2);
+}
+
+/* The colour a cuisine or branch has on the map, as a bar at the left of its name's lines (topic/js/cuisines.js,
+   cuisineBar). */
+.cuisine-bar {
+  padding-left: 8px;
+  border-left: 3px solid var(--cuisine-bar);
+}
+
+.cuisine-bar.is-whole {
+  border-color: var(--area-whole); /* a cuisine's own colour on the map, where it is in no branch */
+}
+
+.cuisine-bar.is-colour-1 {
+  border-color: var(--cuisine-bar-1);
+}
+
+.cuisine-bar.is-colour-2 {
+  border-color: var(--cuisine-bar-2);
+}
+
+.cuisine-bar.is-colour-3 {
+  border-color: var(--cuisine-bar-3);
+}
+
+.cuisine-bar.is-colour-4 {
+  border-color: var(--cuisine-bar-4);
+}
+
+/* The lines of a row or of a hover box, one under another beside their bar. */
+.records .cuisine-bar,
+.tooltip .cuisine-bar,
+.search-results .cuisine-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Before a cuisine named inside a sentence (topic/js/cuisines.js, cuisineSquare): its colour and edge on the map. A square,
+   as round marks are entries. */
+.cuisine-square {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  border: 1px solid var(--area-edge);
+  border-radius: 2px;
+  background: var(--area-whole);
+  vertical-align: -0.5px;
+}
+
+.has-square {
+  white-space: nowrap; /* without it a line may break after the square, in spite of the word joiner there */
+}
+
+/* The bar runs on from a page's name down the line under it. */
+.kind.cuisine-bar {
+  margin-top: -1px; /* over the end of the name's own, whose height may be a fraction, so that no seam shows */
+  padding-top: 3px;
+}
+
+/* A group of dishes beside its branch's bar. */
+.fold-body > .cuisine-bar + .cuisine-bar {
+  margin-top: 16px;
+}
+
+/* Cuisines, a line each, and their branches indented under them, beside the cuisine's bar
+   (topic/js/cuisines.js, cuisineList). */
+.cuisine-list,
+.cuisine-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cuisine-list {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cuisine-list ul {
+  margin: 6px 0 0 4px;
+}
+
+.cuisine-list li + li {
+  margin-top: 6px;
+}
+
+.cuisine-list .n,
+.cuisine-list .counties {
+  white-space: nowrap;
+}
+
+/* What the pointer finds of a line: its bar and its text, but nothing to the right of that. The room above and
+   below reaches that of the next line. */
+.cuisine-text {
+  margin-left: -11px;
+  padding: 6px 0 6px 11px;
+}
+
+.cuisine-list .n {
+  color: var(--text-2);
+}
+
+.cuisine-list .rec {
+  font-size: inherit; /* a link within a line of text is of the line's size */
+}
+
+/* On a cuisine's page, the heading of a branch above its dishes: its name, its cities, and how
+   many dishes it has. They run on as text, so the cities follow a name that takes two lines. */
+.panel-section .branch {
+  display: block;
+  margin: 0;
+  font-size: 14px;
+}
+
+.branch + .chips,
+.branch + .hint + .chips {
+  margin-top: 8px;
+}
+
+/* The gap is the name's, so that cities on a line of their own start at its left edge. */
+.branch > .cuisine-text > :first-child {
+  margin-right: 8px;
+}
+
+/* The cities and the count move to the next line together. Where they take more than one, they
+   break between cities, never inside a name or before the count. */
+.branch-meta {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 400;
+  word-break: keep-all;
+  color: var(--muted);
+}
+
+.branch-meta [lang] + .count {
+  padding-left: 8px;
+}
+
+/* Behind the row of each of the eight great cuisines, at its right end: its name in brush characters, small
+   enough for a row of three lines. Of two, each is as large as the width of one and the row's height allow. */
+.records li.has-brush {
+  position: relative;
+}
+
+.has-brush > .cuisine-bar {
+  position: relative;
+}
+
+.cuisine-brush {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  bottom: 0;
+  width: 70px;
+  pointer-events: none;
+}
+
+.cuisine-brush svg {
+  position: absolute;
+  top: calc(50% - 35px);
+  left: 0;
+  width: 70px;
+  height: 70px;
+  fill: var(--brush);
+}
+
+.cuisine-brush.is-two svg {
+  --size: min(49px, 55.6%);
+  top: max(calc(3px - 0.05 * var(--size)), calc(50% - 0.94 * var(--size)));
+  width: auto;
+  height: var(--size);
+}
+
+.cuisine-brush.is-two svg:last-child {
+  top: auto;
+  right: 0;
+  bottom: max(calc(3px - 0.08 * var(--size)), calc(50% - 0.94 * var(--size)));
+  left: auto;
+}

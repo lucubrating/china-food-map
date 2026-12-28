@@ -1,0 +1,10 @@
+{
+  "note": "Dishes whose source misspells the name: by the entry's id, the name as the source has it, the right one, which the map shows, and why. The source's is searched as well, by its reading under \"source:\" and the id in topic/data/title_pinyin.json, and a text \"item.dish.note.\" and the id can say on the page what the source writes.",
+  "names": {
+    "dish:cca2018-460000-3": {
+      "source": "加积鸭",
+      "title": "嘉积鸭",
+      "why": "The duck is named for the town of 嘉积镇 in 琼海市, whose name the official lists and the geographical indication notices write with 嘉; so do the local standards of 2023. 加积鸭 is common too, as in the association's list and one article of the encyclopedia, which writes 嘉积鸭 elsewhere."
+    }
+  }
+}

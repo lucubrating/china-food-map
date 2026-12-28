@@ -37,8 +37,10 @@ jobs:
         # The page, its styles and its scripts with the built data. The editable data, the
         # scripts that build it, the README and the licences stay in the repository only.
         run: |
-          mkdir _site
-          cp -R index.html css js _site/
+          mkdir -p _site/core _site/topic
+          cp -R index.html built _site/
+          cp -R core/js core/css _site/core/
+          cp -R topic/js topic/css _site/topic/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:

@@ -1,0 +1,659 @@
+{
+  "note": "Interface text. One entry per key, in English and Simplified Chinese, written by hand. A value is a text, or two forms {one, other} chosen by the number {n}. Names in braces are filled in by the page; \"vars\" lists them where the languages need different ones. A language with \"forms\" is Traditional Chinese: it is converted from the language it is made \"from\", into the character forms of Taiwan (tw) or Hong Kong (hk); corrections to the conversion go in core/data/overrides/hant.json. Where that language wants other words, not only other characters (預設 for 默认), an entry gives its text in full under the language's key (\"zh-hant\"), and that text is used as it stands. These are the texts any map has; those of this map's topic are in topic/data/text.json. build.py compiles both into built/text.js.",
+  "languages": [
+    {
+      "key": "en",
+      "tag": "en",
+      "name": "English",
+      "short": "EN",
+      "from": "en"
+    },
+    {
+      "key": "zh-hans",
+      "tag": "zh-Hans",
+      "name": "简体中文",
+      "short": "简",
+      "from": "zh"
+    },
+    {
+      "key": "zh-hant",
+      "tag": "zh-Hant",
+      "name": "繁體中文",
+      "short": "繁",
+      "from": "zh",
+      "forms": "tw"
+    }
+  ],
+  "text": {
+    "lang.label": {
+      "en": "Language",
+      "zh": "语言"
+    },
+    "lang.auto": {
+      "en": "Default ({language})",
+      "zh": "系统默认（{language}）",
+      "zh-hant": "系統預設（{language}）"
+    },
+    "lang.name.en": {
+      "en": "English",
+      "zh": "英文"
+    },
+    "lang.name.zh-hans": {
+      "en": "Simplified Chinese",
+      "zh": "简体"
+    },
+    "lang.name.zh-hant": {
+      "en": "Traditional Chinese",
+      "zh": "繁体"
+    },
+    "theme.label": {
+      "en": "Light or dark",
+      "zh": "浅色或深色"
+    },
+    "theme.auto": {
+      "en": "Follow the system",
+      "zh": "跟随系统"
+    },
+    "theme.light": {
+      "en": "Light",
+      "zh": "浅色"
+    },
+    "theme.dark": {
+      "en": "Dark",
+      "zh": "深色"
+    },
+    "layout.label": {
+      "en": "Layout",
+      "zh": "布局",
+      "zh-hant": "版面"
+    },
+    "layout.sheet": {
+      "en": "Modern layout",
+      "zh": "现代布局",
+      "zh-hant": "現代版面"
+    },
+    "layout.bar": {
+      "en": "Simple layout",
+      "zh": "简洁布局",
+      "zh-hant": "簡潔版面"
+    },
+    "search.open": {
+      "en": "Search",
+      "zh": "搜索",
+      "zh-hant": "搜尋"
+    },
+    "search.close": {
+      "en": "Close search",
+      "zh": "关闭搜索",
+      "zh-hant": "關閉搜尋"
+    },
+    "search.province": {
+      "en": "Province",
+      "zh": "省级行政区"
+    },
+    "search.place": {
+      "en": "Place · {path}",
+      "zh": "地区 · {path}"
+    },
+    "search.alsoNamed": {
+      "en": "Also named {name}",
+      "zh": "又名{name}"
+    },
+    "search.includes": {
+      "en": "Includes {name}",
+      "zh": "包括{name}"
+    },
+    "search.failed": {
+      "en": "The search list could not be loaded. Reload the page to try again.",
+      "zh": "未能加载搜索列表，请刷新页面重试。",
+      "zh-hant": "未能載入搜尋列表，請重新整理頁面重試。"
+    },
+    "search.none": {
+      "en": "Nothing matches.",
+      "zh": "没有匹配项。",
+      "zh-hant": "沒有相符的項目。"
+    },
+    "options.toggle": {
+      "en": "Options",
+      "zh": "选项"
+    },
+    "options.label": {
+      "en": "Map options",
+      "zh": "地图选项"
+    },
+    "options.shade": {
+      "en": "Shade provinces by",
+      "zh": "省份着色依据"
+    },
+    "options.show": {
+      "en": "Show on map",
+      "zh": "地图显示"
+    },
+    "map.label": {
+      "en": "Map",
+      "zh": "地图"
+    },
+    "map.svg": {
+      "en": "Map of China by province",
+      "zh": "中国分省地图"
+    },
+    "zoom.label": {
+      "en": "Zoom",
+      "zh": "缩放"
+    },
+    "zoom.in": {
+      "en": "Zoom in",
+      "zh": "放大"
+    },
+    "zoom.out": {
+      "en": "Zoom out",
+      "zh": "缩小"
+    },
+    "zoom.whole": {
+      "en": "Show the whole map",
+      "zh": "显示全图"
+    },
+    "map.immersive": {
+      "en": "Show only the map",
+      "zh": "只显示地图"
+    },
+    "map.immersive.off": {
+      "en": "Show the whole page",
+      "zh": "显示完整页面"
+    },
+    "zoom.in.tip": {
+      "en": "Zoom in (+)",
+      "zh": "放大（+）"
+    },
+    "zoom.out.tip": {
+      "en": "Zoom out (−)",
+      "zh": "缩小（−）"
+    },
+    "zoom.whole.tip": {
+      "en": "Show the whole map (H)",
+      "zh": "显示全图（H）"
+    },
+    "map.immersive.tip": {
+      "en": "Show only the map (M; F for full screen)",
+      "zh": "只显示地图（M；按 F 全屏）",
+      "zh-hant": "只顯示地圖（M；按 F 全螢幕）"
+    },
+    "map.immersive.off.tip": {
+      "en": "Show the whole page (M)",
+      "zh": "显示完整页面（M）"
+    },
+    "legend.fold": {
+      "en": "Hide",
+      "zh": "收起"
+    },
+    "legend.shown": {
+      "en": "{shown} of {total} on the map as {shown:a clickable dot|clickable dots}",
+      "zh": "共 {total} 个，其中 {shown} 个在地图上显示为可点击的圆点",
+      "zh-hant": "共 {total} 個，其中 {shown} 個在地圖上顯示為可點選的圓點"
+    },
+    "legend.hollow": {
+      "en": "Placed only at its province or region",
+      "zh": "只定位到省级行政区"
+    },
+    "legend.rings": {
+      "en": "Entries listed in the panel",
+      "zh": "面板中列出的条目"
+    },
+    "legend.others": {
+      "en": "Other entries",
+      "zh": "其他条目"
+    },
+    "legend.label": {
+      "en": "Legend",
+      "zh": "图例"
+    },
+    "trail.label": {
+      "en": "Selected place",
+      "zh": "所选地区"
+    },
+    "trail.root": {
+      "en": "China",
+      "zh": "全国"
+    },
+    "trail.go": {
+      "en": "Go to {place} ({key}; Shift+{key} only moves the view there)",
+      "zh": "前往{place}（{key}；Shift+{key} 只移动视图）",
+      "zh-hant": "前往{place}（{key}；Shift+{key} 只移動檢視）"
+    },
+    "trail.reframe": {
+      "en": "Bring {place} back into view (R)",
+      "zh": "回到{place}的初始视图（R）",
+      "zh-hant": "回到{place}的初始檢視（R）"
+    },
+    "timeline.label": {
+      "en": "Show what existed by",
+      "zh": "显示截至该年已有的条目"
+    },
+    "picks.expand": {
+      "en": "Show all buttons",
+      "zh": "展开全部按钮"
+    },
+    "picks.collapse": {
+      "en": "Show one line of buttons",
+      "zh": "只显示一行按钮"
+    },
+    "unit.kind.prefecture-level-city": {
+      "en": "Prefecture-level city",
+      "zh": "地级市"
+    },
+    "unit.kind.autonomous-prefecture": {
+      "en": "Autonomous prefecture",
+      "zh": "自治州"
+    },
+    "unit.kind.prefecture": {
+      "en": "Prefecture",
+      "zh": "地区"
+    },
+    "unit.kind.league": {
+      "en": "League",
+      "zh": "盟"
+    },
+    "unit.kind.district": {
+      "en": "District",
+      "zh": "区"
+    },
+    "unit.kind.county": {
+      "en": "County",
+      "zh": "县"
+    },
+    "unit.kind.county-level-city": {
+      "en": "County-level city",
+      "zh": "县级市"
+    },
+    "unit.kind.autonomous-county": {
+      "en": "Autonomous county",
+      "zh": "自治县"
+    },
+    "unit.kind.banner": {
+      "en": "Banner",
+      "zh": "旗"
+    },
+    "unit.kind.autonomous-banner": {
+      "en": "Autonomous banner",
+      "zh": "自治旗"
+    },
+    "unit.kind.forestry-district": {
+      "en": "Forestry district",
+      "zh": "林区"
+    },
+    "unit.kind.special-district": {
+      "en": "Special district",
+      "zh": "特区"
+    },
+    "unit.kind.administrative-committee": {
+      "en": "Administrative committee",
+      "zh": "行政委员会"
+    },
+    "unit.kind.parish": {
+      "en": "Parish",
+      "zh": "堂区"
+    },
+    "unit.kind.reclaimed-area": {
+      "en": "Reclaimed area",
+      "zh": "填海区"
+    },
+    "unit.kind.special-municipality": {
+      "en": "Special municipality",
+      "zh": "直辖市"
+    },
+    "unit.kind.city": {
+      "en": "City",
+      "zh": "市"
+    },
+    "unit.kind.county-administered-city": {
+      "en": "County-administered city",
+      "zh": "县辖市"
+    },
+    "unit.kind.town": {
+      "en": "Urban township",
+      "zh": "镇"
+    },
+    "unit.kind.township": {
+      "en": "Rural township",
+      "zh": "乡"
+    },
+    "common.loading": {
+      "en": "Loading…",
+      "zh": "加载中…",
+      "zh-hant": "載入中…"
+    },
+    "value.none": {
+      "en": "no data",
+      "zh": "无数据",
+      "zh-hant": "無資料"
+    },
+    "value.noneCap": {
+      "en": "No data",
+      "zh": "无数据",
+      "zh-hant": "無資料"
+    },
+    "value.figure": {
+      "en": "{v} kg",
+      "zh": "{v} 千克",
+      "zh-hant": "{v} 公斤"
+    },
+    "record.show": {
+      "en": "Show on the map",
+      "zh": "在地图上显示"
+    },
+    "where.more": {
+      "en": "{list} and {n} more",
+      "zh": "{list}等{total}地",
+      "vars": [
+        "list",
+        "n",
+        "total"
+      ]
+    },
+    "bar.place": {
+      "en": "{name} · {n} {n:entry|entries}",
+      "zh": "{name} · {n} 个条目"
+    },
+    "sheet.handle": {
+      "en": "Drag or tap to move the panel",
+      "zh": "拖动或点按以移动面板"
+    },
+    "bar.map": {
+      "en": "Back to map",
+      "zh": "回到地图"
+    },
+    "panel.up": {
+      "en": "Up to {place}",
+      "zh": "上一级：{place}"
+    },
+    "tip.key": {
+      "en": "{label} ({key})",
+      "zh": "{label}（{key}）"
+    },
+    "item.since": {
+      "en": "Listed",
+      "zh": "列入年份"
+    },
+    "item.place": {
+      "en": "Place",
+      "zh": "所在地区"
+    },
+    "item.places": {
+      "en": "Places",
+      "zh": "所在地区"
+    },
+    "item.filed": {
+      "en": "Filed under",
+      "zh": "申报地区或单位"
+    },
+    "item.own": {
+      "en": "Name in the source",
+      "zh": "来源所用名称"
+    },
+    "item.english": {
+      "en": "English name",
+      "zh": "英文名称"
+    },
+    "item.english.official": {
+      "en": "Official",
+      "zh": "官方名称"
+    },
+    "item.english.partial": {
+      "en": "Partly official, built on “{part}”",
+      "zh": "部分官方，基于“{part}”"
+    },
+    "item.english.translated": {
+      "en": "Unofficial translation",
+      "zh": "非官方译名"
+    },
+    "item.english.officialName": {
+      "en": "Official English name",
+      "zh": "官方英文名称"
+    },
+    "item.loc": {
+      "en": "Where in the source",
+      "zh": "出处"
+    },
+    "item.dot.centre": {
+      "en": "The dot marks the centre of the place, because the source gives no coordinates.",
+      "zh": "来源未给出坐标，圆点标在所在地区的中心。"
+    },
+    "item.dot.parts": {
+      "en": "Each place has a dot of its own, at the centre of the place, because the source gives no coordinates.",
+      "zh": "来源未给出坐标，每个地区各有一个圆点，标在该地区的中心。"
+    },
+    "item.dot.lines": {
+      "en": "Each line under “{label}” has a dot of its own, at the centre of its places, because the source gives no coordinates.",
+      "zh": "来源未给出坐标，“{label}”中的每一行各有一个圆点，标在该行所列地区的中心。",
+      "zh-hant": "來源未給出座標，「{label}」中的每一行各有一個圓點，標在該行所列地區的中心。"
+    },
+    "item.dot.unused": {
+      "en": "The dot marks the centre of the place. The coordinates in the source fall far outside it and are not used.",
+      "zh": "来源所载坐标远在所在地区之外，未予采用，圆点标在所在地区的中心。"
+    },
+    "item.dot.pulled": {
+      "en": "The coordinates in the source fall just outside the place, so the dot has been moved inside its border.",
+      "zh": "来源所载坐标略出所在地区之外，圆点已移入其边界以内。"
+    },
+    "item.dot.toward": {
+      "en": "The dot sits in {place}, which the entry is named after; the entry covers more than that.",
+      "zh": "圆点标在名称所指的{place}，产品范围不止于此。"
+    },
+    "item.dot.wide": {
+      "en": "The source places this entry no more closely than {place}, so its dot is hollow and stands under the place's name.",
+      "zh": "来源只将此项列在{place}名下，因此圆点为空心，标在该地名称之下。"
+    },
+    "recognition.title": {
+      "en": "International recognition",
+      "zh": "国际认可"
+    },
+    "recognition.part": {
+      "en": "Part of “{name}” ({year})",
+      "zh": "属于“{name}”（{year}年列入）",
+      "zh-hant": "屬於「{name}」（{year}年列入）"
+    },
+    "collection.onmap": {
+      "en": "On the map",
+      "zh": "地图上"
+    },
+    "collection.members": {
+      "en": "Entries on the map",
+      "zh": "地图上的条目"
+    },
+    "collection.absent": {
+      "en": "Also part of it, not on the map",
+      "zh": "同属该项目，未标在地图上"
+    },
+    "collection.categories": {
+      "en": "By category",
+      "zh": "各类别"
+    },
+    "browse.title": {
+      "en": "Browse by",
+      "zh": "分类浏览"
+    },
+    "collection.overview": {
+      "en": "Overview",
+      "zh": "总览"
+    },
+    "collection.overview.of": {
+      "en": "Overview of {name}",
+      "zh": "{name}总览"
+    },
+    "collection.overview.international": {
+      "en": "Also in international recognition",
+      "zh": "亦获国际认可"
+    },
+    "collection.overview.alsoIn": {
+      "en": "{n} of these entries",
+      "zh": "其中{n}个条目"
+    },
+    "collection.overview.entries": {
+      "en": "{n} {n:entry|entries}",
+      "zh": "{n}个条目"
+    },
+    "collection.onmap.item": {
+      "en": "{n} {n:entry|entries} in {provinces} {provinces:province or region|provinces and regions}",
+      "zh": "{n}个条目，分属{provinces}个省级行政区"
+    },
+    "collection.onmap.itemOne": {
+      "en": "{n} {n:entry|entries}, {n:in|all in} one province or region",
+      "zh": "{n}个条目，均在同一省级行政区"
+    },
+    "collection.absent.hint": {
+      "en": "Listed under a national body, with no place, so it cannot be put on the map.",
+      "zh": "由全国性机构申报，没有所在地区，无法标在地图上。"
+    },
+    "recognition.home.line": {
+      "en": "{year} · {n} {n:entry|entries}",
+      "zh": "{year}年 · {n}个条目"
+    },
+    "collection.years": {
+      "en": "{from} to {to}",
+      "zh": "{from}至{to}年"
+    },
+    "collection.oneYear": {
+      "en": "{year}",
+      "zh": "{year}年"
+    },
+    "item.related": {
+      "en": "Related entries",
+      "zh": "相关条目"
+    },
+    "item.near": {
+      "en": "Also in {place}",
+      "zh": "{place}的其他条目"
+    },
+    "item.alike.family": {
+      "en": "More {family} entries in {place}",
+      "zh": "{place}的更多{family}条目"
+    },
+    "item.more": {
+      "en": "and {n} more",
+      "zh": "另有 {n} 项"
+    },
+    "item.intro": {
+      "en": "About",
+      "zh": "简介"
+    },
+    "count.noneShown": {
+      "en": "Nothing in the categories shown",
+      "zh": "所选类别中暂无条目"
+    },
+    "count.none": {
+      "en": "Nothing listed here yet",
+      "zh": "暂无条目"
+    },
+    "tip.whole": {
+      "en": "{place} as a whole: {value} · {name}",
+      "zh": "{place}整体：{value} · {name}"
+    },
+    "tip.open": {
+      "en": "Click to open it",
+      "zh": "点击展开",
+      "zh-hant": "點選展開"
+    },
+    "legend.metric": {
+      "en": "{name}, kg per person, {year}",
+      "zh": "{year}年人均{name}消费量（千克）",
+      "zh-hant": "{year}年人均{name}消費量（公斤）"
+    },
+    "metric.none": {
+      "en": "Nothing (plain map)",
+      "zh": "不着色（素色地图）"
+    },
+    "metric.option": {
+      "en": "{name} eaten per person",
+      "zh": "人均{name}消费量"
+    },
+    "overview.metric.title": {
+      "en": "{name} eaten per person, {year}",
+      "zh": "{year}年人均{name}消费量"
+    },
+    "overview.metric.hint": {
+      "en": "Kilograms per person per year. Mainland average: {v}.",
+      "zh": "单位为每人每年千克。大陆平均：{v}。",
+      "zh-hant": "單位為每人每年公斤。大陸平均：{v}。"
+    },
+    "overview.about.title": {
+      "en": "About this map",
+      "zh": "关于本地图"
+    },
+    "overview.about.disclaimer": {
+      "en": "The map is offered as it is. It may contain mistakes or be out of date, and no responsibility is taken for the accuracy, completeness or currency of its information.",
+      "zh": "本地图按现状提供，可能有错误或内容过时，对其信息的准确性、完整性和时效性不承担任何责任。",
+      "zh-hant": "本地圖按現狀提供，可能有錯誤或內容過時，對其資訊的準確性、完整性和時效性不承擔任何責任。"
+    },
+    "overview.about.repo": {
+      "en": "Source code and data:",
+      "zh": "源代码与数据：",
+      "zh-hant": "原始碼與資料："
+    },
+    "overview.about.repoLink": {
+      "en": "GitHub",
+      "zh": "GitHub"
+    },
+    "places.title": {
+      "en": "Places",
+      "zh": "下辖地区"
+    },
+    "places.failed": {
+      "en": "The places here could not be loaded. Reload the page to try again.",
+      "zh": "未能加载这里的下辖地区，请刷新页面重试。",
+      "zh-hant": "未能載入這裡的下轄地區，請重新整理頁面重試。"
+    },
+    "places.note": {
+      "en": "Each number counts the entries listed in that place. An entry that spans several places is counted in each.",
+      "zh": "每个数字是该地列出的条目数。跨多地的条目在每一地各计一次。"
+    },
+    "places.loose": {
+      "en": "{n} {n:entry is|entries are} recorded for {place} as a whole.",
+      "zh": "另有 {n} 项条目登记在{place}整体名下。"
+    },
+    "panel.close": {
+      "en": "Close",
+      "zh": "关闭"
+    },
+    "place.failed": {
+      "en": "The entries for {place} could not be loaded. Reload the page to try again.",
+      "zh": "未能加载{place}的条目，请刷新页面重试。",
+      "zh-hant": "未能載入{place}的條目，請重新整理頁面重試。"
+    },
+    "place.empty": {
+      "en": "Nothing is listed for {place} yet.",
+      "zh": "暂无{place}的条目。"
+    },
+    "trail.long.prefecture-level-city": {
+      "en": "{name} City",
+      "zh": "{name}市"
+    },
+    "trail.long.autonomous-prefecture": {
+      "en": "{name} Prefecture",
+      "zh": "{name}州"
+    },
+    "trail.long.prefecture": {
+      "en": "{name} Prefecture",
+      "zh": "{name}地区"
+    },
+    "place.tagged": {
+      "en": "{name} ({tag})",
+      "zh": "{name}（{tag}）"
+    },
+    "place.see": {
+      "en": "See {place}",
+      "zh": "查看{place}"
+    },
+    "figures.difference": {
+      "en": "Difference",
+      "zh": "差异"
+    },
+    "figures.shade": {
+      "en": "Shade the map by this",
+      "zh": "按此项为地图着色"
+    },
+    "sources.title": {
+      "en": "Sources",
+      "zh": "资料来源"
+    }
+  }
+}

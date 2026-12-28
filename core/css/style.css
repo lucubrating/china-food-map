@@ -1,0 +1,3385 @@
+/* The styles any map has; those of this map's topic are in a file of their own, loaded after this one.
+
+   Every colour is a variable, given twice: once for the light theme and once for the dark.
+   core/js/theme.js sets data-scheme on the root element to say which applies. A new colour goes in
+   both lists. */
+
+:root {
+  color-scheme: light;
+  --page: #f9f9f7;
+  --surface: #fcfcfb;
+  --text: #0b0b0b;
+  --text-2: #52514e;
+  --muted: #898781;
+  --hairline: #e1e0d9;
+  --axis: #c3c2b7;
+  --ring: rgba(11, 11, 11, 0.1);
+  --water: #f1f4f5;
+  --land: #e8e6dd;
+  --land-open: #f3f1ea; /* a province that has been opened into its parts */
+  --land-lit: #faf9f6; /* the selected place inside it: the same colour under a white tint */
+  --no-data: #f0efec;
+  /* The colours of dots: the first three slots of the chart palette, and a purple. The topic's styles give each
+     category one of them, as --dot. */
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #8a3fc0;
+  --link: #1c5cab;
+  --field: #fff; /* boxes that hold a value or a name: inputs, pills, the switches */
+  --on-strong: #fff; /* text on a box filled with --text */
+  --on-strong-2: rgba(255, 255, 255, 0.78);
+  --shadow: rgba(11, 11, 11, 0.12);
+  --hover: rgba(11, 11, 11, 0.06);
+  --pick: rgba(42, 120, 214, 0.1); /* the row that is picked out */
+  --glass: rgba(252, 252, 251, 0.95); /* boxes that lie over the map */
+  --label: var(--text-2); /* names on the map, and the edge that keeps them readable */
+  --label-halo: rgba(252, 252, 251, 0.85);
+  --label-strong: #fff; /* a name over deep shading */
+  --label-strong-halo: rgba(13, 54, 107, 0.6);
+  --border: rgba(11, 11, 11, 0.42); /* lines between units */
+  --border-2: rgba(11, 11, 11, 0.34);
+  --border-shaded: rgba(255, 255, 255, 0.75); /* the same lines over shading */
+  --unit-hover: rgba(11, 11, 11, 0.08);
+  --unit-lit-hover: rgba(255, 255, 255, 0.55);
+  --faint: 0.6; /* how strongly the quiet dots of closed provinces show */
+  --faint-area: 0.6; /* the same dots over tinted areas, whose colours they would cover */
+  /* Areas on the map (core/js/areas.js), amber over the land: on the overview, those of the first rank and the
+     others; on a member's page the member and its branches; on a branch's page the branch, the others beside it
+     and the rest of their member. Then any other member, and a branch next door the page marks. */
+  --area-first: #e5d2a2;
+  --area-second: #e7dec5;
+  --area-whole: var(--area-first); /* in both themes, as is --area-parent */
+  --area-branch: #e3c479;
+  --area-own: #e4cd91;
+  --area-sibling: #e6d7af;
+  --area-parent: var(--area-second);
+  --area-other: #e3e1db;
+  --area-near: #dbd4c3;
+  --area-colour-1: #a1c5bf; /* the members with a colour of their own, four between them, and the same on the page of a branch beside them */
+  --area-colour-2: #d3c9eb;
+  --area-colour-3: #e0b6ba;
+  --area-colour-4: #b5b487;
+  --area-kin-1: #bdd2cb;
+  --area-kin-2: #dbd5e5;
+  --area-kin-3: #e3c9c8;
+  --area-kin-4: #c9c8a9;
+  --area-label: var(--text-2); /* the names of places over them */
+  --area-edge: #a8780a; /* the lines around them */
+  --area-other-edge: rgba(168, 120, 10, 0.75); /* and, softer, those between the other members */
+  --area-casing: rgba(252, 252, 251, 0.7);
+  --boundary: 0.85; /* how strongly the boundaries of the areas show on the other pages */
+  --area-near-edge: #85837e;
+  --area-lit-branch: rgba(222, 164, 24, 0.286); /* over an area under the pointer */
+  --area-lit-sibling: rgba(222, 164, 24, 0.426);
+  --area-lit-other: rgba(96, 96, 96, 0.172);
+  --others: #8f8d86; /* the faint dots of entries outside the families singled out */
+  --others-faint: 0.5;
+  --radius: 8px;
+  --panel-w: 400px; /* the panel beside the map, or the card over it; narrower on a small wide screen */
+  --sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+:root[data-scheme="dark"] {
+  color-scheme: dark;
+  --page: #151514;
+  --surface: #1c1c1a;
+  --text: #f1f0ec;
+  --text-2: #b9b7b0;
+  --muted: #86847d;
+  --hairline: #32312e;
+  --axis: #4a4944;
+  --ring: rgba(255, 255, 255, 0.12);
+  /* Water is the darkest, land a step lighter, and each opening lighter again. */
+  --water: #0f1416;
+  --land: #2b2a27;
+  --land-open: #36352f;
+  --land-lit: #45433c;
+  --no-data: #232321;
+  /* The same hues, lighter: each stands out from the land by more than 3.6 to 1. */
+  --series-1: #5aa0f0;
+  --series-2: #f08a5c;
+  --series-3: #3cc795;
+  --series-4: #bf8af0;
+  --link: #8bbcf5;
+  --field: #262624;
+  --on-strong: #111110;
+  --on-strong-2: rgba(17, 17, 16, 0.72);
+  --shadow: rgba(0, 0, 0, 0.5);
+  --hover: rgba(255, 255, 255, 0.08);
+  --pick: rgba(90, 160, 240, 0.2);
+  --glass: rgba(28, 28, 26, 0.94);
+  --label: #d8d6cf;
+  --label-halo: rgba(21, 21, 20, 0.85);
+  /* Deep shading is bright here, so the name over it is dark. */
+  --label-strong: #0b0b0b;
+  --label-strong-halo: rgba(205, 226, 251, 0.6);
+  --border: rgba(255, 255, 255, 0.36);
+  --border-2: rgba(255, 255, 255, 0.26);
+  --border-shaded: rgba(0, 0, 0, 0.55);
+  --unit-hover: rgba(255, 255, 255, 0.08);
+  --unit-lit-hover: rgba(255, 255, 255, 0.14);
+  --faint: 0.7;
+  --faint-area: 0.45;
+  --area-first: #6e5b2e;
+  --area-second: #4c442f;
+  --area-branch: #8a6f33;
+  --area-own: #7c6632;
+  --area-sibling: #5f5130;
+  --area-other: #2b2c2e;
+  --area-near: #43413b;
+  --area-colour-1: #265f66;
+  --area-colour-2: #6e5f8f;
+  --area-colour-3: #844a55;
+  --area-colour-4: #4a6e46;
+  --area-kin-1: #284a4d;
+  --area-kin-2: #534a65;
+  --area-kin-3: #603d43;
+  --area-kin-4: #3e533a;
+  --area-striped-first: #89713a; /* in stripes with one of those the weaker ambers would not show, so they are stronger there */
+  --area-striped-second: #846d3a;
+  --area-striped-whole: #846d3a;
+  --area-striped-sibling: #846d3a;
+  --area-striped-parent: #846d3a;
+  --area-label: #e4e2dc;
+  --area-edge: #d9ab45;
+  --area-other-edge: rgba(217, 171, 69, 0.6);
+  --area-casing: rgba(21, 21, 20, 0.7);
+  --boundary: 0.6;
+  --area-near-edge: #9b9992;
+  --area-lit-branch: rgba(236, 186, 70, 0.244);
+  --area-lit-sibling: rgba(236, 186, 70, 0.371);
+  --area-lit-other: rgba(210, 210, 210, 0.13);
+  --others: #8c8a83;
+  --others-faint: 0.5;
+}
+
+/* Traditional Chinese: the same faces in their Traditional cuts, so characters take the
+   shapes readers of that script expect. */
+:root:lang(zh-Hant) {
+  --sans: system-ui, -apple-system, "Segoe UI", "PingFang TC", "Hiragino Sans CNS", "Microsoft JhengHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+/* A mobile browser turned sideways may enlarge the text of long paragraphs on its own, so a note
+   would outgrow the headings above it. Text keeps the sizes set here in every orientation. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  display: grid;
+  /* One column no wider than the screen, whatever its rows would like to be. */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  background: var(--page);
+  color: var(--text);
+  font: 14px/1.5 var(--sans);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--link);
+}
+
+/* ---------- top bar ---------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* The title stays on one line, its text at 20 px. Where the row is short of room the search box
+   gives a little and the title the rest, but never its first part: the title is at least as
+   wide as that (--title-min, measured by core/js/app.js), so only the name in the other language
+   gives way. It runs on under the search box and fades out before it (is-cut, set by
+   core/js/app.js only when it is cut short). */
+.brand {
+  display: flex;
+  flex: 0 1 auto;
+  min-width: var(--title-min, 0);
+}
+
+.brand h1 {
+  min-width: 0;
+  margin: 0;
+  padding-left: 4px;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.brand h1.is-cut {
+  -webkit-mask-image: linear-gradient(to right, var(--text) calc(100% - 32px), transparent);
+  mask-image: linear-gradient(to right, var(--text) calc(100% - 32px), transparent);
+}
+
+.brand h1 span {
+  margin-left: 6px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.brand h1 span:first-child {
+  margin-left: 0;
+}
+
+.search {
+  position: relative;
+  flex: 0 1 380px;
+  min-width: 160px;
+  margin-left: auto;
+}
+
+.search input {
+  width: 100%;
+  padding: 7px 12px;
+  border: 1px solid var(--axis);
+  border-radius: var(--radius);
+  background: var(--field);
+}
+
+/* The browser's own clear button keeps its room even while the box is empty, cutting the
+   placeholder short in a narrow box; it is left out until there is something to clear. */
+.search input:placeholder-shown::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a.rec:focus-visible,
+.prov:focus-visible {
+  outline: 2px solid var(--series-1);
+  outline-offset: 2px;
+}
+
+/* An outline around a unit inside a province would be a rectangle. Its own border is coloured
+   instead. */
+.unit:focus-visible {
+  stroke: var(--series-1);
+  stroke-width: 2.5px;
+}
+
+/* The language switch: a globe for the browser's own language, then one link per language, each
+   written in its own language. */
+.lang {
+  display: flex;
+  flex: none;
+  /* The switches are controls, not text to copy. */
+  -webkit-user-select: none;
+  user-select: none;
+  border: 1px solid var(--axis);
+  border-radius: var(--radius);
+  background: var(--field);
+  overflow: hidden;
+}
+
+/* Each as wide as an icon button beside it (9 + 16 + 9 px). */
+.lang a {
+  min-width: 34px;
+  padding: 7px 0;
+  text-align: center;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.5;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.lang .lang-auto {
+  display: flex;
+  align-items: center;
+  padding: 7px 9px;
+}
+
+.lang-auto svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+/* The two switches sit together at the end of the top bar. */
+.switches {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+/* Light and dark: three icons, for the system's setting, light and dark. Beside them the two
+   layouts, simple and modern, two icons in a switch of their own (.layout-switch). */
+.theme button {
+  display: flex;
+  align-items: center;
+  padding: 7px 9px;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.theme button + button {
+  border-left: 1px solid var(--hairline);
+}
+
+.theme button:hover {
+  background: var(--page);
+}
+
+.theme button[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--on-strong);
+}
+
+.theme button:focus-visible {
+  outline: 2px solid var(--series-1);
+  outline-offset: -2px;
+}
+
+.theme svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme svg .solid {
+  fill: currentColor;
+  stroke: none;
+}
+
+.lang a + a {
+  min-width: 35px; /* with its left border, like the icon buttons after the first */
+  border-left: 1px solid var(--hairline);
+}
+
+.lang a:hover {
+  background: var(--page);
+}
+
+.lang a[aria-current] {
+  background: var(--text);
+  color: var(--on-strong);
+}
+
+.lang a:focus-visible {
+  outline: 2px solid var(--series-1);
+  outline-offset: -2px;
+}
+
+.search-results {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  max-height: 60vh;
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--axis);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+.search-results button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.search-results button:hover,
+.search-results button:focus-visible {
+  background: var(--hover);
+}
+
+/* An entry's English name, or another name of it, under its name in a search result it matched. */
+.hit-en {
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+
+.hit-sub,
+.search-results .empty {
+  color: var(--text-2);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.search-results .empty {
+  padding: 6px 8px;
+}
+
+/* ---------- options row ---------- */
+
+.filters {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 8px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.filter[hidden] {
+  display: none;
+}
+
+.filter > label,
+.filter > .filter-label {
+  padding: 0;
+  color: var(--text-2);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.filter select {
+  max-width: 100%;
+  padding: 5px 8px;
+  border: 1px solid var(--axis);
+  border-radius: var(--radius);
+  background: var(--field);
+}
+
+.layer-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* A switch for what the page always shows. */
+.toggle.is-fixed {
+  color: var(--muted);
+  cursor: default;
+}
+
+/* A switch shows a short name. Its full name appears on hover or keyboard focus. */
+.toggle[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 8px);
+  left: 0;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--on-strong);
+  font-size: 12.5px;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+.toggle[data-tip]:hover::after,
+.toggle[data-tip]:focus-within::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+.swatch {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dot); /* its category's */
+  box-shadow: 0 0 0 1.5px var(--surface), 0 0 0 2.5px var(--ring);
+}
+
+.swatch-others {
+  background: var(--others);
+}
+
+/* The boundaries of the areas, a line. */
+.swatch-line {
+  flex: none;
+  width: 14px;
+  margin: 0 -2px;
+  border-top: 2px solid var(--area-edge);
+}
+
+/* The colours of the areas: a small field, of the four of members with their own, or in the stripes of a shared place. */
+.swatch-area {
+  display: flex;
+  flex: none;
+  width: 14px;
+  height: 10px;
+  margin: 0 -2px;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--area-edge);
+}
+
+.is-edgeless .swatch-area {
+  box-shadow: 0 0 0 1px var(--border); /* while the map draws no boundaries */
+}
+
+.swatch-area span {
+  flex: 1;
+}
+
+.swatch-area.is-shared {
+  background: repeating-linear-gradient(135deg, var(--area-colour-2) 0 3px, var(--area-branch) 3px 4.5px);
+}
+
+/* The legend's marks: a hollow dot, and a dot of the collection's category in its ring. */
+.swatch-hollow {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2.5px var(--text-2), 0 0 0 1.5px var(--surface), 0 0 0 2.5px var(--ring);
+}
+
+.swatch-ring {
+  box-shadow: 0 0 0 1.5px var(--surface), 0 0 0 3px var(--text);
+}
+
+/* Ringed dots of more than one category: the ring alone, as the lines above give the colours. */
+.swatch-ring-mixed {
+  background: var(--surface);
+}
+
+.swatch-nodata {
+  border-radius: 2px;
+  background: var(--no-data);
+  box-shadow: inset 0 0 0 1px var(--axis);
+}
+
+/* ---------- layout ---------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--panel-w);
+  min-height: 0;
+}
+
+.map-wrap {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--water);
+}
+
+#map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: var(--sans);
+}
+
+/* A click on the map gives it the keys; only its places are reached with Tab and need a ring. */
+#map:focus {
+  outline: none;
+}
+
+#map.is-dragging {
+  cursor: grabbing;
+}
+
+/* ---------- map marks ---------- */
+
+.prov {
+  fill: var(--land);
+  fill-rule: evenodd;
+  stroke: var(--surface);
+  stroke-width: 1px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  outline: none;
+}
+
+.prov.no-data {
+  fill: var(--no-data);
+}
+
+.prov:hover {
+  filter: brightness(0.95);
+}
+
+#map.is-dragging .prov:hover {
+  filter: none;
+}
+
+/* An opened unit is redrawn in more detail: `.base` is its outline, taken from the outer borders
+   of its parts, and the parts lie on top. Its usual, coarser shape is hidden meanwhile, and so
+   are its borders with its neighbours, which come from the same coarser file. */
+.prov.is-open,
+.unit.is-open,
+.border.is-open {
+  visibility: hidden;
+}
+
+/* An open province is lighter than the provinces around it, and what is opened inside it has the
+   same colour. The fill is solid, so it covers the coarser lines beneath it. */
+.base {
+  fill: var(--land-open);
+  fill-rule: evenodd;
+  stroke: none;
+}
+
+.units.depth-2 .base {
+  stroke: var(--surface);
+  stroke-width: 1px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+#map .base.no-data {
+  fill: var(--no-data);
+}
+
+/* The units inside an opened one. Their fill is clear, so the colour beneath shows through, and
+   a tint marks the one under the pointer. Their borders are drawn apart, each one once. */
+.unit {
+  fill: transparent;
+  fill-rule: evenodd;
+  stroke: none;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  outline: none;
+}
+
+/* A city outlined for its counties in an area: a border like its neighbours', in place of
+   the one hidden with its coarser shape. */
+.base.is-thin {
+  stroke: var(--border);
+  stroke-width: 0.7px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.border {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 0.7px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+/* Borders inside a city are lighter than the borders between cities. */
+.units:not(.depth-2) .border {
+  stroke: var(--border-2);
+  stroke-width: 0.6px;
+}
+
+.unit:hover {
+  fill: var(--unit-hover);
+}
+
+#map.is-dragging .unit:hover {
+  fill: transparent;
+}
+
+/* The selected unit is lit up a little, on top of its heavy outline. */
+.unit.is-selected,
+#map.is-dragging .unit.is-selected:hover {
+  fill: var(--unit-lit-hover);
+}
+
+.units:not(.depth-2) .base.is-selected {
+  fill: var(--land-lit);
+}
+
+/* On a province shaded by a number, light borders read better than dark ones, and the selected
+   unit keeps the province's colour, because a tint would look like a different value. (The page
+   sets that colour on each `.base` itself.) */
+#map.has-metric .border,
+#map.has-metric .base.is-thin {
+  stroke: var(--border-shaded);
+}
+
+#map.has-metric .unit.is-selected {
+  fill: transparent;
+}
+
+.maritime {
+  fill: var(--muted);
+  stroke: var(--muted);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+/* The areas on the map (core/js/app.js, "areas"), each filled by the script with a colour
+   above or with stripes of two. A hair of the same around each closes the seams between them. */
+.area {
+  fill-rule: evenodd;
+  stroke-width: 0.7px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+/* An area that opens a page. */
+.area-link .area {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+#map.is-dragging .area-link .area {
+  cursor: grabbing;
+}
+
+/* The outlines of the provinces are coarser than the areas and would show beside them. */
+#map.has-areas .prov {
+  stroke: none;
+}
+
+.area-lit,
+.area-line,
+.area-border,
+.area-focus {
+  pointer-events: none;
+}
+
+.area-focus {
+  fill: none;
+  stroke: var(--series-1);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.area-lit path {
+  fill-rule: evenodd;
+}
+
+.area-line,
+.area-border {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Between the parts of an opened place, as .border. */
+.area-border.is-city {
+  stroke: var(--border-2);
+  stroke-width: 0.6px;
+}
+
+.area-border.is-county {
+  stroke: var(--border-2);
+  stroke-width: 0.4px;
+}
+
+/* The edge of an area, and finer lines within one, where it goes on into another province. */
+.area-line {
+  stroke: var(--area-edge);
+  stroke-width: 1.25px;
+}
+
+.area-line.is-inner {
+  stroke-width: 0.6px;
+  opacity: 0.5;
+}
+
+/* Around the other branches, on the page of one; between the other members; and between the provinces within
+   those, in the land's own border colour, to be told from a member's. */
+.area-line.is-kin {
+  opacity: 0.55;
+}
+
+.area-line.is-other {
+  stroke: var(--area-other-edge);
+  stroke-width: 1px;
+}
+
+.area-line.is-province {
+  stroke: var(--surface);
+  stroke-width: 1px;
+}
+
+/* Around a branch next door that the page marks, around all of the page's own, and around what is under the pointer. */
+.area-line.is-near {
+  stroke: var(--area-near-edge);
+  stroke-width: 2px;
+}
+
+.area-line.is-outer,
+.area-line.is-reach {
+  stroke: var(--text);
+  stroke-width: 2px;
+}
+
+.area-line.is-islet {
+  stroke-width: 0.8px;
+}
+
+/* With a shading chosen over them, the areas are outlines alone, still there for the pointer. Each line
+   has a wider one under it, light or dark as the edge of a name is, to be read on any shade. */
+#map:not(.has-tints) #g-areas .area {
+  opacity: 0;
+}
+
+#map:not(.has-tints) #g-areas .area-border,
+#map.has-tints .area-casing,
+#g-within .area-casing {
+  display: none;
+}
+
+.area-line.area-casing {
+  stroke: var(--area-casing);
+  stroke-width: 3px;
+}
+
+.area-casing.is-inner,
+.area-casing.is-province,
+#map:not(.has-metric) .area-casing.is-other {
+  display: none;
+}
+
+.area-casing.is-other {
+  stroke-width: 2.2px;
+}
+
+/* The softer lines of the other members too are at full strength over a shading, which would muddy them. */
+#map.has-metric .area-line.is-other:not(.area-casing) {
+  stroke: var(--area-edge);
+}
+
+.area-casing.is-near,
+.area-casing.is-outer,
+.area-casing.is-reach {
+  stroke-width: 4.5px;
+}
+
+.area-casing.is-islet {
+  stroke-width: 2px;
+}
+
+#map:not(.has-tints) .area-lit path {
+  fill: var(--unit-hover);
+}
+
+/* The rest of a place, or of a member's area, while a member or branch there is pointed at in the panel, faded from the areas' colours to the land's. */
+.within-rest {
+  fill: var(--land-open);
+  fill-opacity: 0.8;
+  fill-rule: evenodd;
+  pointer-events: none;
+}
+
+/* The colours of the areas without their boundaries, where the provinces' borders stay. */
+#map.no-boundaries .area-lines .area-line:not(.is-province) {
+  display: none;
+}
+
+/* The boundaries of the areas on the other pages: the same lines, softer, and finer between the branches of an opened province. */
+#g-boundaries .area-line:not(.area-casing) {
+  stroke-opacity: var(--boundary);
+}
+
+/* Over a shading, whose colours would show through and muddy them, at full strength. */
+#map.has-metric #g-boundaries .area-line:not(.area-casing) {
+  stroke-opacity: 1;
+}
+
+.area-line.is-between {
+  stroke-width: 0.8px;
+}
+
+#g-boundaries .area-casing.is-between {
+  stroke-width: 2.2px;
+}
+
+/* What a click would open, lit as one. */
+.area-lit .is-branch {
+  fill: var(--area-lit-branch);
+}
+
+.area-lit .is-sibling {
+  fill: var(--area-lit-sibling);
+}
+
+.area-lit .is-other {
+  fill: var(--area-lit-other);
+}
+
+.area-lit .is-colour {
+  fill: var(--unit-hover);
+}
+
+/* The names of the areas among those of the places; that of a branch next door, which the page marks, is weaker. */
+.area-names .place-label {
+  fill: var(--text);
+  font-weight: 600;
+}
+
+.area-names .place-label.is-near {
+  fill: var(--text-2);
+}
+
+#selection-outline,
+#open-outline {
+  fill: none;
+  fill-rule: evenodd;
+  stroke: var(--text);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+/* The units a selected place sits in: a lighter line than the selection's own. */
+#open-outline {
+  stroke: var(--text-2);
+  stroke-width: 1.2px;
+}
+
+.place-label {
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--label);
+  font-weight: 500;
+  paint-order: stroke;
+  stroke: var(--label-halo);
+  stroke-width: 0.22em;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* As weak a rule as the one above: the areas' own names and those over deep shading keep their colours. */
+:where(#map.has-tints) .place-label {
+  fill: var(--area-label);
+}
+
+.prov-name.on-dark .place-label,
+.unit-labels.on-dark .place-label,
+.area-names .place-label.on-dark {
+  fill: var(--label-strong);
+  stroke: var(--label-strong-halo);
+}
+
+/* The count under a closed province's name. It is left out where there is no room for it. */
+.badge {
+  font-size: 0.9em;
+  pointer-events: none;
+}
+
+.prov-name.no-room .badge {
+  display: none;
+}
+
+.badge rect {
+  fill: var(--glass);
+  stroke: var(--axis);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.badge text {
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Names of the units inside an open province, a little smaller than province names. */
+.unit-labels {
+  font-size: 0.92em;
+}
+
+/* The entries of provinces that are not open: small quiet dots, one path per province and
+   category, that show where things lie and cannot be picked. */
+#g-faint path {
+  fill: none;
+  stroke: var(--dot);
+  stroke-linecap: round;
+  stroke-width: 3px;
+  vector-effect: non-scaling-stroke;
+  opacity: var(--faint);
+  pointer-events: none;
+}
+
+/* Over tinted areas. As weak a rule as the one above, so that any for some of the dots still holds. */
+:where(#map.has-tints) #g-faint path {
+  opacity: var(--faint-area);
+}
+
+#map.is-far #g-faint path {
+  stroke-width: 2.4px;
+}
+
+/* The entries outside the families the map singles out, grey under the rest; and under
+   each faint dot in colour, a dot of the land's colour that hides a grey one in the same place. */
+#g-faint .others path {
+  stroke: var(--others);
+  opacity: var(--others-faint);
+}
+
+#g-faint .knock path {
+  stroke: var(--land);
+  stroke-width: 3.6px;
+  opacity: 1;
+}
+
+#map.is-far #g-faint .knock path {
+  stroke-width: 3px;
+}
+
+/* On land shaded by a number the land's colour would show as holes, so the grey stays there. */
+#map.has-metric #g-faint .knock {
+  display: none;
+}
+
+.pt path {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.pt {
+  cursor: pointer;
+}
+
+.pt-hit {
+  stroke: transparent;
+  stroke-width: 24px;
+  pointer-events: stroke;
+}
+
+/* Over the dots of an opened province a ringed one answers no farther than its ring, so that those beside it can be
+   picked too. */
+#g-points .member .pt-hit {
+  stroke-width: 15px;
+}
+
+.pt.is-stacked .pt-hit,
+#g-points .member.is-stacked .pt-hit {
+  stroke-width: 11px;
+}
+
+.pt-ring {
+  stroke: var(--surface);
+  stroke-width: 11px;
+  pointer-events: none;
+}
+
+/* Its own category's colour, where it is of another than its group (a ring on a collection's page). */
+.pt-dot {
+  stroke: var(--dot);
+  stroke-width: 8px;
+  pointer-events: none;
+}
+
+.pt:hover .pt-ring,
+.pt.is-focus .pt-ring {
+  stroke: var(--text);
+  stroke-width: 13px;
+}
+
+.pt.is-focus .pt-dot {
+  stroke-width: 9px;
+}
+
+/* In an open province, an entry outside the families the map singles out: a grey dot
+   like the faint ones, which cannot be picked. */
+.pt.is-other {
+  cursor: default;
+}
+
+.pt.is-other path {
+  pointer-events: none;
+}
+
+.pt.is-other .pt-hit,
+.pt.is-other .pt-ring,
+.pt.is-other .pt-hole {
+  display: none;
+}
+
+/* stroke-opacity, not opacity: a browser was seen to draw nothing for so small a mark with
+   opacity, which it paints apart, clipped to the mark's bounds. */
+.pt.is-other .pt-dot {
+  stroke: var(--others);
+  stroke-width: 3px;
+  stroke-opacity: var(--others-faint);
+}
+
+#map.is-far .pt.is-other .pt-dot {
+  stroke-width: 2.4px;
+}
+
+/* An entry placed at its province alone (core/js/app.js, "points"): the dot is hollow. */
+.pt-hole {
+  stroke: var(--surface);
+  stroke-width: 3.5px;
+  pointer-events: none;
+}
+
+/* Zoomed far out, dots shrink a little so they crowd the map less. */
+#map.is-far .pt-hole {
+  stroke-width: 2.5px;
+}
+
+#map.is-far .pt-ring {
+  stroke-width: 8.5px;
+}
+
+#map.is-far .pt-dot {
+  stroke-width: 6px;
+}
+
+#map.is-far .pt:hover .pt-ring,
+#map.is-far .pt.is-focus .pt-ring {
+  stroke-width: 11px;
+}
+
+#map.is-far .pt.is-focus .pt-dot {
+  stroke-width: 8px;
+}
+
+/* The entries of a collection whose page is open (core/js/app.js, "rings"): dots of their category with a ring
+   in the text colour around them. Hovered, the ring grows; the gap inside it stays. */
+.member-ring {
+  stroke: var(--text);
+  stroke-width: 15px;
+  pointer-events: none;
+}
+
+.member:hover .member-ring {
+  stroke-width: 18px;
+}
+
+.member:hover .pt-ring {
+  stroke: var(--surface);
+  stroke-width: 11px;
+}
+
+#map.is-far .member-ring {
+  stroke-width: 12px;
+}
+
+#map.is-far .member:hover .member-ring {
+  stroke-width: 15px;
+}
+
+#map.is-far .member:hover .pt-ring {
+  stroke-width: 8.5px;
+}
+
+/* While a kind or way is pointed at on its overview: the counts under the provinces are of whole families. */
+#map.is-pointed .badge {
+  visibility: hidden;
+}
+
+/* ---------- map overlays ---------- */
+
+.map-tools {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.map-tools button {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--axis);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* The two buttons drawn as icons: the house, and the corners of immersive view. */
+.map-tools #zoom-reset,
+.map-tools #immersive {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-tools #zoom-reset svg,
+.map-tools #immersive svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.map-tools button:hover {
+  background: var(--field);
+  border-color: var(--muted);
+}
+
+.legend {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  max-width: min(300px, calc(100% - 24px));
+  padding: 10px 12px;
+  background: var(--glass);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  font-size: 12.5px;
+}
+
+.legend ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend-layers li,
+.legend-marks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.legend-layers li.is-off,
+.legend-marks li.is-off {
+  opacity: 0.45;
+}
+
+.legend-areas {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  column-gap: 16px;
+}
+
+.legend .legend-marks {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--hairline);
+}
+
+.legend-name {
+  flex: 1;
+}
+
+.legend-count {
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* "dots on the map / all", right-aligned as one piece like a single number, with even, thin
+   spaces around a quieter slash. */
+.legend-slash {
+  color: var(--muted);
+}
+
+.legend-metric {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline);
+}
+
+.legend-title {
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.ramp {
+  height: 10px;
+  border-radius: 3px;
+}
+
+.ramp-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.legend-nodata {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  color: var(--text-2);
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  max-width: 260px;
+  padding: 6px 10px;
+  background: var(--text);
+  color: var(--on-strong);
+  border-radius: 6px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.tooltip[hidden] {
+  display: none;
+}
+
+.tooltip strong {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.tooltip span,
+.tooltip .tag {
+  color: var(--on-strong-2);
+}
+
+.tooltip .tag {
+  border-color: var(--on-strong-2);
+  font-weight: 500;
+}
+
+.timeline {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  max-width: calc(100% - 80px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: var(--glass);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.timeline[hidden] {
+  display: none;
+}
+
+/* The trail sits where the time axis would. With the axis on, it moves below it. */
+.trail {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  max-width: calc(100% - 80px);
+  padding: 5px 12px;
+  background: var(--glass);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  font-size: 13px;
+}
+
+.trail[hidden] {
+  display: none;
+}
+
+.timeline:not([hidden]) ~ .trail {
+  top: 64px;
+}
+
+.trail ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each place keeps the "›" after it, so a wrapped row ends with one and the next starts with a
+   name; a long name wraps within its own room, from the left. */
+.trail li {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.trail li:not(:last-child)::after {
+  content: "›";
+  flex: none;
+  margin: 0 7px;
+  color: var(--muted);
+}
+
+.trail button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Only where there is a pointer to hover with: a tap on a phone would leave it underlined. */
+@media (hover: hover) {
+  .trail button:hover {
+    text-decoration: underline;
+  }
+}
+
+.trail [aria-current] {
+  font-weight: 600;
+}
+
+/* The place being shown reads as a name, not a link, though a click brings it back into view. */
+.trail [aria-current] button {
+  color: var(--text);
+  font-weight: inherit;
+}
+
+.timeline input[type="range"] {
+  width: min(260px, 34vw);
+}
+
+.timeline-year {
+  min-width: 3.2em;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- side panel ---------- */
+
+.panel {
+  min-height: 0;
+  overflow: auto;
+  padding: 18px 18px 28px;
+  background: var(--surface);
+  border-left: 1px solid var(--hairline);
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.panel h2 .en {
+  margin-left: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panel-title {
+  min-width: 0;
+}
+
+/* Where the browser has :has, the head is a grid in which the title's lines take part on their
+   own (display: contents): the line above the name across the whole width, and the close button in the
+   name's row, so it stays level with the name however many lines that one takes. Without
+   it, the button stands at the top beside the whole title. */
+@supports selector(:has(a)) {
+  .panel-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 12px;
+    align-items: start;
+  }
+
+  .panel-title {
+    display: contents;
+  }
+
+  .panel-title > * {
+    grid-column: 1 / -1;
+  }
+
+  .panel-title > h2 {
+    grid-column: 1;
+  }
+
+  .panel-head > .close {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .panel-title:has(> .up) + .close {
+    grid-row: 2;
+  }
+}
+
+/* The link back up to the unit a place sits in, above the place's name: a line of its own, the
+   arrow and the name side by side (core/js/app.js, upLine), so a long name wraps in line with its
+   first word, the arrow hanging before it. */
+.up {
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  margin-bottom: 2px;
+  text-align: left;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* 11 px, as wide as the coloured bar that may stand before a name and the space after it, so that the name here and the lines beside
+   the bar start at one edge, whatever the font. */
+.up-arrow {
+  flex: none;
+  width: 11px;
+}
+
+/* Only the name is underlined, not the arrow before it. */
+.up:hover > :last-child {
+  text-decoration: underline;
+}
+
+.panel-bar,
+.sheet-handle,
+.sheet-stop,
+.options-toggle,
+.search-toggle,
+.search-close,
+.legend-fold {
+  display: none;
+}
+
+.kind {
+  margin: 2px 0 0;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+/* A quiet button: a grey cross with no border, its square showing only on hover or press. It is
+   as tall as the heading's line (30 px) and level with the name (the grid above). */
+.close {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.close svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+@media (hover: hover) {
+  .close:hover {
+    background: var(--hover);
+    color: var(--text);
+  }
+}
+
+.close:active {
+  background: var(--hover);
+  color: var(--text);
+}
+
+/* The text of a line that lights up the map (core/js/app.js, textShows): reaching the lines above and below, so that
+   nothing goes out between two lines of one text. */
+.line-text {
+  padding: 3px 0;
+}
+
+.lede {
+  margin: 8px 0 14px;
+  color: var(--text-2);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stats li {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+}
+
+.stats strong {
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.stats span {
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+
+/* A block that opens its category's overview looks like the others until it is hovered or
+   focused. On screens without hover a chevron at its top right says it can be opened. */
+.stats li.has-link {
+  padding: 0;
+}
+
+.stat-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+}
+
+.stat-link:hover {
+  background: var(--hover);
+}
+
+.stat-link:focus-visible {
+  outline: 2px solid var(--series-1);
+  outline-offset: 2px;
+}
+
+.stat-link .chevron {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  visibility: hidden;
+}
+
+.stat-link:hover .chevron,
+.stat-link:focus-visible .chevron {
+  visibility: visible;
+}
+
+@media (hover: none) {
+  .stat-link .chevron {
+    visibility: visible;
+  }
+}
+
+/* What sorts the entries, on the home panel: a row for each, its name with its size and what is inside
+   under them, and a chevron at the right. */
+.browse {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  list-style: none;
+}
+
+.browse li + li {
+  border-top: 1px solid var(--hairline);
+}
+
+.browse-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 9px 34px 9px 12px;
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+}
+
+.browse-link:hover {
+  background: var(--hover);
+}
+
+.browse-link:focus-visible {
+  outline: 2px solid var(--series-1);
+  outline-offset: 2px;
+}
+
+.browse-link strong {
+  margin-right: 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.browse-link .size,
+.browse-link .inside {
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+
+.browse-link .chevron {
+  position: absolute;
+  top: calc(50% - 7px);
+  right: 11px;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.panel-section {
+  margin-top: 20px;
+}
+
+.panel-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.panel-section h3 .count {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* A title that does not fit on one line wraps into as few lines as it needs, each as near the
+   same length as can be; the script then narrows its box to its longest line (fitHeadings in
+   core/js/app.js), so the count follows the title and stands at the middle of its lines. */
+.panel-section h3 > span:first-child,
+.panel-section h3 .fold-title {
+  text-wrap: balance;
+}
+
+/* A list of entries in a place's panel folds under its heading (core/js/app.js, foldSection): the
+   heading is a button that keeps the heading's look, with a turning arrow at its right end, so the
+   title lines up with the other headings. The arrow stands under the middle of the panel's close
+   button (30 px wide, at the same right edge): 12 px in from the edge for an arrow 6 px wide. A
+   title that wraps keeps its count and arrow at the middle of its lines. */
+.panel-section h3 .fold {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+/* On the overviews where a title and its count show on the map what they are of: no gap between them. */
+.panel-section .is-shown > .count {
+  margin-left: -8px;
+  padding-left: 8px;
+}
+
+.panel-section h3 .fold::after {
+  content: "";
+  flex: none;
+  align-self: center;
+  margin-left: auto;
+  margin-right: 12px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 4px 0 4px 6px;
+  border-color: transparent transparent transparent var(--muted);
+  transition: transform 0.15s;
+}
+
+.panel-section h3 .fold[aria-expanded="true"]::after {
+  transform: rotate(90deg);
+}
+
+.panel-section h3 .fold:hover .fold-title {
+  color: var(--text);
+}
+
+/* The overview of a sort: a row of buttons, one per family, above the folds, each pressed while
+   its family is open (core/js/app.js, renderSortOverview), with "All" first and a thin line after it.
+   A pressed button shows a tick and keeps its width, so the row never wraps anew: the tick and its
+   gap (13 px) take the room an unpressed button holds as padding, half on each side. */
+.family-picks {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* The row shows its first line until the arrow at the line's right end opens the rest (core/js/app.js,
+   pickRow). The arrow is a folded list's (.panel-section h3 .fold::after), at the same place: 12 px
+   in from the right edge, at the middle of the first line, a button as tall as the line's. It lies
+   over the end of the first line, open or folded, so the lines never change; what runs under it
+   fades out into the panel, as the title does when cut short. */
+.picks-bar {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+/* The padding keeps the buttons' focus rings inside what is clipped. */
+.family-picks.is-clipped {
+  flex-wrap: nowrap;
+  margin: -3px 0;
+  padding: 3px 0;
+  overflow: hidden;
+}
+
+.family-picks.is-clipped > * {
+  flex: none;
+}
+
+.family-picks > [hidden],
+.picks-more[hidden] {
+  display: none;
+}
+
+.picks-more {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  height: calc(12.5px * 1.5 + 6px);
+  margin: 0;
+  padding: 0 12px 0 36px;
+  border: 0;
+  background: linear-gradient(to right, transparent, var(--surface) 30px);
+  cursor: pointer;
+}
+
+.picks-more::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 4px 0 4px 6px;
+  border-color: transparent transparent transparent var(--muted);
+  transition: transform 0.15s;
+}
+
+.picks-more[aria-expanded="true"]::after {
+  transform: rotate(90deg);
+}
+
+.picks-more:hover::after {
+  border-left-color: var(--text);
+}
+
+.picks-more:focus-visible {
+  outline: 2px solid var(--series-1);
+  outline-offset: -2px;
+}
+
+.family-pick {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 15px;
+  border: 1px solid var(--axis);
+  border-radius: 999px;
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.family-pick .tick {
+  display: none;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-right: 3px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.family-pick:hover {
+  background: var(--page);
+}
+
+.family-pick[aria-pressed="true"] {
+  padding: 2px 10px 2px 7px;
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--on-strong);
+}
+
+.family-pick[aria-pressed="true"] .tick {
+  display: block;
+}
+
+.family-pick:focus-visible {
+  outline: 2px solid var(--series-1);
+  outline-offset: 1px;
+}
+
+.family-sep {
+  width: 1px;
+  height: 16px;
+  margin: 0 2px;
+  background: var(--axis);
+}
+
+/* Notes at the head of a list, before its entries. */
+.fold-body > .lead-hint {
+  margin: 0 0 8px;
+}
+
+.fold-body > .lead-hint + .lead-hint {
+  margin-top: -2px;
+}
+
+.panel-section.is-foldable:has(> .fold-body[hidden]) h3 {
+  margin-bottom: 0;
+}
+
+.hint {
+  margin: 6px 0 0;
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A note under some pills is about those above it, so the next ones stand further off. */
+.fold-body > .chips + .hint + .chips {
+  margin-top: 16px;
+}
+
+.chips li {
+  padding: 3px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--field);
+  font-size: 14px;
+}
+
+/* The places a unit divides into: one pill each, with a count. */
+.places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.places li > * {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--field);
+  font-size: 14px;
+}
+
+.places button {
+  color: var(--link);
+  cursor: pointer;
+}
+
+.places button:hover {
+  border-color: var(--muted);
+}
+
+.places .n {
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.places .is-empty > * {
+  background: none;
+}
+
+.places .is-empty .n {
+  color: var(--muted);
+}
+
+.hint.aside {
+  margin-top: 20px;
+}
+
+/* A link within a line of text is of the line's size. */
+.kind .rec,
+.hint .rec,
+.facts .rec,
+.meta .rec {
+  font-size: inherit;
+}
+
+.records {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.records li {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  border-radius: 6px;
+}
+
+.records li.is-focus {
+  background: var(--pick);
+}
+
+.records li + li {
+  border-top: 1px solid var(--hairline);
+}
+
+/* The comma after an item of a list stays with it; the item itself may break. */
+.with-comma {
+  white-space: nowrap;
+}
+
+.with-comma > * {
+  white-space: normal;
+}
+
+.rec {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-size: 14px;
+  color: var(--link);
+  cursor: pointer;
+}
+
+.rec:hover {
+  text-decoration: underline;
+}
+
+a.rec {
+  text-decoration: none;
+}
+
+a.rec:hover {
+  text-decoration: underline;
+}
+
+/* Between a link and the Chinese character beside it (core/js/app.js, spaceLinks). */
+.gap {
+  margin-right: 3px;
+}
+
+.meta {
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+
+/* The short tag of an international list after an entry's name (core/js/app.js, worldTags): a quiet
+   outlined pill that follows the name like a word, never breaks inside, and is not underlined
+   with the name it follows. Its hover tip is the list's full name. */
+.tag {
+  display: inline-block;
+  margin-inline-start: 6px;
+  padding: 0 5px;
+  border: 1px solid var(--axis);
+  border-radius: 4px;
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-decoration: none;
+  vertical-align: 0.1em;
+  cursor: inherit;
+}
+
+/* After an entry's heading, raised so the tag's middle meets the middle of the heading's
+   characters, as 0.1em does for the smaller text of lists. */
+.panel h2 .tag {
+  vertical-align: 3.8px;
+}
+
+/* After the name of an entry of both categories of a pair (core/js/app.js, listTags): a small dot of the
+   second's colour, with no text. Its hover tip and spoken label say what it means. */
+.dual-mark {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-start: 6px;
+  border-radius: 50%;
+  background: var(--dot);
+  vertical-align: 0.1em;
+}
+
+.panel h2 .dual-mark {
+  width: 9px;
+  height: 9px;
+  vertical-align: 4px;
+}
+
+/* An entry's international lists (core/js/app.js, recognitionSection), also on the home panel
+   (recognitionHome): the list's name on a line of its own, and its collections under it, so long
+   names wrap without a column of labels. */
+.recognition p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* The list's name in bold, a little farther from what is on it than its collections are from
+   each other, so every collection reads as the list's, not only the first. */
+.recognition .recognition-list {
+  margin-bottom: 7px;
+  font-weight: 600;
+}
+
+.recognition a {
+  text-decoration: none;
+}
+
+/* A link inside a sentence takes the sentence's size. */
+.recognition .rec {
+  font-size: inherit;
+}
+
+.recognition a:hover {
+  text-decoration: underline;
+}
+
+/* Groups inside a section, such as the provinces of a collection's entries. */
+.panel-section h4 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 16px 0 2px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.panel-section h3 + h4 {
+  margin-top: 4px;
+}
+
+.panel-section h4 .count {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* An entry named in a list without a page of its own. */
+.records .name {
+  font-size: 14px;
+}
+
+.recognition + .recognition {
+  margin-top: 14px;
+}
+
+.recognition-item + .recognition-item {
+  padding-top: 4px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th,
+td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+  font-weight: 400;
+}
+
+/* Headings sit on the bottom line, so a one-line heading lines up with the last line of a
+   wrapped one (see the narrowest screens below). */
+th {
+  color: var(--text-2);
+  font-size: 12px;
+  vertical-align: bottom;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* On the narrowest phones a column heading over figures may wrap between words ("Inner
+   Mongolia"), each line staying right-aligned over the figures, and cells are a little
+   tighter. Wider screens keep headings on one line: given the choice, the browser would
+   rather break a heading than the names beside it. Chinese headings break only where
+   they would anyway, not between characters. */
+@media (max-width: 359px) {
+  th.num {
+    white-space: normal;
+    word-break: keep-all;
+  }
+
+  th,
+  td {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+}
+
+.muted {
+  color: var(--text-2);
+}
+
+.figures tr.sub td:first-child {
+  padding-left: 18px;
+}
+
+.figures tr.is-metric td {
+  background: var(--pick);
+}
+
+.rank td:first-child {
+  width: 2.2em;
+  color: var(--muted);
+}
+
+.sources {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+
+.sources li + li {
+  margin-top: 4px;
+}
+
+.source-note {
+  color: var(--muted);
+}
+
+/* A series of sources folded into one line on the home panel (core/js/app.js, sourceList). The
+   summary takes the bullet's place, with a turning arrow, and the count after it. */
+.sources .source-group {
+  list-style: none;
+  margin-left: -18px;
+}
+
+.source-group summary {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--text);
+}
+
+.source-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.source-group summary::before {
+  content: "";
+  flex: none;
+  width: 0;
+  height: 0;
+  margin: 0 4px 0 2px;
+  border-style: solid;
+  border-width: 4px 0 4px 6px;
+  border-color: transparent transparent transparent var(--muted);
+  transform: translateY(-1px);
+  transition: transform 0.15s;
+}
+
+.source-group details[open] > summary::before {
+  transform: translateY(-1px) rotate(90deg);
+}
+
+.source-group summary .count {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.source-group summary:hover > span:first-child {
+  text-decoration: underline;
+}
+
+.source-group details > .sources {
+  margin-top: 4px;
+}
+
+/* ---------- phones ----------
+   A phone is a screen narrower than 744 px, or a touch screen no taller than 500 px (a phone on
+   its side; the smallest tablet on its side is 744 px tall). core/js/theme.js holds the same rule for
+   the scripts. Every other screen is wide (below). */
+
+@media (max-width: 743px), (pointer: coarse) and (max-height: 500px) {
+  /* ========== on a phone ==========
+     A phone puts the panel below the map (the simple layout) or over it as a sliding
+     sheet (the modern layout). Two lines run down the left: the edges of boxes at 16 px, and
+     plain text beside them at 20 px, half the boxes' corner rounding in, as an edge exactly on
+     16 seems to stand out past rounded corners. Text inside a box sits further in (the search
+     box's at 25 px). Comments that begin "a mobile browser may" name behaviour of mobile
+     browsers that the styles work around. */
+
+  /* ---------- phone: the page ---------- */
+
+  html,
+  body {
+    height: auto;
+  }
+
+  body {
+    display: block;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  /* ---------- phone: the top bar ----------
+     One row: the title, then a search button and the options button. The search box is folded
+     behind its button and opens over the title; the switches are the first row of the options. */
+
+  .topbar {
+    position: relative;
+    gap: 8px;
+  }
+
+  /* The title takes what room the buttons leave it; a title too long for it runs on and fades
+     out before them (above). */
+  .brand,
+  .brand h1 {
+    flex: 1 1 auto;
+  }
+
+  .search {
+    display: none;
+  }
+
+  /* Opened (core/js/app.js), the search box covers the row, title and buttons, with a button to
+     close it at its end. */
+  .topbar.is-searching .search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: absolute;
+    top: 10px;
+    left: 16px;
+    right: 16px;
+    z-index: 1;
+    width: auto;
+    margin: 0;
+    background: var(--surface);
+  }
+
+  .topbar.is-searching .brand {
+    visibility: hidden;
+  }
+
+  /* 16 px text, as a mobile browser may zoom the page into a text field set smaller. The box
+     keeps the height of the buttons beside it; its text sits as far from the left edge as a
+     16 px glyph sits from the top and bottom: (34 - 2 - 16) / 2. */
+  .search input {
+    height: 34px;
+    padding: 0 8px;
+    font-size: 16px;
+  }
+
+  .topbar.is-searching .search input {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .options-toggle,
+  .search-toggle,
+  .search-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    position: relative;
+    width: 36px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--axis);
+    border-radius: var(--radius);
+    background: var(--field);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .options-toggle[aria-expanded="true"] {
+    background: var(--hover);
+  }
+
+  .options-toggle svg,
+  .search-toggle svg,
+  .search-close svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
+    stroke-linecap: round;
+  }
+
+  /* The shading or a hidden layer is in effect. */
+  .options-toggle.is-set::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--series-1);
+  }
+
+  /* ---------- phone: the options layer ----------
+     Open, the options lie over the top of the map as a layer dropping from the top bar, rather
+     than pushing the map down. --options-top is where the top bar ends, kept by core/js/app.js. */
+
+  .filters:not(.is-open) {
+    display: none;
+  }
+
+  .filters.is-open {
+    position: absolute;
+    top: var(--options-top, 105px);
+    left: 0;
+    right: 0;
+    z-index: 25;
+    box-shadow: 0 4px 16px var(--shadow);
+  }
+
+  /* The switches as the first row: theme, layout and language, side by side, wrapping on a
+     narrow screen. */
+  .filters > .switches {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+  }
+
+  /* Language keeps to the right edge, under the buttons, on the row or the next one. */
+  .filters > .switches > .lang:last-child {
+    margin-left: auto;
+  }
+
+  .filter {
+    flex: 1 1 100%;
+  }
+
+  /* 16 px text, as a mobile browser may zoom the page into a menu set smaller. */
+  .filter select {
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  /* The two labels share one width, the wider one's (--options-label, kept by core/js/app.js), so the
+     shading menu and the checkboxes start on one line. Plain text beside boxes, their text
+     starts at 20 px. */
+  .filter > label,
+  .filter > .filter-label {
+    flex: none;
+    width: var(--options-label, auto);
+    padding-left: 4px;
+  }
+
+  /* "Show on map" stands level with the first row of checkboxes. */
+  .filter.layers {
+    align-items: flex-start;
+  }
+
+  .filter > .filter-label {
+    line-height: 21px;
+  }
+
+  /* The first checkbox's edge on the shading menu's edge, without the browser's own margin. */
+  .layer-toggles input {
+    margin-left: 0;
+  }
+
+  /* A switch's full name appears below the row of switches, from its left edge, and wraps if
+     it must. Below the switch itself it could reach past the edge of a narrow screen. */
+  .layer-toggles {
+    position: relative;
+  }
+
+  .toggle {
+    position: static;
+  }
+
+  .toggle[data-tip]::after {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  /* ---------- phone: the map ---------- */
+
+  /* The map takes 62% of the screen and the row the one-row top bar saves (50 px). */
+  .map-wrap {
+    height: calc(62vh + 50px);
+    min-height: 320px;
+  }
+
+  /* The trail and the map buttons keep the 16 px edges, the buttons under those of the top bar,
+     and move down below the open options (--options-h, their height, kept by core/js/app.js), so the
+     layer covers the map but not them. */
+  .trail {
+    top: calc(12px + var(--options-h, 0px));
+    left: 16px;
+    padding-inline: 8px;
+    transition: top 0.2s ease;
+  }
+
+  .map-tools {
+    top: calc(12px + var(--options-h, 0px));
+    right: 16px;
+    transition: top 0.2s ease;
+  }
+
+  .map-tools button {
+    width: 36px;
+  }
+
+  /* The legend shows the shading's scale only, and folds to a small button. */
+  .legend {
+    left: 16px;
+    max-width: min(300px, calc(100% - 32px));
+  }
+
+  .legend:not(.has-metric):not(.has-marks),
+  .legend .legend-layers {
+    display: none;
+  }
+
+  /* The marks are the first lines on a phone, with no rule above them. */
+  .legend .legend-marks {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .legend.is-folded .legend-marks {
+    display: none;
+  }
+
+  .legend-fold {
+    display: block;
+    margin: -2px 0 6px auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--link);
+    font: inherit;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+
+  .legend.is-folded .legend-fold {
+    margin: 0;
+  }
+
+  .legend.is-folded .legend-metric {
+    display: none;
+  }
+
+  /* ---------- phone: the panel ----------
+     Its text is plain text beside boxes, at 20 px; its boxes and rules reach out to the 16 px
+     edge, 4 px past its text. Scrolled to, it starts below the pinned bar (simple layout). */
+
+  .panel {
+    padding-inline: 20px;
+    border-left: 0;
+    border-top: 1px solid var(--hairline);
+    overflow: visible;
+    scroll-margin-top: 44px;
+  }
+
+  .panel-section h3,
+  .records li {
+    margin-inline: -4px;
+    padding-inline: 4px;
+  }
+
+  .panel-section > .chips,
+  .panel-section > .places {
+    margin-inline: -4px;
+  }
+
+  .panel table {
+    width: calc(100% + 8px);
+    margin-inline: -4px;
+  }
+
+  .panel th:first-child,
+  .panel td:first-child {
+    padding-left: 4px;
+  }
+
+  .panel th:last-child,
+  .panel td:last-child {
+    padding-right: 4px;
+  }
+
+  .panel .close {
+    margin-right: -4px;
+  }
+
+  /* The close button sits 4 px further right here; the arrow follows it. */
+  .panel-section h3 .fold::after {
+    margin-right: 8px;
+  }
+
+  .picks-more {
+    padding-right: 8px;
+  }
+
+  /* ---------- phone: the bar between the map and the panel (simple layout) ----------
+     It names the place or entry, in its own place between the two; once the panel is scrolled
+     to, it is pinned to the head of the screen and leads back to the map. */
+
+  .panel-bar:not([hidden]) {
+    display: block;
+    width: 100%;
+    padding: 10px 16px;
+    overflow: hidden;
+    border: 0;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+
+  /* Pinned only to the head, and only once the panel is scrolled to (core/js/app.js says why never
+     at the foot). */
+  .panel-bar.is-pinned {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  /* An arrow for what a tap does: down to the panel, or back up to the map. */
+  .panel-bar:not([data-mode="up"])::after {
+    content: " ↓";
+  }
+
+  .panel-bar[data-mode="up"]::before {
+    content: "↑ ";
+  }
+
+  .panel-bar[data-mode="up"] {
+    color: var(--link);
+  }
+
+  /* ---------- phone: the sliding panel (modern layout) ----------
+     The panel slides up over the map as a sheet. It is part of the page, so swiping it up
+     scrolls the page, which lets the browser's own bars shrink and the page pass behind them.
+     The top bar, the open options and the map are pinned. The map has a fixed height and ends a
+     little under the panel's lowest stop, well above the screen's foot: a mobile browser may
+     paint the strip around its address bar in the colour of a pinned element at the screen's
+     foot, hiding the page, and a height that followed the screen would change, and redraw the
+     map, as that bar grows and shrinks. --top-h, the top bar's height, is kept by core/js/app.js.
+     The panel's handle starts --sheet-low above the foot of the page's screen (the browser's
+     bar lies below that, see-through), so the low stop shows the handle, the back line and the
+     name, whose foot reaches a little into the bar; the page snaps to three stops (.sheet-stop).
+     No bounce past either end of the page: past its end, the map would show below the panel.
+     Heights are in svh, the screen with the browser's bars at their largest; each comes after the
+     same in vh, which a browser without svh uses instead. */
+
+  /* The handle and the panel share an element only for the wide screen's card. */
+  .sheet-card {
+    display: contents;
+  }
+
+  .sheet-layout .topbar.is-searching {
+    z-index: 40;
+  }
+
+  /* The body's colour is the panel's: a mobile browser may tint the strip behind its bar past
+     the page's end from it, so the panel seems to run on to the screen's foot. The body's own
+     colour is not seen here; the map, the top bar and the panel cover it. */
+  .sheet-layout body {
+    background: var(--surface);
+  }
+
+  .sheet-layout {
+    --sheet-low: 72px;
+    scroll-snap-type: y proximity;
+    overscroll-behavior-y: none;
+  }
+
+  /* From the top stop on, the panel is being read, and scrolls freely (core/js/app.js). */
+  .sheet-layout.is-reading {
+    scroll-snap-type: none;
+  }
+
+  .sheet-layout .topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+  }
+
+  .sheet-layout .filters.is-open {
+    position: fixed;
+  }
+
+  /* Its own block context, so the handle's top margin stays inside it rather than moving it. */
+  .sheet-layout .layout {
+    display: flow-root;
+  }
+
+  /* From under the top bar to 14 px under the panel's lowest stop, enough to fill its rounded
+     corners. */
+  .sheet-layout .map-wrap {
+    position: fixed;
+    top: var(--top-h, 55px);
+    left: 0;
+    right: 0;
+    height: calc(100vh - var(--top-h, 55px) - var(--sheet-low) + 14px);
+    height: calc(100svh - var(--top-h, 55px) - var(--sheet-low) + 14px);
+    min-height: 0;
+  }
+
+  /* The legend keeps 16 px above the panel's lowest stop. */
+  .sheet-layout .legend {
+    bottom: 30px;
+  }
+
+  .sheet-handle {
+    display: block;
+    position: relative;
+    z-index: 30;
+    width: 100%;
+    height: 30px;
+    margin-top: calc(100vh - var(--sheet-low));
+    margin-top: calc(100svh - var(--sheet-low));
+    padding: 0;
+    border: 0;
+    border-top: 1px solid var(--hairline);
+    border-radius: 14px 14px 0 0;
+    background: var(--surface);
+    box-shadow: 0 -4px 18px var(--shadow);
+    cursor: pointer;
+  }
+
+  .sheet-handle::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    width: 40px;
+    height: 5px;
+    margin-left: -20px;
+    border-radius: 3px;
+    background: var(--axis);
+  }
+
+  /* The handle's strip takes the place of the panel's own top margin. The panel is at least a
+     screen tall, so the page can always reach the top stop. */
+  .sheet-layout .panel {
+    position: relative;
+    z-index: 30;
+    min-height: calc(100vh - 40px);
+    min-height: calc(100svh - 40px);
+    padding-top: 6px;
+    border-top: 0;
+    /* A copy of the panel drawn a screen below it, which does not lengthen the page: should the
+       browser still bounce past the end, the panel seems to go on rather than show the map. */
+    box-shadow: 0 100vh 0 var(--surface);
+  }
+
+  /* At the low stop the panel shows only its back line and name. What follows (the kind line and
+     the contents) lies behind the browser's bar there and would peek out past its rounded
+     corners, so it is hidden, and fades in over the first 48 px of scrolling. Where scroll-linked
+     animation is missing, it simply shows. */
+  .sheet-layout .panel-head .kind,
+  .sheet-layout .panel > .panel-head ~ *,
+  .sheet-layout .panel > h2:first-child ~ * {
+    animation: sheet-reveal linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 48px;
+  }
+
+  /* A name long enough to wrap shows only its first line there too, and the rest fades in with
+     the kind line: a mask shows the first line in full (one line tall, 1lh) and the rest at
+     --name-reveal, which rises from 0 to 1 over the same 48 px. */
+  .sheet-layout .panel-head h2,
+  .sheet-layout .panel > h2:first-child {
+    -webkit-mask-image: linear-gradient(var(--text), var(--text)),
+      linear-gradient(color-mix(in srgb, var(--text) calc(var(--name-reveal) * 100%), transparent), color-mix(in srgb, var(--text) calc(var(--name-reveal) * 100%), transparent));
+    mask-image: linear-gradient(var(--text), var(--text)),
+      linear-gradient(color-mix(in srgb, var(--text) calc(var(--name-reveal) * 100%), transparent), color-mix(in srgb, var(--text) calc(var(--name-reveal) * 100%), transparent));
+    -webkit-mask-size: 100% 1lh, 100% 100%;
+    mask-size: 100% 1lh, 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    animation: sheet-reveal-name linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 48px;
+  }
+
+  /* Where the page comes to rest: the handle at the low stop, half way up the screen, or 10 px
+     from the top. */
+  .sheet-stop {
+    display: block;
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+    scroll-snap-align: start;
+  }
+
+  .sheet-stop.low {
+    top: 0;
+  }
+
+  .sheet-stop.half {
+    top: calc(50vh - var(--sheet-low));
+    top: calc(50svh - var(--sheet-low));
+  }
+
+  .sheet-stop.high {
+    top: calc(100vh - var(--sheet-low) - 10px);
+    top: calc(100svh - var(--sheet-low) - 10px);
+  }
+}
+
+/* ---------- wide screens ----------
+   Any screen that is not a phone: the exact opposite of the phone's rule above, so every screen
+   is one or the other, even a zoomed page a fraction of a pixel wide (743.5). The opposite of
+   "narrow, or short and touch" is written as one rule inside another, "not narrow" and within
+   it "not touch, or not short", which every current browser reads; a single rule with "or"
+   inside "not" is newer syntax, which a browser that cannot read it would take as never true,
+   leaving it with neither layout. */
+
+@media not all and (max-width: 743px) {
+  @media not all and (pointer: coarse), not all and (max-height: 500px) {
+    /* ========== on a wide screen: the lines ==========
+       As on a phone: the edges of boxes at 16 px from the screen's and the map's edges, plain text
+       beside them at 20 px, and the text inside them at 25 px. */
+
+    .filters {
+      padding-left: 20px;
+    }
+
+    .trail {
+      top: 16px;
+      left: 16px;
+      padding: 5px 8px;
+    }
+
+    .legend {
+      left: 16px;
+      bottom: 16px;
+      max-width: min(300px, calc(100% - 32px));
+      padding: 10px 8px;
+    }
+
+    .map-tools {
+      top: 16px;
+      right: 16px;
+    }
+
+    /* Nothing on the page scrolls but the panel, so a drag outside the map does not move the
+       page: no bounce, and no handing on from the end of the panel's own scrolling. */
+    html,
+    body {
+      overscroll-behavior: none;
+    }
+
+    /* ========== on a wide screen up to 1023 px: a narrower panel ==========
+       From 744 px, beside the map or over it, the panel leaves the map more room, and the top
+       bar's parts sit closer, so the search box keeps room for its short text. */
+
+    @media (max-width: 1023px) {
+      :root {
+        --panel-w: 360px;
+      }
+
+      .topbar {
+        gap: 12px;
+      }
+    }
+
+    /* ========== on a wide screen: the floating card (modern layout) ==========
+       The map fills the width; the panel is a card of fixed width (--panel-w) floating at its right, with the
+       map buttons in a row above it, at the top right, where the card never reaches. The card
+       rests at three heights (--card-h, kept by core/js/app.js) and scrolls its own contents; places
+       are framed in the part of the map left of it. */
+
+    .sheet-layout .layout {
+      display: block;
+      position: relative;
+    }
+
+    .sheet-layout .map-wrap {
+      height: 100%;
+    }
+
+    .sheet-layout .map-tools {
+      flex-direction: row;
+    }
+
+    /* The trail keeps clear of the card's column. */
+    .sheet-layout .trail {
+      max-width: calc(100% - var(--panel-w) - 48px);
+    }
+
+    .sheet-card {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      width: var(--panel-w);
+      height: var(--card-h, 50%);
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: 0 4px 18px var(--shadow);
+      transition: height 0.25s ease;
+    }
+
+    .sheet-card.is-moving {
+      transition: none;
+    }
+
+    /* Dragged by a mouse, a trackpad or a finger: the page itself does not move. */
+    .sheet-layout .sheet-handle {
+      display: block;
+      flex: none;
+      position: relative;
+      width: 100%;
+      height: 30px;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .sheet-layout .sheet-handle::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      width: 40px;
+      height: 5px;
+      margin-left: -20px;
+      border-radius: 3px;
+      background: var(--axis);
+    }
+
+    /* The handle's strip takes the place of the panel's own top margin. */
+    .sheet-layout .panel {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding-top: 6px;
+      border-left: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .sheet-card[data-stop="low"] .panel {
+      overflow: hidden;
+    }
+  }
+}
+
+/* Brings in what the panel hides at its low stop (the modern layout on a phone, above). */
+@keyframes sheet-reveal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* How much of a name below its first line shows (the modern layout on a phone, above). It is a
+   registered number so it can be animated; without that, or without scroll-linked animation,
+   it stays at 1 and the whole name shows. */
+@property --name-reveal {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@keyframes sheet-reveal-name {
+  from {
+    --name-reveal: 0;
+  }
+
+  to {
+    --name-reveal: 1;
+  }
+}
+
+/* ---------- immersive view ----------
+   The map over the whole page (core/js/app.js, setImmersive): the top bar, the options and the panel
+   are hidden in either layout and on any screen, with the bar and the sheet's handle and stops
+   on a phone; the trail, the legend and the map buttons stay. The page then has nothing to
+   scroll. */
+
+:root.is-immersive .topbar,
+:root.is-immersive .filters,
+:root.is-immersive .panel,
+:root.is-immersive .panel-bar,
+:root.is-immersive .sheet-card,
+:root.is-immersive .sheet-stop {
+  display: none;
+}
+
+/* On a wide screen the page is a grid of rows and the map shares its row with the panel: the map
+   now takes the one row and the one column. */
+:root.is-immersive body {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+:root.is-immersive .layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:root.is-immersive .legend {
+  bottom: 16px;
+}
+
+/* On a phone the map is as tall as the screen, from its top. */
+@media (max-width: 743px), (pointer: coarse) and (max-height: 500px) {
+  :root.is-immersive .map-wrap {
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+  }
+}
+
+/* ---------- views by key alone ----------
+   Classes on the root set by keys (core/js/app.js): the panel hidden (P, past its highest stop),
+   the legend off (L), and a clean map without the trail, the map buttons and the legend (C).
+   With the panel hidden the map takes its room, below the top bar. */
+
+:root.is-panel-off .panel,
+:root.is-panel-off .panel-bar,
+:root.is-panel-off .sheet-card,
+:root.is-panel-off .sheet-stop {
+  display: none;
+}
+
+:root.is-panel-off .layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Hidden but keeping their room (the card's top stop is measured from the map buttons); like
+   anything hidden this way, they take no clicks, so the map beneath them works as elsewhere. */
+:root.is-legend-off .legend,
+:root.is-bare .legend,
+:root.is-bare .trail,
+:root.is-bare .timeline,
+:root.is-bare .map-tools {
+  visibility: hidden;
+}
+
+/* The names on the map, with the counts under them; still there for whatever measures or moves them. */
+:root.is-nameless #g-labels {
+  visibility: hidden;
+}
+
+/* The steps of the dots (core/js/app.js, cycleDots): the full ones alone, all faint, none. A grey dot of an opened
+   place counts as faint. */
+:root.dots-selected #g-faint,
+:root.dots-selected .pt.is-other,
+:root.dots-faint #g-rings,
+:root.dots-faint .pt-hit,
+:root.dots-faint .pt-ring,
+:root.dots-faint .pt-hole,
+:root.dots-faint .member-ring,
+:root.dots-none #g-faint,
+:root.dots-none #g-rings,
+:root.dots-none #g-points {
+  display: none;
+}
+
+/* Those of an opened place where they are, as small and quiet as the rest. */
+:root.dots-faint #map .pt .pt-dot {
+  stroke-width: 3px;
+}
+
+:root.dots-faint #map.is-far .pt .pt-dot {
+  stroke-width: 2.4px;
+}
+
+:root.dots-faint .pt:not(.is-other) .pt-dot {
+  stroke-opacity: var(--faint);
+}
+
+:root.dots-faint #map.has-tints .pt:not(.is-other) .pt-dot {
+  stroke-opacity: var(--faint-area);
+}
+
+@media (max-width: 743px), (pointer: coarse) and (max-height: 500px) {
+  :root.is-panel-off:not(.is-immersive) .map-wrap {
+    height: calc(100vh - var(--top-h, 55px));
+    height: calc(100svh - var(--top-h, 55px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* An entry's own page: its facts as a list of labels and values. */
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 14px;
+  margin: 14px 0 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.facts dt {
+  color: var(--text-2);
+}
+
+.facts dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* A value of several lines, such as a member's entries by category (core/js/app.js, renderCollection). */
+.facts dd .line {
+  display: block;
+}
+
+/* Rows that belong together, such as those of another source's record, on a faint tint under a small
+   heading; they keep the list's columns (core/js/app.js, renderItem). */
+.facts-group {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 6px;
+  margin: 2px -10px;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  background: var(--hover);
+}
+
+@supports not (grid-template-columns: subgrid) {
+  .facts-group {
+    grid-template-columns: max-content 1fr;
+    column-gap: 14px;
+  }
+}
+
+.facts-group-title {
+  grid-column: 1 / -1;
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* How an entry's English name stands, under the name (core/js/app.js, renderItem). */
+.facts .english-kind {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.facts .places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+
+.facts .plain {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* An entry with several places: a line for each, its place and what differs (core/js/app.js, renderItem). */
+.facts .parts li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+}
+
+.facts .parts li + li {
+  margin-top: 2px;
+}
+
+.chips li .rec {
+  font: inherit;
+  color: inherit;
+}
+
+/* The home panel's terms: each term on its own line above its explanation, then the offices'
+   changes by year (core/js/app.js, renderOverview). */
+.terms {
+  margin: 8px 0 0;
+}
+
+.terms dt {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.terms dt:first-child {
+  margin-top: 0;
+}
+
+.terms dd {
+  margin: 2px 0 0;
+}
+
+.terms-sub {
+  margin: 16px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.terms-years {
+  margin-top: 6px;
+  font-size: 12.5px;
+}
+
+.terms-years dt {
+  font-variant-numeric: tabular-nums;
+}
