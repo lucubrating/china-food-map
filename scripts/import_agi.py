@@ -33,7 +33,7 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-from common import province_code  # noqa: E402
+from common import mend_marks, province_code  # noqa: E402
 
 DOWNLOADS = os.path.join(ROOT, "research", "downloads")
 # greenfood names a few cities with their own plans in place of the province.
@@ -278,7 +278,8 @@ def main():
         if not area and (core(name), province) in pages:
             area, source = pages[(core(name), province)]
         if area:
-            entry["area"] = area
+            # The text of 门隅佛芽·玉罗冈吉 has "?" for the dot in its own name.
+            entry["area"] = mend_marks(area).replace("佛芽?玉", "佛芽·玉")
             entry["area_from"] = source
         titles = products["cn:" + province]
         match = [t for t in titles if names(t) & names(name)]

@@ -123,14 +123,14 @@ window.FoodMapText.ready.then(function () {
     return joinNames((farmingWays || []).map((farmingWay) => t('farming.' + farmingWay)));
   }
 
-  function joinNames(names) {
-    if (CHINESE || names.length < 2) return names.join('、');
-    return names.slice(0, -1).join(', ') + ' & ' + names[names.length - 1];
+  /** Names as one text: "a, b & c", or with another word before the last, and 甲、乙、丙 in Chinese. */
+  function joinNames(names, last) {
+    return withMarks(names, last).join('');
   }
 
-  /** Nodes for kinds, joined as kindNames joins their names. */
-  function joinKinds(nodes) {
-    return nodes.flatMap((node, i) => (!i ? [node] : [CHINESE ? '、' : i === nodes.length - 1 ? ' & ' : ', ', node]));
+  /** The same for nodes, or texts and nodes: a list of them with the marks between. */
+  function withMarks(items, last = ' & ') {
+    return items.flatMap((item, i) => (!i ? [item] : [CHINESE ? '、' : i === items.length - 1 ? last : ', ', item]));
   }
 
   /**
@@ -174,20 +174,26 @@ window.FoodMapText.ready.then(function () {
   }
 
   /**
-   * The line back up, above a name: "‹" and the place, side by side, so a long name wraps in its
-   * own column, in line with its first word. The arrow is not read out; the button is named
-   * "Back to …" instead.
+   * The line above a name: "‹" and what the page is in, one level up; Esc does the same (goUp).
+   * The two stand side by side, so a long name wraps in its own column, in line with its first
+   * word. The arrow is not read out; the button is named "Up to …" instead.
    */
-  function backLine(place, onclick) {
+  function upLine(above) {
+    const label = t('panel.up', { place: above });
     return el(
       'button',
-      { type: 'button', class: 'up', 'aria-label': t('back.to', { place: place }), onclick: onclick },
+      { type: 'button', class: 'up', 'aria-label': label, title: t('tip.key', { label: label, key: 'Esc' }), onclick: goUp },
       el('span', { class: 'up-arrow', 'aria-hidden': 'true', text: '‹' }),
-      el('span', { text: place })
+      el('span', { text: above })
     );
   }
 
-  /** A cross for the panel's close button, drawn like the one that closes the search. */
+  /** The head of a page in the panel: its title, and the button that leaves it, as X does. */
+  function panelHead(title) {
+    const label = t('panel.close');
+    return el('div', { class: 'panel-head' }, title, el('button', { type: 'button', class: 'close', 'aria-label': label, title: t('tip.key', { label: label, key: 'X' }), onclick: leavePage }, crossIcon()));
+  }
+
   /** A chevron, pointing to a page a block opens (on screens without hover, where nothing else shows it). */
   function chevronIcon() {
     const icon = svgEl('svg', { class: 'chevron', viewBox: '0 0 16 16', 'aria-hidden': 'true' });
@@ -195,6 +201,7 @@ window.FoodMapText.ready.then(function () {
     return icon;
   }
 
+  /** A cross for the panel's close button, drawn like the one that closes the search. */
   function crossIcon() {
     const icon = svgEl('svg', { viewBox: '0 0 16 16', 'aria-hidden': 'true' });
     icon.append(svgEl('path', { d: 'M4 4l8 8M12 4l-8 8' }));
@@ -244,10 +251,19 @@ window.FoodMapText.ready.then(function () {
   const gLabels = document.getElementById('g-labels');
   const gPoints = document.getElementById('g-points');
   const gFaint = document.getElementById('g-faint');
-  // The entries of a collection whose page is open, drawn under the names, so these stay readable (see "rings").
+  // The entries of a collection whose page is open, over everything else (see "rings").
   const gRings = svgEl('g', { id: 'g-rings', class: 'layer-heritage' });
-  gLabels.before(gRings);
+  gPoints.after(gRings);
+  // The areas of the cuisines, over the land and under everything else (see "areas of cuisines").
+  const gAreas = svgEl('g', { id: 'g-areas' });
+  // Their boundaries alone, on any other page (see "boundaries of the cuisines").
+  const gBoundaries = svgEl('g', { id: 'g-boundaries' });
   const openOutline = document.getElementById('open-outline');
+  // One of them within the selected place, while its line in the panel is pointed at (see "a cuisine within a place").
+  const gWithin = svgEl('g', { id: 'g-within' });
+  openOutline.before(gAreas, gBoundaries, gWithin);
+  const gAreaNames = svgEl('g', { class: 'area-names' });
+  gLabels.append(gAreaNames);
   const selectionOutline = document.getElementById('selection-outline');
   const trail = document.getElementById('trail');
   const tooltip = document.getElementById('tooltip');
@@ -264,7 +280,10 @@ window.FoodMapText.ready.then(function () {
   const state = {
     region: null, // the selected unit at any level, as its id: cn:510000, cn:510100
     metric: '',
+    metricBefore: null, // on the cuisines' pages, the shading before one chosen over their areas; null while the areas have the colours
     hidden: new Set(),
+    boundaries: false, // whether the boundaries of the cuisines are shown on the pages that are not theirs
+    boundariesOver: true, // and whether they are there while the cuisines colour the land
     focus: null,
     item: null, // the entry whose own page fills the panel, as its id
     collection: null, // the collection whose own page fills the panel, as its id; no place is chosen then
@@ -308,12 +327,24 @@ window.FoodMapText.ready.then(function () {
     return { x0: x0, y0: y0, x1: x1, y1: y1 };
   })();
 
+  /** A box with nothing in it yet, for growBox. */
+  const noBox = () => ({ x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity });
+
+  /** Make a box take in another, or a point given as one, and give it back. */
+  function growBox(box, other) {
+    box.x0 = Math.min(box.x0, other.x0);
+    box.y0 = Math.min(box.y0, other.y0);
+    box.x1 = Math.max(box.x1, other.x1);
+    box.y1 = Math.max(box.y1, other.y1);
+    return box;
+  }
+
   /** Path data for a list of encoded polygons, and the box that frames their main body. */
   function trace(polys, scale, whole) {
     let d = '';
     const boxes = [];
     for (const poly of polys) {
-      const box = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+      const box = noBox();
       for (const ringText of poly) d += projector.ringPath(decodeRing(ringText, scale), box);
       boxes.push(box);
     }
@@ -326,12 +357,7 @@ window.FoodMapText.ready.then(function () {
     const reachY = (main.y1 - main.y0) * 0.5;
     const frame = Object.assign({}, main);
     for (const b of boxes.slice(1)) {
-      if (whole || (b.x1 > main.x0 - reachX && b.x0 < main.x1 + reachX && b.y1 > main.y0 - reachY && b.y0 < main.y1 + reachY)) {
-        frame.x0 = Math.min(frame.x0, b.x0);
-        frame.y0 = Math.min(frame.y0, b.y0);
-        frame.x1 = Math.max(frame.x1, b.x1);
-        frame.y1 = Math.max(frame.y1, b.y1);
-      }
+      if (whole || (b.x1 > main.x0 - reachX && b.x0 < main.x1 + reachX && b.y1 > main.y0 - reachY && b.y0 < main.y1 + reachY)) growBox(frame, b);
     }
     return { d: d, frame: frame, size: (main.x1 - main.x0) * (main.y1 - main.y0) };
   }
@@ -393,7 +419,12 @@ window.FoodMapText.ready.then(function () {
     return unit.name + (unit.en && !CHINESE ? ' ' + englishName(unit.en, unit.tag, bare) : '');
   }
 
-  /** The same with the short name: 四川 Sichuan, 阿坝 Ngawa, or 四川 and 阿坝. */
+  /** The same for a place known by a file's row: its id, its name as the file has it, its English name and that one's tag, if any. */
+  function placeName(id, name, en, tag) {
+    return TEXT.writtenAs(id, 'name', name) + (en && !CHINESE ? ' ' + englishName(en, tag) : '');
+  }
+
+  /** The same as fullName with the short name: 四川 Sichuan, 阿坝 Ngawa, or 四川 and 阿坝. */
   function briefName(unit) {
     const en = unit.enShort || unit.en;
     return unit.short + (en && !CHINESE ? ' ' + en : '');
@@ -451,6 +482,7 @@ window.FoodMapText.ready.then(function () {
     for (const id of [enclave.from, enclave.to]) {
       const p = provinceById.get(id);
       if (p) p.dOpen = (p.dOpen || p.d) + ring;
+      if (p && id === enclave.to) p.enclosed = { from: enclave.from, d: ring };
     }
   }
 
@@ -660,11 +692,22 @@ window.FoodMapText.ready.then(function () {
   const tallies = new Map(); // province id -> Map(place id -> number of records there)
   let wanted = null; // { id, options, on }: a selection waiting for the file of the unit `on`
 
-  // Places opened on the map without being chosen: one by a soft click (Shift), which a new soft
+  // Places opened on the map without being chosen: one by a soft click, which a new soft
   // click replaces, and any number by background clicks (Cmd or Ctrl). A hard
-  // choice (a click, Esc, the trail, search) clears them all. See "soft, view and background clicks".
+  // choice (a click, Esc, the trail, search) clears them all. See "soft, view, background and outline clicks".
+  // outlined: the places whose parts an outline click shows, which are not open: their dots stay faint.
   // round: moved on by each clearing. history: the steps that opened or erased them, for Z.
-  const peeks = { soft: null, background: new Set(), round: 0, history: [], future: [] };
+  const peeks = { soft: null, background: new Set(), outlined: new Set(), round: 0, history: [], future: [] };
+
+  // The cities and regions that are provinces of their own: a cuisine's page shows them whole.
+  const CITY_PROVINCES = new Set(['cn:110000', 'cn:120000', 'cn:310000', 'cn:500000', 'cn:810000', 'cn:820000']);
+
+  /** The places whose parts are shown though they are not open: by outline clicks, and, for the
+   *  cuisine whose page, or whose branch's page, is open, its provinces and the cities that only
+   *  some counties of are in its area (宣城市 for 绩溪县). */
+  function outlinedIds() {
+    return Array.from(peeks.outlined).concat(cuisineProvinces().filter((id) => !CITY_PROVINCES.has(id)), areaCities());
+  }
 
   /** The ids of the places open on the map: the chosen one and the ones opened without choosing. */
   function openIds() {
@@ -675,14 +718,15 @@ window.FoodMapText.ready.then(function () {
     return ids;
   }
 
-  /** Every unit open on the map: each open place's chain, the units that open, parents first. */
+  /** Every unit drawn with its parts: each open or outlined place's chain, the units that open,
+   *  parents first. */
   function openBranch() {
     const branch = [];
-    for (const id of openIds()) for (const unit of chainOf(id)) if (opens(unit) && branch.indexOf(unit) === -1) branch.push(unit);
+    for (const id of openIds().concat(outlinedIds())) for (const unit of chainOf(id)) if (opens(unit) && branch.indexOf(unit) === -1) branch.push(unit);
     return branch;
   }
 
-  /** The provinces open on the map, whose dots are drawn. */
+  /** The provinces open on the map, whose dots are drawn; not those only outlined. */
   function openProvinces() {
     const list = [];
     for (const id of openIds()) {
@@ -945,6 +989,13 @@ window.FoodMapText.ready.then(function () {
     for (const unit of branch) if (unit.kids && !drawn.has(unit.id)) drawKids(unit);
   }
 
+  /** The line around each unit the selected one sits in, and each place opened or outlined without choosing. */
+  function syncOpenOutline() {
+    const around = new Set(chainOf(state.region).slice(0, -1));
+    for (const id of [peeks.soft].concat(Array.from(peeks.background), Array.from(peeks.outlined))) if (units.has(id)) around.add(units.get(id));
+    openOutline.setAttribute('d', Array.from(around, outlineOf).join(''));
+  }
+
   // ---------- points ----------
   //
   // Dots are drawn for the open provinces only (openProvinces). A closed province shows a count
@@ -976,17 +1027,14 @@ window.FoodMapText.ready.then(function () {
   const knockGroup = svgEl('g', { class: 'knock' });
   gFaint.append(knockGroup);
   // The dots are drawn in another order from the lists': the many products first and the fewer
-  // heritage and farm heritage dots last, on top, so they are not hidden.
-  for (const layer of ['products', 'agi', 'heritage', 'farm'].map((key) => LAYER[key])) {
-    layer.group = svgEl('g', { class: 'layer layer-' + layer.key, 'data-layer': layer.key });
-    gPoints.append(layer.group);
-    layer.faint = svgEl('g', { class: 'layer layer-' + layer.key });
-    gFaint.append(layer.faint);
-    if (layer.key !== 'products') continue;
-    dual.group = svgEl('g', { class: 'layer layer-products layer-dual', 'data-layer': layer.key });
-    gPoints.append(dual.group);
-    dual.faint = svgEl('g', { class: 'layer layer-products layer-dual' });
-    gFaint.append(dual.faint);
+  // heritage and farm heritage dots last, on top, so they are not hidden. Those that carry a ring
+  // (see "rings") are in a second set of groups over all of these, so no other dot covers them.
+  const DOT_ORDER = [LAYER.products, dual, LAYER.agi, LAYER.heritage, LAYER.farm];
+  for (const set of ['group', 'ringed', 'faint']) {
+    for (const layer of DOT_ORDER) {
+      layer[set] = svgEl('g', { class: 'layer ' + (layer === dual ? 'layer-products layer-dual' : 'layer-' + layer.key) });
+      (set === 'faint' ? gFaint : gPoints).append(layer[set]);
+    }
   }
 
   /**
@@ -1025,10 +1073,10 @@ window.FoodMapText.ready.then(function () {
     return Boolean(entry.wide && state.region && state.region !== entry.record.region && provinceIdOf(state.region) === entry.record.region);
   }
 
-  /** The group a dot is drawn in: its category's, at the chosen year (see agiAlone). */
+  /** The group a dot is drawn in: its category's, at the chosen year (see agiAlone), of those with a ring if it has one. */
   function groupOf(entry) {
-    if (agiAlone(entry.record)) return LAYER.agi.group;
-    return dualAt(entry.record) ? dual.group : entry.layer.group;
+    const layer = agiAlone(entry.record) ? LAYER.agi : dualAt(entry.record) ? dual : entry.layer;
+    return entry.ringed ? layer.ringed : layer.group;
   }
 
   function drawPoints(list) {
@@ -1324,7 +1372,7 @@ window.FoodMapText.ready.then(function () {
   /**
    * What the map should single out now, as a key: '' for nothing, else the sort and its members
    * (kind:peach,pear) or * for every one. A member's page singles out its family; an overview, the
-   * families and members chosen there, every family under "All".
+   * families and members chosen there, or every family under "All".
    */
   function familiesWanted() {
     const collection = state.collection && COLLECTIONS[state.collection];
@@ -1332,7 +1380,8 @@ window.FoodMapText.ready.then(function () {
       if (collection && collection[sort]) return sort + ':' + sortMembers(sort, SORTS[sort].familyOf[collection[sort]]).sort().join(',');
     }
     const sort = state.collection;
-    if (!SORTS[sort] || filterOff.has(sort)) return '';
+    if (!SORTS[sort]) return '';
+    if (filterOff.has(sort)) return '';
     const open = chosen[sort];
     if (!open.families.size && !open.members.size) return sort + ':*'; // "All": every family
     const members = new Set(open.members);
@@ -1485,11 +1534,38 @@ window.FoodMapText.ready.then(function () {
     }).length;
   }
 
+  // ---------- pointing on the overviews ----------
+  //
+  // While a row of an overview is pointed at in the panel (or has the keys), what it stands for has rings: a kind's
+  // or a way's entries, as on its own page (syncRings), those of a family or a sector, open or not, by its heading,
+  // those of a register item, a batch, an international collection or, by its heading, a list's collections together, or
+  // on the overview of heritage an entry in no collection. The counts under the provinces, which are of the families chosen, are hidden meanwhile; the colours of
+  // the other dots stay by what is chosen. The headings of the sections of the overviews of heritage and farm systems,
+  // which open nothing, do nothing. The address stays as it is.
+
+  const POINT_WAIT = 60; // ms before the map follows, so that it is still while the pointer crosses from line to line
+  let pointedAt = null; // what the map shows for it, on the overview `on`: { on, page }, { on, entry }, { on, family } or { on, list }, or null
+  let pointTimer = 0;
+
+  /** Have the map follow what is pointed at (see pointedAt), or null for nothing; `now` without the wait. */
+  function pointRow(what, now) {
+    clearTimeout(pointTimer);
+    if (!what && !pointedAt) return;
+    const follow = function () {
+      pointedAt = what;
+      syncRings();
+    };
+    if (now) follow();
+    else pointTimer = setTimeout(follow, POINT_WAIT);
+  }
+
   // ---------- rings ----------
   //
   // While a collection's page is open, its entries are drawn as dots of their category with a ring around
-  // them, over the faint dots and under the names, so the collection can be seen whole. They answer to
-  // the pointer as dots do: their box on hover, their entry's page on a click. In a province whose
+  // them, over every other dot and every name, so the collection can be seen whole; names move off them where
+  // there is room (layoutLabels). They answer to the pointer as dots do: their box on hover, their entry's page
+  // on a click. On an overview, those of the row pointed at in the panel have rings meanwhile
+  // (see "pointing on the overviews"); nothing moves for these. In a province whose
   // dots are on the map, an entry's own dot (or hollow dot) takes the ring, so each entry shows
   // once, in its place among the other dots. Elsewhere rings are drawn of their own; the place's
   // name is not shown there, and a row under it, a fixed distance on screen, could reach outside
@@ -1497,53 +1573,95 @@ window.FoodMapText.ready.then(function () {
 
   const rings = new Map(); // member id -> { node, x, y, member, wide }
   const ringBlocks = new Map(); // province id -> a block of hollow rings, as in wideBlocks
-  let ringsFor = null; // the collection whose entries are drawn
+  let ringsFor = null; // the collection whose entries are drawn, or the family, list or entry pointed at
   let ringsOpen = ''; // the provinces whose dots were on the map when they were drawn
+  let ringsPointed = false; // whether they are of a row pointed at, not of the page open
   const RING_SPREAD = 1.4;
 
+  /** The page whose entries have rings: the one open, or on an overview the one pointed at, the family (kind:fruit), the list (unesco-ich) or the entry (its id). */
+  function ringedPage() {
+    const id = state.collection && COLLECTIONS[state.collection] ? state.collection : null;
+    if (!id || !pointedAt || pointedAt.on !== id) return id;
+    return pointedAt.page || pointedAt.list || (pointedAt.family ? pointedAt.on + ':' + pointedAt.family : pointedAt.entry.id);
+  }
+
+  /** Those entries, as membersOf gives them. */
+  function ringedMembers(id) {
+    if (COLLECTIONS[id]) return membersOf(id);
+    if (pointedAt.entry) return Promise.resolve({ members: [pointedAt.entry] });
+    if (pointedAt.list) {
+      // Those of all its collections at the chosen year, each once.
+      const held = Object.keys(COLLECTIONS).filter((one) => COLLECTIONS[one].list === id);
+      return loadCollections().then((file) => ({ members: Array.from(new Map(held.flatMap((one) => file[one].members.filter((member) => inCollectionAt(COLLECTIONS[one], member)).map((member) => [member.id, member]))).values()) }));
+    }
+    const { field, familyOf, file } = SORTS[pointedAt.on];
+    const family = pointedAt.family;
+    return loadKindFamily(file(sortMembers(pointedAt.on, family)[0])).then((rows) => ({ members: rows.filter((row) => row[field].some((member) => familyOf[member] === family)) }));
+  }
+
   /**
-   * The category of the open collection's entries (heritage, farm heritage for GIAHS, GI products
+   * The category of that page's entries (heritage, farm heritage for GIAHS, GI products
    * for the China–EU agreement, whose Agri-GIs say so in `layer`).
    */
   function ringLayer() {
-    const collection = state.collection && COLLECTIONS[state.collection];
-    return LAYER[(collection && collection.layer) || 'heritage'];
+    const page = COLLECTIONS[ringedPage()] || COLLECTIONS[state.collection]; // an entry's is its overview's
+    const sort = SORTS[state.collection]; // and a family's its sort's
+    return LAYER[(page && page.layer) || (sort && sort.layer) || 'heritage'];
   }
 
   function syncRings() {
-    const id = state.collection && COLLECTIONS[state.collection] ? state.collection : null;
+    const id = ringedPage();
+    const pointed = id !== null && id !== state.collection;
     const open = () => Array.from(pointsFor).sort().join(',');
-    if (id === ringsFor && open() === ringsOpen) return;
+    if (id === ringsFor && pointed === ringsPointed && open() === ringsOpen) return;
     gRings.textContent = '';
-    for (const ring of rings.values()) if (ring.onDot) unringDot(ring.node);
+    // The last first, so that each finds the dot it was drawn before where it was.
+    for (const ring of Array.from(rings.values()).reverse()) if (ring.dot) unringDot(ring.dot);
     rings.clear();
     ringBlocks.clear();
     ringsFor = null;
+    ringsPointed = pointed;
+    svg.classList.toggle('is-pointed', pointed); // hides the counts, which are of whole families
     syncLegend();
     refreshCounts(); // none on a collection's page
     layoutLabels();
-    if (!id || COLLECTIONS[id].overview) return; // an overview would ring its whole category
-    membersOf(id).then(function (own) {
-      if (state.collection !== id || ringsFor === id || !own) return;
+    // An overview would ring its whole category.
+    if (!id || (COLLECTIONS[id] && COLLECTIONS[id].overview)) return;
+    ringedMembers(id).then(function (own) {
+      if (ringedPage() !== id || ringsFor === id || !own) return;
       ringsFor = id;
       ringsOpen = open();
       gRings.setAttribute('class', 'layer-' + ringLayer().key);
-      refreshPoints();
+      if (!ringsPointed) refreshPoints();
       drawRings(own.members);
+      // The legend has its lines on the rings now, so what must show beside it is framed again.
+      if (!ringsPointed && lastFrame && lastFrame.box.beside && !movedByHand) fitBox(lastFrame.box, lastFrame.pad, true);
     }, () => null);
   }
 
-  /** Put a collection's ring on a dot of the map, for `member`. */
+  /** Put a collection's ring on a dot of the map, for `member`, and draw it over the dots without one. */
   function ringDot(dot, member) {
+    dot.ringed = true;
+    dot.before = dot.node.nextSibling;
+    groupOf(dot).append(dot.node);
     dot.node.classList.add('member');
+    dot.node.classList.remove('is-other'); // whole, though its family may not be chosen
     dot.node.setAttribute('data-member', member.id);
     dot.node.insertBefore(svgEl('path', { class: 'member-ring', d: dot.node.querySelector('.pt-ring').getAttribute('d') }), dot.node.querySelector('.pt-ring'));
-    rings.set(member.id, { node: dot.node, x: dot.x, y: dot.y, off: dot.off, member: member, wide: dot.wide, onDot: true });
+    rings.set(member.id, { node: dot.node, x: dot.x, y: dot.y, off: dot.off, member: member, wide: dot.wide, dot: dot });
   }
 
-  /** Take it off again. */
-  function unringDot(node) {
+  /** Take it off again, and put the dot back in its place. */
+  function unringDot(dot) {
+    const node = dot.node;
+    dot.ringed = false;
+    if (points.get(dot.record.id) === dot) {
+      const group = groupOf(dot);
+      group.insertBefore(node, dot.before && dot.before.parentNode === group ? dot.before : null);
+    } // else the dots were drawn again since
+    dot.before = null;
     node.classList.remove('member');
+    node.classList.toggle('is-other', !inShownFamilies(dot.owner));
     node.removeAttribute('data-member');
     const ring = node.querySelector('.member-ring');
     if (ring) ring.remove();
@@ -1579,7 +1697,7 @@ window.FoodMapText.ready.then(function () {
         gRings.append(node);
         rings.set(member.id, { node: node, x: xy[0], y: xy[1], off: off, member: member, wide: wide });
       });
-      if (wide) ringBlocks.set(stack[0].region, { n: stack.length, across: across, spread: RING_SPREAD, shown: () => gRings.style.display !== 'none', nodes: stack.map((member) => ({ node: rings.get(member.id).node, off: rings.get(member.id).off })) });
+      if (wide && !ringsPointed) ringBlocks.set(stack[0].region, { n: stack.length, across: across, spread: RING_SPREAD, shown: () => gRings.style.display !== 'none', nodes: stack.map((member) => ({ node: rings.get(member.id).node, off: rings.get(member.id).off })) });
     }
     showRings();
     syncLegend();
@@ -1598,9 +1716,9 @@ window.FoodMapText.ready.then(function () {
     return switchedOn(member, member.layer || ringLayer().key);
   }
 
-  /** Whether an entry of the collection whose rings are drawn is in it at the chosen year. */
+  /** Whether an entry of the collection whose rings are drawn is in it at the chosen year (a list's are taken so). */
   function ringJoined(member) {
-    return !ringsFor || inCollectionAt(COLLECTIONS[ringsFor], member);
+    return !ringsFor || Boolean(LISTS[ringsFor]) || inCollectionAt(COLLECTIONS[ringsFor] || {}, member);
   }
 
   /**
@@ -1609,7 +1727,7 @@ window.FoodMapText.ready.then(function () {
    */
   function showRings() {
     for (const ring of rings.values()) {
-      if (!ring.onDot) {
+      if (!ring.dot) {
         ring.node.style.display = ringVisible(ring.member) ? '' : 'none';
         // A product that is an Agri-GI alone at the chosen year, in the Agri-GIs' colour.
         if (!ring.member.layer) ring.node.classList.toggle('layer-agi', agiAlone(ring.member));
@@ -1700,12 +1818,10 @@ window.FoodMapText.ready.then(function () {
   }
 
   function refreshPoints() {
-    for (const layer of LAYERS) {
-      layer.group.style.display = layerVisible(layer) ? '' : 'none';
-      layer.faint.style.display = layerVisible(layer) ? '' : 'none';
+    for (const layer of DOT_ORDER) {
+      const on = layer === dual ? dualVisible() : layerVisible(layer);
+      for (const group of [layer.group, layer.ringed, layer.faint]) group.style.display = on ? '' : 'none';
     }
-    dual.group.style.display = dualVisible() ? '' : 'none';
-    dual.faint.style.display = dualVisible() ? '' : 'none';
     for (const [key, group] of greyGroups) group.style.display = (key === 'dual' ? dualVisible() : layerVisible(LAYER[key])) ? '' : 'none';
     showRings();
     for (const entry of points.values()) {
@@ -1713,7 +1829,7 @@ window.FoodMapText.ready.then(function () {
       // A product that was an Agri-GI or a product alone first moves between the groups as the year changes.
       if (entry.record.dual && entry.node.parentNode !== groupOf(entry)) groupOf(entry).append(entry.node);
       // Outside the families the map singles out, a small grey dot that cannot be picked.
-      entry.node.classList.toggle('is-other', !inShownFamilies(entry.owner));
+      entry.node.classList.toggle('is-other', !entry.ringed && !inShownFamilies(entry.owner));
       // Every dot of the entry shown, one for each of its places.
       const focus = Boolean(state.focus) && (entry.record.entry || entry.record.id) === state.focus;
       entry.node.classList.toggle('is-focus', focus);
@@ -1731,6 +1847,7 @@ window.FoodMapText.ready.then(function () {
   let labelTimer = 0;
   let flight = 0;
   let flightTimer = 0;
+  let aim = null; // the view a flight under way is going to
 
   function measure() {
     const r = svg.getBoundingClientRect();
@@ -1770,6 +1887,7 @@ window.FoodMapText.ready.then(function () {
     // Keep label text the same size on screen at every zoom.
     const scale = size.W / view.w;
     gLabels.setAttribute('font-size', (12 / scale).toFixed(4));
+    turnAreaPatterns();
     svg.style.setProperty('--px', (1 / scale).toFixed(5) + 'px');
     svg.classList.toggle('is-far', scale < 1.6);
     if (scale < FAINT_SMALL !== faintSmall) {
@@ -1780,7 +1898,7 @@ window.FoodMapText.ready.then(function () {
     labelTimer = setTimeout(layoutLabels, 90);
   }
 
-  // Where a province's name may move to keep clear of a collection's rings, in screen pixels:
+  // Where a place's name may move to keep clear of a collection's rings, in screen pixels:
   // north first, then round clockwise in sixteen directions, nearest distances first.
   const LABEL_SHIFTS = [];
   for (const d of [6, 12, 18, 24, 32, 40]) {
@@ -1824,10 +1942,11 @@ window.FoodMapText.ready.then(function () {
     };
     const fitsAt = (p, box, at) => clear(moved(box, at)) && ownGround(p, moved(box, at));
     const fitsAll = (p, boxes, at) => boxes.every((box) => fitsAt(p, box, at));
-    // A collection's rings are drawn under the names, so names and blocks keep clear of them,
-    // moving off them where they would cover one (LABEL_SHIFTS). Counts are not shown there.
+    // A collection's rings are drawn over the names, so names and blocks keep clear of them,
+    // moving off them where one would cover them (LABEL_SHIFTS). Counts are not shown there.
+    // For the rings of a page only pointed at nothing moves, as they come and go with the pointer.
     const ringBoxes = [];
-    if (rings.size && gRings.style.display !== 'none') {
+    if (rings.size && !ringsPointed && gRings.style.display !== 'none') {
       const r = 8; // half a ring's width on screen
       for (const ring of rings.values()) {
         if (!ring.wide && ring.node.style.display !== 'none') ringBoxes.push({ x: ring.x * scale + ring.off[0] - r, y: ring.y * scale + ring.off[1] - r, w: 2 * r, h: 2 * r });
@@ -1845,48 +1964,71 @@ window.FoodMapText.ready.then(function () {
       for (const [id, block] of blocks) {
         const p = provinceById.get(id);
         if (!p || !p.anchor || !block.shown()) continue;
-        if (!heads.has(id)) heads.set(id, { p: p, boxes: [], nodes: (faintWide.get(id) || []).slice() });
+        if (!heads.has(id)) heads.set(id, { p: p, boxes: [], rings: null, nodes: (faintWide.get(id) || []).slice() });
         const head = heads.get(id);
         const step = 11 * block.spread;
         const across = Math.min(block.n, block.across);
         const rows = Math.ceil(block.n / block.across);
         head.boxes.push({ x: p.anchor[0] * scale - (across * step) / 2, y: p.anchor[1] * scale - 15 * block.spread - (rows - 1) * step - step / 2, w: across * step, h: rows * step });
+        if (blocks === ringBlocks) head.rings = head.boxes[head.boxes.length - 1];
         head.nodes.push(...block.nodes);
       }
     }
     const ZERO = [0, 0];
     const headed = new Map(); // province id -> where its name went: { at, box }
+    const ringedHeads = []; // the boxes of the blocks of rings above the names, for the cuisines' names
+    // A province only outlined keeps its name and count, as it is not open; its parts' names give way.
+    for (const p of provinces) {
+      if (!p.label || !p.anchor || !p.badge.shown || heads.has(p.id) || !drawn.has(p.id)) continue;
+      headed.set(p.id, { at: ZERO, box: nameBox(p), counted: true });
+      placed.push(nameBox(p), countBox(p));
+    }
     for (const [id, head] of heads) {
       const p = head.p;
       const group = head.boxes.concat([nameBox(p)]);
       const at = (group.some(hitsRing) && LABEL_SHIFTS.find((s) => fitsAll(p, group, s))) || ZERO;
       for (const box of group) placed.push(moved(box, at));
+      if (head.rings) ringedHeads.push(moved(head.rings, at));
       for (const item of head.nodes) shiftBy(item.node, [item.off[0] + at[0], item.off[1] + at[1]]);
       headed.set(id, { at: at, box: moved(nameBox(p), at) });
     }
-    const show = function (unit, charWidth, mustFit) {
-      if (!unit.label) return false;
-      const w = unit.short.length * charWidth + 4;
-      let ok = true;
-      if (mustFit && unit.frame) {
-        ok = (unit.frame.x1 - unit.frame.x0) * scale >= w * 0.8 && (unit.frame.y1 - unit.frame.y0) * scale >= 15;
-      }
-      const box = { x: unit.anchor[0] * scale - w / 2, y: unit.anchor[1] * scale - 8, w: w, h: 16 };
-      if (ok) ok = clear(box);
-      unit.label.style.display = ok ? '' : 'none';
-      if (ok) placed.push(box);
-      return ok;
+    const partNames = []; // the names of parts that have room, with their boxes
+    const partBox = function (kid) {
+      const w = kid.short.length * 12 + 4;
+      return { x: kid.anchor[0] * scale - w / 2, y: kid.anchor[1] * scale - 8, w: w, h: 16 };
+    };
+    const holdsName = (kid, box) => !kid.frame || ((kid.frame.x1 - kid.frame.x0) * scale >= box.w * 0.8 && (kid.frame.y1 - kid.frame.y0) * scale >= 15);
+    /** Name a part `at` so far from its own place, in screen pixels, or not at all. */
+    const showPart = function (kid, box, at) {
+      kid.label.style.display = at ? '' : 'none';
+      kid.label.style.transform = at && (at[0] || at[1]) ? 'translate(calc(var(--px) * ' + at[0] + '), calc(var(--px) * ' + at[1] + '))' : '';
+      if (!at) return;
+      placed.push(moved(box, at));
+      partNames.push({ box: moved(box, at), node: kid.label });
     };
     // An open unit shows either the names of its parts or its own name, never both. Its own
-    // name stays until at least a third of its parts have room for theirs.
+    // name stays until at least a third of its parts have room for theirs. A part's name that
+    // would cover a ring moves off it as a province's does (below), after those that fit where
+    // they stand, but keeps its middle over its own part.
     const named = new Set();
     for (const id of Array.from(drawn.keys()).reverse()) {
       const kids = units.get(id).bySize.filter((kid) => kid.label);
       const before = placed.length;
       let shown = 0;
+      const onRings = [];
       for (const kid of kids) {
-        if (named.has(kid.id)) kid.label.style.display = 'none';
-        else if (show(kid, 12, true)) shown += 1;
+        const box = partBox(kid);
+        const room = !named.has(kid.id) && holdsName(kid, box);
+        const fits = room && clear(box);
+        showPart(kid, box, fits ? ZERO : null);
+        if (fits) shown += 1;
+        else if (room && hitsRing(box)) onRings.push([kid, box]);
+      }
+      for (const [kid, box] of onRings) {
+        const at = LABEL_SHIFTS.find((shift) => clear(moved(box, shift)) && covers(kid, kid.anchor[0] + shift[0] / scale, kid.anchor[1] + shift[1] / scale));
+        if (!at) continue;
+        showPart(kid, box, at);
+        shown += 1;
       }
       if (shown && shown * 3 >= kids.length) {
         named.add(id);
@@ -1937,6 +2079,10 @@ window.FoodMapText.ready.then(function () {
     for (const p of shown) {
       p.counted = false;
       if (!p.badge.shown) continue;
+      if (headed.has(p.id) && headed.get(p.id).counted) {
+        p.counted = true; // its room was kept above
+        continue;
+      }
       const box = moved(countBox(p), p.shift);
       if (clear(box)) {
         p.counted = true;
@@ -1948,11 +2094,24 @@ window.FoodMapText.ready.then(function () {
       const [dx, dy] = p.shift;
       if (dx || dy) p.label.style.transform = 'translate(' + p.anchor[0].toFixed(2) + 'px, ' + p.anchor[1].toFixed(2) + 'px) translate(calc(var(--px) * ' + dx + '), calc(var(--px) * ' + dy + '))';
     }
+    if (!areaNames.length) return;
+    // On the overview of the cuisines, a province that the name of its cuisine says already is not named.
+    if (!areaSaid) areaSaid = areas.saidProvinces((id) => id !== 'cuisine:shanghai');
+    const said = COLLECTIONS[areasFor].cuisine ? new Set() : areaSaid;
+    const others = ringBoxes.concat(ringedHeads).map((box) => ({ box: box }));
+    for (const one of partNames) if (one.node.style.display !== 'none') others.push({ box: one.box, hide: () => (one.node.style.display = 'none') });
+    for (const p of shown) {
+      const hide = () => (p.label.style.display = 'none');
+      if (said.has(p.id)) hide();
+      else others.push({ box: p.box, hide: hide });
+    }
+    layoutAreaNames(scale, others);
   }
 
   function stopFlight() {
     cancelAnimationFrame(flight);
     clearTimeout(flightTimer);
+    aim = null;
   }
 
   // The last box framed on purpose (by choosing, R, H, Shift and a digit), with the place it was
@@ -1978,12 +2137,56 @@ window.FoodMapText.ready.then(function () {
       target.w = Math.max(((box.x1 - box.x0) * (1 + pad) * size.W) / (size.W - side), ((box.y1 - box.y0) * (1 + pad) * size.W) / size.H);
       target.cx += (side / 2) * (target.w / size.W);
     }
+    if (box.beside) showBeside(target, box, side, cover);
+    moveView(target, animate);
+  }
+
+  /**
+   * Move the view `target` of a box, at the zoom it has, so that some of what lies beside the box
+   * (`box.beside`) is in sight too, not behind the legend, which is at the lower left: two thirds of it, by the
+   * shortest way right and up, or as much as there is room for with all of the box still in view.
+   */
+  function showBeside(target, box, side, cover) {
+    const scale = size.W / target.w;
+    const gap = 12;
+    const px = (one) => ({
+      x0: (one.x0 - target.cx) * scale + size.W / 2,
+      x1: (one.x1 - target.cx) * scale + size.W / 2,
+      y0: (one.y0 - target.cy) * scale + size.H / 2,
+      y1: (one.y1 - target.cy) * scale + size.H / 2,
+    });
+    const own = px(box);
+    const beside = px(box.beside);
+    const rect = legend.getBoundingClientRect();
+    const over = { x0: rect.left - size.left, x1: rect.right - size.left, y0: rect.top - size.top, y1: rect.bottom - size.top };
+    const shared = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+    const free = { x0: 0, x1: size.W - side, y0: 0, y1: size.H - cover };
+    const right = Math.max(0, free.x1 - gap - own.x1);
+    const up = Math.max(0, own.y0 - gap);
+    const steps = 12;
+    let best = null;
+    for (let i = 0; i <= steps; i++) {
+      for (let j = 0; j <= steps; j++) {
+        const [dx, dy] = [(right * i) / steps, (-up * j) / steps];
+        const at = { x0: beside.x0 + dx, x1: beside.x1 + dx, y0: beside.y0 + dy, y1: beside.y1 + dy };
+        const seen = Math.min(2 / 3, (shared(at, free) - shared(at, over)) / ((at.x1 - at.x0) * (at.y1 - at.y0)));
+        const way = Math.hypot(dx, dy);
+        if (!best || seen > best.seen + 0.001 || (seen > best.seen - 0.001 && way < best.way)) best = { dx: dx, dy: dy, seen: seen, way: way };
+      }
+    }
+    target.cx -= best.dx / scale;
+    target.cy -= best.dy / scale;
+  }
+
+  /** Move the view to `target`, { cx, cy, w }, in a short flight if `animate`. */
+  function moveView(target, animate) {
     stopFlight();
     const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!animate || document.hidden || still) {
       setView(target.cx, target.cy, target.w);
       return;
     }
+    aim = target;
     const from = Object.assign({}, view);
     const started = performance.now();
     const step = function (now) {
@@ -1993,12 +2196,12 @@ window.FoodMapText.ready.then(function () {
       const w = Math.exp(Math.log(from.w) + (Math.log(target.w) - Math.log(from.w)) * e);
       setView(from.cx + (target.cx - from.cx) * e, from.cy + (target.cy - from.cy) * e, w);
       if (t < 1) flight = requestAnimationFrame(step);
-      else clearTimeout(flightTimer);
+      else stopFlight();
     };
     flight = requestAnimationFrame(step);
     // If frames are paused the flight never runs, so land on the target once it should be over.
     flightTimer = setTimeout(function () {
-      cancelAnimationFrame(flight);
+      stopFlight();
       setView(target.cx, target.cy, target.w);
     }, 900);
   }
@@ -2024,10 +2227,11 @@ window.FoodMapText.ready.then(function () {
 
   svg.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const going = aim;
     stopFlight();
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pointers.size === 1) {
-      drag = { x: e.clientX, y: e.clientY, cx: view.cx, cy: view.cy, moved: false, target: e.target };
+      drag = { x: e.clientX, y: e.clientY, cx: view.cx, cy: view.cy, moved: false, target: e.target, going: going };
     } else if (pointers.size === 2) {
       const pts = Array.from(pointers.values());
       drag = {
@@ -2056,6 +2260,7 @@ window.FoodMapText.ready.then(function () {
     drag.moved = true;
     svg.classList.add('is-dragging');
     hideTooltip();
+    lightArea(null);
     const scale = size.W / view.w;
     movedByHand = true;
     setView(drag.cx - dx / scale, drag.cy - dy / scale, view.w);
@@ -2069,8 +2274,22 @@ window.FoodMapText.ready.then(function () {
       drag = null;
       svg.classList.remove('is-dragging');
     }
-    if (finished && !finished.moved && !finished.pinch && e.type === 'pointerup') activate(finished.target, clickMode(e));
+    if (finished && !finished.moved && !finished.pinch && e.type === 'pointerup') {
+      const mode = clickMode(e);
+      const area = finished.target.closest('.area-link');
+      if (area && !mode) {
+        hideTooltip();
+        openCollection(area.getAttribute('data-collection'));
+      } else activate(area ? landUnder(e) : finished.target, mode, finished.going);
+    }
   }
+
+  /** The place under the area of a cuisine: what a click with a key held acts on there. */
+  function landUnder(e) {
+    const on = document.elementsFromPoint(e.clientX, e.clientY);
+    return on.find((node) => svg.contains(node) && node.closest('.unit, .base, .prov')) || svg;
+  }
+
   window.addEventListener('pointerup', endPointer);
   window.addEventListener('pointercancel', endPointer);
 
@@ -2084,20 +2303,25 @@ window.FoodMapText.ready.then(function () {
     { passive: false }
   );
 
-  // ---------- soft, view and background clicks ----------
+  // ---------- soft, view, background and outline clicks ----------
   //
-  // Four clicks on the map, and the same four presses of Enter on a place reached with Tab. A
+  // Five clicks on the map, and the same presses of Enter on a place reached with Tab. A
   // click does three things: it moves the view to the place, opens it into its parts, and chooses
-  // it. Each modifier keeps some of them: Shift keeps the view's move, Cmd or Ctrl the opening.
+  // it. Shift keeps the view's move, Cmd or Ctrl the opening; Alt or Option alone shows the borders of
+  // its parts. With Shift, Cmd or Ctrl held too, Alt changes nothing.
   //                         moves the view   opens its parts   chooses
   //   click (hard)                yes              yes             yes
   //   Shift + Cmd/Ctrl: soft      yes              yes             -     one; the next replaces it
   //   Shift: view click           yes              -               -
   //   Cmd/Ctrl: background        -                yes             -     many, adding up
+  //   Alt: outline            if cut off      outlines only       -     many, adding up
+  // An outline click shows the place's parts and no more, so the dots stay faint and the count
+  // stays; it zooms out only for a place that is cut off (widenTo). A background click inside a
+  // province only outlined opens the province.
   // On a dot, the view's move centres it and there is nothing to open: a soft or view click
-  // centres it, a background click does nothing, a click opens its entry. A background or soft
-  // click on an open place lands on one of its parts and opens that. Any change of the choice,
-  // and Esc at the whole map, closes what soft and background clicks opened, as a step that Z
+  // centres it, a background or outline click does nothing, a click opens its entry. A background,
+  // soft or outline click on an open place lands on one of its parts and opens or outlines that. Any change of the choice,
+  // and Esc at the whole map, closes what soft, background and outline clicks opened, as a step that Z
   // undoes (see "undoing openings"). A view click leaves them.
 
   // Where Ctrl with a click is the right-click (some systems), the browser opens its menu for it
@@ -2106,26 +2330,27 @@ window.FoodMapText.ready.then(function () {
   svg.addEventListener('pointerdown', () => (menuOpened = false), true);
   svg.addEventListener('contextmenu', () => (menuOpened = true));
 
-  /** Which click a press with these keys held is: 'soft', 'view', 'background', 'none' or null
-   *  (hard). */
+  /** Which click a press with these keys held is: 'soft', 'view', 'background', 'outline', 'none'
+   *  or null (hard). */
   function clickMode(e) {
     const command = e.metaKey || e.ctrlKey;
     if (command && e.ctrlKey && menuOpened) return 'none';
     if (e.shiftKey) return command ? 'soft' : 'view';
-    return command ? 'background' : null;
+    if (command) return 'background';
+    return e.altKey ? 'outline' : null;
   }
 
   // ---------- undoing openings ----------
   //
-  // Each soft click, background click, A, B and Q is a step in peeks.history, with the view from
+  // Each soft click, background click, outline click, A, B and Q is a step in peeks.history, with the view from
   // just before it (hidden keys, like A and B):
   //   Z        undoes the last step; the view stays
   //   Shift+Z  undoes it and puts the view back as it was before it
   //   Q        closes every place opened without choosing, keeping the choice and the view; a
   //            step itself, so Z brings them back
-  //   Y        redoes the last step undone; Shift+Y also moves the view as the step did (only a
-  //            soft click moved it: its place is framed again). A new step clears what Y could
-  //            redo
+  //   Y        redoes the last step undone; Shift+Y also moves the view as the step did (a soft
+  //            click's place is framed again, an outline click zooms out if it has to). A new
+  //            step clears what Y could redo
   // Undoing a soft click brings back the soft place it replaced. A and B are one step each, and
   // only when they open something new. Any change of the choice (a click, the trail, search,
   // the digit keys, Esc, back and forward, the close button) closes them as a step too, like Q;
@@ -2146,16 +2371,18 @@ window.FoodMapText.ready.then(function () {
     step.undone = false;
     if (step.kind === 'soft') peeks.soft = step.after;
     else if (step.kind === 'add') for (const id of step.ids) peeks.background.add(id);
+    else if (step.kind === 'outline') for (const id of step.ids) peeks.outlined.add(id);
     else if (step.kind === 'erase') {
       peeks.soft = null;
       for (const id of step.ids) peeks.background.delete(id);
+      for (const id of step.outlined) peeks.outlined.delete(id);
     }
     peeks.history.push(step);
     refreshMap();
     if (withView && step.kind === 'soft') {
       const unit = units.get(step.after);
       if (unit && unit.frame) fitBox(unit.frame, 0.35, true);
-    }
+    } else if (withView && step.kind === 'outline') widenTo(units.get(step.ids[0]), view);
   }
 
   function undoStep(withView) {
@@ -2166,9 +2393,11 @@ window.FoodMapText.ready.then(function () {
     peeks.future.push(step); // for Y
     if (step.kind === 'soft') peeks.soft = step.before;
     else if (step.kind === 'add') for (const id of step.ids) peeks.background.delete(id);
+    else if (step.kind === 'outline') for (const id of step.ids) peeks.outlined.delete(id);
     else if (step.kind === 'erase') {
       peeks.soft = step.before;
       for (const id of step.ids) peeks.background.add(id);
+      for (const id of step.outlined) peeks.outlined.add(id);
     }
     refreshMap();
     if (withView) {
@@ -2179,22 +2408,29 @@ window.FoodMapText.ready.then(function () {
     }
   }
 
-  /** The close button of a place's page (and X there): no place chosen and the view as it is;
-   *  like any change of the choice, it closes the places opened without choosing as a step. */
-  function closePlace() {
+  /** The close button of every page (and X): nothing chosen and the view as it is; like any
+   *  change of the choice, it closes the places opened without choosing as a step. */
+  function leavePage() {
     selectRegion(null, { fly: false });
+  }
+
+  /** Whether soft, background or outline clicks have opened anything. */
+  function hasPeeks() {
+    return Boolean(peeks.soft || peeks.background.size || peeks.outlined.size);
   }
 
   /** Close the places opened without choosing, as one step that Z undoes (Q, and any change of
    *  the choice). `quiet` leaves the redrawing to the caller. */
   function erasePeeks(quiet) {
-    if (!peeks.soft && !peeks.background.size) return;
+    if (!hasPeeks()) return;
     const step = newStep('erase');
     step.before = peeks.soft;
     step.ids = Array.from(peeks.background);
+    step.outlined = Array.from(peeks.outlined);
     pushStep(step);
     peeks.soft = null;
     peeks.background.clear();
+    peeks.outlined.clear();
     if (!quiet) refreshMap();
   }
 
@@ -2223,12 +2459,101 @@ window.FoodMapText.ready.then(function () {
   }
 
   function backgroundOpen(shape) {
-    const unit = units.get(shape.getAttribute('data-id'));
+    let unit = units.get(shape.getAttribute('data-id'));
+    const province = unit && chainOf(unit.id)[0];
+    if (province && openProvinces().indexOf(province) === -1) unit = province; // only outlined, if that
     if (!unit || !opens(unit) || peeks.background.has(unit.id)) return;
     const step = newStep('add');
     addToBackground(step, [unit.id]);
     pushStep(step);
     refreshMap();
+  }
+
+  /** Show the borders of a place's parts. `going` is the view a flight was on its way to when the
+   *  click stopped it, or null: the click counts from there, and the flight goes on. */
+  function outlineOpen(shape, going) {
+    const unit = units.get(shape.getAttribute('data-id'));
+    if (!unit || !opens(unit)) return;
+    const from = going || view;
+    if (openBranch().indexOf(unit) === -1) {
+      const step = newStep('outline');
+      step.view = { cx: from.cx, cy: from.cy, w: from.w };
+      step.ids.push(unit.id);
+      pushStep(step);
+      peeks.outlined.add(unit.id);
+      refreshMap();
+    }
+    if (!widenTo(unit, from) && going && going !== aim) moveView(going, true);
+  }
+
+  /**
+   * Bring a place that is cut off at the edge of the view `from` into sight, together with the
+   * open and outlined places in sight there, the page of a cuisine's own area among them. The
+   * view moves over if they fit as it is, or zooms out, and never in. It stays where the whole
+   * place is in sight, and where it is zoomed in on the place itself with nothing else open in
+   * sight. Returns whether it moved.
+   */
+  function widenTo(unit, from) {
+    if (!unit || !unit.frame) return false;
+    const margin = 0.15;
+    const scale = size.W / from.w;
+    const seen = seenSize();
+    const left = from.cx - from.w / 2;
+    const top = from.cy - size.H / scale / 2;
+    const sight = { x0: left, y0: top, x1: left + seen.w / scale, y1: top + seen.h / scale };
+    const f = unit.frame;
+    if (f.x0 >= sight.x0 && f.x1 <= sight.x1 && f.y0 >= sight.y0 && f.y1 <= sight.y1) return false;
+    const box = { x0: f.x0, y0: f.y0, x1: f.x1, y1: f.y1 };
+    const above = chainOf(unit.id); // the place itself and those it lies in
+    const places = new Set(openIds().concat(Array.from(peeks.outlined)));
+    const others = Array.from(places, (id) => units.get(id)).filter((other) => other && above.indexOf(other) === -1 && showsIn(other, sight)).map((other) => other.frame);
+    const page = cuisineFrame();
+    if (page && meets(page, sight)) others.push(page);
+    for (const other of others) growBox(box, other);
+    const w = (box.x1 - box.x0) * (1 + margin);
+    const h = (box.y1 - box.y0) * (1 + margin);
+    if (w > sight.x1 - sight.x0 || h > sight.y1 - sight.y0) {
+      if (!others.length && covers(unit, (sight.x0 + sight.x1) / 2, (sight.y0 + sight.y1) / 2)) return false;
+      fitBox(box, margin, true);
+      return true;
+    }
+    // They fit: over by no more than it takes to have them in sight with the margin.
+    const over = (a0, a1, s0, s1, room) => Math.min(0, a0 - room - s0) || Math.max(0, a1 + room - s1);
+    movedByHand = true;
+    moveView(
+      {
+        cx: from.cx + over(box.x0, box.x1, sight.x0, sight.x1, (w - (box.x1 - box.x0)) / 2),
+        cy: from.cy + over(box.y0, box.y1, sight.y0, sight.y1, (h - (box.y1 - box.y0)) / 2),
+        w: from.w,
+      },
+      true
+    );
+    return true;
+  }
+
+  /** Whether two boxes meet. */
+  function meets(a, b) {
+    return a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
+  }
+
+  /** Whether a point of the map lies in a place's shape. */
+  function covers(unit, x, y) {
+    const path = drawn.has(unit.id) ? drawn.get(unit.id).base : unit.path;
+    if (!path) return false;
+    const probe = svg.createSVGPoint();
+    probe.x = x;
+    probe.y = y;
+    return path.isPointInFill(probe);
+  }
+
+  /** Whether a place shows in a box, by its shape: 内蒙古's own box takes in most of the north. */
+  function showsIn(unit, box) {
+    const f = unit.frame;
+    if (!f || !meets(f, box)) return false;
+    const [x0, x1] = [Math.max(f.x0, box.x0), Math.min(f.x1, box.x1)];
+    const [y0, y1] = [Math.max(f.y0, box.y0), Math.min(f.y1, box.y1)];
+    for (let i = 0.5; i < 12; i++) for (let j = 0.5; j < 12; j++) if (covers(unit, x0 + ((x1 - x0) * i) / 12, y0 + ((y1 - y0) * j) / 12)) return true;
+    return false;
   }
 
   // Keys that background-click many places at once (hidden: no button or tip names them):
@@ -2267,14 +2592,15 @@ window.FoodMapText.ready.then(function () {
     refreshMap();
   }
 
-  /** A press that did not turn into a drag: open whatever was under it, as `mode` says. */
-  function activate(target, mode) {
+  /** A press that did not turn into a drag: open whatever was under it, as `mode` says. `going` is
+   *  the view a flight it stopped was going to. */
+  function activate(target, mode, going) {
     if (!target || !target.closest) return;
     const ring = target.closest('.member');
     if (ring) {
       // A collection's entry: a click opens its page, a soft or view click centres it.
       const found = rings.get(ring.getAttribute('data-member'));
-      if (!found || mode === 'none' || mode === 'background') return;
+      if (!found || (mode && mode !== 'soft' && mode !== 'view')) return;
       if (!mode) {
         hideTooltip();
         openMember(found.member);
@@ -2288,11 +2614,12 @@ window.FoodMapText.ready.then(function () {
       const dot = target.closest('.pt');
       const shape = dot ? null : target.closest('.unit, .base, .prov');
       if (mode === 'none') return;
-      if (dot && mode !== 'background') {
+      if (dot && (mode === 'soft' || mode === 'view')) {
         const box = boxOfDot(dot.getAttribute('data-id'), true);
         if (box) fitBox(box, 0, true);
       } else if (shape && mode === 'soft') softOpen(shape);
       else if (shape && mode === 'view') viewShape(shape);
+      else if (shape && mode === 'outline') outlineOpen(shape, going);
       else if (shape) backgroundOpen(shape);
       if (dot || shape) return;
     }
@@ -2338,30 +2665,38 @@ window.FoodMapText.ready.then(function () {
       const shape = e.target.closest('.unit, .prov');
       if (!shape) return;
       e.preventDefault();
-      // Enter with Shift and/or Cmd/Ctrl is a soft, view or background Enter, as those clicks are.
+      // Enter with Shift, Cmd/Ctrl or Alt is a soft, view, background or outline Enter, as those clicks are.
       menuOpened = false; // a key press opens no menu
       const mode = e.key === 'Enter' ? clickMode(e) : null;
       if (mode === 'soft') softOpen(shape);
       else if (mode === 'view') viewShape(shape);
       else if (mode === 'background') backgroundOpen(shape);
+      else if (mode === 'outline') outlineOpen(shape, aim);
       else selectRegion(shape.getAttribute('data-id'), { fly: true });
     });
   }
 
-  /** Bring a shape's place into view without choosing or opening it (a view click). */
+  /** Bring a shape's place into view without choosing or opening it. */
   function viewShape(shape) {
     const unit = units.get(shape.getAttribute('data-id'));
     if (unit && unit.frame) fitBox(unit.frame, 0.35, true);
   }
 
-  // The buttons zoom about the middle of the map in view: above the phone's sheet or left of the
-  // wide screen's card, where it covers part of the map, as fitBox frames places.
-  function zoomMiddle(factor) {
+  /** The size in pixels of the part of the map in view: above the phone's sheet or left of the wide
+   *  screen's card, where it covers part of the map, as fitBox frames places. */
+  function seenSize() {
     const cover = SHEET ? sheetCover() : 0;
-    const seen = cover > 0 && cover < size.H * 0.8 ? size.H - cover : size.H;
     const side = SHEET ? cardCover() : 0;
-    const seenW = side > 0 && side < size.W * 0.8 ? size.W - side : size.W;
-    zoomAt(size.left + seenW / 2, size.top + seen / 2, factor);
+    return {
+      w: side > 0 && side < size.W * 0.8 ? size.W - side : size.W,
+      h: cover > 0 && cover < size.H * 0.8 ? size.H - cover : size.H,
+    };
+  }
+
+  // The buttons zoom about the middle of the map in view.
+  function zoomMiddle(factor) {
+    const seen = seenSize();
+    zoomAt(size.left + seen.w / 2, size.top + seen.h / 2, factor);
   }
   document.getElementById('zoom-in').addEventListener('click', () => zoomMiddle(1 / 1.6));
   document.getElementById('zoom-out').addEventListener('click', () => zoomMiddle(1.6));
@@ -2372,10 +2707,12 @@ window.FoodMapText.ready.then(function () {
   /** The box over the map: the first line bold, followed by `lines.tags` if there are any. */
   function showTooltip(e, lines) {
     tooltip.textContent = '';
+    const bar = lines.bar ? el('div', { class: lines.bar }) : null; // beside the first two lines, a cuisine's name and what it is
+    if (bar) tooltip.append(bar);
     lines.forEach(function (line, i) {
       const node = el(i === 0 ? 'strong' : 'span', { text: line });
       if (i === 0 && lines.tags) node.append(...lines.tags);
-      tooltip.append(node);
+      (bar && i < 2 ? bar : tooltip).append(node);
     });
     tooltip.hidden = false;
     const wrap = mapWrap.getBoundingClientRect();
@@ -2431,7 +2768,8 @@ window.FoodMapText.ready.then(function () {
     if (layer && o.top) parts.push(whereText(record, o.top));
     // A product listed with the Agri-GIs, while it is one alone (see agiAlone), has a product's line.
     const own = layer && record.dual ? LAYER.products : layer;
-    // A product's year is the earliest the sources give: the notice it replaces, or its own.
+    // A product's year is the earliest the sources give: the notice it replaces, an origin mark it
+    // was, or its own.
     if (own && own.key === 'products') parts.push(record.gov ? '' : record.applicant, record.earlier || record.since);
     if (own && own.key === 'agi') parts.push(record.gov ? '' : record.holder, record.since);
     if (layer && layer.key === 'heritage') parts.push(filedUnder(record), levelName(record), record.since);
@@ -2463,6 +2801,7 @@ window.FoodMapText.ready.then(function () {
    */
   function countLines(unit) {
     const lines = [];
+    if (unit.depth !== 1 && !store.has(provinceIdOf(unit.id))) return lines; // on their way (syncMap)
     for (const layer of LAYERS) {
       if (!layerVisible(layer)) continue;
       let n = unit.depth === 1 ? countOf(unit, layer.key) : recordsIn(layer, unit).length;
@@ -2488,19 +2827,27 @@ window.FoodMapText.ready.then(function () {
       if (entry) showTooltip(e, recordSummary(entry));
       return;
     }
+    const area = e.target.closest ? e.target.closest('.area-link') : null;
+    const finger = e.pointerType === 'touch';
+    if (area) {
+      const id = area.getAttribute('data-collection');
+      const shared = e.target.getAttribute('data-shared');
+      if (!finger) lightArea(id, null, e.target.hasAttribute('data-other'));
+      const lines = areaSummary(id, shared && shared.split(' '));
+      const land = currentMetric() && document.elementsFromPoint(e.clientX, e.clientY).find((node) => node.matches('.unit, .prov'));
+      if (land) lines.splice(-1, 0, shadedFigure(chainOf(land.getAttribute('data-id'))[0]));
+      showTooltip(e, lines);
+      return;
+    }
     const part = e.target.closest ? e.target.closest('.unit') : null;
+    const under = part || (e.target.closest ? e.target.closest('.prov') : null);
+    lightArea(null, areasFor && under && !finger ? outlineOf(units.get(under.getAttribute('data-id'))) : null);
     if (part) {
       const unit = units.get(part.getAttribute('data-id'));
-      if (hovered.id !== unit.id) hovered = { id: unit.id, lines: countLines(unit) };
+      if (hovered.id !== unit.id || !hovered.lines.length) hovered = { id: unit.id, lines: countLines(unit) };
       const lines = [fullName(unit)];
-      const metric = currentMetric();
-      if (metric) {
-        // The numbers that shade the map exist for whole provinces only.
-        const province = chainOf(unit.id)[0];
-        const v = metric.values.get(province.id);
-        lines.push(t('tip.whole', { place: province.name, value: v == null ? t('value.none') : t('value.kg', { v: formatNumber(v) }), food: foodName(metric.column) }));
-      }
-      showTooltip(e, lines.concat(hovered.lines));
+      if (currentMetric()) lines.push(shadedFigure(chainOf(unit.id)[0]));
+      showTooltip(e, lines.concat(hovered.lines, cuisinesHere(unit)));
       return;
     }
     const prov = e.target.closest ? e.target.closest('.prov') : null;
@@ -2516,17 +2863,66 @@ window.FoodMapText.ready.then(function () {
       } else {
         lines.push(fullName(p));
       }
-      showTooltip(e, lines.concat(hovered.lines, [t('tip.open')]));
+      showTooltip(e, lines.concat(hovered.lines, cuisinesHere(p), [t('tip.open')]));
       return;
     }
     hideTooltip();
   });
-  svg.addEventListener('pointerleave', hideTooltip);
+  svg.addEventListener('pointerleave', function () {
+    hideTooltip();
+    lightArea(null);
+  });
 
   // ---------- shading provinces by a number ----------
+  //
+  // The cuisines may colour the map too (BY_CUISINE in the menu), on any page by choice. On their own
+  // pages they do so unasked. A shading chosen before waits until these pages are left. One chosen on them
+  // is shown there, the areas being outlines over it, until the menu is set back or the pages are left; it then stays.
+
+  const BY_CUISINE = 'cuisine'; // the menu's value for the areas of the cuisines
+  const plainMap = el('option', { value: '', text: t('metric.none') });
+  const byCuisine = el('option', { value: BY_CUISINE, text: t('metric.cuisine') });
+
+  function ofCuisines(id) {
+    const page = id && COLLECTIONS[id];
+    return Boolean(page && (page.cuisine || page.overview === 'cuisine'));
+  }
+
+  /** Whether the areas of the cuisines have the colours of the map. */
+  const areasTinted = () => (ofCuisines(state.collection) ? state.metricBefore === null : state.metric === BY_CUISINE);
+
+  let shadedBy = null; // what the menu said when the map was last shaded
+
+  /** Bring the menu and the map's colours in line with the page. */
+  function syncShading() {
+    // An entry opened from a cuisine's page leads back there, to the map as it was.
+    const opener = entryFromCollection();
+    if (!ofCuisines(state.collection) && !(opener && ofCuisines(opener.collection))) state.metricBefore = null;
+    const by = areasTinted() ? BY_CUISINE : state.metric;
+    // What a page shows by itself comes first in the menu.
+    const first = ofCuisines(state.collection) ? byCuisine : plainMap;
+    if (first !== metricSelect.firstElementChild) {
+      metricSelect.prepend(first);
+      metricSelect.value = by;
+    }
+    if (by === shadedBy) return;
+    shadedBy = by;
+    metricSelect.value = by;
+    svg.classList.toggle('has-tints', by === BY_CUISINE);
+    applyMetric();
+    renderLegend();
+    syncOptionsToggle();
+  }
+
+  /** The figure a province is shaded by, in words. */
+  function shadedFigure(province) {
+    const metric = currentMetric();
+    const v = metric.values.get(province.id);
+    return t('tip.whole', { place: province.name, value: v == null ? t('value.none') : t('value.kg', { v: formatNumber(v) }), food: foodName(metric.column) });
+  }
 
   function currentMetric() {
-    if (!state.metric) return null;
+    if (!state.metric || areasTinted()) return null;
     const columns = DATA.indicators.columns;
     const index = columns.findIndex((c) => c.key === state.metric);
     if (index < 0) return null;
@@ -2575,6 +2971,7 @@ window.FoodMapText.ready.then(function () {
       parts.labels.classList.toggle('on-dark', Boolean(province.dark));
       parts.base.style.fill = province.path.style.fill;
       parts.base.classList.toggle('no-data', province.path.classList.contains('no-data'));
+      parts.base.classList.toggle('is-thin', areaCities().indexOf(id) !== -1);
     }
   }
 
@@ -2642,8 +3039,23 @@ window.FoodMapText.ready.then(function () {
         el('li', {}, el('span', { class: 'swatch swatch-others' }), el('span', { class: 'legend-name', text: t('legend.others') }), el('span', { class: 'legend-count', text: String(tally.others) }))
       );
     }
-    legend.classList.toggle('has-marks', marks.childNodes.length > 0);
-    if (marks.childNodes.length) legend.append(marks);
+    // The colours of the cuisines, while they colour the land; their own pages tell of them in the panel.
+    const fields = el('ul', { class: 'legend-marks legend-areas' + (state.boundariesOver ? '' : ' is-edgeless') });
+    if (land) {
+      const field = (name, ...paints) => {
+        const swatch = el('span', { class: 'swatch-area' + (paints.length ? '' : ' is-shared') }, ...paints.map(() => el('span', {})));
+        paints.forEach((paint, i) => (swatch.children[i].style.background = areaPaint([paint])));
+        fields.append(el('li', {}, swatch, el('span', { class: 'legend-name', text: t(name) })));
+      };
+      field('cuisines.eight', 'eight');
+      field('cuisines.others', 'beyond');
+      if (land.branches) field('legend.branches', 'branch');
+      field('cuisines.ethnic', 'ethnic-1', 'ethnic-2', 'ethnic-3', 'ethnic-4');
+      if (land.shared) field('legend.shared');
+    }
+    if (boundariesShown()) marks.append(el('li', {}, el('span', { class: 'swatch-line' }), el('span', { class: 'legend-name', text: t('boundaries.label') })));
+    legend.classList.toggle('has-marks', marks.childNodes.length + fields.childNodes.length > 0);
+    for (const some of [marks, fields]) if (some.childNodes.length) legend.append(some);
     const metric = currentMetric();
     if (metric) {
       const block = el('div', { class: 'legend-metric' });
@@ -2673,7 +3085,7 @@ window.FoodMapText.ready.then(function () {
     }
     const ringed = new Set();
     const ringColours = new Set(); // the colours of the ringed dots: one, or the legend shows the ring alone
-    for (const ring of rings.values()) {
+    for (const ring of ringsPointed ? [] : rings.values()) {
       if (!timeline.accepts(ring.member) || !ringJoined(ring.member)) continue;
       ringed.add(ring.member.entry || ring.member.id);
       ringColours.add(ring.member.layer || (agiAlone(ring.member) ? 'agi' : ringLayer().key));
@@ -2700,24 +3112,26 @@ window.FoodMapText.ready.then(function () {
   }
 
   // Series of sources that the home panel's list folds into one line each, opened by a click:
-  // the sources whose ids start with the prefix (and, with `served`, whose link is on that host),
-  // under the heading of the text key. The first group that fits a source takes it. CNIPA's
-  // notices 277 to 401 are served by its product search, as the former AQSIQ's are; the later
-  // ones by its own notice pages.
+  // the sources whose ids start with the prefix (and, with `served`, whose link is on that host)
+  // or, with `scheme`, the notices of that scheme, whichever office issued them, under the heading
+  // of the text key. The first group that fits a source takes it. CNIPA's notices 277 to 401 are
+  // served by its product search, as the former AQSIQ's are; the later ones by its own notice pages.
   const SOURCE_GROUPS = [
     { prefix: 'moa-farm-heritage-', key: 'sources.group.farm' },
     { prefix: 'cnipa-notice-', served: 'ggfw.cnipa.gov.cn', key: 'sources.group.cnipaSearch' },
     { prefix: 'cnipa-notice-', key: 'sources.group.cnipa' },
+    { prefix: 'aqsiq-mark-', key: 'sources.group.marks' },
+    { scheme: 'origin', key: 'sources.group.origin' },
     { prefix: 'aqsiq-', key: 'sources.group.aqsiq' },
     { prefix: 'moa-agi-', key: 'sources.group.agi' },
   ];
 
   function sourceGroup(id) {
     const w = DATA.works[id];
-    return SOURCE_GROUPS.find((g) => id.startsWith(g.prefix) && (!g.served || (w.url && new URL(w.url).host === g.served)));
+    return SOURCE_GROUPS.find((g) => (g.scheme ? w.scheme === g.scheme : id.startsWith(g.prefix)) && (!g.served || (w.url && new URL(w.url).host === g.served)));
   }
 
-  function sourceItem(id, inGroup) {
+  function sourceItem(id, inGroup, where) {
     const w = DATA.works[id];
     const item = el('li');
     // Inside a folded series the heading spells the issuer out, so its sources use the short form.
@@ -2725,17 +3139,36 @@ window.FoodMapText.ready.then(function () {
     const note = CHINESE ? w.noteZh : w.note;
     if (w.url) item.append(el('a', { href: w.url, target: '_blank', rel: 'noopener', text: title }));
     else item.append(el('span', { text: title }));
+    if (where) item.append(' · ', el('span', { lang: NAMES_TAG, text: where }));
     if (note) item.append(el('span', { class: 'source-note', text: ' ' + note }));
     return item;
   }
 
+  /**
+   * Where in each source some facts are, by source, for the list of sources to show beside it; null
+   * unless two or more sources (`least`) say where, as one place alone has a row among the facts (item.loc).
+   * A page within a range of pages given too (第44页, 第43至44页) is left out.
+   */
+  function placesInSources(refs, least = 2) {
+    const places = new Map();
+    for (const ref of refs) if (ref.loc) places.set(ref.w, (places.get(ref.w) || new Set()).add(ref.loc));
+    if (places.size < least) return null;
+    const pagesOf = function (loc) {
+      const found = /^第(\d+)(?:至(\d+))?[页頁]$/.exec(loc);
+      return found && [Number(found[1]), Number(found[2] || found[1])];
+    };
+    const within = (a, b) => a !== b && pagesOf(a) && pagesOf(b) && pagesOf(b)[0] <= pagesOf(a)[0] && pagesOf(a)[1] <= pagesOf(b)[1];
+    return new Map(Array.from(places, ([w, locs]) => [w, Array.from(locs).filter((loc) => !Array.from(locs).some((other) => within(loc, other))).join('、')]));
+  }
+
   /** A list of sources. With `grouped`, each series of SOURCE_GROUPS is folded into one line, at
-   * the place of its first source, and opens to show its sources. */
+   * the place of its first source, and opens to show its sources. `places` says where in a source
+   * (placesInSources). */
   // Every list of sources keeps the home panel's order (DATA.works, ordered by the build), so the
   // sources of one kind stay together wherever they are listed.
   const WORK_ORDER = new Map(Object.keys(DATA.works).map((id, i) => [id, i]));
 
-  function sourceList(ids, grouped) {
+  function sourceList(ids, grouped, places) {
     const list = el('ul', { class: 'sources' });
     const groups = new Map();
     const ordered = ids.slice().sort((a, b) => (WORK_ORDER.has(a) ? WORK_ORDER.get(a) : 1e9) - (WORK_ORDER.has(b) ? WORK_ORDER.get(b) : 1e9));
@@ -2743,7 +3176,7 @@ window.FoodMapText.ready.then(function () {
       if (!DATA.works[id]) continue;
       const group = grouped && sourceGroup(id);
       if (!group) {
-        list.append(sourceItem(id));
+        list.append(sourceItem(id, false, places && places.get(id)));
         continue;
       }
       if (!groups.has(group)) {
@@ -2772,7 +3205,7 @@ window.FoodMapText.ready.then(function () {
 
   /**
    * A section of the place panel whose heading folds and unfolds it: a button with its title and
-   * count. What it holds goes into `.body`. `key` names the list, the same in every place.
+   * count, if it has one. What it holds goes into `.body`. `key` names the list, the same in every place.
    */
   function foldSection(key, title, count) {
     const body = el('div', { class: 'fold-body', id: 'fold-' + key });
@@ -2782,7 +3215,7 @@ window.FoodMapText.ready.then(function () {
       'button',
       { type: 'button', class: 'fold', 'aria-expanded': String(open), 'aria-controls': body.id },
       el('span', { class: 'fold-title', text: title }),
-      el('span', { class: 'count', text: String(count) })
+      count == null ? null : el('span', { class: 'count', text: String(count) })
     );
     button.addEventListener('click', function () {
       const opening = body.hidden;
@@ -2849,7 +3282,7 @@ window.FoodMapText.ready.then(function () {
       type: 'button',
       class: 'rec',
       title: t('record.show'),
-      onclick: () => openItem(record.id, { fly: true }),
+      onclick: () => openItem(record.id, { fly: true, keepOpener: true }),
     });
     button.append(record.title);
     if (!options || options.tags !== false) button.append(...listTags(record));
@@ -2888,14 +3321,31 @@ window.FoodMapText.ready.then(function () {
   // pattern: <sort>.<member>, <sort>.family.<family> (and .short), <sort>.families.all and .label,
   // collection.<sort>, collection.overview.note.<sort>, collection.map.<sort>.overview.
   const SORTS = {
-    kind: { field: 'kinds', layers: ['heritage', 'products', 'agi'], familyOf: DATA.kindFamilies || {}, numbers: DATA.kindNumbers || {}, pages: KIND_PAGES, file: (kind) => DATA.kindFamilies[kind] },
-    farming: { field: 'farmingWays', layers: ['heritage', 'farm'], familyOf: DATA.farmingFamilies || {}, numbers: DATA.farmingNumbers || {}, pages: FARMING_PAGES, file: () => 'farming' },
+    kind: { field: 'kinds', layer: 'products', layers: ['heritage', 'products', 'agi'], familyOf: DATA.kindFamilies || {}, numbers: DATA.kindNumbers || {}, pages: KIND_PAGES, file: (kind) => DATA.kindFamilies[kind] },
+    farming: { field: 'farmingWays', layer: 'farm', layers: ['heritage', 'farm'], familyOf: DATA.farmingFamilies || {}, numbers: DATA.farmingNumbers || {}, pages: FARMING_PAGES, file: () => 'farming' },
   };
 
-  /** How many members of a sort have entries: at the chosen year with the time axis on. */
-  function sortSize(sort) {
+  // The regional cuisines: an overview of them all (`cuisine` in COLLECTIONS), a page for each
+  // (cuisine:sichuan, with `cuisine` its id and `branches` their pages), a page for each branch
+  // (cuisine:shanghe, `of` the cuisine's page). A kind of food the cuisines name says so on its page
+  // (`cuisines` on the kind's). An entry has its cuisines, or branches, in `cuisines`. One of the eight,
+  // 徽菜, is also a branch of a cuisine outside them (`around`, the page of 安徽菜): its page is its
+  // own, and the overview of them all leaves the other out.
+  const CUISINE_PAGES = new Map(Object.keys(COLLECTIONS).filter((id) => COLLECTIONS[id].cuisine).map((id) => [COLLECTIONS[id].cuisine, id]));
+
+  // The pages that go by a number, by the word before it: how many digits their addresses write,
+  // what each number (and former number) is of, and the page of that.
+  const NUMBERED = {
+    kind: { digits: 4, numbers: DATA.kindNumbers || {}, pages: KIND_PAGES },
+    farming: { digits: 3, numbers: DATA.farmingNumbers || {}, pages: FARMING_PAGES },
+  };
+
+  /** How many members and families of a sort have entries: at the chosen year with the time axis on. */
+  function sortSizes(sort) {
     const at = sortAtYear(sort);
-    return at ? at.members.size : Object.keys(COLLECTIONS[sort].members).length;
+    if (at) return { members: at.members.size, families: at.families.size };
+    const members = Object.keys(COLLECTIONS[sort].members);
+    return { members: members.length, families: new Set(members.map((member) => SORTS[sort].familyOf[member])).size };
   }
 
   /** A text given in both languages ({en, zh}), in the interface's language. */
@@ -2906,18 +3356,50 @@ window.FoodMapText.ready.then(function () {
   /**
    * A collection's name in the interface's language. A national register item (one with a
    * `number`) has only its Chinese name, as an entry has, and is tagged as names are. An
-   * overview is named by its category.
+   * overview is named by its category. A cuisine has both its names in the English interface, as a
+   * place has (cuisineNames).
    */
   function collectionName(collection) {
     if (collection.kind) return t('kind.' + collection.kind);
     if (collection.overview === 'kind') return t('kinds.title');
     if (collection.farming) return t('farming.' + collection.farming);
     if (collection.overview === 'farming') return t('farming.title');
+    if (collection.cuisine) return cuisineNames(collection).join(' ');
+    if (collection.overview === 'cuisine') return t('cuisines.title');
     return collection.number ? collection.zh : collection.overview ? LAYER[collection.overview].label : bilingual(collection);
   }
 
   function collectionLang(collection) {
     return collection.number ? NAMES_TAG : TEXT.tag;
+  }
+
+  /**
+   * The names of a cuisine or branch: in the English interface its Chinese one as the map has it, then the
+   * English one (滇菜, Yunnan cuisine (Dian cuisine)); in a Chinese one its name alone. `asBranch` gives a
+   * cuisine that is a branch too (徽菜) the name that says which place it is of.
+   */
+  function cuisineNames(page, asBranch) {
+    const name = t('cuisine.' + page.cuisine + (asBranch && page.around ? '.branch' : ''));
+    return CHINESE ? [name] : [shortZh(page), name];
+  }
+
+  /** The Chinese name of a cuisine or branch without what it has in brackets: 滇菜, not 滇菜（云南菜）. */
+  const shortZh = (page) => page.zh.replace(/（.*）/, '');
+
+  /** Names from cuisineNames as they go into a line, the Chinese one tagged as such where both are there. */
+  function namesInLine(names) {
+    return names.length > 1 ? [el('span', { class: 'cuisine-zh', lang: NAMES_TAG, text: names[0] }), ' ' + names[1]] : names;
+  }
+
+  /**
+   * The classes that put a bar in the colour a cuisine or branch has on the map beside its name, where the name
+   * has a line of its own; inside a sentence it has none. An ethnic cuisine has its own colour, the others
+   * amber, paler for a cuisine than for a branch (徽菜 is one).
+   */
+  function cuisineBar(id) {
+    const page = COLLECTIONS[id];
+    const amber = page.of || page.around ? '' : ' is-whole';
+    return 'cuisine-bar' + [amber, ' is-ethnic-1', ' is-ethnic-2', ' is-ethnic-3', ' is-ethnic-4'][window.FoodMapAreas.ethnicColour(page.cuisine)];
   }
 
   /** The collections on an international list that a record is part of, each with its list. */
@@ -2975,16 +3457,46 @@ window.FoodMapText.ready.then(function () {
     return tags;
   }
 
-  /** A text from t() with a node in place of {name}: the node's text cannot go through t(). */
-  function withNode(key, values, node) {
-    const parts = t(key, Object.assign({}, values, { name: '\u0000' })).split('\u0000');
-    return [parts[0], node, parts.slice(1).join('')];
+  /**
+   * A text from t() with nodes, or texts, in place of some of what it has in braces, as a list of texts and nodes
+   * (spaceLinks): a node's text cannot go through t(). `nodes` gives them by name, or as a list for {a}, {b}…;
+   * `values` is what else the text has.
+   */
+  function linkedText(key, nodes, values) {
+    const named = Array.isArray(nodes) ? nodes.map((node, i) => [String.fromCharCode(97 + i), node]) : Object.entries(nodes);
+    const marks = Object.assign({}, values);
+    named.forEach(([name], i) => (marks[name] = '\u0000' + i + '\u0000'));
+    return spaceLinks(t(key, marks).split('\u0000').map((part, i) => (i % 2 ? named[Number(part)][1] : part)));
   }
 
   /**
-   * The name of a collection, full and official, in the interface's language, as a link to its
-   * page. A real link, so that it can also be opened in a new tab.
+   * The texts and nodes of a sentence, with a small gap between a link and a Chinese character right beside it
+   * (.gap), as Chinese has no spaces; none beside punctuation. The gap follows what stands before it, so that no
+   * line starts with one.
    */
+  function spaceLinks(parts) {
+    const chinese = /[\u3400-\u9fff]/;
+    const bracket = /[（）《》“”]/; // as wide as a character, much of it blank
+    // The link a node starts or ends with, if any.
+    const linkAt = function (node, side) {
+      while (node && !(node.classList && node.classList.contains('rec'))) node = node[side];
+      return node || null;
+    };
+    const shown = parts.filter((part) => part !== '');
+    return shown.flatMap(function (part, i) {
+      if (typeof part !== 'string') {
+        const link = linkAt(part, 'lastChild');
+        const next = shown[i + 1];
+        if (link && typeof next === 'string' && chinese.test(next[0]) && !bracket.test(link.textContent.slice(-1))) link.classList.add('gap');
+        return [part];
+      }
+      const next = shown[i + 1];
+      const link = next && typeof next !== 'string' ? linkAt(next, 'firstChild') : null;
+      if (!link || !chinese.test(part.slice(-1)) || bracket.test(link.textContent[0])) return [part];
+      return [part.slice(0, -1), el('span', { class: 'gap', text: part.slice(-1) })];
+    });
+  }
+
   /** The key a page of COLLECTIONS goes by in the address: `overview` for an overview, else `collection`. */
   function pageKey(id) {
     return COLLECTIONS[id] && COLLECTIONS[id].overview ? 'overview' : 'collection';
@@ -2999,31 +3511,22 @@ window.FoodMapText.ready.then(function () {
     const overview = at.get('overview');
     if (overview && COLLECTIONS[overview] && COLLECTIONS[overview].overview) return overview;
     const collection = at.get('collection');
-    if (collection && collection.slice(0, 5) === 'kind:') return kindPageFrom(collection);
-    if (collection && collection.slice(0, 8) === 'farming:') return farmingPageFrom(collection);
-    return collection && COLLECTIONS[collection] && !COLLECTIONS[collection].overview && !COLLECTIONS[collection].kind ? collection : null;
+    if (collection && NUMBERED[collection.split(':')[0]]) return numberedPageFrom(collection);
+    return collection && COLLECTIONS[collection] && !COLLECTIONS[collection].overview ? collection : null;
   }
 
-  /** The page of a way of farming that `farming:<number>` names, or null. */
-  function farmingPageFrom(value) {
-    const found = /^farming:(\d{1,6})$/.exec(value);
-    const farmingWay = found && (DATA.farmingNumbers || {})[String(Number(found[1]))];
-    return (farmingWay && FARMING_PAGES.get(farmingWay)) || null;
-  }
-
-  /** The page of a kind that `kind:<number>` names (also with a family before it), or null. */
-  function kindPageFrom(value) {
-    const found = /^kind:(?:[a-z-]+:)?(\d{1,6})$/i.exec(value);
-    const kind = found && (DATA.kindNumbers || {})[String(Number(found[1]))];
-    return (kind && KIND_PAGES.get(kind)) || null;
+  /** The page `kind:<number>` or another word of NUMBERED names (a kind's also with a family before its number), or null. */
+  function numberedPageFrom(value) {
+    const found = /^(?:kind:[a-z-]+|[a-z]+):(\d{1,6})$/i.exec(value);
+    const { numbers, pages } = NUMBERED[value.split(':')[0]];
+    const member = found && numbers[String(Number(found[1]))];
+    return (member && pages.get(member)) || null;
   }
 
   /** A page's id as its address writes it: a kind's number with four digits (kind:0001), a way's with three (farming:001). */
   function pageValue(id) {
-    const collection = COLLECTIONS[id];
-    if (collection && collection.kind) return 'kind:' + id.split(':')[1].padStart(4, '0');
-    if (collection && collection.farming) return 'farming:' + id.split(':')[1].padStart(3, '0');
-    return id;
+    const [word, number] = id.split(':');
+    return NUMBERED[word] && /^\d+$/.test(number || '') ? word + ':' + number.padStart(NUMBERED[word].digits, '0') : id;
   }
 
   /**
@@ -3039,7 +3542,7 @@ window.FoodMapText.ready.then(function () {
   }
 
   /**
-   * A link to a collection's page: a real link to a public page (isPublic), whose address is the
+   * A link to a collection's page, by its name in full: a real link to a public page (isPublic), whose address is the
    * one the page shows once opened (addressFor), so that it has one address; otherwise a button.
    * A plain click opens the page in place either way; on a real link, a click with a key held or
    * another button is left to the browser (a new tab or window).
@@ -3047,8 +3550,12 @@ window.FoodMapText.ready.then(function () {
   function collectionLink(id) {
     const lang = collectionLang(COLLECTIONS[id]);
     const text = collectionName(COLLECTIONS[id]);
-    if (!isPublic(id)) return el('button', { type: 'button', class: 'rec', lang: lang, text: text, onclick: () => openCollection(id) });
+    if (!isPublic(id)) {
+      const names = COLLECTIONS[id].cuisine ? namesInLine(cuisineNames(COLLECTIONS[id])) : [text];
+      return el('button', { type: 'button', class: 'rec', lang: lang, onclick: () => openCollection(id) }, ...names);
+    }
     return el('a', {
+      class: 'rec', // so that the two look the same
       href: '?' + addressFor({ collection: id }),
       lang: lang,
       text: text,
@@ -3088,15 +3595,15 @@ window.FoodMapText.ready.then(function () {
    */
   function recognitionLine(record, x) {
     if (x.collection.names) return annexLine(record, x);
-    if (!x.collection.sites) return withNode('recognition.part', { year: x.collection.year }, collectionLink(x.id));
+    if (!x.collection.sites) return linkedText('recognition.part', { name: collectionLink(x.id) }, { year: x.collection.year });
     const id = record.entry || record.id;
     const site = Object.values(x.collection.sites).find((one) => one.members.indexOf(id) >= 0);
     if (!site) return [collectionLink(x.id)];
     if (site.members.length === 1) {
       // In Chinese, the name FAO designated it under, where that is not the entry's own title. In
       // English the facts above already give FAO's name, as the official English name.
-      if (CHINESE && site.zh && site.zh !== record.title) return withNode('recognition.siteNamed', { year: site.year, site: site.zh }, collectionLink(x.id));
-      return withNode('recognition.site', { year: site.year }, collectionLink(x.id));
+      if (CHINESE && site.zh && site.zh !== record.title) return linkedText('recognition.siteNamed', { name: collectionLink(x.id) }, { year: site.year, site: site.zh });
+      return linkedText('recognition.site', { name: collectionLink(x.id) }, { year: site.year });
     }
     // The other entries of the site, each a link to its page: by English name in English, as their
     // pages head their facts, by name in Chinese.
@@ -3106,10 +3613,7 @@ window.FoodMapText.ready.then(function () {
         const partner = (x.collection.partners || {})[one] || { title: one, region: null };
         return partnerLink(one, partner);
       });
-    const others = joinNodes(links);
-    const line = withNode('recognition.sitePart', { year: site.year, site: CHINESE ? site.zh || site.en : site.en, others: '\u0001' }, collectionLink(x.id));
-    // {others} is a node too: split the texts around it.
-    return line.flatMap((part) => (typeof part === 'string' && part.indexOf('\u0001') >= 0 ? [part.split('\u0001')[0], others, part.split('\u0001').slice(1).join('')] : [part]));
+    return linkedText('recognition.sitePart', { name: collectionLink(x.id), others: joinNodes(links) }, { year: site.year, site: CHINESE ? site.zh || site.en : site.en });
   }
 
   /**
@@ -3122,16 +3626,22 @@ window.FoodMapText.ready.then(function () {
     if (!key) return [collectionLink(x.id)];
     const annex = key.split('-')[0];
     const named = x.collection.names[key].zh;
-    if (named !== record.title) return withNode('recognition.annexNamed.' + annex, { site: named }, collectionLink(x.id));
-    return withNode('recognition.annex.' + annex, {}, collectionLink(x.id));
+    if (named !== record.title) return linkedText('recognition.annexNamed.' + annex, { name: collectionLink(x.id) }, { site: named });
+    return linkedText('recognition.annex.' + annex, { name: collectionLink(x.id) });
   }
 
-  /** Nodes joined as a list: "a, b and c" in English, 甲、乙、丙 in Chinese. */
+  /** Nodes joined as a list: "a, b and c" in English, 甲、乙、丙 in Chinese. No line starts with a comma. */
   function joinNodes(nodes) {
     const list = el('span');
     nodes.forEach(function (node, i) {
-      if (i) list.append(CHINESE ? '、' : i === nodes.length - 1 ? ' and ' : ', ');
-      list.append(node);
+      const left = nodes.length - 1 - i;
+      if (!left || (left === 1 && !CHINESE)) {
+        list.append(...(left ? [node, ' and '] : [node]));
+        return;
+      }
+      const item = el('span', { class: 'with-comma' });
+      item.append(node, CHINESE ? '、' : ',');
+      list.append(item, CHINESE ? el('wbr') : ' ');
     });
     return list;
   }
@@ -3162,8 +3672,12 @@ window.FoodMapText.ready.then(function () {
     const props = { lang: text ? TEXT.tag : english ? 'en' : NAMES_TAG, text: text || (english ? partner.en : partner.title) };
     return addresslessLink(props, function () {
       if (!partner.region) return;
+      const opener = entryFromCollection();
+      const before = state.metricBefore; // the place chosen on the way would drop it, as it drops the opener
       selectRegion(partner.region, { fly: false });
       state.item = id;
+      state.metricBefore = before;
+      passOpener(opener, id);
       showItem(id, { search: true });
     });
   }
@@ -3236,27 +3750,50 @@ window.FoodMapText.ready.then(function () {
   //
   // At ?collection=<id> (an overview at ?overview=heritage), with no place chosen: the collection's facts, its entries, grouped by
   // province, and its parts that are not on the map. The entries come from js/data/collections.js,
-  // loaded when a page first needs them. Its back line, Esc and X return to where it was opened
-  // from; choosing a place leaves it, as it leaves an entry's page.
+  // loaded when a page first needs them. Choosing a place leaves it, as it leaves an entry's page.
+  //
+  // The line above a title, and Esc, go one level up (pageAbove), wherever the page was opened
+  // from: a branch to its cuisine, a kind to the overview of kinds. A page right under the whole
+  // map (an overview, the China–EU agreement's names) has no line, as a province has none: the
+  // close button leaves it, and Esc goes to the whole map. Where the reader was before is the
+  // browser's to say, with its back button.
 
-  let collectionFrom = null; // { region, item, entry }: where the collection's page was opened from
-  // { item, collection, from }: an entry opened from a collection's page, whose back line, Esc and X
-  // return to that page (and from there to where the page was opened from).
+  // { item, collection }: an entry opened from a collection's page, which is what the entry is in
+  // while that page is being browsed; any other entry is in its place. An entry opened from that
+  // entry's page takes it over (passOpener, `passed`) if the page lists it too. A dot, search, or
+  // a place drops it.
   let entryFrom = null;
   let collectionsLoad = null;
 
-  /** `entryFrom`, while the entry it names is the one shown. */
+  /** `entryFrom`, while the entry it names is the one shown, and the page it names lists it. */
   function entryFromCollection() {
-    return entryFrom && entryFrom.item === state.item && COLLECTIONS[entryFrom.collection] ? entryFrom : null;
+    if (!entryFrom || entryFrom.item !== state.item || !COLLECTIONS[entryFrom.collection]) return null;
+    const known = entryFrom.passed && entryById.get(entryFrom.item);
+    return known && !listsEntry(entryFrom.collection, known) ? null : entryFrom;
   }
 
-  /** Where a page was opened from, as plain data for the browser's history and the session. */
-  function plainFrom(from) {
-    return from ? { region: from.region || null, item: from.item || null, entry: plainEntry(from.entry), collection: from.collection || null, from: plainFrom(from.from) } : null;
+  /** Give another entry, opened from an entry's page, the collection's page `opener` names. */
+  function passOpener(opener, id) {
+    entryFrom = opener ? { item: id, collection: opener.collection, passed: opener.item !== id || Boolean(opener.passed) } : null;
   }
 
-  function plainEntry(entry) {
-    return entry ? { item: entry.item, collection: entry.collection, from: plainFrom(entry.from) } : null;
+  /** Whether a collection's page lists an entry. */
+  function listsEntry(id, entry) {
+    const page = COLLECTIONS[id];
+    const record = entry.record;
+    if (page.cuisine) {
+      // It also lists its ingredients' entries.
+      const file = window.FOODMAP_CUISINES;
+      const own = cuisinesOn(id);
+      return (record.cuisines || []).some((one) => own.indexOf(one) !== -1) || Boolean(file && cuisineFoods(file, id).some((row) => (row.entry || row.id) === record.id));
+    }
+    if (page.kind) return (record.kinds || []).indexOf(page.kind) !== -1;
+    if (page.farming) return (record.farmingWays || []).indexOf(page.farming) !== -1;
+    if (page.number) return record.id.indexOf(id + ':') === 0;
+    if (page.batch) return record.batch === page.batch;
+    // The heritage overview lists the entries that no register item's page holds.
+    if (page.overview) return page.overview === 'heritage' && Boolean(entry.layer && entry.layer.key === 'heritage') && !COLLECTIONS[record.id.split(':').slice(0, 2).join(':')];
+    return (record.collections || []).indexOf(id) !== -1;
   }
 
   function loadCollections() {
@@ -3288,8 +3825,43 @@ window.FoodMapText.ready.then(function () {
     return kindLoads.get(family);
   }
 
+  let cuisinesLoad = null;
+
+  /** What the cuisines' pages hold: { facts: { page id: ... }, members: the entries of every cuisine }. */
+  function loadCuisines() {
+    if (!cuisinesLoad) {
+      cuisinesLoad = loadScript('js/data/cuisines.js?v=' + DATA.cuisinesVersion).then(function () {
+        const file = window.FOODMAP_CUISINES;
+        if (!file) throw new Error('nothing in js/data/cuisines.js');
+        TEXT.localise(file);
+        return file;
+      });
+      cuisinesLoad.catch(() => (cuisinesLoad = null)); // tried again next time
+    }
+    return cuisinesLoad;
+  }
+
+  /** The cuisine and its branches, by id, whose entries a cuisine's page holds; a branch's page, its own. */
+  function cuisinesOn(id) {
+    const page = COLLECTIONS[id];
+    return [page.cuisine].concat((page.branches || []).map((branch) => COLLECTIONS[branch].cuisine));
+  }
+
+  /** The entries of a cuisine's or a branch's page, from the cuisines' file. */
+  function cuisineMembers(file, id) {
+    const own = cuisinesOn(id);
+    return file.members.filter((row) => row.cuisines.some((one) => own.indexOf(one) !== -1));
+  }
+
+  /** The entries a cuisine's or a branch's ingredients lead to, in the order of the ingredients. */
+  function cuisineFoods(file, id) {
+    return (file.facts[id].foods || []).map((food) => file.foods.find((row) => row.id === food));
+  }
+
   /** A collection's entries and its parts not on the map, { members, absent }, once they are in. */
   function membersOf(id) {
+    // A dish has no place of its own on the map, so a cuisine's rings are for its other entries and its ingredients'.
+    if (COLLECTIONS[id].cuisine) return loadCuisines().then((file) => ({ members: cuisineMembers(file, id).filter((row) => row.layer !== 'dishes').concat(cuisineFoods(file, id)), absent: [] }));
     const kind = COLLECTIONS[id].kind;
     if (kind) return loadKindFamily(DATA.kindFamilies[kind]).then((rows) => ({ members: rows.filter((row) => row.kinds.indexOf(kind) !== -1), absent: [] }));
     const farmingWay = COLLECTIONS[id].farming;
@@ -3297,44 +3869,80 @@ window.FoodMapText.ready.then(function () {
     return loadCollections().then((file) => file[id]);
   }
 
-  /** Open a collection's page, remembering where from, unless one is already open. */
+  /**
+   * The page of the cuisine a page is a branch of, or null. 辽菜, reached through 东北菜 alone, is
+   * as a branch of it here; 徽菜 and 淮扬菜, of the eight, are not.
+   */
+  function cuisineOver(id) {
+    const page = COLLECTIONS[id];
+    return page.of || (COLLECTIONS.cuisine.cuisines.indexOf(id) === -1 && page.around) || null;
+  }
+
+  /** The page one level above a collection's page, or null where that is the whole map. */
+  function pageAbove(id) {
+    const page = COLLECTIONS[id];
+    if (page.cuisine) return cuisineOver(id) || 'cuisine';
+    if (page.kind) return 'kind';
+    if (page.farming) return 'farming';
+    if (page.number) return 'heritage';
+    if (page.batch) return 'farm';
+    // An international collection: the overview of its entries' category, which lists it. GI products have none.
+    if (page.list && COLLECTIONS[page.layer]) return page.layer;
+    return null;
+  }
+
+  /** Open a collection's page. */
   function openCollection(id) {
     if (!COLLECTIONS[id]) return;
-    if (!state.collection) collectionFrom = { region: state.region, item: state.item, entry: entryFromCollection() };
-    // From another collection's page (an overview's), whose back line still leads where it did.
-    else if (state.collection !== id) collectionFrom = { region: null, item: null, entry: null, collection: state.collection, from: collectionFrom };
     state.collection = id;
     state.item = null;
     selectRegion(null, { fly: true, keepCollection: true });
   }
 
-  /** Leave a collection's page for where it was opened from: an entry, a place or the whole map. */
-  function closeCollection() {
-    const from = collectionFrom || { region: null, item: null };
-    if (from.collection && COLLECTIONS[from.collection]) {
-      collectionFrom = from.from || null;
-      state.collection = from.collection;
+  /**
+   * One level up from the page shown, as the line above its title says (and Esc): from an entry to
+   * the collection's page it is browsed from, or its place, where it stays marked; from a
+   * collection's page to the one above it; from a place to the place above. What is above keeps
+   * its scroll position from when it was last shown.
+   */
+  function goUp() {
+    const opener = entryFromCollection();
+    const above = state.collection ? pageAbove(state.collection) : opener ? opener.collection : null;
+    const toPlace = !above && Boolean(state.item);
+    goingUp = true;
+    if (above) openCollection(above);
+    else if (toPlace) {
       state.item = null;
-      selectRegion(null, { fly: true, keepCollection: true });
-      return;
-    }
-    collectionFrom = null;
-    state.collection = null;
-    state.item = from.item;
-    entryFrom = from.item ? from.entry || null : null;
-    selectRegion(from.region, { fly: true, keepItem: true });
-    if (from.item) showItem(from.item);
+      entryFrom = null;
+      renderPanel();
+      syncUrl();
+    } else selectRegion(state.collection ? null : parentOf(state.region), { fly: true });
+    goingUp = false;
+    restoreScroll(shownScroll.get(panelShows));
+    if (toPlace) revealFocus();
   }
 
-  /** Open a member's own page at its own place, as search does; its back line leads back here. */
+  /** Open a member's own page at its own place, as search does; the line above it leads back up here. */
   function openMember(member) {
     const id = member.entry || member.id; // a ring on any place of an entry opens the entry
-    const back = { item: id, collection: state.collection, from: collectionFrom };
-    collectionFrom = null;
+    const back = { item: id, collection: state.collection };
+    const before = state.metricBefore;
     selectRegion(member.region, { fly: false });
     state.item = id;
+    state.metricBefore = before;
     entryFrom = back;
     showItem(id, { search: true });
+  }
+
+  /** A button that opens a member's page (openMember): its name, or the one given for it, and any list tags. */
+  function memberButton(member, name) {
+    return el('button', { type: 'button', class: 'rec', title: t('record.show'), onclick: () => openMember(member) }, name || member.title, ...listTags(member));
+  }
+
+  /** The line under an entry's name, or null: its parts, texts or nodes, with a dot between them; what is empty is left out. */
+  function metaLine(parts) {
+    const shown = parts.filter(Boolean);
+    return shown.length ? el('span', { class: 'meta' }, ...shown.flatMap((part, i) => (i ? [' · ', part] : [part]))) : null;
   }
 
   /**
@@ -3347,11 +3955,10 @@ window.FoodMapText.ready.then(function () {
    */
   function memberRow(member, designated, annex, item) {
     // Only a batch's rows carry `collections`: a batch is partly on an international list.
-    const button = el('button', { type: 'button', class: 'rec', title: t('record.show'), onclick: () => openMember(member) }, (item && member.part) || member.title, ...listTags(member));
     return el(
       'li',
       null,
-      button,
+      memberButton(member, item && member.part),
       el('span', {
         class: 'meta',
         text: [item && item.alike ? '' : sortOf(member), member.where, member.earlier || member.since, designated ? t('collection.designatedIn', { year: designated }) : '', annex ? t('collection.inForce.' + annex) : '']
@@ -3367,11 +3974,10 @@ window.FoodMapText.ready.then(function () {
    * earliest its sources give.
    */
   function kindRow(member) {
-    const button = el('button', { type: 'button', class: 'rec', title: t('record.show'), onclick: () => openMember(member) }, member.title, ...listTags(member));
     const ours = (text) => el('span', { lang: TEXT.tag, text: text });
     const year = member.earlier || member.since;
     const parts = [(member.kinds || []).length > 1 ? ours(kindNames(member.kinds)) : (member.farmingWays || []).length > 1 ? ours(farmingWayNames(member.farmingWays)) : null, ours(layerAt(member, LAYER[member.layer] || LAYER.products).one), member.where, year ? String(year) : null];
-    return el('li', null, button, el('span', { class: 'meta' }, ...parts.filter(Boolean).flatMap((part, i) => (i ? [' · ', part] : [part]))));
+    return el('li', null, memberButton(member), metaLine(parts));
   }
 
   /** The annex an entry is named in, for a collection of an agreement's names; otherwise none. */
@@ -3388,39 +3994,30 @@ window.FoodMapText.ready.then(function () {
 
   function renderCollection(id) {
     const collection = COLLECTIONS[id];
-    const from = collectionFrom || { region: null, item: null };
-    const fromEntry = from.item ? entryById.get(from.item) : null;
-    const fromUnit = place(from.region);
-    const fromCollection = from.collection && COLLECTIONS[from.collection];
-    const back = fromCollection ? collectionName(fromCollection) : fromEntry ? fromEntry.record.title : fromUnit ? fullName(fromUnit) : t('trail.root');
-    if (((from.item && !fromEntry) || (from.region && !fromUnit)) && !from.fetched) {
-      // After a switch of layout or language, the entry or place it was opened from is not
-      // loaded yet: fetch its province's files, then draw the page again, so the back line names it.
-      from.fetched = true;
-      const province = provinceById.get(provinceIdOf(from.region));
-      if (province) {
-        Promise.all([loadRecords(province), opens(province) ? loadKids(province) : null]).then(function () {
-          if (state.collection === id && collectionFrom === from) renderPanel();
-        }, () => null);
-      }
-    }
+    const above = pageAbove(id);
 
     panel.textContent = '';
     const title = el('div', { class: 'panel-title' });
-    title.append(backLine(back, closeCollection));
-    title.append(el('h2', { lang: collectionLang(collection), text: collectionName(collection) }));
+    if (above) title.append(upLine(collectionName(COLLECTIONS[above])));
+    const names = collection.cuisine ? cuisineNames(collection) : [];
+    const bar = collection.cuisine ? cuisineBar(id) : null; // beside the name and the line under it
+    if (names.length > 1) title.append(el('h2', { class: bar }, el('span', { lang: NAMES_TAG, text: names[0] }), el('span', { class: 'en', text: names[1] })));
+    else title.append(el('h2', { class: bar, lang: collectionLang(collection), text: collectionName(collection) }));
     // A register item whose entries share a kind, or a family of kinds, names it, as an entry's
     // page names the entry's.
     const itemLine = collection.number ? [t('collection.item'), collection.alike ? sortOf(collection) : collection.family ? t('kind.family.' + collection.family) : ''].filter(Boolean).join(' · ') : '';
     const kindLine = collection.kind ? t('collection.kind') + ' · ' + t('kind.family.' + DATA.kindFamilies[collection.kind]) : '';
     const farmingLine = collection.farming ? t('collection.farming') + ' · ' + t('farming.family.' + DATA.farmingFamilies[collection.farming]) : '';
-    title.append(el('p', { class: 'kind', lang: TEXT.tag, text: collection.kind ? kindLine : collection.farming ? farmingLine : collection.number ? itemLine : collection.batch ? t('collection.batch') : collection.overview ? t('collection.overview') : bilingual(LISTS[collection.list]) }));
-    panel.append(
-      el('div', { class: 'panel-head' }, title, el('button', { type: 'button', class: 'close', 'aria-label': t('back.to', { place: back }), title: t('tip.key', { label: t('back.to', { place: back }), key: 'X' }), onclick: closeCollection }, crossIcon()))
-    );
+    if (id.split(':')[0] === 'cuisine') title.append(el('p', { class: bar ? 'kind ' + bar : 'kind' }, ...cuisineLine(collection)));
+    else title.append(el('p', { class: 'kind', lang: TEXT.tag, text: collection.kind ? kindLine : collection.farming ? farmingLine : collection.number ? itemLine : collection.batch ? t('collection.batch') : collection.overview ? t('collection.overview') : bilingual(LISTS[collection.list]) }));
+    panel.append(panelHead(title));
 
     if (SORTS[collection.overview]) {
       renderSortOverview(collection.overview, collection);
+      return;
+    }
+    if (id === 'cuisine' || collection.cuisine) {
+      renderCuisinePage(id, collection);
       return;
     }
     if (collection.overview) {
@@ -3457,10 +4054,10 @@ window.FoodMapText.ready.then(function () {
           return t('collection.kind.products', { n: n, part: part });
         };
         const by = LAYERS.filter((layer) => at.by[layer.key]).map((layer) => el('span', { class: 'line', text: countLine(layer) }));
-        facts.append(el('dt', { text: t('collection.kind.categories') }), el('dd', null, ...by));
+        if (by.length) facts.append(el('dt', { text: t('collection.kind.categories') }), el('dd', null, ...by));
         head.append(facts);
         head.append(el('p', { class: 'hint', text: t('collection.hint.kind') }));
-        head.append(el('p', { class: 'hint', text: t('collection.map.kind', { family: t('kind.entries.' + DATA.kindFamilies[collection.kind]) }) }));
+        if (at.count) head.append(el('p', { class: 'hint', text: t('collection.map.kind', { family: t('kind.entries.' + DATA.kindFamilies[collection.kind]) }) }));
       } else if (collection.batch) {
         // A batch of the national list of farm heritage: when and by whom it was announced, and its
         // entries on the map.
@@ -3512,9 +4109,16 @@ window.FoodMapText.ready.then(function () {
     if (!timeline.enabled) drawFacts(collectionAt(collection, null));
 
     // The entries and the parts not on the map arrive with the collections' file (a kind's, with
-    // its family's). A kind is the map's own, so its page names no source.
+    // its family's). A kind is the map's own, so its page names no source, but for what the
+    // cuisines that name it say, which comes before its entries, with its sources after them.
+    const cuisinesBox = el('div');
     const more = el('div', null, el('p', { class: 'hint', text: t('common.loading') }));
-    panel.append(more);
+    panel.append(cuisinesBox, more);
+    if (collection.cuisines) {
+      const after = el('div');
+      panel.append(after);
+      renderKindCuisines(cuisinesBox, after, id);
+    }
 
     if (!collection.kind && !collection.farming) {
       const src = section(t('sources.title'), null);
@@ -3529,6 +4133,8 @@ window.FoodMapText.ready.then(function () {
         // One row for each entry; with the time axis on, each entry there at the chosen year.
         const shown = timeline.enabled ? own.members.filter((member) => inCollectionAt(collection, member)) : own.members;
         if (timeline.enabled) drawFacts(collectionAt(collection, shown));
+        // A kind with no entries, which has a page for what the cuisines say of it.
+        if (!shown.length && collection.cuisines) return;
         const members = section(t('collection.members'), shown.length);
         const byProvince = new Map();
         for (const member of shown) {
@@ -3609,6 +4215,7 @@ window.FoodMapText.ready.then(function () {
    * none then are left out.
    */
   function renderOverviewOf(id, collection) {
+    pointRow(null, true); // nothing of the page before is pointed at
     const drawNote = function (figures) {
       const note = !figures.count
         ? t('count.none')
@@ -3623,12 +4230,9 @@ window.FoodMapText.ready.then(function () {
     if (!timeline.enabled) drawNote(collection);
     // Farm heritage is also listed by way of farming, and heritage by kind of food, each on an
     // overview of its own.
-    if (id === 'farm' && COLLECTIONS.farming) panel.append(el('p', { class: 'hint' }, ...withNode('collection.overview.farming.link', {}, collectionLink('farming'))));
+    if (id === 'farm' && COLLECTIONS.farming) panel.append(el('p', { class: 'hint' }, ...linkedText('collection.overview.farming.link', { name: collectionLink('farming') })));
     if (id === 'heritage' && COLLECTIONS.kind && COLLECTIONS.farming) {
-      // Two links in one sentence: the text is split where each goes.
-      const [before, rest] = t('collection.overview.heritage.link', { kinds: '\u0000', farming: '\u0001' }).split('\u0000');
-      const [between, after] = rest.split('\u0001');
-      panel.append(el('p', { class: 'hint' }, before, collectionLink('kind'), between, collectionLink('farming'), after));
+      panel.append(el('p', { class: 'hint' }, ...linkedText('collection.overview.heritage.link', { kinds: collectionLink('kind'), farming: collectionLink('farming') })));
     }
     const more = el('div', null, el('p', { class: 'hint', text: t('common.loading') }));
     panel.append(more);
@@ -3657,23 +4261,31 @@ window.FoodMapText.ready.then(function () {
           if (!rows.length) continue;
           const sec = section(t('collection.overview.section.' + part.key), entriesOf(rows).size);
           const list = el('ul', { class: 'records' });
-          for (const row of rows) list.append(row.collection ? collectionRow(row.collection, membersAt(row.collection)) : overviewEntryRow(row));
+          for (const row of rows) {
+            const what = row.collection ? { on: id, page: row.collection } : { on: id, entry: row };
+            list.append(rowShows(row.collection ? collectionRow(row.collection, membersAt(row.collection)) : overviewEntryRow(row), () => pointRow(what)));
+          }
           sec.append(list);
           more.append(sec);
         }
-        // How many of this category's entries each international collection holds.
+        // How many of this category's entries each international collection holds, under its list's name.
         const international = own.international
           .map((row) => ({ collection: row.collection, n: timeline.enabled ? membersAt(row.collection).filter((member) => member.id.startsWith(id + ':')).length : row.n }))
           .filter((row) => row.n);
         if (international.length) {
           const sec = section(t('collection.overview.international'), null);
-          const list = el('ul', { class: 'records' });
+          const lists = new Map();
           for (const row of international) {
+            const of = COLLECTIONS[row.collection].list;
+            if (!lists.has(of)) {
+              lists.set(of, el('ul', { class: 'records' }));
+              const name = textShows(el('span', { lang: TEXT.tag, text: bilingual(LISTS[of]) }), () => pointRow({ on: id, list: of }));
+              sec.append(el('h4', null, name), lists.get(of));
+            }
             const link = collectionLink(row.collection);
-            link.className = 'rec';
-            list.append(el('li', null, link, el('span', { class: 'meta', text: t('collection.overview.alsoIn', { n: row.n }) })));
+            const li = el('li', null, link, el('span', { class: 'meta', text: t('collection.overview.alsoIn', { n: row.n }) }));
+            lists.get(of).append(rowShows(li, () => pointRow({ on: id, page: row.collection })));
           }
-          sec.append(list);
           more.append(sec);
         }
       },
@@ -3760,6 +4372,7 @@ window.FoodMapText.ready.then(function () {
    * so the row never wraps anew. The row folds to its first line (pickRow).
    */
   function renderSortOverview(sort, collection) {
+    pointRow(null, true); // nothing of the page before is pointed at
     const { familyOf, pages } = SORTS[sort];
     const open = chosen[sort];
     const at = sortAtYear(sort);
@@ -3817,10 +4430,12 @@ window.FoodMapText.ready.then(function () {
       const body = el('div', { class: 'fold-body', id: 'fold-' + sort + '-' + family });
       const button = el(
         'button',
-        { type: 'button', class: 'fold', 'aria-controls': body.id },
+        { type: 'button', class: 'fold is-shown', 'aria-controls': body.id },
         el('span', { class: 'fold-title', text: t(sort + '.family.' + family) }),
         el('span', { class: 'count', text: String(familyCount(family)) })
       );
+      const ring = () => pointRow({ on: sort, family: family });
+      for (const part of button.children) showsOnMap(part, ring);
       button.addEventListener('click', function () {
         toggle(family);
       });
@@ -3833,15 +4448,1039 @@ window.FoodMapText.ready.then(function () {
       const list = el('ul', { class: 'records' });
       for (const member of members) {
         if (familyOf[member] !== family) continue;
-        const link = collectionLink(pages.get(member));
-        link.className = 'rec';
-        list.append(el('li', null, link, el('span', { class: 'meta', text: t('collection.overview.entries', { n: memberCount(member) }) })));
+        const li = el('li', null, collectionLink(pages.get(member)), el('span', { class: 'meta', text: t('collection.overview.entries', { n: memberCount(member) }) }));
+        list.append(rowShows(li, () => pointRow({ on: sort, page: pages.get(member) })));
       }
       body.append(list);
       panel.append(el('section', { class: 'panel-section is-foldable' }, el('h3', null, button), body));
     }
     show();
     picks.lay();
+  }
+
+  // ---------- cuisines ----------
+
+  /** The line under a cuisine page's title: what the page is of, a branch's with a link to its cuisine. */
+  function cuisineLine(page) {
+    if (page.of) return linkedText('collection.cuisine.branch', { name: cuisineLink(page.of) });
+    const line = t(page.cuisine ? 'collection.cuisine' : 'collection.overview');
+    return page.around ? [line + ' · ', ...linkedText('collection.cuisine.branch', { name: cuisineLink(page.around) })] : [line];
+  }
+
+  /**
+   * The pages of the cuisines, drawn under the title renderCollection has put up once their file is
+   * in: the overview of them all, a cuisine's and a branch's.
+   */
+  function renderCuisinePage(id, collection) {
+    const more = el('div', null, el('p', { class: 'hint', text: t('common.loading') }));
+    panel.append(more);
+    loadCuisines().then(
+      function (file) {
+        if (state.collection !== id || !more.isConnected) return;
+        more.textContent = '';
+        if (collection.cuisine) renderCuisine(more, file, id, collection);
+        else renderCuisines(more, file, collection);
+      },
+      function (error) {
+        console.warn(error.message);
+        if (more.isConnected) more.textContent = '';
+      }
+    );
+  }
+
+  /** The entries of a cuisine's or a branch's page, at the chosen year with the time axis on. */
+  function cuisineEntries(file, id) {
+    return cuisineMembers(file, id).filter((member) => inCollectionAt(COLLECTIONS[id], member));
+  }
+
+  /** A row for a cuisine or a branch: its name as a link, and the lines under it, each a list of nodes. */
+  function cuisineRow(id, ...lines) {
+    return el('li', null, el('div', { class: cuisineBar(id) }, collectionLink(id), ...lines.map((line) => el('span', { class: 'meta' }, ...line))));
+  }
+
+  /**
+   * Cuisines and branches in a list, a line for each with a bar in its colour, the branches indented under
+   * their cuisine beside its bar. A row is [the page's id, whether it is a branch of the cuisine before it,
+   * the nodes after its name, if any]. A branch out of its cuisine's provinces (彝菜 in 四川) is a line of its own.
+   */
+  function cuisineList(rows) {
+    const list = el('ul', { class: 'cuisine-list' });
+    let branches = null; // the list of the last cuisine's branches
+    for (const [id, under, more] of rows) {
+      const item = el('li', { class: cuisineBar(id) }, el('span', { class: 'cuisine-text' }, cuisineLink(id, under), ...(more || [])));
+      if (!under) {
+        list.append(item);
+        branches = null;
+        continue;
+      }
+      if (!branches) list.lastElementChild.append(branches = el('ul'));
+      branches.append(item);
+    }
+    return list;
+  }
+
+  /** A place of a cuisine as a link that opens it: a county after its city, as on an entry's page, but not beside that city's own name (`within`). */
+  function areaLink(one, within) {
+    const city = one.city && one.city.id !== within ? TEXT.writtenAs(one.city.id, 'name', one.city.name) : '';
+    return addresslessLink({ text: city + placeName(one.id, one.name, one.en, one.tag) }, () => selectRegion(one.id, { fly: true }));
+  }
+
+  /**
+   * How much of a place a cuisine has, in the page's language, as `linkedText` gives it: all but some parts named
+   * (婺源县 of 赣菜), all but a number of its counties, or only that number of them; nothing for all of it.
+   */
+  function areaShare(one, nodeOf) {
+    if (one.except) return linkedText('cuisine.except', [joinNodes(one.except.map(nodeOf))]);
+    if (one.less) return [t('cuisine.less', { n: one.less })];
+    return one.n ? [t('cuisine.counties', { n: one.n })] : [];
+  }
+
+  /** The places of a cuisine, as links. */
+  function areaLinks(facts) {
+    return el('span', { class: 'places', lang: NAMES_TAG }, ...facts.area.map((one) => el('span', null, areaLink(one), ...areaShare(one, (part) => areaLink(part, one.id)))));
+  }
+
+  /** The places of a cuisine as plain text, for a list of cuisines. */
+  function areaText(facts) {
+    const name = (one) => TEXT.writtenAs(one.id, 'name', one.name);
+    return facts.area.map((one) => name(one) + areaShare(one, (part) => document.createTextNode(name(part))).map((part) => part.textContent || part).join('')).join('、');
+  }
+
+  /** The cuisines and branches that share some of a cuisine's places, a line for each, with where or in how many counties. */
+  function sharedList(facts) {
+    const list = cuisineList(
+      facts.shared.map(function ([id, n, province]) {
+        // All of a province goes by its name (澳门), left out where that is all the area there is.
+        if (province) return [id, false, facts.area.length > 1 ? [el('span', { class: 'counties' }, ...linkedText('cuisine.sharedIn', [areaLink(province)]))] : []];
+        return [id, false, [el('span', { class: 'counties', text: t('cuisine.counties', { n: n }) })]];
+      })
+    );
+    list.querySelectorAll('.cuisine-text').forEach((text, i) => showsArea(text, facts.shared[i][0], true)); // in the rows' order
+    return list;
+  }
+
+  /** On what a cuisine's area rests where it follows the census, and the places set apart from that. */
+  function censusLine(census) {
+    const line = el('p', { class: 'hint' }, t('cuisine.census', { n: census.peoples }));
+    if (census.byHand) line.append(CHINESE ? '' : ' ', ...linkedText('cuisine.census.byHand', [joinNodes(census.byHand.map((one) => areaLink(one)))], { n: census.byHand.length }));
+    return line;
+  }
+
+  /**
+   * The lines on the branches and cuisines next door that a page's cuisine influences, on what influences the page's, and
+   * on those it is close to. A cuisine's page names the branch of it that each is about, as plain text: its links
+   * are to the neighbours, and its own branches are linked further down.
+   */
+  function neighbourLines(facts) {
+    const line = (key, nodes, values) => el('p', { class: 'hint' }, ...linkedText(key, nodes, values));
+    const link = (one) => branchLink(one.page);
+    const own = (id) => el('span', { lang: TEXT.tag }, ...namesInLine(cuisineNames(COLLECTIONS[id], true)));
+    const cityName = (city) => placeName(city.id, city.name, city.en);
+    const inCity = (key) => (one) => (one.city ? el('span', null, ...linkedText(key, [link(one), cityName(one.city)])) : link(one));
+    const out = [];
+    // The strong influences first, then the plain ones, which are not said to be strong.
+    for (const plain of [false, true]) {
+      const influences = (facts.influences || []).filter((one) => !!one.plain === plain);
+      for (const by of new Set(influences.map((one) => one.by))) {
+        const some = influences.filter((one) => one.by === by);
+        const nodes = [joinNodes(some.map(inCity('cuisine.influences.in')))];
+        const key = plain ? 'cuisine.influences.plain' : 'cuisine.influences';
+        out.push(by ? line(key + '.by', nodes.concat(own(by)), { n: some.length }) : line(key, nodes, { n: some.length }));
+      }
+    }
+    if (facts.influenced) {
+      const city = facts.influenced[0].city;
+      // All of them in one city: it is named once.
+      const oneCity = city && facts.influenced.length > 1 && facts.influenced.every((one) => one.city && one.city.id === city.id);
+      const nodes = oneCity ? [joinNodes(facts.influenced.map(link)), cityName(city)] : [joinNodes(facts.influenced.map(inCity('cuisine.influenced.in')))];
+      const mild = facts.influenced.some((one) => one.mild);
+      if (oneCity) out.push(line('cuisine.influenced.city', nodes));
+      else if (facts.influenced.every((one) => one.by)) {
+        // Each through a branch of its own: the cuisines first, then their branches, in the same order.
+        const branches = joinNodes(facts.influenced.map((one) => branchLink(one.by)));
+        out.push(line(mild ? 'cuisine.influenced.mild.by' : 'cuisine.influenced.by', nodes.concat(branches), { n: facts.influenced.length }));
+      } else out.push(line(mild ? 'cuisine.influenced.mild' : 'cuisine.influenced', nodes));
+    }
+    for (const one of facts.alike || []) out.push(one.of ? line('cuisine.alike.' + one.how + '.of', [link(one), own(one.of)]) : line('cuisine.alike.' + one.how, [link(one)]));
+    return out;
+  }
+
+  /** What a branch's "also" line links: an entry, or a place with its English name after. */
+  function alsoLink(one) {
+    if (one.title) {
+      const link = memberButton(one);
+      link.lang = NAMES_TAG;
+      return link;
+    }
+    return el('button', { type: 'button', class: 'rec', lang: NAMES_TAG, text: placeName(one.id, one.name, one.en, one.tag), onclick: () => selectRegion(one.id, { fly: true }) });
+  }
+
+  /** A food's name inside a line: in the English interface its Chinese one, then the English one, weaker, whose first word stays with it. */
+  function foodNames(zh, en) {
+    const name = el('span', { class: 'zh-name', lang: NAMES_TAG, text: zh });
+    return CHINESE ? [name] : [name, '\u00a0', el('span', { class: 'second-name', text: en })];
+  }
+
+  /**
+   * An ingredient as a link: to its entry, or to the page of the kind of food it is, by the kind's
+   * name or a narrower one of its own (Yellow River carp, on the page of common carp), with the kind's
+   * on hover. In the English interface a link to a kind is in English and one to an entry in Chinese,
+   * as the pages they open are titled; an entry and a narrower food have their other name after the link.
+   */
+  function ingredientLink(one) {
+    if (one.item) {
+      const [name, ...english] = foodNames(one.title, one.en);
+      const link = addresslessLink({ title: t('record.show') }, () => openMember({ id: one.item, region: one.region }));
+      link.append(name);
+      return el('span', null, link, ...english);
+    }
+    const id = KIND_PAGES.get(one.kind);
+    if (!one.zh) return collectionLink(id);
+    const link = addresslessLink({ lang: TEXT.tag, title: collectionName(COLLECTIONS[id]), text: bilingual(one) }, () => openCollection(id));
+    return CHINESE ? link : el('span', null, link, '\u00a0', el('span', { class: 'zh-name second-name', lang: NAMES_TAG, text: one.zh }));
+  }
+
+  /** The row of facts that says where in its source something is, for one that a single source says (see placesInSources). */
+  function whereRow(refs) {
+    return [el('dt', { text: t('item.loc') }), el('dd', { lang: NAMES_TAG, text: refs.map((ref) => ref.loc).join('；') })];
+  }
+
+  /** The section of a page's sources, with where in each (`places`) when two or more say so. */
+  function cuisineSources(refs, places) {
+    const src = section(t('sources.title'), null);
+    src.append(sourceList(Array.from(new Set(refs.map((ref) => ref.w))), false, places));
+    return src;
+  }
+
+  /** A section of dishes or other entries, each with the line `metaOf` gives. */
+  function cuisineSection(title, members, metaOf) {
+    const sec = section(title, members.length);
+    const list = el('ul', { class: 'records', lang: NAMES_TAG });
+    for (const member of members) {
+      list.append(el('li', null, memberButton(member), metaLine(metaOf(member))));
+    }
+    sec.append(list);
+    return sec;
+  }
+
+  /**
+   * The cuisines beyond the eight on the overview of them all, less one that another of them holds
+   * (辽菜, a branch of 东北菜), which that one's row and area already take in.
+   */
+  function otherCuisines(overview) {
+    return overview.others.filter((id) => overview.others.indexOf(COLLECTIONS[id].around) === -1);
+  }
+
+  /** A link to a branch's page that runs on with the text around it, as its long names need. */
+  function branchLink(id) {
+    return cuisineLink(id, true);
+  }
+
+  /** A cuisine named inside a line, as a link that breaks with the words around it. */
+  function cuisineLink(id, asBranch) {
+    const link = addresslessLink({ lang: TEXT.tag }, () => openCollection(id));
+    link.append(...namesInLine(cuisineNames(COLLECTIONS[id], asBranch)));
+    return link;
+  }
+
+  /**
+   * A cuisine named in a note, as a link: in the English interface by both its names, as wherever else a cuisine
+   * is linked, in the Chinese ones by its name without what it has in brackets, as the note's other words are.
+   */
+  function nameLink(id) {
+    return CHINESE ? addresslessLink({ lang: TEXT.tag, text: t('cuisine.' + COLLECTIONS[id].cuisine).replace(/（.*/, '') }, () => openCollection(id)) : cuisineLink(id, true);
+  }
+
+  /** A square like a piece of a cuisine's area, for before its name inside a sentence: never on another line than the name's start. */
+  function cuisineSquare() {
+    return el('span', { class: 'has-square' }, el('span', { class: 'cuisine-square' }), '\u2060');
+  }
+
+  /** A branch's name; that of a cuisine that is one too (徽菜) says which place it is of. */
+  function branchName(id) {
+    return cuisineNames(COLLECTIONS[id], true).join(' ');
+  }
+
+  /**
+   * The dishes of a cuisine, as pills like those of a place's panel: under a heading for each of
+   * its branches, which links to the branch's page and names its cities, then those its sources
+   * place in no one branch, with what there is to say of them, each group beside a bar in its
+   * colour, the last in the cuisine's.
+   * Without branches (a branch's own page, or 徽菜) they are one block.
+   */
+  function dishSection(file, id, branches, dishes) {
+    const sec = foldSection('cuisine-dishes', t(branches.length ? 'cuisine.dishes.byBranch' : 'cuisine.dishes'), dishes.length);
+    const pills = function (some) {
+      const list = el('ul', { class: 'chips', lang: NAMES_TAG });
+      for (const dish of some) list.append(el('li', null, memberButton(dish)));
+      return list;
+    };
+    if (!branches.length) {
+      sec.body.append(pills(dishes));
+      return sec;
+    }
+    const group = (of, name, places, some, note) =>
+      sec.body.append(
+        el(
+          'div',
+          { class: cuisineBar(of) },
+          el('h4', { class: 'branch' }, el('span', { class: 'cuisine-text' }, name, el('span', { class: 'branch-meta' }, places ? el('span', { lang: NAMES_TAG, text: places }) : null, el('span', { class: 'count', text: String(some.length) })))),
+          note ? el('p', { class: 'hint', text: note }) : null,
+          some.length ? pills(some) : null
+        )
+      );
+    const placed = new Set();
+    for (const branch of branches) {
+      const own = dishes.filter((dish) => dish.cuisines.indexOf(COLLECTIONS[branch].cuisine) !== -1);
+      for (const dish of own) placed.add(dish);
+      // A branch with no dish yet keeps its heading: this is where its page is opened from.
+      group(branch, branchLink(branch), areaText(file.facts[branch]), own);
+      // The heading, not its dishes. The cities are in a box of their own, whose empty room does nothing.
+      const show = areaShow(branch);
+      const heading = showsOnMap(sec.body.lastElementChild.querySelector('.cuisine-text'), show);
+      textShows(showsOnMap(heading.querySelector('.branch-meta'), null), show);
+    }
+    const rest = dishes.filter((dish) => !placed.has(dish));
+    const said = 'cuisine.' + COLLECTIONS[id].cuisine + '.noBranch';
+    if (rest.length) group(id, el('span', { text: t('cuisine.noBranch') }), '', rest, TEXT.has(said) ? t(said) : '');
+    return sec;
+  }
+
+  /**
+   * A cuisine's or a branch's page: its area and characteristics, its dishes, by branch
+   * on a cuisine's, then its other entries, branch by branch, each line saying which it is of,
+   * and the entries its ingredients lead to, which are not counted as the cuisine's.
+   */
+  function renderCuisine(more, file, id, collection) {
+    const facts = file.facts[id];
+    const branches = collection.branches || [];
+    const ours = (text) => el('span', { lang: TEXT.tag, text: text });
+    const list = el('dl', { class: 'facts' });
+    const fact = (key, node) => list.append(el('dt', { text: t(key) }), el('dd', null, node));
+    fact('cuisine.area', areaLinks(facts));
+    // The flavours and techniques are the sources' own terms, in Chinese in every interface.
+    for (const key of ['tastes', 'techniques']) if (facts[key]) fact('cuisine.' + key, el('span', { lang: NAMES_TAG, text: facts[key].join('、') }));
+    if (facts.ingredients) fact('cuisine.ingredients', joinNodes(facts.ingredients.map(ingredientLink)));
+    // Last of what is said of the cuisine itself: it is long on some, and explains the stripes on the map.
+    if (facts.shared) fact('cuisine.shared', sharedList(facts));
+    const places = placesInSources(facts.refs);
+    if (!places) list.append(...whereRow(facts.refs));
+    more.append(list);
+    // A branch that some count as a cuisine of its own: who does, with links to what the map holds of it, if anything.
+    if (facts.also) more.append(el('p', { class: 'hint' }, ...linkedText('cuisine.' + collection.cuisine + '.also', facts.also.map(alsoLink))));
+    const note = 'cuisine.' + collection.cuisine + '.note';
+    if (TEXT.has(note)) more.append(el('p', { class: 'hint' }, ...linkedText(note, (facts.noteLinks || []).map(nameLink))));
+    // Where the terms rest on several sources: what they agree on, or one names and none disputes.
+    if (facts.agree) more.append(el('p', { class: 'hint', text: t('cuisine.terms') }));
+    if (facts.census) more.append(censusLine(facts.census));
+    more.append(...neighbourLines(facts));
+
+    const members = cuisineEntries(file, id);
+    const dishes = members.filter((member) => member.layer === 'dishes');
+    const others = members.filter((member) => member.layer !== 'dishes');
+    const foods = cuisineFoods(file, id).filter((member) => inCollectionAt(collection, member));
+    // What the map shows of it: the entries only where there are some, the dishes likewise (豫北菜 has none).
+    const shows = !others.length && !foods.length ? 'cuisine.mapArea' : dishes.length ? 'cuisine.map' : 'cuisine.mapEntries';
+    const over = COLLECTIONS[collection.of || collection.around];
+    const says = [t(shows, { tint: areasTinted() ? 1 : 0 })];
+    if (areasTinted()) {
+      if (branches.length) says.push(t(facts.whole ? 'cuisine.mapWhole' : branches.length > 1 ? 'cuisine.mapBranches' : 'cuisine.mapBranch'));
+      // A branch's page, or that of a cuisine another holds, also shows the rest of the cuisine: its other branches, if any.
+      if (over) says.push(t(over.branches.length > 1 ? 'cuisine.mapSiblings' : 'cuisine.mapParent'));
+      // Where two cuisines share a place: on a cuisine's page a click there opens the branch, elsewhere the other of the two.
+      if (branches.some((one) => COLLECTIONS.cuisine.ethnic.indexOf(one) !== -1) || (branches.length && facts.shared)) says.push(t('cuisine.mapStripesInside'));
+      else if (facts.shared) says.push(t('cuisine.mapStripes'));
+      says.push(t('cuisine.mapOthers'));
+    } else {
+      // Over a shading, outlines alone, with nothing to tell the areas apart by but what a click opens.
+      says.push(t(branches.length || (over && over.branches.length > 1) ? 'cuisine.mapClick' : 'cuisine.mapClickOthers'));
+    }
+    more.append(...says.map((text) => el('p', { class: 'hint', text: text })));
+
+    // Which branch an entry is of, and its province where it is not the cuisine's own.
+    const order = cuisinesOn(id);
+    const placeOf = (member) => {
+      const at = Math.min(...member.cuisines.map((one) => order.indexOf(one)).filter((i) => i !== -1));
+      return at || order.length; // the cuisine itself after its branches
+    };
+    // An entry of no branch is the cuisine itself (川菜烹饪技艺, of the kind `cuisine`) or a food that
+    // its sources put in none.
+    const unbranched = (member) => ((member.kinds || []).indexOf('cuisine') !== -1 ? 'whole' : 'noBranch');
+    const branchOf = (member) => (!branches.length ? null : ours(placeOf(member) === order.length ? t('cuisine.' + unbranched(member)) : branchName(branches[placeOf(member) - 1])));
+    const home = provinceIdOf(facts.area[0].id);
+    const regionOf = (member) => (member.region === home ? '' : TEXT.writtenAs(member.region, 'name', regionName(member.region)));
+    const byBranch = (a, b) => placeOf(a) - placeOf(b); // a stable sort: as the file has them within a branch
+    if (dishes.length) more.append(dishSection(file, id, branches, dishes));
+    const about = function (member) {
+      const year = member.earlier || member.since;
+      return [ours(layerAt(member, LAYER[member.layer] || LAYER.products).one), regionOf(member) + (member.where || ''), year ? String(year) : ''];
+    };
+    if (others.length) more.append(cuisineSection(t('cuisine.entries'), others.sort(byBranch), (member) => [branchOf(member)].concat(about(member))));
+    if (foods.length) more.append(cuisineSection(t('cuisine.foods'), foods, about));
+    more.append(cuisineSources(facts.refs, places));
+  }
+
+  /**
+   * The name of one of the eight great cuisines without 菜 (鲁, 淮扬) in brush characters, for the background
+   * of its row: their outlines, Simplified in every language, as the font has no 魯, 粵, 揚 or 閩.
+   * Two characters (淮扬) stand one at the top left and one at the bottom right, together as wide as one.
+   * They are for the eye only; the row has the name and the link.
+   */
+  function brushMark(outlines) {
+    const mark = el('span', { class: 'cuisine-brush' + (outlines.length > 1 ? ' is-two' : ''), 'aria-hidden': 'true' });
+    for (const outline of outlines) {
+      const drawing = svgEl('svg', { viewBox: '0 0 1000 1000' });
+      drawing.append(svgEl('path', { d: outline }));
+      mark.append(drawing);
+    }
+    return mark;
+  }
+
+  /**
+   * The overview of the cuisines: each with its area and entries, and its branches under it. The
+   * eight come first and are what the line above them counts; the others have a section after them,
+   * and those of a people the last.
+   */
+  function renderCuisines(more, file, collection) {
+    const all = new Set(collection.cuisines.flatMap((id) => cuisineEntries(file, id)));
+    const dishes = Array.from(all).filter((member) => member.layer === 'dishes').length;
+    const branches = collection.cuisines.reduce((n, id) => n + COLLECTIONS[id].branches.length, 0);
+    const named = (id) => showsArea(cuisineLink(id), id);
+    more.append(el('p', { class: 'hint', text: t(areasTinted() ? 'cuisines.map' : 'cuisines.outlines') }));
+    const listOf = function (ids) {
+      const list = el('ul', { class: 'records cuisines' });
+      for (const id of ids) {
+        const places = areaText(file.facts[id]);
+        const lines = [[el('span', { lang: NAMES_TAG, text: places }), ' · ' + t('collection.overview.entries', { n: cuisineEntries(file, id).length })]];
+        if ((COLLECTIONS[id].branches || []).length) lines.push([t(COLLECTIONS[id].branches.length > 1 ? 'cuisine.branches.of' : 'cuisine.branch.of'), joinNodes(COLLECTIONS[id].branches.map(named))]);
+        // A branch (壮菜, of 桂菜), or a cuisine that is also one (徽菜, of 安徽菜): the cuisine it is
+        // of, and that one's other branches, if it has any (蒙古族菜 is the only one of 内蒙古菜).
+        const around = COLLECTIONS[id].of || COLLECTIONS[id].around;
+        if (around) {
+          const beside = COLLECTIONS[around].branches.filter((one) => one !== id);
+          // The cuisine has its square; the branches beside it have none.
+          const over = named(around);
+          (over.querySelector('.cuisine-zh') || over).prepend(cuisineSquare());
+          lines.push(linkedText(beside.length ? 'cuisines.around' : 'cuisines.within', { cuisine: over, others: joinNodes(beside.map(named)) }));
+        }
+        const row = cuisineRow(id, ...lines);
+        // Its name and the line on its area light it; the line on its branches, or on what it is of, only the names there.
+        const show = areaShow(id);
+        for (const line of Array.from(row.firstElementChild.children).slice(0, 2)) textShows(line, show);
+        if (collection.cuisines.indexOf(id) !== -1) {
+          row.classList.add('has-brush');
+          row.prepend(brushMark(file.brush[COLLECTIONS[id].cuisine]));
+        }
+        list.append(row);
+      }
+      return list;
+    };
+    // The eight, the four great cuisines among them first, each group under a heading of its own.
+    const eight = section(t('cuisines.eight'), collection.cuisines.length);
+    eight.append(el('p', { class: 'hint', text: t('cuisines.note', { branches: branches, n: all.size, dishes: dishes }) }));
+    const four = collection.four || [];
+    const added = collection.cuisines.filter((id) => four.indexOf(id) === -1);
+    const group = (key, ids) => el('h4', null, el('span', { text: t(key) }), el('span', { class: 'count', text: String(ids.length) }));
+    // Pointed at, a heading lights all of its cuisines: the four with 淮扬菜, the eight with 苏菜 in its place, as
+    // most lists have them.
+    const [huaiyang, whole] = ['huaiyang', 'jiangsu'].map((word) => CUISINE_PAGES.get(word));
+    showsAreas(eight.firstElementChild, collection.cuisines.map((id) => (id === huaiyang ? whole : id)));
+    const jiangsu = showsArea(nameLink(whole), whole);
+    jiangsu.prepend(cuisineSquare());
+    eight.append(showsAreas(group('cuisines.four', four), four), el('p', { class: 'hint' }, ...linkedText('cuisines.four.note', [jiangsu])), listOf(four));
+    eight.append(group('cuisines.added', added), listOf(added));
+    more.append(eight);
+    // A cuisine that holds one of the eight (安徽菜, 苏菜) is named and linked in that one's row, so
+    // it is not listed again; its area is still drawn. One held by another of the others (辽菜 in
+    // 东北菜) is a branch in that one's row, so it is not listed either.
+    const holders = new Set(collection.cuisines.map((id) => COLLECTIONS[id].around).filter(Boolean));
+    // Those of a people rather than of a province have a section of their own, after the rest: whole
+    // cuisines (藏菜), and branches (壮菜), which stay in the row of their cuisine too.
+    const listed = otherCuisines(collection).filter((id) => !holders.has(id) && collection.ethnic.indexOf(id) === -1);
+    for (const [title, note, ids] of [
+      [t('cuisines.others'), t('cuisines.others.note'), listed],
+      [t('cuisines.ethnic'), t('cuisines.ethnic.note'), collection.ethnic],
+    ]) {
+      if (!ids.length) continue;
+      const part = section(title, ids.length);
+      showsAreas(part.firstElementChild, ids);
+      part.append(el('p', { class: 'hint', text: note }), listOf(ids));
+      more.append(part);
+    }
+    more.append(cuisineSources(collection.cuisines.concat(collection.others, collection.ethnic).flatMap((id) => file.facts[id].refs)));
+  }
+
+  /** The cuisines that use a food, on the page of its kind or its entry: [[page id, the name it gives the food, where that is another]]. */
+  function cuisineUsers(users) {
+    const sec = section(t('collection.kind.users'), users.length);
+    const list = el('ul', { class: 'records' });
+    for (const [user, name] of users) {
+      const meta = (COLLECTIONS[user].of ? cuisineLine(COLLECTIONS[user]) : []).concat(name ? [(COLLECTIONS[user].of ? ' · ' : ''), ...foodNames(name.zh, name.en)] : []);
+      list.append(meta.length ? cuisineRow(user, meta) : cuisineRow(user));
+    }
+    sec.append(list);
+    return sec;
+  }
+
+  /**
+   * What the cuisines say of a kind of food, on its page: those that name it, with the narrower
+   * name each gives it where it has one, put in `box`; and the sources of that, put in `after`.
+   */
+  function renderKindCuisines(box, after, id) {
+    loadCuisines().then(
+      function (file) {
+        const facts = file.facts[id];
+        if (state.collection !== id || !box.isConnected || !facts) return;
+        box.append(cuisineUsers(facts.users));
+        const places = placesInSources(facts.refs);
+        const src = cuisineSources(facts.refs, places);
+        if (!places) src.firstElementChild.after(el('dl', { class: 'facts' }, ...whereRow(facts.refs)));
+        after.append(src);
+      },
+      function (error) {
+        console.warn(error.message);
+      }
+    );
+  }
+
+  /** An entry's cuisines, as a list of links: a branch under the cuisine it is of. */
+  function cuisinesOf(record) {
+    const found = new Map(); // each cuisine, with its branches
+    for (const one of record.cuisines) {
+      const id = CUISINE_PAGES.get(one);
+      if (!id) continue;
+      const over = COLLECTIONS[id].of || id;
+      if (!found.has(over)) found.set(over, []);
+      if (over !== id) found.get(over).push(id);
+    }
+    return cuisineList(Array.from(found).flatMap(([over, branches]) => [[over, false]].concat(branches.map((id) => [id, true]))));
+  }
+
+  // ---------- areas of cuisines ----------
+  //
+  // While the page of a cuisine or of a branch is open, or the overview of the cuisines, the map is
+  // tinted by cuisine. js/areas.js works out what is painted how, what a click opens and which lines are
+  // drawn; this puts it on the map. What opens one page is one group, so that it lights up as one. Where
+  // a click would open nothing it goes to the land beneath, as does any click with a key held.
+
+  const LAND = 'land'; // what stands for a page in areasFor on those that are not the cuisines', while they colour the land
+  let areasFor = null; // the page whose areas are drawn, or being fetched
+  let landIn = null; // on LAND, the provinces that are open, whose branches are told apart
+  let land = null; // what js/areas.js makes of LAND, while it is drawn
+  let areas = null; // what js/areas.js makes of the file, once it is in
+  let areasLoad = null;
+  let areasFile = null; // the cuisines' file, once an area is drawn from it
+  let areaNames = []; // the names of the page's areas, for layoutAreaNames
+  let areaSaid = null; // the provinces that a cuisine's name on the overview says already
+  const areaPatterns = new Map(); // the stripes of a pair of paints, by their name
+
+  function loadAreas() {
+    if (!areasLoad) {
+      areasLoad = Promise.all([loadCuisines(), loadScript('js/data/areas.js?v=' + DATA.areasVersion)]).then(function ([file]) {
+        if (!window.FOODMAP_AREAS) throw new Error('nothing in js/data/areas.js');
+        areasFile = file;
+        areas = window.FoodMapAreas(window.FOODMAP_AREAS, file.facts, COLLECTIONS, window.FoodMapGeo, projector);
+      });
+      areasLoad.catch(() => (areasLoad = null)); // tried again next time
+    }
+    return areasLoad;
+  }
+
+  /** The cities that only some counties of are in the area of the cuisine whose page is open. */
+  function areaCities() {
+    const page = state.collection && COLLECTIONS[state.collection];
+    return (page && page.cuisine && areasFile && areasFile.facts[state.collection].cities) || [];
+  }
+
+  function syncAreas() {
+    const id = ofCuisines(state.collection) ? state.collection : areasTinted() ? LAND : null;
+    const open = id === LAND ? openProvinces().map((province) => province.id) : null;
+    if (id === areasFor && String(open) === String(landIn)) {
+      if (id && areas) drawAreaBorders(); // a place was opened or closed meanwhile
+      return;
+    }
+    areasFor = id;
+    landIn = open;
+    if (land) {
+      land = null;
+      if (id !== LAND) renderLegend();
+    }
+    gAreas.textContent = '';
+    areaPatterns.clear();
+    areaNames = [];
+    gAreaNames.textContent = '';
+    lightArea(null);
+    svg.classList.toggle('has-areas', Boolean(id));
+    if (!id) return;
+    if (areas) drawAreas(id);
+    else {
+      loadAreas().then(
+        function () {
+          if (areasFor !== id) return; // another page was opened meanwhile
+          if (areaCities().length) refreshMap();
+          drawAreas(id);
+        },
+        function (error) {
+          console.warn(error.message);
+          if (areasFor === id) areasFor = null; // tried again with the next change
+        }
+      );
+    }
+  }
+
+  function drawAreas(id) {
+    land = id === LAND ? areas.landOf(landIn) : null;
+    const page = !land && COLLECTIONS[id].cuisine ? id : null;
+    const fills = svgEl('g', { class: 'area-fills' });
+    const groups = new Map(); // by what a click opens
+    gAreas.replaceChildren(svgEl('defs', {}), fills, svgEl('g', { class: 'area-lit' }), svgEl('g', { class: 'area-borders' }), svgEl('g', { class: 'area-lines' }), svgEl('g', { class: 'area-reach' }), svgEl('path', { class: 'area-focus' }));
+    for (const fill of land ? land.fills : areas.fillsOf(page)) {
+      if (!groups.has(fill.target)) {
+        groups.set(fill.target, svgEl('g', fill.target ? { class: 'area-link', 'data-collection': fill.target } : {}));
+        fills.append(groups.get(fill.target));
+      }
+      const path = svgEl('path', { class: 'area', d: fill.d });
+      if (fill.shared) path.setAttribute('data-shared', fill.shared.join(' '));
+      if (fill.other) path.setAttribute('data-other', '');
+      path.style.fill = path.style.stroke = areaPaint(fill.paint);
+      groups.get(fill.target).append(path);
+    }
+    drawAreaLines('lines', land ? land.lines : areas.linesOf(page));
+    drawAreaBorders();
+    markFocus();
+    turnAreaPatterns();
+    if (land) renderLegend();
+    areaNames = (land ? [] : areas.namesOf(page)).map((one) => Object.assign(one, { text: one.ids.map(mapName).join('＋') + (one.city ? '（' + one.city.short + '）' : '') }));
+    layoutLabels();
+  }
+
+  /** The name of a cuisine or branch on the map: the short Chinese one, as those of places are. */
+  const mapName = (id) => shortZh(COLLECTIONS[id]);
+
+  const areaPart = (name) => gAreas.querySelector('.area-' + name);
+
+  /** The borders of the opened and outlined places, again over the tints, which cover them. */
+  function drawAreaBorders() {
+    if (areaPart('borders')) areaPart('borders').replaceChildren(...areaBorders());
+  }
+
+  function areaBorders() {
+    const lines = { 'is-city': '', 'is-county': '' };
+    for (const id of drawn.keys()) {
+      const unit = units.get(id);
+      for (const border of unit.borders) lines[unit.depth === 1 ? 'is-city' : 'is-county'] += border.d;
+      if (unit.depth > 1) lines['is-city'] += unit.fine || unit.d;
+    }
+    return Object.entries(lines).map(([name, d]) => svgEl('path', { class: 'area-border ' + name, d: d }));
+  }
+
+  /** A paint of js/areas.js as a fill: a colour of the style sheet, or a pattern of two. */
+  function areaPaint(paint) {
+    if (paint.length === 1) return 'var(--area-' + paint[0] + ')';
+    const id = 'stripes-' + paint.join('-');
+    if (!areaPatterns.has(id)) {
+      // Thin lines of the first on the second, as wide apart on screen at every zoom.
+      const pattern = svgEl('pattern', { id: id, patternUnits: 'userSpaceOnUse', width: 2 * STRIPE, height: 20 });
+      [2 * STRIPE, STRIPE * 0.4].forEach(function (width, i) {
+        const bar = svgEl('rect', { width: width, height: 20 });
+        const name = paint[1 - i];
+        bar.style.fill = 'var(--area-striped-' + name + ', var(--area-' + name + '))';
+        pattern.append(bar);
+      });
+      gAreas.firstElementChild.append(pattern);
+      areaPatterns.set(id, pattern);
+    }
+    return 'url(#' + id + ')';
+  }
+
+  const STRIPE = 5; // half the way from one thin line to the next, in screen pixels
+
+  function turnAreaPatterns() {
+    for (const pattern of areaPatterns.values()) pattern.setAttribute('patternTransform', 'rotate(45) scale(' + (view.w / size.W).toFixed(5) + ')');
+  }
+
+  let litArea = null; // the page whose area is lit, or a place's outline
+
+  /**
+   * Light up what is under the pointer: all of the area that opens the page `target` (reachOf in
+   * js/areas.js), or with `own` the part of the page's that does; or a place with the outline
+   * `shape`, as the tints cover the land's own. Neither takes the light away.
+   */
+  function lightArea(target, shape, own) {
+    lightReach(target ? (own ? 'own ' : '') + target : shape || null, function () {
+      if (shape) return { shared: [], lit: ['is-colour', shape], lines: [] };
+      return areas.reachOf(COLLECTIONS[areasFor].cuisine ? areasFor : null, target, own);
+    });
+  }
+
+  /** Light up what `reachOf` gives, in the form of reachOf() or lineOf() in js/areas.js; `what` tells it from what is lit already, and is null for nothing. */
+  function lightReach(what, reachOf) {
+    if (litArea === what) return;
+    litArea = what;
+    for (const node of gAreas.querySelectorAll('.area-lit, .area-reach')) node.textContent = '';
+    if (!areas || !areaPart('lit') || !litArea) return;
+    const reach = reachOf();
+    if (reach.rest && areasTinted()) areaPart('lit').append(svgEl('path', { class: 'within-rest', d: reach.rest }));
+    if (reach.lit) {
+      const path = svgEl('path', { class: reach.lit[0], d: reach.lit[1] });
+      if (reach.paint && !areasTinted()) path.style.fill = areaPaint(reach.paint);
+      areaPart('lit').append(path);
+    }
+    for (const part of areasTinted() ? reach.shared : []) {
+      const path = svgEl('path', { d: part.d });
+      path.style.fill = areaPaint(part.paint);
+      areaPart('lit').append(path);
+    }
+    turnAreaPatterns();
+    drawAreaLines('reach', reach.lines);
+  }
+
+  /** A line around the place that has the keys, as the tints cover its own. */
+  function markFocus() {
+    const node = areaPart('focus') && svg.querySelector('.unit:focus-visible, .prov:focus-visible');
+    if (areaPart('focus')) areaPart('focus').setAttribute('d', node ? outlineOf(units.get(node.getAttribute('data-id'))) : '');
+  }
+  svg.addEventListener('focusin', markFocus);
+  svg.addEventListener('focusout', () => setTimeout(markFocus, 0));
+
+  const drawAreaLines = (part, lines) => areaPart(part).append(...linePaths(lines));
+
+  /** Lines of js/areas.js, each on a wider one of its own, which the styles hide over the tints. */
+  function linePaths(lines) {
+    return ['area-line area-casing ', 'area-line '].flatMap((under) => lines.map(([name, d]) => svgEl('path', { class: under + name, d: d })));
+  }
+
+  // ---------- a cuisine within a place ----------
+  //
+  // While the line of a cuisine or branch in a place's panel is pointed at, the map shows where in the place it is: in its own colour, over whatever the map is coloured by, with a line
+  // around it. A part that two cuisines share counts for both.
+
+  let withinWanted = null; // the page's id of the one pointed at, or null
+
+  function showWithin(id, unit) {
+    if (id === withinWanted) return;
+    withinWanted = id;
+    gWithin.textContent = '';
+    if (!id) return;
+    loadAreas().then(
+      function () {
+        if (withinWanted !== id || state.region !== unit.id) return; // it was left meanwhile
+        const found = areas.withinOf(id, provinceIdOf(unit.id));
+        const clip = function (name, ...shapes) {
+          const node = svgEl('clipPath', { id: name });
+          node.append(...shapes.map((d) => svgEl('path', { d: d, 'clip-rule': 'evenodd' })));
+          return node;
+        };
+        const fillOf = function (d, more) {
+          const node = svgEl('path', Object.assign({ class: 'area', d: d }, more));
+          node.style.fill = node.style.stroke = areaPaint(found.paint);
+          return node;
+        };
+        const clips = [clip('within-place', outlineOf(unit))];
+        const parts = [found.d];
+        const fills = [fillOf(found.d)];
+        // Its land inside another province's shape (加格达奇区) counts with the land around it there. On the
+        // province's page that is cut to its own ring, so that nothing shows along the border of the two.
+        const enclosed = provinceById.get(provinceIdOf(unit.id)).enclosed;
+        if (enclosed) {
+          parts.push(areas.withinOf(id, enclosed.from).d);
+          clips.push(clip('within-enclosed', enclosed.d));
+          fills.push(fillOf(parts[1], provinceById.has(unit.id) ? { 'clip-path': 'url(#within-enclosed)' } : {}));
+        }
+        clips.push(clip('within-part', ...parts));
+        const borders = svgEl('g', areasTinted() ? {} : { 'clip-path': 'url(#within-part)' }); // which the colour covers
+        borders.append(...areaBorders());
+        const all = svgEl('g', { 'clip-path': 'url(#within-place)' });
+        // Where the cuisines colour the land, the rest of the place fades, as a neighbour may have the same colour.
+        if (areasTinted()) all.append(svgEl('path', { class: 'within-rest', d: outlineOf(unit) }));
+        all.append(...fills, borders, ...linePaths(found.lines));
+        gWithin.replaceChildren(...clips, all);
+      },
+      (error) => console.warn(error.message) // tried again with the next one
+    );
+  }
+
+  // ---------- lines of the panel that light up the map ----------
+  //
+  // A line that names a cuisine or branch lights it on the map while it is pointed at, or while a link in it has
+  // the keys; a touch does nothing. So do the rows of the other overviews, and the headings of families and sectors
+  // (see "pointing on the overviews"). In a place's panel it is lit within the place; on the cuisines' own pages as
+  // it is when its area is pointed at, with the rest of the page's area faded, or in its own colour over the
+  // shading by a food. A name inside such a line (a branch in its cuisine's row) goes before it.
+
+  const lineShows = new WeakMap(); // what each of them does; two parts of one line do the same
+  let lineShown = null; // what the one that is lit does, or null
+
+  /** Have a node of the panel call `show` while it is pointed at; null for nothing, whatever it is in. */
+  function showsOnMap(node, show) {
+    lineShows.set(node, show);
+    return node;
+  }
+
+  /** Have the text in a box of the panel, not the empty room beside it (a last line is often short), call `show`. */
+  function textShows(box, show) {
+    box.append(showsOnMap(el('span', { class: 'line-text' }, ...box.childNodes), show));
+    return box;
+  }
+
+  /** The same for a row: its name, with the tags after it, and the line under it. */
+  function rowShows(li, show) {
+    for (const line of li.children) textShows(line, show);
+    return li;
+  }
+
+  /** Light what the node pointed at, or one around it, stands for; null for nothing. */
+  function pointLine(node) {
+    while (node && node !== panel && !lineShows.has(node)) node = node.parentElement;
+    const show = node && node !== panel ? lineShows.get(node) : null;
+    if (show === lineShown) return;
+    if (lineShown) {
+      showWithin(null);
+      lightArea(null);
+      pointRow(null);
+    }
+    lineShown = show;
+    if (show) show();
+  }
+
+  /** The line that a button or link with the keys stands for: the one it holds, or is in. */
+  function lineOfKeys(target) {
+    if (!target.matches(':focus-visible')) return null;
+    return Array.from(target.children).find((part) => lineShows.has(part)) || target;
+  }
+  let lineByKeys = false; // whether the line shown is that of the keys: a click moves the focus too, and leaves the pointer's line
+  panel.addEventListener('pointerover', function (e) {
+    lineByKeys = false;
+    pointLine(e.pointerType === 'touch' ? null : e.target);
+  });
+  panel.addEventListener('pointerleave', () => pointLine(null));
+  panel.addEventListener('focusin', function (e) {
+    const line = lineOfKeys(e.target);
+    if (!line) return;
+    lineByKeys = true;
+    pointLine(line);
+  });
+  panel.addEventListener('focusout', function () {
+    if (lineByKeys) pointLine(null);
+    lineByKeys = false;
+  });
+
+  /** Have a line or a name on one of the cuisines' pages light that cuisine or branch, or with `shared` the places it shares with the page's own. */
+  function showsArea(node, id, shared) {
+    return showsOnMap(node, areaShow(id, shared));
+  }
+
+  /** What such a node does. */
+  function areaShow(id, shared) {
+    return function () {
+      const page = state.collection;
+      if (areasFor === page) lightReach((shared ? 'shared ' : 'line ') + id, () => areas.lineOf(COLLECTIONS[page].cuisine ? page : null, id, shared));
+    };
+  }
+
+  /** Have the title and count of a heading on the overview of cuisines light these cuisines, each with a line around it. */
+  function showsAreas(heading, ids) {
+    const show = function () {
+      if (areasFor !== state.collection) return;
+      lightReach('lines ' + ids.join(), function () {
+        const each = ids.map((id) => areas.lineOf(null, id));
+        return { shared: each.flatMap((one) => one.shared), lines: each.flatMap((one) => one.lines) };
+      });
+    };
+    heading.classList.add('is-shown');
+    for (const part of heading.children) showsOnMap(part, show);
+    return heading;
+  }
+
+  // ---------- boundaries of the cuisines ----------
+  //
+  // On any page that is not one of the cuisines', their boundaries can be shown over whatever the map
+  // shows: the lines alone, with no names and nothing to click. Where the cuisines colour the land, the lines
+  // come with the colours, and the switch, ticked at first, hides them; it has a setting of its own there.
+  // The cuisines' own pages always have theirs.
+
+  const boundariesBox = el('input', { type: 'checkbox', id: 'boundaries', 'aria-label': t('boundaries.label') });
+  const boundariesToggle = el('label', { class: 'toggle', for: 'boundaries' }, boundariesBox, el('span', { class: 'swatch-line' }), el('span', { text: t('boundaries.short') }));
+  boundariesBox.addEventListener('change', () => setBoundaries(boundariesBox.checked));
+
+  const boundariesFixed = () => ofCuisines(state.collection);
+  const landColoured = () => !ofCuisines(state.collection) && areasTinted();
+  const boundariesShown = () => state.boundaries && !boundariesFixed() && !landColoured();
+  let boundariesIn = null; // the provinces with the branches' boundaries too, once the lines are drawn
+
+  function syncBoundaries() {
+    const always = boundariesFixed();
+    boundariesBox.checked = always || (landColoured() ? state.boundariesOver : state.boundaries);
+    boundariesBox.disabled = always;
+    boundariesToggle.classList.toggle('is-fixed', always);
+    svg.classList.toggle('no-boundaries', landColoured() && !state.boundariesOver);
+    const tip = t(always ? 'boundaries.always' : 'boundaries.label');
+    if (tip === t('boundaries.short')) boundariesToggle.removeAttribute('data-tip'); // it would only repeat the switch
+    else boundariesToggle.setAttribute('data-tip', tip);
+    if (boundariesShown() && !areas) {
+      loadAreas().then(syncBoundaries, (error) => console.warn(error.message)); // tried again with the next change
+      return;
+    }
+    const open = boundariesShown() ? openProvinces().map((province) => province.id) : null;
+    if (String(open) === String(boundariesIn)) return;
+    boundariesIn = open;
+    gBoundaries.replaceChildren(...(open ? linePaths(areas.boundariesOf(open)) : []));
+  }
+
+  function setBoundaries(on) {
+    state[landColoured() ? 'boundariesOver' : 'boundaries'] = on;
+    syncBoundaries();
+    renderLegend();
+    syncOptionsToggle();
+    syncUrl();
+  }
+
+  /**
+   * The cuisines of a place for its hover box, while they colour the land or have their boundaries shown: [a line], or [] before they are known.
+   * A province that is not open has no line for its regional branches on the map, and names one only if all of the
+   * cuisine there is that branch's (下河帮 in 重庆), or if the branch is known as a cuisine too (淮扬菜, 徽菜, 潮州菜, 客家菜, 孔府菜).
+   */
+  function cuisinesHere(unit) {
+    if (!(boundariesShown() || areasFor === LAND) || !areas) return [];
+    const given = unit.depth === 1 ? window.FOODMAP_AREAS.provinces : (store.get(provinceIdOf(unit.id)) || {}).cuisines;
+    const rows = given && cuisineRowsOf(given, unit);
+    if (!rows) return [];
+    const found = []; // each cuisine, with its branches there and whether they are only a part of it there
+    for (const [id, under, , more] of rows) {
+      const page = COLLECTIONS[id];
+      const name = CHINESE ? mapName(id) : cuisineNames(page, under).join(' ');
+      if (!under) {
+        found.push({ name: name, branches: [], partly: more });
+        continue;
+      }
+      const over = found[found.length - 1];
+      const wide = unit.depth === 1 && areas.isWide(id, unit.id);
+      if (wide) over.wide = true;
+      const known = page.around || areasFile.facts[id].also || window.FoodMapAreas.ethnicColour(page.cuisine);
+      if (unit.depth > 1 || wide || known) over.branches.push(name);
+      else over.partly = true;
+    }
+    // "a, b and c" in English, 甲、乙、丙 in Chinese. Beside a cuisine that has its branches after it the mark is a semicolon:
+    // 滇菜（含彝菜）；壮菜、藏菜.
+    const listed = (names) => joinNames(names, ' and ');
+    const said = found.map(function ({ name, branches, partly, wide }) {
+      return branches.length ? t(partly && !wide ? 'tip.branchesPartly' : 'tip.branches', { name: name, branches: listed(branches) }) : name;
+    });
+    const names = !found.some((one) => one.branches.length) ? listed(said) : said.reduce(function (line, name, i) {
+      const apart = found[i - 1].branches.length || found[i].branches.length;
+      return line + (apart ? (CHINESE ? '；' : '; ') : (CHINESE ? '、' : ', ')) + name;
+    });
+    return [t(said.length > 1 ? 'tip.cuisines' : 'tip.cuisine', { names: names })];
+  }
+
+  // What it costs a cuisine's name, in pixels gone from the middle of its area, to cover the name of a place or an entry's
+  // ring, to stand closer to one than the gap (the two would read as one label), and to have an end outside the area.
+  const NAME_COVERS = 160;
+  const NAME_CLOSE = 30;
+  const NAME_GAP = 6;
+  const NAME_OUTSIDE = 25;
+  const NAME_STEPS = []; // how far a name may go, the nearest first
+  for (let x = -240; x <= 240; x += 8) for (let y = -240; y <= 240; y += 6) if (Math.hypot(x, y) <= 240) NAME_STEPS.push([x, y, Math.hypot(x, y)]);
+  NAME_STEPS.sort((a, b) => a[2] - b[2]);
+
+  /**
+   * Put the names of the cuisines among those of the places, which layoutLabels has placed: each moves
+   * about its own area to leave them uncovered, and a place's name it has to cover is left out. The
+   * smallest area is named first, as it has the least choice, and the branches a page marks last. On the
+   * overview a cuisine that finds no room so is named before the others, if that leaves fewer without
+   * a name: 湘菜, between the long names of two ethnic branches. In screen pixels, from the corner of the map's own units. `others`: the boxes of the names that show,
+   * [{ box: { x, y, w, h }, hide: what leaves it out }], and of the rings, which stay.
+   */
+  function layoutAreaNames(scale, others) {
+    gAreaNames.textContent = '';
+    const h = view.w * (size.H / size.W);
+    // The part of the map in sight, beside the wide screen's card and above the phone's sheet.
+    const sight = { x0: (view.cx - view.w / 2) * scale, y0: (view.cy - h / 2) * scale };
+    sight.x1 = sight.x0 + size.W - (SHEET ? cardCover() : 0);
+    sight.y1 = sight.y0 + size.H - (SHEET ? sheetCover() : 0);
+    const wanted = [];
+    for (const name of areaNames) {
+      const places = name.places.map((place) => ({ x: place.x * scale, y: place.y * scale, size: place.size * scale * scale })).filter((place) => place.x > sight.x0 && place.x < sight.x1 && place.y > sight.y0 && place.y < sight.y1);
+      const total = places.reduce((sum, place) => sum + place.size, 0);
+      if (!total) continue;
+      // On the overview a branch stands in its cuisine's area, and is named only where it is more than a speck.
+      if (!COLLECTIONS[areasFor].cuisine && total < 256 && COLLECTIONS[name.ids[0]].of) continue;
+      const mid = ['x', 'y'].map((axis) => places.reduce((sum, place) => sum + place[axis] * place.size, 0) / total);
+      const far = (place) => Math.hypot(place.x - mid[0], place.y - mid[1]) - Math.sqrt(place.size) * 0.8;
+      wanted.push({ name: name, total: total, from: places.reduce((best, place) => (far(place) < far(best) ? place : best)) });
+    }
+    wanted.sort((a, b) => a.name.marked - b.name.marked || a.total - b.total);
+    const meet = (a, b, gap) => a.x < b.x + b.w + gap && a.x + a.w + gap > b.x && a.y < b.y + b.h + gap && a.y + a.h + gap > b.y;
+    /** The box of each name that finds room, named in this order. */
+    const place = function (order) {
+      const found = new Map();
+      for (const one of order) {
+        const { name, from } = one;
+        const taken = Array.from(found.values());
+        const w = name.text.length * 12;
+        const holds = name.within({ x0: sight.x0 / scale, x1: sight.x1 / scale, y0: sight.y0 / scale, y1: sight.y1 / scale });
+        const inside = (x, y) => holds(x / scale, y / scale);
+        let best = null;
+        let least = Infinity;
+        for (const [right, down, far] of NAME_STEPS) {
+          if (far >= least) break;
+          const x = from.x + right;
+          const y = from.y + down;
+          const box = { x: x - w / 2, y: y - 8, w: w, h: 16 };
+          if (box.x < sight.x0 + 6 || box.x + w > sight.x1 - 6 || y < sight.y0 + 8 || y > sight.y1 - 8 || taken.some((other) => meet(box, other, 0))) continue;
+          let cost = far;
+          for (const other of others) if (meet(box, other.box, NAME_GAP)) cost += meet(box, other.box, 0) ? NAME_COVERS : NAME_CLOSE;
+          if (cost >= least || !inside(x, y)) continue;
+          for (const end of [box.x, box.x + w]) if (!inside(end, y)) cost += NAME_OUTSIDE;
+          if (cost >= least) continue;
+          least = cost;
+          best = box;
+        }
+        if (best) found.set(one, best);
+      }
+      return found;
+    };
+    let named = place(wanted);
+    if (!COLLECTIONS[areasFor].cuisine) {
+      const cuisines = wanted.filter((one) => !COLLECTIONS[one.name.ids[0]].of);
+      const bare = (found) => cuisines.filter((one) => !found.has(one));
+      let order = wanted;
+      for (const one of bare(named)) {
+        if (named.has(one)) continue;
+        const next = [one].concat(order.filter((other) => other !== one));
+        const again = place(next);
+        if (bare(again).length < bare(named).length) [named, order] = [again, next];
+      }
+    }
+    for (const [{ name }, box] of named) {
+      const node = svgEl('text', { class: 'place-label' + (name.marked ? ' is-near' : ''), x: ((box.x + box.w / 2) / scale).toFixed(2), y: ((box.y + 8) / scale).toFixed(2) });
+      node.textContent = name.text;
+      // Light only where all of it is on deep shading: one that reaches over the coast is read by its edge.
+      node.classList.toggle('on-dark', [0, box.w / 2, box.w].every((along) => onDark((box.x + along) / scale, (box.y + 8) / scale)));
+      gAreaNames.append(node);
+    }
+    const taken = Array.from(named.values());
+    for (const other of others) if (other.hide && taken.some((box) => meet(box, other.box, 0))) other.hide();
+  }
+
+  /** Whether a point of the map is on a province so deeply shaded that names on it are light. */
+  function onDark(x, y) {
+    const probe = svg.createSVGPoint();
+    probe.x = x;
+    probe.y = y;
+    return provinces.some((p) => p.dark && p.path.isPointInFill(probe));
+  }
+
+  /** The box over an area that opens a page: the cuisine or branch, what it is and its entries, and in a place two share, which two. */
+  function areaSummary(id, shared) {
+    const page = COLLECTIONS[id];
+    const of = page.of || (page.around === state.collection ? page.around : null); // as a branch on the page it is one of
+    const kind = of ? t('collection.cuisine.branch', { name: collectionName(COLLECTIONS[of]) }) : t('collection.cuisine');
+    const lines = [of ? branchName(id) : collectionName(page), kind, t('collection.overview.entries', { n: cuisineEntries(areasFile, id).length })];
+    if (shared) lines.push(t('tip.shared', { a: collectionName(COLLECTIONS[shared[0]]), b: collectionName(COLLECTIONS[shared[1]]) }));
+    lines.push(t('tip.openPage'));
+    lines.bar = cuisineBar(id);
+    return lines;
   }
 
   /** A link to a kind's page, named by the kind, with how many entries it has on hover. */
@@ -3868,7 +5507,6 @@ window.FoodMapText.ready.then(function () {
   function collectionRow(cid, members) {
     const collection = COLLECTIONS[cid];
     const link = collectionLink(cid);
-    link.className = 'rec';
     // A register item's kind; where its entries differ, their family, or else their kinds, most
     // entries first.
     const kindText = collection.family ? t('kind.family.' + collection.family) : sortOf(collection);
@@ -3894,12 +5532,38 @@ window.FoodMapText.ready.then(function () {
     return el(
       'li',
       { lang: NAMES_TAG },
-      el('button', { type: 'button', class: 'rec', title: t('record.show'), onclick: () => openMember(member) }, member.title, ...listTags(member)),
+      memberButton(member),
       // The kind is in the interface's language, the rest of the line in the names'.
-      el('span', { class: 'meta' }, ...[member.number, sortOf(member) ? el('span', { lang: TEXT.tag, text: sortOf(member) }) : null, where, member.since ? String(member.since) : null]
-        .filter(Boolean)
-        .flatMap((part, i) => (i ? [' · ', part] : [part])))
+      metaLine([member.number, sortOf(member) ? el('span', { lang: TEXT.tag, text: sortOf(member) }) : null, where, member.since ? String(member.since) : null])
     );
+  }
+
+  /**
+   * The home panel's section for what sorts the entries, under the counts of the categories: the
+   * cuisines, which have no count, as there is no official list of them, then the kinds of food and the ways
+   * of farming, with how many there are. Each row says what is inside and opens the overview.
+   */
+  function browseHome() {
+    const sec = section(t('browse.title'), null);
+    const list = el('ul', { class: 'browse' });
+    for (const [id, name] of [
+      ['cuisine', t('cuisines.title')],
+      ['kind', t('kinds.title')],
+      ['farming', t('farming.title')],
+    ]) {
+      if (!COLLECTIONS[id]) continue;
+      const link = collectionLink(id);
+      link.className = 'browse-link';
+      link.removeAttribute('lang');
+      link.textContent = '';
+      link.title = t('collection.overview.of', { name: name });
+      const title = el('span', null, el('strong', { text: name }));
+      if (SORTS[id]) title.append(' ', el('span', { class: 'size', text: t('browse.' + id + '.size', sortSizes(id)) }));
+      link.append(title, el('span', { class: 'inside', text: t('browse.' + id + '.inside') }), chevronIcon());
+      list.append(el('li', null, link));
+    }
+    sec.append(list);
+    return sec;
   }
 
   function renderOverview() {
@@ -3911,25 +5575,8 @@ window.FoodMapText.ready.then(function () {
         text: t('overview.lede'),
       })
     );
+    // The categories, with the same names and in the same order as in the legend.
     const stats = el('ul', { class: 'stats' });
-    // The kinds of food and the ways of farming first, each opening its overview, then the
-    // categories. With the time axis on, the kinds and ways with entries at the chosen year.
-    const overviews = [
-      ['kind', () => sortSize('kind'), (n) => t('kinds.stat', { n: n }), t('kinds.title')],
-      ['farming', () => sortSize('farming'), (n) => t('farming.stat', { n: n }), t('farming.title')],
-    ];
-    for (const [id, counted, label, name] of overviews) {
-      if (!COLLECTIONS[id]) continue;
-      const link = collectionLink(id);
-      link.className = 'stat-link';
-      link.removeAttribute('lang');
-      link.textContent = '';
-      link.title = t('collection.overview.of', { name: name });
-      const count = counted();
-      link.append(el('strong', { text: String(count) }), el('span', { text: label(count) }), chevronIcon());
-      stats.append(el('li', { class: 'has-link' }, link));
-    }
-    // Same names and the same order as the legend.
     for (const key of LAYERS.map((layer) => layer.key)) {
       const count = nationalCount(key);
       const body = [el('strong', { text: String(count) }), el('span', { text: t('layer.' + key + '.stat', { n: count }) })];
@@ -3973,6 +5620,8 @@ window.FoodMapText.ready.then(function () {
       sec.append(table);
       panel.append(sec);
     }
+
+    panel.append(browseHome());
 
     const recognition = recognitionHome();
     if (recognition) panel.append(recognition);
@@ -4058,6 +5707,40 @@ window.FoodMapText.ready.then(function () {
     return sec;
   }
 
+  /**
+   * What a file says of the cuisines of a place, or of the lowest one around it that it names: [[page id,
+   * whether it is a branch of the cuisine before it, in how many of its counties or 0, whether some of the
+   * cuisine there is in none of the branches after it]], or null.
+   */
+  function cuisineRowsOf(given, unit) {
+    const from = chainOf(unit.id).reverse().find((one) => given[one.id]);
+    if (!from) return null;
+    return given[from.id].map(function (one) {
+      const [row, n] = Array.isArray(one) ? one : [one, 0];
+      // A cuisine or branch, or a cuisine and its branch, always after it; "xinjiang/" is a cuisine partly in no branch.
+      const [over, branch] = row.split('/');
+      return ['cuisine:' + (branch || over), Boolean(branch), n, branch === ''];
+    });
+  }
+
+  /**
+   * The cuisines of a place, in a section that folds: a list of them with their branches there (cuisineList),
+   * and where they differ within the place, in how many of its counties each is. A branch out of its cuisine's
+   * provinces (彝菜 in 四川) has no cuisine over it. The heading has no count, as a cuisine and its branches are
+   * lines of their own. The province's file has them, in their order, only for the places that differ from the
+   * one they lie in. Null for a place without any.
+   */
+  function placeCuisines(unit, province) {
+    const found = cuisineRowsOf(store.get(province.id).cuisines, unit);
+    if (!found) return null;
+    const rows = found.map(([id, under, n]) => [id, under, n ? [' ', el('span', { class: 'n', text: t('place.counties', { n: n }) })] : null]);
+    const sec = foldSection('cuisines', t('place.cuisines'), null);
+    const list = cuisineList(rows);
+    list.querySelectorAll('.cuisine-text').forEach((text, i) => showsOnMap(text, () => showWithin(rows[i][0], unit))); // in the rows' order
+    sec.body.append(list);
+    return sec;
+  }
+
   /** The panel for a selected unit: a province, or a place inside one. */
   function renderPlace(unit) {
     const province = chainOf(unit.id)[0];
@@ -4070,15 +5753,13 @@ window.FoodMapText.ready.then(function () {
 
     panel.textContent = '';
     const title = el('div', { class: 'panel-title' });
-    if (!top) {
+    if (!top) { // a province has no line: the whole map above it is the trail's first item
       const up = units.get(unit.parent);
-      title.append(backLine(fullName(up), () => selectRegion(up.id, { fly: true })));
+      title.append(upLine(fullName(up)));
     }
     title.append(el('h2', null, el('span', { lang: NAMES_TAG, text: unit.name }), unit.en && !CHINESE ? el('span', { class: 'en', text: englishName(unit.en, unit.tag) }) : null));
     if (unitKind(unit.kind)) title.append(el('p', { class: 'kind', text: unitKind(unit.kind) }));
-    panel.append(
-      el('div', { class: 'panel-head' }, title, el('button', { type: 'button', class: 'close', 'aria-label': t('place.close'), title: t('tip.key', { label: t('place.close'), key: 'X' }), onclick: closePlace }, crossIcon()))
-    );
+    panel.append(panelHead(title));
 
     if (!store.has(province.id)) {
       // The province's records are still on their way. The panel is drawn again when they arrive.
@@ -4087,15 +5768,23 @@ window.FoodMapText.ready.then(function () {
     }
 
     if (unit.n) panel.append(placesSection(unit, province, all));
+    const cuisines = placeCuisines(unit, province);
+    if (cuisines) panel.append(cuisines);
     if (!top && !all.length) panel.append(el('p', { class: 'lede', text: t('place.empty', { place: unit.name }) }));
 
     // Each list of entries folds under its heading.
     if (dishes.length) {
       const sec = foldSection('dishes', DISHES.label, dishes.length);
-      const list = el('ul', { class: 'chips', lang: NAMES_TAG });
-      for (const d of dishes) list.append(el('li', null, el('button', { type: 'button', class: 'rec', text: d.title, onclick: () => openItem(d.id, { fly: false }) })));
-      sec.body.append(list);
-      sec.body.append(el('p', { class: 'hint', text: t('dishes.hint') }));
+      // Those on the association's list, then those only the sources on cuisines name, each with
+      // its note.
+      const listed = dishes.filter((d) => d.listed);
+      for (const [some, hint] of [[listed, 'dishes.hint'], [dishes.filter((d) => !d.listed), 'dishes.hint.cuisines']]) {
+        if (!some.length) continue;
+        const list = el('ul', { class: 'chips', lang: NAMES_TAG });
+        for (const d of some) list.append(el('li', null, el('button', { type: 'button', class: 'rec', text: d.title, onclick: () => openItem(d.id, { fly: false }) })));
+        sec.body.append(list);
+        sec.body.append(el('p', { class: 'hint', text: t(hint) }));
+      }
       panel.append(sec);
     }
 
@@ -4294,7 +5983,7 @@ window.FoodMapText.ready.then(function () {
     const order = Object.keys(familyOf).filter((one) => families.indexOf(familyOf[one]) !== -1);
     const placeOf = (x) => order.indexOf(of(x).find((one) => order.indexOf(one) !== -1));
     const rest = candidates.filter((x) => !isSame(x) && placeOf(x) !== -1).sort((a, b) => placeOf(a) - placeOf(b) || byYear(a, b));
-    const family = families.map((one) => t((farming ? 'farming' : 'kind') + '.entries.' + one)).join(CHINESE ? '、' : ' & ');
+    const family = joinNames(families.map((one) => t((farming ? 'farming' : 'kind') + '.entries.' + one)));
     const same = farming ? list('farming', t('item.alike.farming', { place: place }), candidates.filter(isSame).sort(byYear), (x) => mine.length > 1 || of(x).length > 1)
       : list('kind', t('item.alike', { place: place }), candidates.filter(isSame).sort(byYear), (x) => mine.length > 1 || of(x).length > 1);
     return [
@@ -4328,22 +6017,19 @@ window.FoodMapText.ready.then(function () {
     const category = layer ? layer.one : DISHES.one;
     const kind = sortOf(r);
 
-    // Back to the place it is shown at, or to the collection's page it was opened from.
+    // It is in the collection's page it was opened from, or in the place it is shown at.
     const opener = entryFromCollection();
-    const back = opener ? collectionName(COLLECTIONS[opener.collection]) : fullName(from);
     panel.textContent = '';
     const title = el('div', { class: 'panel-title' });
-    title.append(backLine(back, closeItem));
+    title.append(upLine(opener ? collectionName(COLLECTIONS[opener.collection]) : fullName(from)));
     title.append(el('h2', null, el('span', { lang: NAMES_TAG, text: r.title }), ...listTags(r, true)));
     // Each kind of food is a link to its page, and so is a way of farming.
     const kinds = !farmed(r) && (r.kinds || []).filter((one) => KIND_PAGES.has(one));
     const farmingWays = (r.farmingWays || []).filter((one) => FARMING_PAGES.has(one));
-    if (kinds && kinds.length) title.append(el('p', { class: 'kind' }, category + ' · ', ...joinKinds(kinds.map(kindLink))));
-    else if (farmingWays.length) title.append(el('p', { class: 'kind' }, category + ' · ', ...joinKinds(farmingWays.map(farmingWayLink))));
+    if (kinds && kinds.length) title.append(el('p', { class: 'kind' }, category + ' · ', ...withMarks(kinds.map(kindLink))));
+    else if (farmingWays.length) title.append(el('p', { class: 'kind' }, category + ' · ', ...withMarks(farmingWays.map(farmingWayLink))));
     else title.append(el('p', { class: 'kind', text: kind ? category + ' · ' + kind : category }));
-    panel.append(
-      el('div', { class: 'panel-head' }, title, el('button', { type: 'button', class: 'close', 'aria-label': t('back.to', { place: back }), title: t('tip.key', { label: t('back.to', { place: back }), key: 'X' }), onclick: closeItem }, crossIcon()))
-    );
+    panel.append(panelHead(title));
 
     // An introduction, when one has been written. It arrives with the details below.
     const intro = el('div');
@@ -4363,12 +6049,20 @@ window.FoodMapText.ready.then(function () {
     // replaces or an agricultural product geographical indication (AGI) it is; the year of its own
     // notice follows where that is later. The AGI rows go between the two when the details arrive.
     let agiAfter = null;
+    // The first year it was registered as an origin mark, under the scheme before, with the name it
+    // had there where that is another one.
+    const markRow = function () {
+      if (!r.mark) return;
+      const [then, name] = r.mark;
+      fact(t('item.mark'), name ? el('span', null, ...linkedText('item.mark.named', { name: el('span', { lang: NAMES_TAG, text: name }) }, { year: then })) : String(then));
+    };
     if (year && layer && layer.key === 'products') {
       fact(t('item.first'), String(r.earlier || year));
       // The name an earlier notice gave it, where a later notice renamed it, with that notice's year.
       for (const [name, then] of r.earlier_names || []) {
-        fact(t('item.formerName'), el('span', null, ...withNode('item.formerName.value', { year: then }, el('span', { lang: NAMES_TAG, text: name }))));
+        fact(t('item.formerName'), el('span', null, ...linkedText('item.formerName.value', { name: el('span', { lang: NAMES_TAG, text: name }) }, { year: then })));
       }
+      markRow();
       agiAfter = facts.lastElementChild;
       if (r.earlier) fact(t('item.since.products'), String(year));
     } else if (year && layer && layer.key === 'agi') {
@@ -4383,7 +6077,6 @@ window.FoodMapText.ready.then(function () {
       const batch = COLLECTIONS['farm:' + r.batch];
       if (batch) {
         const link = collectionLink('farm:' + r.batch);
-        link.className = 'rec';
         link.removeAttribute('lang');
         link.textContent = t('item.batch.value', { n: r.batch });
         link.title = t('item.batch.link', { name: collectionName(batch), n: batch.count });
@@ -4405,6 +6098,7 @@ window.FoodMapText.ready.then(function () {
       fact(t('item.place'), placeButtons(r));
       if (r.place) fact(t('item.filed'), r.place);
     }
+    if (r.cuisines) fact(t('item.cuisine'), cuisinesOf(r));
     // What it produces, when that has been filled in; it is empty for every entry so far.
     if (farmed(r) && (r.kinds || []).length) fact(t('item.produces'), el('span', { text: kindNames(r.kinds) }));
     if (r.applicant) fact(t(r.id.indexOf('tw-mark:') === 0 ? 'item.holder' : 'item.applicant'), r.applicant);
@@ -4415,16 +6109,19 @@ window.FoodMapText.ready.then(function () {
     if (ownScript.has(r.id) && written !== r.title) facts.append(el('dt', { text: t('item.own') }), el('dd', { text: written }));
     // Where in its source; a national register item's number opens the item's page, where the
     // item has one (two or more entries on the map). The item's id is the start of the entry's.
+    // Where in several sources is said beside each, in the list of sources, as is where the cuisines
+    // that use it name it; a number that is a link stays here.
     const locs = (r.refs || []).filter((ref) => ref.loc);
-    if (locs.length) {
-      const itemId = r.id.split(':').slice(0, 2).join(':');
+    const itemId = r.id.split(':').slice(0, 2).join(':');
+    const opensItem = (ref) => Boolean(COLLECTIONS[itemId]) && COLLECTIONS[itemId].number === ref.loc;
+    const linked = locs.some(opensItem);
+    const places = placesInSources((linked ? [] : locs).concat(r.usedBy ? r.usedBy.refs : []), r.usedBy ? 1 : 2);
+    if (locs.length && (linked || !places)) {
       const nodes = locs.map(function (ref) {
-        const item = COLLECTIONS[itemId] && COLLECTIONS[itemId].number === ref.loc ? itemId : null;
-        if (!item) return ref.loc;
-        const link = collectionLink(item);
-        link.textContent = ref.loc;
-        link.className = 'rec'; // as the places beside it
-        link.title = t('item.loc.item', { name: COLLECTIONS[item].zh, n: COLLECTIONS[item].count });
+        if (!opensItem(ref)) return ref.loc;
+        const link = collectionLink(itemId);
+        link.textContent = ref.loc; // as the places beside it
+        link.title = t('item.loc.item', { name: COLLECTIONS[itemId].zh, n: COLLECTIONS[itemId].count });
         return link;
       });
       const value = el('span', { lang: NAMES_TAG });
@@ -4433,13 +6130,20 @@ window.FoodMapText.ready.then(function () {
     }
     panel.append(facts);
 
-    // An entry taken from a source that is not official says so.
-    if ((r.refs || []).some((ref) => (DATA.works[ref.w] || {}).kind === 'aggregator')) panel.append(el('p', { class: 'hint', text: t('item.aggregator') }));
+    // Where a dish comes from, for one with such a text, and what the name an entry had as an origin mark means.
+    if (TEXT.has('item.dish.note.' + r.id)) panel.append(el('p', { class: 'hint', text: t('item.dish.note.' + r.id) }));
+    if (TEXT.has('item.mark.note.' + r.id)) panel.append(el('p', { class: 'hint', text: t('item.mark.note.' + r.id) }));
+    // An entry not read in an official source says so: a notice reposted by an association, for the
+    // whole entry or only for the origin mark it was, or a private website, which gives the whole
+    // entry (but for what the Agri-GI register gives) or only the place that such a notice leaves out.
+    const cites = (kind) => (r.refs || []).some((ref) => (DATA.works[ref.w] || {}).kind === kind);
+    if (cites('repost')) panel.append(el('p', { class: 'hint', text: t(r.mark || r.dual ? 'item.repost.mark' : 'item.repost') }));
+    if (cites('aggregator')) panel.append(el('p', { class: 'hint', text: t(cites('repost') && !r.mark ? 'item.repost.place' : r.dual ? 'item.aggregator.agi' : 'item.aggregator') }));
     if (layer && layer.key === 'agi') panel.append(el('p', { class: 'hint', text: t('item.agi.alone', { year: r.since }) }));
     // A register item listed in several provinces is an entry in each; each links to the others.
     if (r.elsewhere) {
       const links = r.elsewhere.map((one) => partnerLink(one.id, { region: one.region }, fullName(provinceById.get(one.region), true)));
-      panel.append(el('p', { class: 'hint elsewhere' }, ...withNode('item.elsewhere', {}, joinNodes(links))));
+      panel.append(el('p', { class: 'hint elsewhere' }, ...linkedText('item.elsewhere', { name: joinNodes(links) })));
     }
     const note = dotNote(entry);
     if (note) panel.append(el('p', { class: 'hint', text: note }));
@@ -4465,6 +6169,7 @@ window.FoodMapText.ready.then(function () {
       const lines = new Map(related.map((x) => [x.record, detailLine(x.record, x.layer, { lead: t('item.related.' + x.role) + ' · ' + (x.layer ? layerAt(x.record, x.layer).one : DISHES.one), top: samePlaces(x.record) ? null : r.region })]));
       panel.append(relatedSection('related', t('item.related'), related.map((x) => x.record), (x) => lines.get(x)));
     }
+    if (r.usedBy) panel.append(cuisineUsers(r.usedBy.users));
 
     // Other entries in the same places.
     const here = (r.areas || []).filter((area) => area !== r.region);
@@ -4483,14 +6188,15 @@ window.FoodMapText.ready.then(function () {
 
     const src = section(t('sources.title'), null);
     const sources = el('div');
-    sources.append(sourceList(worksFor([r])));
+    const citing = r.usedBy ? [r, r.usedBy] : [r];
+    sources.append(sourceList(worksFor(citing), false, places));
     src.append(sources);
     panel.append(src);
 
     loadDetails(r.region).then(function (all) {
       const more = all[r.id];
       if (!more || state.item !== r.id || !facts.isConnected) return;
-      const cited = worksFor(more.intro ? [r, more.intro] : [r]);
+      const cited = worksFor(more.intro ? citing.concat(more.intro) : citing);
       if (more.intro) {
         const sec = section(t('item.intro'), null);
         sec.append(el('p', { class: 'lede', text: CHINESE ? more.intro.zh : more.intro.en }));
@@ -4523,11 +6229,11 @@ window.FoodMapText.ready.then(function () {
         }
         agiAfter.after(...rows);
         const first = more.agi[0];
-        facts.after(el('p', { class: 'hint', text: first.converted ? t('item.agi.note', { year: first.year, notice: first.notice || r.since }) : t('item.agi.both', { year: first.year }) }));
+        facts.after(el('p', { class: 'hint', text: first.converted ? t('item.agi.note', { year: first.year, notice: first.notice || r.since }) : t(r.scheme === 'mark' ? 'item.agi.marked' : 'item.agi.both', { year: first.year }) }));
       }
       if (more.intro || english) {
         sources.textContent = '';
-        sources.append(sourceList(cited));
+        sources.append(sourceList(cited, false, places));
       }
       fact(t('item.listedBy'), r.listed_by || more.listed_by); // the record's own is as written, in English
       if (more.marks) {
@@ -4543,37 +6249,23 @@ window.FoodMapText.ready.then(function () {
   /**
    * Show an entry's own page, and mark the entry on the map as `focusRecord` does. An entry with
    * a hollow dot, opened while a place inside its province is chosen, chooses the province, where
-   * its dot shows.
+   * its dot shows. `options.keepOpener`: opened from a list on another entry's page, it is in
+   * the collection's page that one is in, if that page lists it.
    */
   function openItem(id, options) {
     // The id of one place of an entry with several opens the entry, under its own id.
     const shown = entryById.get(id);
+    const asked = id;
     if (shown) id = shown.record.id;
+    const opener = entryFromCollection();
+    const kept = opener && (opener.item === asked || (options && options.keepOpener));
+    passOpener(kept ? opener : null, id);
     const known = recordById.get(id);
     const at = known && !known.record.coord ? known.record.region : null;
     if (at && state.region && state.region !== at && provinceIdOf(state.region) === at) selectRegion(at, { fly: false, keepItem: true });
     state.item = id;
+    syncShading();
     focusRecord(id, options);
-    syncUrl();
-  }
-
-  /**
-   * Leave an entry's page for the place it is shown at, where the entry stays marked, or for the
-   * collection's page it was opened from.
-   */
-  function closeItem() {
-    const opener = entryFromCollection();
-    if (opener) {
-      entryFrom = null;
-      state.item = null;
-      state.collection = opener.collection;
-      collectionFrom = opener.from || null;
-      selectRegion(null, { fly: true, keepCollection: true });
-      return;
-    }
-    state.item = null;
-    renderPanel();
-    revealFocus();
     syncUrl();
   }
 
@@ -4652,7 +6344,66 @@ window.FoodMapText.ready.then(function () {
   }
 
   let panelShows = null; // what the panel last showed, so a redraw of the same thing keeps its scroll position
-  let listScroll = null; // { key, top }: where a place's panel was when an entry's page took its place
+
+  // Where each page was read to, for a page shown again: `shownScroll` by what the panel showed, for
+  // the way up, and `stepScroll` by the step of the browser's history, for back and forward, as a
+  // page may be in several. A link to a page opens it at its head. Both are forgotten on a reload.
+  const shownScroll = new Map();
+  const stepScroll = new Map();
+  let stepNow = (history.state && history.state.step) || 0; // the step shown
+  let scrollBefore = null; // what was shown at the last press, click or key, before it changed anything
+
+  /** What the panel shows, and how far the panel (where it scrolls on its own) and the page are scrolled. */
+  function readScroll() {
+    return { shows: panelShows, step: stepNow, panel: panel.scrollTop, page: window.scrollY };
+  }
+
+  function keepScroll(was) {
+    if (!was || was.shows === null) return;
+    shownScroll.set(was.shows, was);
+    stepScroll.set(was.step, was);
+  }
+
+  // The browser's own restoring would come after this one's, on a phone, with the position the page
+  // had once it was redrawn; it is left on for a reload alone.
+  history.scrollRestoration = 'manual';
+  window.addEventListener('pagehide', () => (history.scrollRestoration = 'auto'));
+  window.addEventListener('pageshow', () => (history.scrollRestoration = 'manual'));
+
+  let stopRestoring = null;
+
+  /**
+   * Scroll what the panel shows now to where it was (`was`, from readScroll). Its lists may still
+   * be on their way, so the position is set again as they come in, for two seconds at most, or
+   * until the reader does something.
+   */
+  function restoreScroll(was) {
+    if (stopRestoring) stopRestoring();
+    if (!was || was.shows !== panelShows) return;
+    const own = getComputedStyle(panel).overflowY !== 'visible';
+    // Where the panel lies below or over the map, only a position within the panel is one; the
+    // map in view is left in view.
+    const top = SHEET ? sheetScrolls()[2] : Math.round(panel.getBoundingClientRect().top + window.scrollY);
+    if (own ? !was.panel : !panelShows || was.page <= top) return;
+    const set = function () {
+      if (panelShows !== was.shows) stop(); // another page by now
+      else if (own) panel.scrollTop = was.panel;
+      else window.scrollTo({ top: was.page, behavior: 'auto' });
+    };
+    const watch = new MutationObserver(set);
+    const acts = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    const timer = setTimeout(() => stop(), 2000);
+    const stop = function () {
+      stopRestoring = null;
+      clearTimeout(timer);
+      watch.disconnect();
+      for (const type of acts) window.removeEventListener(type, stop, true);
+    };
+    stopRestoring = stop;
+    for (const type of acts) window.addEventListener(type, stop, { capture: true, passive: true });
+    watch.observe(panel, { childList: true, subtree: true });
+    set();
+  }
 
   /**
    * A heading's title that wraps is balanced by the CSS (text-wrap: balance), but its box keeps the
@@ -4686,6 +6437,7 @@ window.FoodMapText.ready.then(function () {
   }
 
   function renderPanel() {
+    pointLine(null); // the line is about to go
     drawPanel();
     fitHeadings();
   }
@@ -4705,10 +6457,7 @@ window.FoodMapText.ready.then(function () {
     const entry = unit && state.item ? entryById.get(state.item) : null;
     const item = entry && entry.record.region === provinceIdOf(unit.id) ? entry : null;
     const key = item ? 'item ' + item.record.id : unit ? unit.id : '';
-    const wasItem = typeof panelShows === 'string' && panelShows.indexOf('item ') === 0;
-    if (item && panelShows !== null && !wasItem) listScroll = { key: panelShows, top: panel.scrollTop };
-    let scroll = key === panelShows ? panel.scrollTop : 0;
-    if (!item && wasItem && listScroll && listScroll.key === key) scroll = listScroll.top;
+    const scroll = key === panelShows ? panel.scrollTop : 0;
     if (item) renderItem(item, unit);
     else if (unit) renderPlace(unit);
     else renderOverview();
@@ -5047,7 +6796,7 @@ window.FoodMapText.ready.then(function () {
 
   /** The options button on a phone is marked while the shading or a hidden layer is in effect. */
   function syncOptionsToggle() {
-    optionsToggle.classList.toggle('is-set', Boolean(state.metric) || state.hidden.size > 0);
+    optionsToggle.classList.toggle('is-set', (ofCuisines(state.collection) ? !areasTinted() : Boolean(state.metric)) || state.hidden.size > 0 || boundariesShown());
   }
 
   const optionsToggle = document.getElementById('options-toggle');
@@ -5117,10 +6866,10 @@ window.FoodMapText.ready.then(function () {
   // ---------- actions ----------
 
   /**
-   * The address of a view, { collection, filter, region, item, metric, hide, timeline, year }, as the address
-   * bar shows it and the real links give it: the one place it is put together, so that a page
-   * has one address. The language comes in when one was chosen; colons and commas are written as
-   * they are.
+   * The address of a view, { collection, filter, region, item, metric, hide, boundary, timeline, year }, as the
+   * address bar shows it and the real links give it: the one place it is put together, so that a page
+   * has one address. Its keys are singular, however many values they take. The language comes in when
+   * one was chosen; colons and commas are written as they are.
    */
   function addressFor(view) {
     const q = new URLSearchParams();
@@ -5129,7 +6878,9 @@ window.FoodMapText.ready.then(function () {
     if (view.region) q.set('region', view.region);
     if (view.item) q.set('item', view.item);
     if (view.metric) q.set('metric', view.metric);
-    if (view.hide && view.hide.size) q.set('hide', Array.from(view.hide).join(','));
+    // In the switches' order, not that of the clicks, so that a view has one address.
+    if (view.hide && view.hide.size) q.set('hide', LAYERS.map((layer) => layer.key).filter((key) => view.hide.has(key)).join(','));
+    if (view.boundary) q.set('boundary', view.boundary);
     if (view.timeline) q.set('timeline', '1');
     if (view.year) q.set('year', String(view.year));
     if (TEXT.explicit) q.set('lang', TEXT.lang);
@@ -5151,7 +6902,19 @@ window.FoodMapText.ready.then(function () {
     return view.collection ? collectionNames.get(view.collection) || null : null;
   }
 
+  let goingUp = false; // while goUp runs
+  let returning = 0; // the timer set while the browser goes back to the step above; 0 otherwise
+
+  /** The browser is at the step above, or never went (after a second). */
+  function returned() {
+    clearTimeout(returning);
+    returning = 0;
+    stepNow = (history.state && history.state.step) || 0;
+    syncUrl();
+  }
+
   function syncUrl() {
+    if (returning) return;
     // A selection still waiting for its file keeps its own id in the address.
     const region = wanted ? wanted.id : state.region;
     const text = addressFor({
@@ -5159,8 +6922,11 @@ window.FoodMapText.ready.then(function () {
       filter: filterValue(),
       region: region,
       item: state.item,
-      metric: state.metric,
+      // On the cuisines' pages only what was chosen over their areas, a plain map too.
+      metric: !ofCuisines(state.collection) ? state.metric : areasTinted() ? null : state.metric || 'none',
       hide: state.hidden,
+      // What they are of, which leaves room for others; none, only where the cuisines colour the land.
+      boundary: landColoured() && !state.boundariesOver ? 'none' : state.boundaries ? 'cuisine' : null,
       timeline: timeline.enabled && !CONFIG.features.timeline, // on by the address or by T, not by the setting
       // The chosen year, left out when it is the latest; until the records' years are known, the
       // year the address came with.
@@ -5172,27 +6938,37 @@ window.FoodMapText.ready.then(function () {
     const unit = units.get(state.region);
     const collection = state.collection && COLLECTIONS[state.collection];
     const named = collection ? collectionName(collection) : shown ? shown.record.title : unit ? fullName(unit, true) : '';
+    const titleBefore = document.title;
     document.title = named ? t('site.pageTitleOf', { name: named }) : t('site.pageTitle');
     // A new place or entry chosen by a click or a key is a step of its own for the browser's
     // back and forward. Anything else, and anything that follows in the same step once a file
     // has loaded, rewrites the current step.
     const here = new URLSearchParams(location.search);
-    // A collection's page keeps in its step where it was opened from, for its back line after back and forward.
-    // So does an entry opened from a collection's page.
-    const kept = state.collection
-      ? { collectionFrom: plainFrom(collectionFrom) || { region: null, item: null, entry: null } }
-      : entryFromCollection()
-        ? { entryFrom: plainEntry(entryFrom) }
-        : null;
+    // Each step keeps its number, the address of the step before it, and the collection's page an
+    // entry was opened from, for its line after back and forward.
+    const now = history.state || {};
+    const kept = { step: stepNow, before: now.before === undefined ? null : now.before, entryFrom: entryFromCollection() };
     const moved =
       (here.get('region') || null) !== (region || null) ||
       (here.get('item') || null) !== (state.item || null) ||
       pageFrom(here) !== (state.collection || null);
+    const address = text ? '?' + text : location.pathname;
     if (moved && stepPending) {
       stepPending = false;
-      history.pushState(kept, '', text ? '?' + text : location.pathname);
+      keepScroll(scrollBefore);
+      if (goingUp && kept.before === address) {
+        // Up to the very page the step before this one shows: go back to that step, so that the
+        // browser's back does not lead down again. The address and the title wait until it is there.
+        document.title = titleBefore;
+        returning = setTimeout(returned, 1000);
+        history.back();
+        return;
+      }
+      kept.before = location.search || location.pathname;
+      kept.step = stepNow = Date.now(); // a number no other step has, after a reload too
+      history.pushState(kept, '', address);
     } else {
-      history.replaceState(kept, '', text ? '?' + text : location.pathname);
+      history.replaceState(kept, '', address);
     }
     TEXT.refreshLinks(); // the language switch leads to this same view in another language
   }
@@ -5202,6 +6978,7 @@ window.FoodMapText.ready.then(function () {
   for (const type of ['pointerup', 'click', 'keydown']) {
     document.addEventListener(type, function () {
       stepPending = true;
+      scrollBefore = readScroll();
       setTimeout(function () { stepPending = false; }, 0);
     }, true);
   }
@@ -5212,27 +6989,32 @@ window.FoodMapText.ready.then(function () {
     const region = at.get('region') || null;
     const item = at.get('item') || null;
     const collection = pageFrom(at);
-    if (region === state.region && item === state.item && collection === state.collection) return;
+    if (returning) {
+      returned();
+      return;
+    }
+    if (region === state.region && item === state.item && collection === state.collection) {
+      stepNow = (e.state && e.state.step) || 0;
+      return;
+    }
     stepPending = false;
+    keepScroll(readScroll());
+    stepNow = (e.state && e.state.step) || 0;
     if (collection) {
-      // The step says where the page was first opened from; failing that, it leads back to
-      // where it was left from.
-      const kept = e.state && e.state.collectionFrom;
-      if (kept) collectionFrom = kept;
-      else if (!state.collection) collectionFrom = { region: state.region, item: state.item, entry: entryFromCollection() };
       state.collection = collection;
       state.item = null;
       if (collection === 'kind' || collection === 'farming') readFilter(at); // the overview's filter as the step left it
       selectRegion(null, { fly: true, keepCollection: true });
+      restoreScroll(stepScroll.get(stepNow));
       return;
     }
     state.collection = null;
-    collectionFrom = null;
     state.item = item;
     const opener = e.state && e.state.entryFrom;
     entryFrom = item && opener && opener.item === item ? opener : null;
     selectRegion(region, { fly: true, keepItem: true });
     if (item) showItem(item);
+    restoreScroll(stepScroll.get(stepNow));
   });
 
   /** Bring the map, the trail, the panel and the address in line with `state.region`. */
@@ -5272,21 +7054,24 @@ window.FoodMapText.ready.then(function () {
     }
     if (unit && drawn.has(unit.id)) drawn.get(unit.id).base.classList.add('is-selected');
     shadeOpen();
-    // A heavy line around the selected unit, and a lighter one around each unit it sits in and
-    // around each place opened without choosing.
+    // A heavy line around the selected unit, and a lighter one around others (syncOpenOutline).
     selectionOutline.setAttribute('d', unit ? outlineOf(unit) : '');
-    const extra = [peeks.soft].concat(Array.from(peeks.background)).map((id) => units.get(id)).filter(Boolean);
-    openOutline.setAttribute('d', chain.slice(0, -1).concat(extra).map(outlineOf).join(''));
+    syncOpenOutline();
     // Dots are for the open provinces, once their records are here. Every other province shows a
     // count.
     const open = openProvinces();
     for (const province of open) requestRecords(province);
+    // The parts of a province only outlined show how many entries they hold when hovered.
+    for (const above of branch) if (above.depth === 1 && open.indexOf(above) === -1) requestRecords(above);
     const dotted = open.filter((province) => store.has(province.id));
     const same = dotted.length === pointsFor.size && dotted.every((province) => pointsFor.has(province.id));
     if (!same) drawPoints(dotted);
     refreshCounts();
     syncRings();
     syncFamilies();
+    syncShading(); // before the areas, whose names follow the shade they stand on
+    syncAreas();
+    syncBoundaries();
   }
 
   /**
@@ -5308,7 +7093,6 @@ window.FoodMapText.ready.then(function () {
     }
     if (!move.keepCollection) {
       state.collection = null;
-      collectionFrom = null;
     }
     let unit = units.get(id) || null;
     if (!unit && id) {
@@ -5323,16 +7107,48 @@ window.FoodMapText.ready.then(function () {
     if (!unit || !marked || !recordIn(marked.record, unit)) state.focus = null;
     applySelection();
     if (!unit) {
-      if (move.fly) fitBox(home, CONFIG.margin, true);
+      // A cuisine's page, or a branch's, opens over the cuisine's provinces; anything else over the whole map.
+      const area = cuisineFrame();
+      if (area && (move.fly || move.jump)) fitBox(area, 0.35, !move.jump);
+      else if (move.fly) fitBox(home, CONFIG.margin, true);
     } else if (unit.frame && (move.jump || (move.fly && !wanted))) {
       fitBox(unit.frame, 0.35, !move.jump);
     }
   }
 
   /**
-   * Mark one record of the open province: its dot on the map and its row in the panel.
-   * `options.fly` moves the map to its dot, or to the selected unit if it has no dot.
+   * The box the map moves to for the cuisine whose page is open, or null when none is: around its
+   * provinces, or, where its area only reaches into a province, around the cities it reaches
+   * there (`frame`, see cuisine_frame in scripts/build.py). `beside` is the box of a neighbour it
+   * influences that is to be seen in part too (showBeside). A branch's page has its cuisine's, so
+   * that the view holds still from the one to the other, unless the branch reaches out of it (彝菜).
    */
+  function cuisineFrame() {
+    const page = cuisinePage();
+    if (!page) return null;
+    const box = frameOfAreas({ areas: page.frame ? page.frame.provinces : page.provinces });
+    for (const [lon, lat] of box && page.frame ? page.frame.points : []) {
+      const [x, y] = projector.project(lon, lat);
+      growBox(box, { x0: x, y0: y, x1: x, y1: y });
+    }
+    if (box && page.beside) box.beside = frameOfAreas({ areas: page.beside });
+    return box;
+  }
+
+  /** The cuisine whose page, or whose branch's page, is open, or null: what the map frames and outlines. */
+  function cuisinePage() {
+    const page = state.collection && COLLECTIONS[state.collection];
+    if (!page || !page.cuisine) return null;
+    const within = cuisineOver(state.collection);
+    return within && !(page.of && page.provinces) ? COLLECTIONS[within] : page;
+  }
+
+  /** Its provinces; none when no such page is open. */
+  function cuisineProvinces() {
+    const page = cuisinePage();
+    return page ? page.provinces : [];
+  }
+
   /**
    * The box around the units a record belongs to, or null if none of them has a shape. A unit
    * whose shape has not loaded (a county of a city that has not been opened) or that has none
@@ -5344,11 +7160,7 @@ window.FoodMapText.ready.then(function () {
       const below = lower.get(area);
       let unit = units.get(area) || (below ? units.get(below.parent) : null);
       while (unit && !unit.frame) unit = units.get(unit.parent);
-      if (!unit) continue;
-      const f = unit.frame;
-      box = box
-        ? { x0: Math.min(box.x0, f.x0), x1: Math.max(box.x1, f.x1), y0: Math.min(box.y0, f.y0), y1: Math.max(box.y1, f.y1) }
-        : { x0: f.x0, x1: f.x1, y0: f.y0, y1: f.y1 };
+      if (unit) box = growBox(box || noBox(), unit.frame);
     }
     return box;
   }
@@ -5368,14 +7180,8 @@ window.FoodMapText.ready.then(function () {
     if (!entry || !known) return null;
     const dots = alone ? [] : (known.record.parts || []).map((part) => points.get(part.id)).filter(Boolean);
     if (dots.length > 1) {
-      const f = frameOfAreas(known.record) || { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity };
-      const box = { x0: f.x0, x1: f.x1, y0: f.y0, y1: f.y1 };
-      for (const dot of dots) {
-        box.x0 = Math.min(box.x0, dot.x);
-        box.x1 = Math.max(box.x1, dot.x);
-        box.y0 = Math.min(box.y0, dot.y);
-        box.y1 = Math.max(box.y1, dot.y);
-      }
+      const box = frameOfAreas(known.record) || noBox();
+      for (const dot of dots) growBox(box, { x0: dot.x, y0: dot.y, x1: dot.x, y1: dot.y });
       const padX = (box.x1 - box.x0) / 4;
       const padY = (box.y1 - box.y0) / 4;
       return { x0: box.x0 - padX, x1: box.x1 + padX, y0: box.y0 - padY, y1: box.y1 + padY };
@@ -5411,9 +7217,14 @@ window.FoodMapText.ready.then(function () {
     const unit = units.get(state.region);
     if (box) fitBox(box, 0, false);
     else if (unit && unit.frame) fitBox(unit.frame, 0.35, false);
+    else if (!unit && cuisineFrame()) fitBox(cuisineFrame(), 0.35, false);
     else if (!unit) fitBox(home, CONFIG.margin, false);
   }
 
+  /**
+   * Mark one record of the open province: its dot on the map and its row in the panel.
+   * `options.fly` moves the map to its dot, or to the selected unit if it has no dot.
+   */
   function focusRecord(id, options) {
     const province = chainOf(state.region)[0];
     if (province && !store.has(province.id)) {
@@ -5454,13 +7265,22 @@ window.FoodMapText.ready.then(function () {
   }
 
   function setMetric(key) {
-    state.metric = key || '';
-    metricSelect.value = state.metric;
-    applyMetric();
-    renderLegend();
+    if (!ofCuisines(state.collection)) {
+      state.metric = key;
+      if (key === BY_CUISINE) state.metricBefore = null; // on an entry opened from a cuisine's page, for that page too
+    } else if (key !== BY_CUISINE) {
+      if (areasTinted()) state.metricBefore = state.metric;
+      state.metric = key;
+    } else if (!areasTinted()) {
+      state.metric = state.metricBefore;
+      state.metricBefore = null;
+    }
+    syncShading();
+    syncAreas();
+    syncBoundaries();
     renderPanel();
-    syncOptionsToggle();
     syncUrl();
+    if (areasFor) layoutLabels(); // the names of the cuisines follow the ground they stand on
   }
 
   function setLayerHidden(key, hidden) {
@@ -5580,6 +7400,16 @@ window.FoodMapText.ready.then(function () {
 
   const toggleRootClass = (name) => document.documentElement.classList.toggle(name);
 
+  // What D steps through: every dot as usual; the full ones alone (those of the opened places and the ringed
+  // ones); every dot faint, with none to pick; and no dots. The styles do the rest.
+  const DOT_STEPS = ['', 'dots-selected', 'dots-faint', 'dots-none'];
+  let dotStep = 0;
+  function cycleDots(back) {
+    dotStep = (dotStep + (back ? DOT_STEPS.length - 1 : 1)) % DOT_STEPS.length;
+    DOT_STEPS.forEach((name, i) => name && document.documentElement.classList.toggle(name, i === dotStep));
+    hideTooltip(); // that of a dot which may be gone
+  }
+
   // ---------- full screen ----------
   //
   // F asks the browser for full screen, with immersive view if it is not on already, and F again
@@ -5658,7 +7488,7 @@ window.FoodMapText.ready.then(function () {
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncTitle);
   }
 
-  metricSelect.append(el('option', { value: '', text: t('metric.none') }));
+  metricSelect.append(plainMap, byCuisine);
   for (const c of DATA.indicators.columns) {
     metricSelect.append(el('option', { value: c.key, text: (c.partOf ? '– ' : '') + t('metric.option', { food: foodName(c) }) }));
   }
@@ -5674,6 +7504,8 @@ window.FoodMapText.ready.then(function () {
       el('label', { class: 'toggle', for: 'layer-' + layer.key, 'data-tip': layer.label }, box, el('span', { class: 'swatch swatch-' + layer.key }), el('span', { text: layer.short }))
     );
   }
+
+  layerToggles.append(boundariesToggle);
 
   // ---------- search ----------
   //
@@ -5699,13 +7531,13 @@ window.FoodMapText.ready.then(function () {
   }
 
   /**
-   * A name or a search as it is compared: `plain`, and for letters without accents, spaces,
-   * apostrophes or hyphens, with ü and v as u. So "Hua Lian", "zoige" and "lvliang" find 花蓮縣,
-   * Zoigê and Lüliang. fold() in scripts/build.py copies the rule for letters and must change with
+   * A name or a search as it is compared: `plain`, without quotation marks, and for letters without accents,
+   * spaces, apostrophes or hyphens, with ü and v as u. So 狗不理包子 finds “狗不理”包子, and "Hua Lian", "zoige"
+   * and "lvliang" find 花蓮縣, Zoigê and Lüliang. fold() in scripts/build.py copies the rule for letters and must change with
    * it: the build leaves out of the search file a name that folds to the place's English name.
    */
   function fold(text) {
-    return plain(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/v/g, 'u').replace(/[\s'’.\-]/g, '');
+    return plain(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/v/g, 'u').replace(/[\s'’.\-"“”‘「」『』]/g, '');
   }
 
   /** How the English name in a record's row of the search file stands; a translation leaves it out. */
@@ -5738,24 +7570,33 @@ window.FoodMapText.ready.then(function () {
           // In the English interface a name from a Traditional source is shown as written there.
           const path = regionName(provinceIdOf(row[0])) + (row[2] === 3 && above ? TEXT.writtenAs(above[0], 'name', above[1]) : '');
           // row: id, name, depth, English name, its tag, other names (matched, never shown).
-          const label = TEXT.writtenAs(row[0], 'name', row[1]) + (row[3] && !CHINESE ? ' ' + englishName(row[3], row[4]) : '');
-          index.push({ names: names([row[1], row[3]].concat(row[5] || [])), label: label, sub: t('search.place', { path: path }), region: row[0] });
+          index.push({ names: names([row[1], row[3]].concat(row[5] || [])), label: placeName(row[0], row[1], row[3], row[4]), sub: t('search.place', { path: path }), region: row[0] });
         }
         // Kinds of food and then ways of farming, after the places and before the entries, so that a
         // kind comes before the entries of it when both match as well; a result opens its page.
         // row: id, member, name, English name, pinyin (or a list of readings), other names, each
-        // [name, pinyin], other English names, English forms. The forms are matched, never shown;
+        // [name, pinyin], other English names, English forms, and the narrower foods it includes,
+        // each [name, pinyin, English names]. The forms are matched, never shown;
         // another name is shown with a result it matched better than the member's own names, an
-        // English one only in the English interface.
-        for (const sort of Object.keys(SORTS)) {
+        // English one only in the English interface. So is a narrower food, as one it includes, its
+        // first English name beside it there.
+        // The cuisines with their branches follow in the same way.
+        const subOf = (sort, row) => {
+          if (SORTS[sort]) return t('collection.' + sort) + ' · ' + t(sort + '.family.' + SORTS[sort].familyOf[row[1]]);
+          const of = COLLECTIONS[row[0]].of;
+          return of ? t('collection.cuisine.branch', { name: collectionName(COLLECTIONS[of]) }) : t('collection.' + sort);
+        };
+        for (const sort of Object.keys(SORTS).concat('cuisine')) {
           for (const row of (file.sorts || {})[sort] || []) {
             const others = (row[5] || []).map((other) => ({ names: names(other), name: other[0], english: '' }));
             for (const other of row[6] || []) others.push({ names: names([other]), name: CHINESE ? '' : other, english: '' });
+            for (const food of row[8] || []) others.push({ names: names([food[0], food[1]].concat(food[2])), name: food[0] + (CHINESE ? '' : ' ' + food[2][0]), english: '', held: true });
             index.push({
               names: names([row[2], row[3]].concat(row[4] || [], row[7] || [])),
               others: others,
-              label: t(sort + '.' + row[1]),
-              sub: t('collection.' + sort) + ' · ' + t(sort + '.family.' + SORTS[sort].familyOf[row[1]]),
+              label: collectionName(COLLECTIONS[row[0]]),
+              sub: subOf(sort, row),
+              bar: sort === 'cuisine' ? cuisineBar(row[0]) : null,
               collection: row[0],
             });
           }
@@ -5780,15 +7621,15 @@ window.FoodMapText.ready.then(function () {
             const one = LAYER[key] ? LAYER[key].one : DISHES.one;
             // row: title, kind, id, the ids of its other places, English name, pinyin of the title, or a list of its
             // readings (matched, never shown), the English name's kind, a position in englishKinds
-            // (left out for a translation), and a product's other names, each [name, English name,
-            // pinyin or a list of readings].
+            // (left out for a translation), and its other names, each [name, English name,
+            // pinyin or a list of readings], or an English one alone, ["", English name].
             // The English name is matched in every interface; the English one shows it with a
             // result it matched, and so do the Chinese ones where it is official.
             const english = row[4] ? fold(row[4]) : '';
             // Another name (an AGI's, an earlier notice's) and its English name are matched as well,
             // and the name is shown with a result it matched better than the entry's own names; its
-            // English name, a translation, only in the English interface.
-            const others = (row[7] || []).map((other) => ({ names: names([other[0], other[1]].concat(other[2] || [])), name: other[0], english: CHINESE ? '' : other[1] || '' }));
+            // English name, a translation, only in the English interface, as is an English one alone (Tteok).
+            const others = (row[7] || []).map((other) => ({ names: names([other[0], other[1]].concat(other[2] || [])), name: other[0] || (CHINESE ? '' : other[1]), english: CHINESE || !other[0] ? '' : other[1] || '' }));
             index.push({ names: names([row[0], row[4]].concat(row[5] || [])), others: others, english: english, englishText: !CHINESE || englishKind(file, row) === 'official' ? row[4] || '' : '', label: TEXT.writtenAs(row[2], 'title', row[0]), sub: one + ' · ' + regionName(id), region: id, record: row[2] || null });
           }
         }
@@ -5841,13 +7682,16 @@ window.FoodMapText.ready.then(function () {
     }
     for (const found of hits.slice(0, 12)) {
       const hit = found.item;
-      const button = el('button', { type: 'button' }, el('span', { class: 'hit-label', text: hit.label }));
+      const button = el('button', { type: 'button' });
+      const lines = hit.bar ? el('span', { class: hit.bar }) : button; // a cuisine's lines stand beside its bar
+      if (hit.bar) button.append(lines);
+      lines.append(el('span', { class: 'hit-label', text: hit.label }));
       // An other name is not shown where the name shown already holds it (菜苔 is 菜薹 in Traditional).
       if (found.other && found.other.name && hit.label.indexOf(found.other.name) === -1) {
         const other = found.other;
-        button.append(el('span', { class: 'hit-en', text: t('search.alsoNamed', { name: other.name + (other.english && fold(other.english).includes(q) ? ' ' + other.english : '') }) }));
-      } else if (hit.englishText && hit.english.includes(q)) button.append(el('span', { class: 'hit-en', lang: 'en', text: hit.englishText }));
-      button.append(el('span', { class: 'hit-sub', text: hit.sub }));
+        lines.append(el('span', { class: 'hit-en', text: t(other.held ? 'search.includes' : 'search.alsoNamed', { name: other.name + (other.english && fold(other.english).includes(q) ? ' ' + other.english : '') }) }));
+      } else if (hit.englishText && hit.english.includes(q)) lines.append(el('span', { class: 'hit-en', lang: 'en', text: hit.englishText }));
+      lines.append(el('span', { class: 'hit-sub', text: hit.sub }));
       button.addEventListener('click', function () {
         searchResults.hidden = true;
         searchInput.value = '';
@@ -5892,14 +7736,11 @@ window.FoodMapText.ready.then(function () {
       } else if (!searchResults.hidden) {
         searchResults.hidden = true;
         searchInput.blur();
-      } else if (state.collection) {
-        closeCollection();
-      } else if (state.item) {
-        closeItem();
-      } else if (state.region) {
-        // Step back out one level: a city to its province, a province to the whole map.
-        selectRegion(parentOf(state.region), { fly: true });
-      } else if (peeks.soft || peeks.background.size) {
+      } else if (state.collection || state.item || state.region) {
+        // One level up, as the line above the title: an entry to what it is in, a city to its
+        // province; and from a province or an overview, which have no line, to the whole map.
+        goUp();
+      } else if (hasPeeks()) {
         // At the whole map, Esc first closes what soft and background clicks opened (as Q) ...
         erasePeeks();
       } else if (fullscreenNow()) {
@@ -5919,18 +7760,19 @@ window.FoodMapText.ready.then(function () {
   //   + (or =)  zoom in            − (or _)  zoom out            H  the whole map in view (the house)
   //   0  China, nothing chosen      1, 2, 3  the place at that level of the trail, as a click on it
   //   R  the place shown back in view (the trail's last item)
-  //   X  the panel's close button: from a place, no place chosen, the view unchanged (0 also
-  //      frames the whole map) and the places opened without choosing closed as an undoable
-  //      step; from an entry, back to its place
+  //   X  the panel's close button: from any page, nothing chosen, the view unchanged (0 also
+  //      frames the whole map) and the places opened without choosing closed as an undoable step
   //   Shift+0 to Shift+3  that level's place in view, without choosing it (Shift+0 is H); read
   //      by the key's position, as Shift turns the digits into other characters
   //   M  map only (immersive view)  F  full screen, with the map only
   //   P  the panel's next height, or hidden   L  the legend   C  the trail, buttons and legend
-  //      (no button shows these three; see "views by key alone")
+  //   N  the names on the map, with the counts under them   D  the dots: as usual, the full ones
+  //      alone, all faint, none (Shift+D: the other way)
+  //      (no button shows these five; see "views by key alone")
   //   A  every province opened in the background   B  every city of the open provinces
   //   Z  undo the last opening (Shift+Z: and its move of the view)   Q  close all those openings
   //   Y  redo what Z undid (Shift+Y: and its move of the view)
-  //      (also hidden; see "soft, view and background clicks" and "undoing openings")
+  //      (also hidden; see "soft, view, background and outline clicks" and "undoing openings")
   //   arrows  move the map while it has the focus (Tab to a place on it), or after a click on
   //           it while nothing else has the focus (a click that opens a place replaces the
   //           shape clicked, and the focus falls back to the page), so they never take over
@@ -5944,12 +7786,13 @@ window.FoodMapText.ready.then(function () {
    * A key for the trail does what a click on its item does: 0 is China, 1 to 3 the levels below
    * it, R the last item. A level the trail does not reach is ignored. With nothing chosen, there
    * is no trail: 0 still chooses the whole map, closing what soft and background clicks opened,
-   * and R shows it.
+   * and R shows it, or the provinces of the cuisine whose page is open.
    */
   function trailKey(key) {
     const items = trail.hidden ? [] : trail.querySelectorAll('li > button');
     if (!items.length) {
       if (key === '0') selectRegion(null, { fly: true });
+      else if ((key === 'r' || key === 'R') && cuisineFrame()) fitBox(cuisineFrame(), 0.35, true);
       else if (key === 'r' || key === 'R') fitBox(home, CONFIG.margin, true);
       return;
     }
@@ -5974,8 +7817,7 @@ window.FoodMapText.ready.then(function () {
     else if (key === '-' || key === '_' || key === '−') zoomMiddle(1.6);
     else if (key === 'h' || key === 'H') fitBox(home, CONFIG.margin, true);
     else if (key === 'x' || key === 'X') {
-      // The panel's close button: from a place, no place chosen (the view stays); from an entry,
-      // back to its place.
+      // The panel's close button: nothing chosen, and the view stays.
       const close = panel.querySelector('.panel-head .close');
       if (close) close.click();
     }
@@ -5986,6 +7828,8 @@ window.FoodMapText.ready.then(function () {
     else if (key === 'p' || key === 'P') cyclePanel(e.shiftKey);
     else if (key === 'l' || key === 'L') toggleRootClass('is-legend-off');
     else if (key === 'c' || key === 'C') toggleRootClass('is-bare');
+    else if (key === 'n' || key === 'N') toggleRootClass('is-nameless');
+    else if (key === 'd' || key === 'D') cycleDots(e.shiftKey);
     else if (key === 't' || key === 'T') toggleTimeline();
     else if (key === 'e' || key === 'E') unfoldPanel(e.shiftKey);
     else if (key === 'a' || key === 'A') openAllProvinces();
@@ -6020,12 +7864,12 @@ window.FoodMapText.ready.then(function () {
       region: state.region,
       item: state.item,
       collection: state.collection,
-      collectionFrom: plainFrom(collectionFrom),
-      entryFrom: plainEntry(entryFromCollection()),
+      entryFrom: entryFromCollection(),
+      shading: { metric: state.metric, metricBefore: state.metricBefore, boundaries: state.boundaries, boundariesOver: state.boundariesOver }, // the address leaves out what waits
       view: { cx: view.cx, cy: view.cy, w: view.w },
       frame: !movedByHand && lastFrame && lastFrame.region === state.region ? { box: lastFrame.box, pad: lastFrame.pad } : null,
       // The places opened without choosing go along too, with their history for Z.
-      peeks: { soft: peeks.soft, background: Array.from(peeks.background), history: peeks.history, future: peeks.future },
+      peeks: { soft: peeks.soft, background: Array.from(peeks.background), outlined: Array.from(peeks.outlined), history: peeks.history, future: peeks.future },
     };
     try {
       sessionStorage.setItem(CARRY_KEY, JSON.stringify(saved));
@@ -6109,27 +7953,27 @@ window.FoodMapText.ready.then(function () {
       layer.checkbox.checked = false;
     }
   }
+  state.boundaries = params.get('boundary') === 'cuisine';
   const startMetric = params.get('metric') || '';
-  if (DATA.indicators.columns.some((c) => c.key === startMetric)) state.metric = startMetric;
-  metricSelect.value = state.metric;
+  if (startMetric === BY_CUISINE || DATA.indicators.columns.some((c) => c.key === startMetric)) state.metric = startMetric;
 
   measure();
   fitBox(home, CONFIG.margin, false);
-  applyMetric();
-  renderLegend();
-  syncOptionsToggle();
+  syncShading();
   refreshCounts();
   refreshPoints();
   // A collection's page has no place or entry chosen.
   state.collection = pageFrom(params);
+  if (ofCuisines(state.collection) && state.metric === BY_CUISINE) state.metric = ''; // it is these pages' own
+  else if (ofCuisines(state.collection) && (state.metric || startMetric === 'none')) state.metricBefore = '';
+  state.boundariesOver = !(params.get('boundary') === 'none' && landColoured());
   if (state.collection === 'kind' || state.collection === 'farming') readFilter(params);
   state.item = state.collection ? null : params.get('item') || null;
   // A switch of layout or language reloads the page; it saves the view first (below), and the
   // page takes it back, once, if it opens on the same place and entry.
   const carried = takeCarriedView();
-  if (state.collection) {
-    collectionFrom = (carried && carried.collectionFrom) || (history.state && history.state.collectionFrom) || null;
-  } else if (state.item) {
+  if (carried && carried.shading) Object.assign(state, carried.shading);
+  if (state.item) {
     const opener = (carried && carried.entryFrom) || (history.state && history.state.entryFrom);
     entryFrom = opener && opener.item === state.item ? opener : null;
   }
@@ -6139,6 +7983,7 @@ window.FoodMapText.ready.then(function () {
     if (carried.peeks) {
       peeks.soft = carried.peeks.soft || null;
       peeks.background = new Set(carried.peeks.background || []);
+      peeks.outlined = new Set(carried.peeks.outlined || []);
       peeks.history = carried.peeks.history || [];
       peeks.future = carried.peeks.future || [];
       refreshMap();

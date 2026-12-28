@@ -843,7 +843,15 @@
         "Chinese plums",
         "Japanese apricots",
         "ume"
-      ]
+      ],
+      "holds": {
+        "梅膏": {
+          "pinyin": "mei gao",
+          "en": [
+            "Plum paste"
+          ]
+        }
+      }
     },
     "grape": {
       "pinyin": "pu tao",
@@ -1416,12 +1424,13 @@
       "pinyin": "yin yu"
     },
     "eel": {
-      "pinyin": "man yu yu ni qiu",
+      "pinyin": "man yu",
       "zh": {
-        "黄鳝": "huang shan",
-        "鳝鱼": "shan yu",
         "河鳗": "he man"
       }
+    },
+    "loach": {
+      "pinyin": "ni qiu"
     },
     "snakehead": {
       "pinyin": "wu li",
@@ -1438,7 +1447,28 @@
       }
     },
     "other-freshwater-fish": {
-      "pinyin": "qi ta dan shui yu"
+      "pinyin": "qi ta dan shui yu",
+      "holds": {
+        "黄鳝": {
+          "pinyin": "huang shan",
+          "en": [
+            "Swamp eels",
+            "ricefield eel"
+          ]
+        },
+        "鳝鱼": {
+          "pinyin": "shan yu",
+          "en": [
+            "Swamp eels"
+          ]
+        },
+        "长鱼": {
+          "pinyin": "chang yu",
+          "en": [
+            "Swamp eels"
+          ]
+        }
+      }
     },
     "marine-fish": {
       "pinyin": "hai shui yu"
@@ -1666,7 +1696,40 @@
       },
       "en": [
         "hoisin sauce"
-      ]
+      ],
+      "holds": {
+        "剁辣椒": {
+          "pinyin": "duo la jiao",
+          "en": [
+            "Chopped salted chillies"
+          ]
+        },
+        "剁椒": {
+          "pinyin": "duo jiao",
+          "en": [
+            "Chopped salted chillies"
+          ]
+        },
+        "坛子辣椒": {
+          "pinyin": "tan zi la jiao",
+          "en": [
+            "Chopped salted chillies"
+          ]
+        },
+        "糍粑辣椒": {
+          "pinyin": "ci ba la jiao",
+          "en": [
+            "Pounded chilli paste",
+            "ciba chilli"
+          ]
+        },
+        "沙茶酱": {
+          "pinyin": "sha cha jiang",
+          "en": [
+            "Shacha sauce"
+          ]
+        }
+      }
     },
     "fermented-tofu": {
       "pinyin": "fu ru",
@@ -1767,7 +1830,29 @@
       },
       "en": [
         "yellow wine"
-      ]
+      ],
+      "holds": {
+        "红糟": {
+          "pinyin": "hong zao",
+          "en": [
+            "Red wine lees",
+            "red yeast lees"
+          ]
+        },
+        "红酒糟": {
+          "pinyin": "hong jiu zao",
+          "en": [
+            "Red wine lees"
+          ]
+        },
+        "香糟": {
+          "pinyin": "xiang zao",
+          "en": [
+            "Fragrant wine lees",
+            "fermented rice wine lees"
+          ]
+        }
+      }
     },
     "wine": {
       "pinyin": "pu tao jiu yu guo jiu"
@@ -2706,6 +2791,628 @@
         "fishing festivals",
         "fishermen's festivals",
         "fishing rites"
+      ]
+    }
+  },
+  "cuisine": {
+    "shandong": {
+      "pinyin": "lu cai",
+      "zh": {
+        "山东菜": "shan dong cai"
+      }
+    },
+    "jinan": {
+      "pinyin": "ji nan cai"
+    },
+    "jiaodong": {
+      "pinyin": "jiao dong cai"
+    },
+    "kongfu": {
+      "pinyin": "kong fu cai",
+      "en": [
+        "Confucius Mansion cuisine",
+        "Kong family cuisine"
+      ]
+    },
+    "sichuan": {
+      "pinyin": "chuan cai",
+      "zh": {
+        "四川菜": "si chuan cai"
+      },
+      "en": [
+        "Szechuan cuisine"
+      ]
+    },
+    "shanghe": {
+      "pinyin": "shang he bang",
+      "zh": {
+        "成都菜": "cheng du cai"
+      }
+    },
+    "xiahe": {
+      "pinyin": "xia he bang",
+      "zh": {
+        "重庆菜": "chong qing cai"
+      }
+    },
+    "xiaohe": {
+      "pinyin": "xiao he bang yan bang cai",
+      "zh": {
+        "自贡菜": "zi gong cai"
+      }
+    },
+    "guangdong": {
+      "pinyin": "yue cai",
+      "zh": {
+        "广东菜": "guang dong cai"
+      },
+      "en": [
+        "Guangdong cuisine"
+      ]
+    },
+    "guangfu": {
+      "pinyin": "guang fu cai",
+      "zh": {
+        "广州菜": "guang zhou cai"
+      }
+    },
+    "chaozhou": {
+      "pinyin": "chao zhou cai",
+      "zh": {
+        "潮汕菜": "chao shan cai",
+        "潮菜": "chao cai"
+      },
+      "en": [
+        "Teochew cuisine",
+        "Chiu Chow cuisine"
+      ]
+    },
+    "kejia": {
+      "pinyin": "ke jia cai",
+      "zh": {
+        "东江菜": "dong jiang cai"
+      }
+    },
+    "hainan": {
+      "pinyin": "qiong cai hai nan cai"
+    },
+    "li": {
+      "pinyin": "li cai",
+      "zh": {
+        "黎族菜": "li zu cai"
+      },
+      "en": [
+        "Hlai cuisine"
+      ]
+    },
+    "jiangsu": {
+      "pinyin": "su cai jiang su cai"
+    },
+    "huaiyang": {
+      "pinyin": "huai yang cai",
+      "zh": {
+        "扬州菜": "yang zhou cai",
+        "苏菜": "su cai",
+        "江苏菜": "jiang su cai"
+      }
+    },
+    "jinling": {
+      "pinyin": "jin ling cai",
+      "zh": {
+        "南京菜": "nan jing cai",
+        "京苏菜": "jing su cai"
+      }
+    },
+    "suxi": {
+      "pinyin": "su xi cai",
+      "zh": {
+        "苏南菜": "su nan cai"
+      }
+    },
+    "xuhai": {
+      "pinyin": "xu hai cai",
+      "zh": {
+        "徐宿菜": "xu su cai"
+      }
+    },
+    "fujian": {
+      "pinyin": "min cai",
+      "zh": {
+        "福建菜": "fu jian cai"
+      }
+    },
+    "fuzhou": {
+      "pinyin": "fu zhou cai"
+    },
+    "minnan": {
+      "pinyin": "min nan cai",
+      "en": [
+        "Minnan cuisine"
+      ]
+    },
+    "minxi": {
+      "pinyin": "min xi cai",
+      "en": [
+        "Minxi cuisine"
+      ]
+    },
+    "zhejiang": {
+      "pinyin": "zhe cai",
+      "zh": {
+        "浙江菜": "zhe jiang cai"
+      }
+    },
+    "hangzhou": {
+      "pinyin": "hang zhou cai",
+      "zh": {
+        "杭帮菜": "hang bang cai"
+      }
+    },
+    "ningbo": {
+      "pinyin": "ning bo cai"
+    },
+    "shaoxing": {
+      "pinyin": "shao xing cai"
+    },
+    "wenzhou": {
+      "pinyin": "wen zhou cai",
+      "zh": {
+        "瓯菜": "ou cai"
+      }
+    },
+    "hunan": {
+      "pinyin": "xiang cai",
+      "zh": {
+        "湖南菜": "hu nan cai"
+      }
+    },
+    "xiangjiang": {
+      "pinyin": "xiang jiang cai",
+      "zh": {
+        "湘江流域菜": "xiang jiang liu yu cai"
+      }
+    },
+    "dongting": {
+      "pinyin": "dong ting cai",
+      "zh": {
+        "洞庭湖区菜": "dong ting hu qu cai"
+      }
+    },
+    "xiangxi": {
+      "pinyin": "xiang xi min zu cai",
+      "zh": {
+        "湘西菜": "xiang xi cai"
+      },
+      "en": [
+        "Western Hunan cuisine",
+        "Xiangxi cuisine"
+      ],
+      "holds": {
+        "土家菜": {
+          "pinyin": "tu jia cai",
+          "en": [
+            "Tujia cuisine"
+          ]
+        },
+        "土家族菜": {
+          "pinyin": "tu jia zu cai",
+          "en": [
+            "Tujia cuisine"
+          ]
+        }
+      }
+    },
+    "huizhou": {
+      "pinyin": "hui cai",
+      "zh": {
+        "徽州菜": "hui zhou cai",
+        "皖南菜": "wan nan cai",
+        "安徽菜": "an hui cai"
+      },
+      "en": [
+        "Anhui cuisine"
+      ]
+    },
+    "anhui": {
+      "pinyin": "wan cai an hui cai"
+    },
+    "yanjiang": {
+      "pinyin": "yan jiang cai",
+      "zh": {
+        "皖江菜": "wan jiang cai"
+      }
+    },
+    "huaibei": {
+      "pinyin": "huai bei cai",
+      "zh": {
+        "沿淮菜": "yan huai cai"
+      }
+    },
+    "beijing": {
+      "pinyin": "jing cai bei jing cai",
+      "en": [
+        "Peking cuisine"
+      ]
+    },
+    "hebei": {
+      "pinyin": "ji cai he bei cai",
+      "zh": {
+        "燕赵菜": "yan zhao cai"
+      }
+    },
+    "shanxi": {
+      "pinyin": "jin cai shan xi cai"
+    },
+    "jinzhong": {
+      "pinyin": "jin zhong cai",
+      "zh": {
+        "太原菜": "tai yuan cai",
+        "阳曲菜": "yang qu cai"
+      }
+    },
+    "jinnan": {
+      "pinyin": "jin nan cai",
+      "zh": {
+        "晋西南菜": "jin xi nan cai"
+      }
+    },
+    "jindongnan": {
+      "pinyin": "jin dong nan cai shang dang cai"
+    },
+    "jinbei": {
+      "pinyin": "jin bei cai",
+      "zh": {
+        "雁北菜": "yan bei cai"
+      }
+    },
+    "jizhongnan": {
+      "pinyin": "ji zhong nan cai",
+      "zh": {
+        "冀中南平原菜": "ji zhong nan ping yuan cai"
+      }
+    },
+    "saiwai": {
+      "pinyin": "gong ting sai wai cai",
+      "zh": {
+        "塞外宫廷菜": "sai wai gong ting cai",
+        "承德菜": "cheng de cai"
+      }
+    },
+    "jingdong": {
+      "pinyin": "jing dong cai",
+      "zh": {
+        "冀东菜": "ji dong cai",
+        "冀东沿海菜": "ji dong yan hai cai",
+        "唐山菜": "tang shan cai"
+      }
+    },
+    "liaoning": {
+      "pinyin": "liao cai liao ning cai"
+    },
+    "shanghai": {
+      "pinyin": "ben bang cai shang hai cai",
+      "zh": {
+        "沪菜": "hu cai"
+      },
+      "en": [
+        "Hu cuisine"
+      ]
+    },
+    "henan": {
+      "pinyin": "yu cai he nan cai"
+    },
+    "hubei": {
+      "pinyin": "chu cai hu bei cai",
+      "zh": {
+        "鄂菜": "e cai"
+      },
+      "en": [
+        "E cuisine"
+      ]
+    },
+    "hanmian": {
+      "pinyin": "han mian cai",
+      "zh": {
+        "汉沔风味": "han mian feng wei"
+      }
+    },
+    "jingnan": {
+      "pinyin": "jing nan cai",
+      "zh": {
+        "荆南风味": "jing nan feng wei"
+      }
+    },
+    "xiangyun": {
+      "pinyin": "xiang yun cai",
+      "zh": {
+        "襄郧风味": "xiang yun feng wei"
+      }
+    },
+    "edongnan": {
+      "pinyin": "e dong nan cai",
+      "zh": {
+        "鄂东南风味": "e dong nan feng wei",
+        "鄂州风味": "e zhou feng wei"
+      }
+    },
+    "yunnan": {
+      "pinyin": "dian cai yun nan cai"
+    },
+    "guizhou": {
+      "pinyin": "qian cai gui zhou cai"
+    },
+    "guiyang": {
+      "pinyin": "gui yang cai"
+    },
+    "qianbei": {
+      "pinyin": "qian bei cai",
+      "zh": {
+        "遵义菜": "zun yi cai"
+      }
+    },
+    "qiannan": {
+      "pinyin": "qian nan min zu cai",
+      "zh": {
+        "贵州民族菜": "gui zhou min zu cai",
+        "黔南菜": "qian nan cai"
+      },
+      "holds": {
+        "苗菜": {
+          "pinyin": "miao cai",
+          "en": [
+            "Miao cuisine"
+          ]
+        },
+        "侗菜": {
+          "pinyin": "dong cai",
+          "en": [
+            "Dong cuisine"
+          ]
+        },
+        "苗族菜": {
+          "pinyin": "miao zu cai",
+          "en": [
+            "Hmong cuisine"
+          ]
+        },
+        "侗族菜": {
+          "pinyin": "dong zu cai",
+          "en": [
+            "Kam cuisine"
+          ]
+        }
+      }
+    },
+    "guangxi": {
+      "pinyin": "gui cai guang xi cai"
+    },
+    "guibei": {
+      "pinyin": "gui bei cai",
+      "zh": {
+        "桂林菜": "gui lin cai",
+        "柳州菜": "liu zhou cai"
+      }
+    },
+    "guidongnan": {
+      "pinyin": "gui dong nan cai"
+    },
+    "guibinhai": {
+      "pinyin": "bin hai cai guang xi"
+    },
+    "zhuang": {
+      "pinyin": "zhuang cai",
+      "zh": {
+        "壮族菜": "zhuang zu cai"
+      }
+    },
+    "jiangxi": {
+      "pinyin": "gan cai jiang xi cai"
+    },
+    "shaanxi": {
+      "pinyin": "shan cai shan xi cai",
+      "zh": {
+        "秦菜": "qin cai"
+      },
+      "en": [
+        "Shaan cuisine"
+      ]
+    },
+    "guanzhong": {
+      "pinyin": "guan zhong cai"
+    },
+    "shanbei": {
+      "pinyin": "shan bei cai"
+    },
+    "shannan": {
+      "pinyin": "shan nan cai"
+    },
+    "dongbei": {
+      "pinyin": "dong bei cai",
+      "en": [
+        "Dongbei cuisine",
+        "Northeastern Chinese cuisine"
+      ]
+    },
+    "longjiang": {
+      "pinyin": "long jiang cai",
+      "zh": {
+        "黑龙江菜": "hei long jiang cai"
+      }
+    },
+    "jilin": {
+      "pinyin": "ji lin cai"
+    },
+    "korean": {
+      "pinyin": "chao xian zu cai"
+    },
+    "diandongbei": {
+      "pinyin": "dian dong bei cai"
+    },
+    "dianxibei": {
+      "pinyin": "dian xi bei min zu cai",
+      "zh": {
+        "滇西菜": "dian xi cai",
+        "滇西北菜": "dian xi bei cai"
+      },
+      "en": [
+        "Northwestern Yunnan cuisine"
+      ],
+      "holds": {
+        "白族菜": {
+          "pinyin": "bai zu cai",
+          "en": [
+            "Bai cuisine"
+          ]
+        }
+      }
+    },
+    "dianxinan": {
+      "pinyin": "dian xi nan min zu cai",
+      "zh": {
+        "滇西南菜": "dian xi nan cai"
+      },
+      "en": [
+        "Southwestern Yunnan cuisine"
+      ],
+      "holds": {
+        "傣菜": {
+          "pinyin": "dai cai",
+          "en": [
+            "Dai cuisine"
+          ]
+        },
+        "傣族菜": {
+          "pinyin": "dai zu cai",
+          "en": [
+            "Dai food"
+          ]
+        },
+        "哈尼菜": {
+          "pinyin": "ha ni cai",
+          "en": [
+            "Hani cuisine"
+          ]
+        },
+        "哈尼族菜": {
+          "pinyin": "ha ni zu cai",
+          "en": [
+            "Hani food"
+          ]
+        }
+      }
+    },
+    "yi": {
+      "pinyin": "yi cai",
+      "zh": {
+        "彝族菜": "yi zu cai"
+      }
+    },
+    "diannan": {
+      "pinyin": "dian nan cai"
+    },
+    "yudong": {
+      "pinyin": "yu dong cai"
+    },
+    "yuxi": {
+      "pinyin": "yu xi cai"
+    },
+    "yunan": {
+      "pinyin": "yu nan cai"
+    },
+    "yubei": {
+      "pinyin": "yu bei cai"
+    },
+    "tianjin": {
+      "pinyin": "jin cai tian jin cai"
+    },
+    "neimenggu": {
+      "pinyin": "nei meng gu cai",
+      "zh": {
+        "内蒙菜": "nei meng cai"
+      }
+    },
+    "mongolian": {
+      "pinyin": "meng gu zu cai",
+      "zh": {
+        "蒙餐": "meng can",
+        "蒙古菜": "meng gu cai"
+      }
+    },
+    "xibei": {
+      "pinyin": "xi bei cai",
+      "zh": {
+        "甘肃菜": "gan su cai",
+        "陇菜": "long cai",
+        "宁夏菜": "ning xia cai",
+        "青海菜": "qing hai cai"
+      },
+      "en": [
+        "Gansu cuisine",
+        "Long cuisine",
+        "Ningxia cuisine",
+        "Qinghai cuisine"
+      ]
+    },
+    "halal": {
+      "pinyin": "xi bei qing zhen cai",
+      "zh": {
+        "回族菜": "hui zu cai"
+      },
+      "en": [
+        "Hui Muslim cuisine",
+        "Chinese Islamic cuisine"
+      ]
+    },
+    "xinjiang": {
+      "pinyin": "xin jiang cai"
+    },
+    "uyghur": {
+      "pinyin": "wei wu er cai",
+      "zh": {
+        "维吾尔族菜": "wei wu er zu cai"
+      },
+      "en": [
+        "Uighur cuisine"
+      ]
+    },
+    "kazakh": {
+      "pinyin": "ha sa ke zu cai",
+      "zh": {
+        "哈萨克菜": "ha sa ke cai"
+      },
+      "en": [
+        "Kazak cuisine"
+      ]
+    },
+    "tibetan": {
+      "pinyin": "zang cai",
+      "zh": {
+        "西藏菜": "xi zang cai",
+        "藏餐": "zang can"
+      },
+      "en": [
+        "Xizang cuisine"
+      ]
+    },
+    "taiwan": {
+      "pinyin": "tai wan cai",
+      "zh": {
+        "台菜": "tai cai"
+      },
+      "en": [
+        "Taiwan cuisine"
+      ]
+    },
+    "macanese": {
+      "pinyin": "tu sheng pu cai",
+      "zh": {
+        "土生葡人菜": "tu sheng pu ren cai",
+        "土生菜": "tu sheng cai",
+        "澳门菜": "ao men cai"
+      },
+      "en": [
+        "Macau cuisine",
+        "Macanese food"
       ]
     }
   }

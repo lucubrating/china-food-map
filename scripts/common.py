@@ -7,6 +7,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT, "data")
 DOWNLOADS_DIR = os.path.join(ROOT, "research", "downloads")
 
+HAN = re.compile("[㐀-鿿\U00020000-\U0003ffff]")  # a Chinese character
+
 # Province-level units: (division code, full name, short name, English name).
 # Codes follow GB/T 2260; region ids in the data are written as "cn:<code>".
 PROVINCES = [
@@ -60,6 +62,17 @@ def province_code(text):
         if text.startswith(full) or text.startswith(short):
             return code
     return None
+
+
+def mend_marks(text):
+    """A source's text with the degree and minute marks its own encoding lost put back.
+
+    They come as "?" or a character of no meaning: 北纬34?40' is 34°40', 109°45?06" is 109°45′06".
+    """
+    text = text.replace("\ue78e", "°")
+    text = re.sub(r"\?(?=°)|(?<=[径经纬至])\?(?=\d)", "", text)  # one too many: 35?°26ˊ, 北纬?42°06′
+    text = re.sub(r"(?<=\d)\?(?=\d+['′ˊ])", "°", text)
+    return re.sub(r"(°\d+)\?", r"\1′", text)
 
 
 def region_id(code):

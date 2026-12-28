@@ -5,6 +5,9 @@
     "kinds": [
       "dish"
     ],
+    "cuisines": [
+      "jinzhong"
+    ],
     "level": "national",
     "region": "cn:140000",
     "place": "山西省太原市",
@@ -2280,6 +2283,9 @@
     "kinds": [
       "dumpling"
     ],
+    "cuisines": [
+      "tianjin"
+    ],
     "level": "national",
     "region": "cn:120000",
     "place": "天津市和平区",
@@ -2304,6 +2310,9 @@
     "title": "传统面食制作技艺（桂发祥十八街麻花制作技艺）",
     "kinds": [
       "snack"
+    ],
+    "cuisines": [
+      "tianjin"
     ],
     "level": "national",
     "region": "cn:120000",
@@ -2330,6 +2339,9 @@
     "kinds": [
       "noodles"
     ],
+    "cuisines": [
+      "shanxi"
+    ],
     "level": "national",
     "region": "cn:140000",
     "place": "山西省全晋会馆",
@@ -2350,6 +2362,9 @@
     "kinds": [
       "noodles"
     ],
+    "cuisines": [
+      "shanxi"
+    ],
     "level": "national",
     "region": "cn:140000",
     "place": "山西省晋韵楼",
@@ -2369,6 +2384,9 @@
     "title": "传统面食制作技艺（太谷饼制作技艺）",
     "kinds": [
       "pastry"
+    ],
+    "cuisines": [
+      "jinzhong"
     ],
     "level": "national",
     "region": "cn:140000",
@@ -2420,6 +2438,9 @@
     "kinds": [
       "bread"
     ],
+    "cuisines": [
+      "jilin"
+    ],
     "level": "national",
     "region": "cn:220000",
     "place": "吉林省四平市",
@@ -2444,6 +2465,9 @@
     "title": "传统面食制作技艺（南翔小笼馒头制作技艺）",
     "kinds": [
       "dumpling"
+    ],
+    "cuisines": [
+      "shanghai"
     ],
     "level": "national",
     "region": "cn:310000",
@@ -2545,6 +2569,9 @@
     "kinds": [
       "bread"
     ],
+    "cuisines": [
+      "guanzhong"
+    ],
     "level": "national",
     "region": "cn:610000",
     "place": "陕西省",
@@ -2564,6 +2591,9 @@
     "title": "传统面食制作技艺（兰州牛肉面制作技艺）",
     "kinds": [
       "noodles"
+    ],
+    "cuisines": [
+      "halal"
     ],
     "level": "national",
     "region": "cn:620000",
@@ -2615,6 +2645,9 @@
     "kinds": [
       "bread"
     ],
+    "cuisines": [
+      "uyghur"
+    ],
     "level": "national",
     "region": "cn:650000",
     "place": "新疆维吾尔自治区",
@@ -2659,6 +2692,9 @@
     "title": "茶点制作技艺（富春茶点制作技艺）",
     "kinds": [
       "dumpling"
+    ],
+    "cuisines": [
+      "huaiyang"
     ],
     "level": "national",
     "region": "cn:320000",
@@ -2810,6 +2846,9 @@
     "kinds": [
       "bread"
     ],
+    "cuisines": [
+      "guanzhong"
+    ],
     "level": "national",
     "region": "cn:610000",
     "place": "陕西省西安市",
@@ -2885,6 +2924,9 @@
     "kinds": [
       "duck"
     ],
+    "cuisines": [
+      "beijing"
+    ],
     "level": "national",
     "region": "cn:110000",
     "place": "北京便宜坊烤鸭集团有限公司",
@@ -2909,6 +2951,9 @@
     "title": "烤鸭技艺（全聚德挂炉烤鸭技艺）",
     "kinds": [
       "duck"
+    ],
+    "cuisines": [
+      "beijing"
     ],
     "level": "national",
     "region": "cn:110000",
@@ -2956,6 +3001,9 @@
       "beef",
       "sheep"
     ],
+    "cuisines": [
+      "beijing"
+    ],
     "level": "national",
     "region": "cn:110000",
     "place": "北京市聚德华天控股有限公司",
@@ -2975,6 +3023,9 @@
     "title": "牛羊肉烹制技艺（东来顺涮羊肉制作技艺）",
     "kinds": [
       "sheep"
+    ],
+    "cuisines": [
+      "beijing"
     ],
     "level": "national",
     "region": "cn:110000",
@@ -3027,6 +3078,9 @@
     "kinds": [
       "beef"
     ],
+    "cuisines": [
+      "jinzhong"
+    ],
     "level": "national",
     "region": "cn:140000",
     "place": "山西省冠云平遥牛肉集团有限公司",
@@ -3052,6 +3106,9 @@
     "kinds": [
       "sheep"
     ],
+    "cuisines": [
+      "mongolian"
+    ],
     "level": "national",
     "region": "cn:150000",
     "place": "内蒙古自治区阿拉善盟",
@@ -3076,6 +3133,9 @@
     "title": "牛羊肉烹制技艺（宁夏手抓羊肉制作技艺）",
     "kinds": [
       "sheep"
+    ],
+    "cuisines": [
+      "halal"
     ],
     "level": "national",
     "region": "cn:640000",
@@ -3177,6 +3237,9 @@
     "kinds": [
       "dumpling"
     ],
+    "cuisines": [
+      "beijing"
+    ],
     "level": "national",
     "region": "cn:110000",
     "place": "北京便宜坊烤鸭集团有限公司",
@@ -3202,6 +3265,9 @@
     "kinds": [
       "dish"
     ],
+    "cuisines": [
+      "fuzhou"
+    ],
     "level": "national",
     "region": "cn:350000",
     "place": "福建省福州市",
@@ -3226,6 +3292,9 @@
     "title": "真不同洛阳水席制作技艺",
     "kinds": [
       "cuisine"
+    ],
+    "cuisines": [
+      "yuxi"
     ],
     "level": "national",
     "region": "cn:410000",
@@ -3277,6 +3346,9 @@
     "kinds": [
       "cuisine"
     ],
+    "cuisines": [
+      "beijing"
+    ],
     "level": "national",
     "region": "cn:110000",
     "place": "北京市西城区",
@@ -3302,6 +3374,9 @@
     "kinds": [
       "cuisine"
     ],
+    "cuisines": [
+      "jizhongnan"
+    ],
     "level": "national",
     "region": "cn:130000",
     "place": "河北省保定市",
@@ -3326,6 +3401,9 @@
     "title": "孔府菜烹饪技艺",
     "kinds": [
       "cuisine"
+    ],
+    "cuisines": [
+      "kongfu"
     ],
     "level": "national",
     "region": "cn:370000",
@@ -3402,6 +3480,9 @@
     "kinds": [
       "cuisine"
     ],
+    "cuisines": [
+      "liaoning"
+    ],
     "level": "national",
     "region": "cn:210000",
     "place": "辽宁省沈阳市",
@@ -3426,6 +3507,9 @@
     "title": "泡菜制作技艺（朝鲜族泡菜制作技艺）",
     "kinds": [
       "pickle"
+    ],
+    "cuisines": [
+      "korean"
     ],
     "level": "national",
     "region": "cn:220000",
@@ -3476,6 +3560,9 @@
     "title": "上海本帮菜肴传统烹饪技艺",
     "kinds": [
       "cuisine"
+    ],
+    "cuisines": [
+      "shanghai"
     ],
     "level": "national",
     "region": "cn:310000",
@@ -3602,6 +3689,9 @@
     "kinds": [
       "chicken"
     ],
+    "cuisines": [
+      "jinan"
+    ],
     "level": "national",
     "region": "cn:370000",
     "place": "山东省德州市",
@@ -3651,6 +3741,9 @@
     "title": "蒙自过桥米线制作技艺",
     "kinds": [
       "rice-noodles"
+    ],
+    "cuisines": [
+      "diannan"
     ],
     "level": "national",
     "region": "cn:530000",
@@ -3752,6 +3845,9 @@
     "kinds": [
       "cuisine"
     ],
+    "cuisines": [
+      "huizhou"
+    ],
     "level": "national",
     "region": "cn:340000",
     "place": "安徽省",
@@ -3771,6 +3867,9 @@
     "title": "潮州菜烹饪技艺",
     "kinds": [
       "cuisine"
+    ],
+    "cuisines": [
+      "chaozhou"
     ],
     "level": "national",
     "region": "cn:440000",
@@ -3796,6 +3895,9 @@
     "title": "川菜烹饪技艺",
     "kinds": [
       "cuisine"
+    ],
+    "cuisines": [
+      "sichuan"
     ],
     "level": "national",
     "region": "cn:510000",
@@ -3942,6 +4044,9 @@
     "kinds": [
       "snack"
     ],
+    "cuisines": [
+      "yudong"
+    ],
     "level": "national",
     "region": "cn:410000",
     "place": "河南省周口市西华县",
@@ -3966,6 +4071,9 @@
     "title": "小吃制作技艺（火宫殿臭豆腐制作技艺）",
     "kinds": [
       "tofu"
+    ],
+    "cuisines": [
+      "xiangjiang"
     ],
     "level": "national",
     "region": "cn:430000",
@@ -3992,6 +4100,9 @@
     "kinds": [
       "rice-noodles"
     ],
+    "cuisines": [
+      "guangfu"
+    ],
     "level": "national",
     "region": "cn:440000",
     "place": "广东省广州市",
@@ -4017,6 +4128,9 @@
     "kinds": [
       "rice-noodles"
     ],
+    "cuisines": [
+      "guibei"
+    ],
     "level": "national",
     "region": "cn:450000",
     "place": "广西壮族自治区柳州市",
@@ -4041,6 +4155,9 @@
     "title": "米粉制作技艺（桂林米粉制作技艺）",
     "kinds": [
       "rice-noodles"
+    ],
+    "cuisines": [
+      "guibei"
     ],
     "level": "national",
     "region": "cn:450000",
@@ -4092,6 +4209,9 @@
     "kinds": [
       "dish"
     ],
+    "cuisines": [
+      "qiannan"
+    ],
     "level": "national",
     "region": "cn:520000",
     "place": "贵州省黔东南苗族侗族自治州凯里市",
@@ -4116,6 +4236,9 @@
     "title": "土生葡人美食烹饪技艺",
     "kinds": [
       "cuisine"
+    ],
+    "cuisines": [
+      "macanese"
     ],
     "level": "national",
     "region": "cn:820000",
@@ -4171,8 +4294,8 @@
       "cn:510500"
     ],
     "coord": [
-      105.443,
-      28.889
+      105.534,
+      28.815
     ],
     "approx": true
   },

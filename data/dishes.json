@@ -2,6 +2,9 @@
   {
     "id": "dish:cca2018-620000-1",
     "title": "玉泉烤全羊",
+    "cuisines": [
+      "halal"
+    ],
     "region": "cn:620000",
     "listed": 2018,
     "refs": [
@@ -14,6 +17,9 @@
   {
     "id": "dish:cca2018-620000-2",
     "title": "四喜金樽狮子头",
+    "cuisines": [
+      "xibei"
+    ],
     "region": "cn:620000",
     "listed": 2018,
     "refs": [
@@ -26,6 +32,9 @@
   {
     "id": "dish:cca2018-620000-3",
     "title": "兰州手抓羊肉",
+    "cuisines": [
+      "halal"
+    ],
     "region": "cn:620000",
     "listed": 2018,
     "refs": [
@@ -38,6 +47,9 @@
   {
     "id": "dish:cca2018-620000-4",
     "title": "团圆百合",
+    "cuisines": [
+      "xibei"
+    ],
     "region": "cn:620000",
     "listed": 2018,
     "refs": [
@@ -50,6 +62,9 @@
   {
     "id": "dish:cca2018-620000-5",
     "title": "红烧黄河大鲤鱼",
+    "cuisines": [
+      "xibei"
+    ],
     "region": "cn:620000",
     "listed": 2018,
     "refs": [
@@ -62,6 +77,9 @@
   {
     "id": "dish:cca2018-620000-6",
     "title": "红焖藏香蕨麻猪",
+    "cuisines": [
+      "xibei"
+    ],
     "region": "cn:620000",
     "listed": 2018,
     "refs": [
@@ -74,6 +92,9 @@
   {
     "id": "dish:cca2018-620000-7",
     "title": "陇上香酥鸭",
+    "cuisines": [
+      "xibei"
+    ],
     "region": "cn:620000",
     "listed": 2018,
     "refs": [
@@ -86,6 +107,9 @@
   {
     "id": "dish:cca2018-620000-8",
     "title": "秘制牛掌",
+    "cuisines": [
+      "xibei"
+    ],
     "region": "cn:620000",
     "listed": 2018,
     "refs": [
@@ -98,6 +122,9 @@
   {
     "id": "dish:cca2018-620000-9",
     "title": "秘制卤肉",
+    "cuisines": [
+      "xibei"
+    ],
     "region": "cn:620000",
     "listed": 2018,
     "refs": [
@@ -110,6 +137,9 @@
   {
     "id": "dish:cca2018-620000-10",
     "title": "蝴蝶羊肚菌",
+    "cuisines": [
+      "xibei"
+    ],
     "region": "cn:620000",
     "listed": 2018,
     "refs": [
@@ -122,6 +152,9 @@
   {
     "id": "dish:cca2018-110000-1",
     "title": "一品豆腐",
+    "cuisines": [
+      "beijing"
+    ],
     "region": "cn:110000",
     "listed": 2018,
     "refs": [
@@ -134,6 +167,9 @@
   {
     "id": "dish:cca2018-110000-2",
     "title": "东来顺涮羊肉",
+    "cuisines": [
+      "beijing"
+    ],
     "region": "cn:110000",
     "listed": 2018,
     "refs": [
@@ -146,6 +182,9 @@
   {
     "id": "dish:cca2018-110000-3",
     "title": "北京葱烧海参",
+    "cuisines": [
+      "beijing"
+    ],
     "region": "cn:110000",
     "listed": 2018,
     "refs": [
@@ -158,6 +197,9 @@
   {
     "id": "dish:cca2018-110000-4",
     "title": "北京烤肉",
+    "cuisines": [
+      "beijing"
+    ],
     "region": "cn:110000",
     "listed": 2018,
     "refs": [
@@ -170,6 +212,9 @@
   {
     "id": "dish:cca2018-110000-5",
     "title": "炸烹虾段",
+    "cuisines": [
+      "beijing"
+    ],
     "region": "cn:110000",
     "listed": 2018,
     "refs": [
@@ -182,6 +227,9 @@
   {
     "id": "dish:cca2018-110000-6",
     "title": "三不沾",
+    "cuisines": [
+      "beijing"
+    ],
     "region": "cn:110000",
     "listed": 2018,
     "refs": [
@@ -194,6 +242,9 @@
   {
     "id": "dish:cca2018-110000-7",
     "title": "红烧牛尾",
+    "cuisines": [
+      "beijing"
+    ],
     "region": "cn:110000",
     "listed": 2018,
     "refs": [
@@ -206,6 +257,9 @@
   {
     "id": "dish:cca2018-110000-8",
     "title": "砂锅白肉",
+    "cuisines": [
+      "beijing"
+    ],
     "region": "cn:110000",
     "listed": 2018,
     "refs": [
@@ -218,6 +272,9 @@
   {
     "id": "dish:cca2018-110000-9",
     "title": "北京烤鸭",
+    "cuisines": [
+      "beijing"
+    ],
     "region": "cn:110000",
     "listed": 2018,
     "refs": [
@@ -230,6 +287,9 @@
   {
     "id": "dish:cca2018-110000-10",
     "title": "黄焖鱼肚",
+    "cuisines": [
+      "beijing"
+    ],
     "region": "cn:110000",
     "listed": 2018,
     "refs": [
@@ -242,6 +302,9 @@
   {
     "id": "dish:cca2018-310000-1",
     "title": "八宝鸭",
+    "cuisines": [
+      "shanghai"
+    ],
     "region": "cn:310000",
     "listed": 2018,
     "refs": [
@@ -254,6 +317,9 @@
   {
     "id": "dish:cca2018-310000-2",
     "title": "水晶虾仁",
+    "cuisines": [
+      "shanghai"
+    ],
     "region": "cn:310000",
     "listed": 2018,
     "refs": [
@@ -266,6 +332,9 @@
   {
     "id": "dish:cca2018-310000-3",
     "title": "白斩鸡",
+    "cuisines": [
+      "shanghai"
+    ],
     "region": "cn:310000",
     "listed": 2018,
     "refs": [
@@ -278,6 +347,9 @@
   {
     "id": "dish:cca2018-310000-4",
     "title": "红烧蹄膀",
+    "cuisines": [
+      "shanghai"
+    ],
     "region": "cn:310000",
     "listed": 2018,
     "refs": [
@@ -290,6 +362,9 @@
   {
     "id": "dish:cca2018-310000-5",
     "title": "红烧鮰鱼",
+    "cuisines": [
+      "shanghai"
+    ],
     "region": "cn:310000",
     "listed": 2018,
     "refs": [
@@ -302,6 +377,9 @@
   {
     "id": "dish:cca2018-310000-6",
     "title": "油爆虾",
+    "cuisines": [
+      "shanghai"
+    ],
     "region": "cn:310000",
     "listed": 2018,
     "refs": [
@@ -314,6 +392,9 @@
   {
     "id": "dish:cca2018-310000-7",
     "title": "砂锅糟香鱼头",
+    "cuisines": [
+      "shanghai"
+    ],
     "region": "cn:310000",
     "listed": 2018,
     "refs": [
@@ -326,6 +407,9 @@
   {
     "id": "dish:cca2018-310000-8",
     "title": "素蟹粉",
+    "cuisines": [
+      "shanghai"
+    ],
     "region": "cn:310000",
     "listed": 2018,
     "refs": [
@@ -338,6 +422,9 @@
   {
     "id": "dish:cca2018-310000-9",
     "title": "清蒸鲥鱼",
+    "cuisines": [
+      "shanghai"
+    ],
     "region": "cn:310000",
     "listed": 2018,
     "refs": [
@@ -350,6 +437,9 @@
   {
     "id": "dish:cca2018-310000-10",
     "title": "糖醋小排",
+    "cuisines": [
+      "shanghai"
+    ],
     "region": "cn:310000",
     "listed": 2018,
     "refs": [
@@ -362,6 +452,9 @@
   {
     "id": "dish:cca2018-440000-1",
     "title": "广东脆皮烧鹅",
+    "cuisines": [
+      "guangfu"
+    ],
     "region": "cn:440000",
     "listed": 2018,
     "refs": [
@@ -374,6 +467,9 @@
   {
     "id": "dish:cca2018-440000-2",
     "title": "广州文昌鸡",
+    "cuisines": [
+      "guangfu"
+    ],
     "region": "cn:440000",
     "listed": 2018,
     "refs": [
@@ -386,6 +482,9 @@
   {
     "id": "dish:cca2018-440000-3",
     "title": "白切鸡",
+    "cuisines": [
+      "guangfu"
+    ],
     "region": "cn:440000",
     "listed": 2018,
     "refs": [
@@ -398,6 +497,9 @@
   {
     "id": "dish:cca2018-440000-4",
     "title": "传统菊花三蛇羹",
+    "cuisines": [
+      "guangfu"
+    ],
     "region": "cn:440000",
     "listed": 2018,
     "refs": [
@@ -410,6 +512,9 @@
   {
     "id": "dish:cca2018-440000-5",
     "title": "迷你佛跳墙",
+    "cuisines": [
+      "guangdong"
+    ],
     "region": "cn:440000",
     "listed": 2018,
     "refs": [
@@ -422,6 +527,9 @@
   {
     "id": "dish:cca2018-440000-6",
     "title": "客家手撕盐焗鸡",
+    "cuisines": [
+      "kejia"
+    ],
     "region": "cn:440000",
     "listed": 2018,
     "refs": [
@@ -434,6 +542,9 @@
   {
     "id": "dish:cca2018-440000-7",
     "title": "客家酿豆腐",
+    "cuisines": [
+      "kejia"
+    ],
     "region": "cn:440000",
     "listed": 2018,
     "refs": [
@@ -446,6 +557,9 @@
   {
     "id": "dish:cca2018-440000-8",
     "title": "家乡酿鲮鱼",
+    "cuisines": [
+      "guangdong"
+    ],
     "region": "cn:440000",
     "listed": 2018,
     "refs": [
@@ -458,6 +572,9 @@
   {
     "id": "dish:cca2018-440000-9",
     "title": "麻皮乳猪",
+    "cuisines": [
+      "guangfu"
+    ],
     "region": "cn:440000",
     "listed": 2018,
     "refs": [
@@ -470,6 +587,9 @@
   {
     "id": "dish:cca2018-440000-10",
     "title": "潮汕卤鹅",
+    "cuisines": [
+      "chaozhou"
+    ],
     "region": "cn:440000",
     "listed": 2018,
     "refs": [
@@ -482,6 +602,9 @@
   {
     "id": "dish:cca2018-120000-1",
     "title": "天津红烧牛尾",
+    "cuisines": [
+      "tianjin"
+    ],
     "region": "cn:120000",
     "listed": 2018,
     "refs": [
@@ -494,6 +617,9 @@
   {
     "id": "dish:cca2018-120000-2",
     "title": "火笃面筋",
+    "cuisines": [
+      "tianjin"
+    ],
     "region": "cn:120000",
     "listed": 2018,
     "refs": [
@@ -506,6 +632,9 @@
   {
     "id": "dish:cca2018-120000-3",
     "title": "炒清虾仁",
+    "cuisines": [
+      "tianjin"
+    ],
     "region": "cn:120000",
     "listed": 2018,
     "refs": [
@@ -518,6 +647,9 @@
   {
     "id": "dish:cca2018-120000-4",
     "title": "银鱼紫蟹火锅",
+    "cuisines": [
+      "tianjin"
+    ],
     "region": "cn:120000",
     "listed": 2018,
     "refs": [
@@ -530,6 +662,9 @@
   {
     "id": "dish:cca2018-120000-5",
     "title": "煎烹大虾",
+    "cuisines": [
+      "tianjin"
+    ],
     "region": "cn:120000",
     "listed": 2018,
     "refs": [
@@ -542,6 +677,9 @@
   {
     "id": "dish:cca2018-120000-6",
     "title": "天津烧肉",
+    "cuisines": [
+      "tianjin"
+    ],
     "region": "cn:120000",
     "listed": 2018,
     "refs": [
@@ -554,6 +692,9 @@
   {
     "id": "dish:cca2018-120000-7",
     "title": "扒全素",
+    "cuisines": [
+      "tianjin"
+    ],
     "region": "cn:120000",
     "listed": 2018,
     "refs": [
@@ -566,6 +707,9 @@
   {
     "id": "dish:cca2018-120000-8",
     "title": "官烧目鱼",
+    "cuisines": [
+      "tianjin"
+    ],
     "region": "cn:120000",
     "listed": 2018,
     "refs": [
@@ -578,6 +722,9 @@
   {
     "id": "dish:cca2018-120000-9",
     "title": "麻花鱼",
+    "cuisines": [
+      "tianjin"
+    ],
     "region": "cn:120000",
     "listed": 2018,
     "refs": [
@@ -590,6 +737,9 @@
   {
     "id": "dish:cca2018-120000-10",
     "title": "罾蹦鲤鱼",
+    "cuisines": [
+      "tianjin"
+    ],
     "region": "cn:120000",
     "listed": 2018,
     "refs": [
@@ -602,6 +752,9 @@
   {
     "id": "dish:cca2018-500000-1",
     "title": "水煮鱼",
+    "cuisines": [
+      "xiahe"
+    ],
     "region": "cn:500000",
     "listed": 2018,
     "refs": [
@@ -614,6 +767,9 @@
   {
     "id": "dish:cca2018-500000-2",
     "title": "毛血旺",
+    "cuisines": [
+      "xiahe"
+    ],
     "region": "cn:500000",
     "listed": 2018,
     "refs": [
@@ -626,6 +782,9 @@
   {
     "id": "dish:cca2018-500000-3",
     "title": "豆花",
+    "cuisines": [
+      "xiahe"
+    ],
     "region": "cn:500000",
     "listed": 2018,
     "refs": [
@@ -638,6 +797,9 @@
   {
     "id": "dish:cca2018-500000-4",
     "title": "重庆火锅",
+    "cuisines": [
+      "xiahe"
+    ],
     "region": "cn:500000",
     "listed": 2018,
     "refs": [
@@ -650,6 +812,9 @@
   {
     "id": "dish:cca2018-500000-5",
     "title": "重庆回锅肉",
+    "cuisines": [
+      "xiahe"
+    ],
     "region": "cn:500000",
     "listed": 2018,
     "refs": [
@@ -662,6 +827,9 @@
   {
     "id": "dish:cca2018-500000-6",
     "title": "重庆烤鱼",
+    "cuisines": [
+      "xiahe"
+    ],
     "region": "cn:500000",
     "listed": 2018,
     "refs": [
@@ -674,6 +842,9 @@
   {
     "id": "dish:cca2018-500000-7",
     "title": "粉蒸肉",
+    "cuisines": [
+      "xiahe"
+    ],
     "region": "cn:500000",
     "listed": 2018,
     "refs": [
@@ -686,6 +857,9 @@
   {
     "id": "dish:cca2018-500000-8",
     "title": "酸菜鱼",
+    "cuisines": [
+      "xiahe"
+    ],
     "region": "cn:500000",
     "listed": 2018,
     "refs": [
@@ -698,6 +872,9 @@
   {
     "id": "dish:cca2018-500000-9",
     "title": "辣子鸡",
+    "cuisines": [
+      "xiahe"
+    ],
     "region": "cn:500000",
     "listed": 2018,
     "refs": [
@@ -710,6 +887,9 @@
   {
     "id": "dish:cca2018-500000-10",
     "title": "黔江鸡杂",
+    "cuisines": [
+      "xiahe"
+    ],
     "region": "cn:500000",
     "listed": 2018,
     "refs": [
@@ -722,6 +902,9 @@
   {
     "id": "dish:cca2018-510000-1",
     "title": "大千干烧鱼",
+    "cuisines": [
+      "sichuan"
+    ],
     "region": "cn:510000",
     "listed": 2018,
     "refs": [
@@ -734,6 +917,9 @@
   {
     "id": "dish:cca2018-510000-2",
     "title": "夫妻肺片",
+    "cuisines": [
+      "shanghe"
+    ],
     "region": "cn:510000",
     "listed": 2018,
     "refs": [
@@ -746,6 +932,9 @@
   {
     "id": "dish:cca2018-510000-3",
     "title": "宫保鸡丁",
+    "cuisines": [
+      "shanghe"
+    ],
     "region": "cn:510000",
     "listed": 2018,
     "refs": [
@@ -758,6 +947,9 @@
   {
     "id": "dish:cca2018-510000-4",
     "title": "四川回锅肉",
+    "cuisines": [
+      "shanghe"
+    ],
     "region": "cn:510000",
     "listed": 2018,
     "refs": [
@@ -770,6 +962,9 @@
   {
     "id": "dish:cca2018-510000-5",
     "title": "鸡豆花",
+    "cuisines": [
+      "shanghe"
+    ],
     "region": "cn:510000",
     "listed": 2018,
     "refs": [
@@ -782,6 +977,9 @@
   {
     "id": "dish:cca2018-510000-6",
     "title": "开水白菜",
+    "cuisines": [
+      "shanghe"
+    ],
     "region": "cn:510000",
     "listed": 2018,
     "refs": [
@@ -794,6 +992,9 @@
   {
     "id": "dish:cca2018-510000-7",
     "title": "麻婆豆腐",
+    "cuisines": [
+      "shanghe"
+    ],
     "region": "cn:510000",
     "listed": 2018,
     "refs": [
@@ -806,6 +1007,9 @@
   {
     "id": "dish:cca2018-510000-8",
     "title": "清蒸江团",
+    "cuisines": [
+      "sichuan"
+    ],
     "region": "cn:510000",
     "listed": 2018,
     "refs": [
@@ -818,6 +1022,9 @@
   {
     "id": "dish:cca2018-510000-9",
     "title": "砂锅雅鱼",
+    "cuisines": [
+      "sichuan"
+    ],
     "region": "cn:510000",
     "listed": 2018,
     "refs": [
@@ -830,6 +1037,9 @@
   {
     "id": "dish:cca2018-510000-10",
     "title": "鱼香肉丝",
+    "cuisines": [
+      "xiahe"
+    ],
     "region": "cn:510000",
     "listed": 2018,
     "refs": [
@@ -842,6 +1052,9 @@
   {
     "id": "dish:cca2018-430000-1",
     "title": "毛氏红烧肉",
+    "cuisines": [
+      "hunan"
+    ],
     "region": "cn:430000",
     "listed": 2018,
     "refs": [
@@ -854,6 +1067,9 @@
   {
     "id": "dish:cca2018-430000-2",
     "title": "发丝牛百叶",
+    "cuisines": [
+      "hunan"
+    ],
     "region": "cn:430000",
     "listed": 2018,
     "refs": [
@@ -866,6 +1082,9 @@
   {
     "id": "dish:cca2018-430000-3",
     "title": "花菇无黄蛋",
+    "cuisines": [
+      "xiangjiang"
+    ],
     "region": "cn:430000",
     "listed": 2018,
     "refs": [
@@ -878,6 +1097,9 @@
   {
     "id": "dish:cca2018-430000-4",
     "title": "剁椒鱼头",
+    "cuisines": [
+      "hunan"
+    ],
     "region": "cn:430000",
     "listed": 2018,
     "refs": [
@@ -890,6 +1112,9 @@
   {
     "id": "dish:cca2018-430000-5",
     "title": "汤泡肚尖",
+    "cuisines": [
+      "xiangjiang"
+    ],
     "region": "cn:430000",
     "listed": 2018,
     "refs": [
@@ -902,6 +1127,9 @@
   {
     "id": "dish:cca2018-430000-6",
     "title": "红烧海双味",
+    "cuisines": [
+      "hunan"
+    ],
     "region": "cn:430000",
     "listed": 2018,
     "refs": [
@@ -914,6 +1142,9 @@
   {
     "id": "dish:cca2018-430000-7",
     "title": "麻辣仔鸡",
+    "cuisines": [
+      "xiangjiang"
+    ],
     "region": "cn:430000",
     "listed": 2018,
     "refs": [
@@ -926,6 +1157,9 @@
   {
     "id": "dish:cca2018-430000-8",
     "title": "腊味合蒸",
+    "cuisines": [
+      "xiangjiang"
+    ],
     "region": "cn:430000",
     "listed": 2018,
     "refs": [
@@ -938,6 +1172,9 @@
   {
     "id": "dish:cca2018-430000-9",
     "title": "红煨水鱼裙爪",
+    "cuisines": [
+      "hunan"
+    ],
     "region": "cn:430000",
     "listed": 2018,
     "refs": [
@@ -950,6 +1187,9 @@
   {
     "id": "dish:cca2018-430000-10",
     "title": "雷公鸭",
+    "cuisines": [
+      "hunan"
+    ],
     "region": "cn:430000",
     "listed": 2018,
     "refs": [
@@ -962,6 +1202,9 @@
   {
     "id": "dish:cca2018-420000-1",
     "title": "沔阳三蒸",
+    "cuisines": [
+      "hanmian"
+    ],
     "region": "cn:420000",
     "listed": 2018,
     "refs": [
@@ -974,6 +1217,9 @@
   {
     "id": "dish:cca2018-420000-2",
     "title": "莲藕排骨汤",
+    "cuisines": [
+      "hubei"
+    ],
     "region": "cn:420000",
     "listed": 2018,
     "refs": [
@@ -986,6 +1232,9 @@
   {
     "id": "dish:cca2018-420000-3",
     "title": "黄州东坡肉",
+    "cuisines": [
+      "edongnan"
+    ],
     "region": "cn:420000",
     "listed": 2018,
     "refs": [
@@ -998,6 +1247,9 @@
   {
     "id": "dish:cca2018-420000-4",
     "title": "荆沙甲鱼",
+    "cuisines": [
+      "jingnan"
+    ],
     "region": "cn:420000",
     "listed": 2018,
     "refs": [
@@ -1010,6 +1262,9 @@
   {
     "id": "dish:cca2018-420000-5",
     "title": "原汤汆鱼丸",
+    "cuisines": [
+      "hubei"
+    ],
     "region": "cn:420000",
     "listed": 2018,
     "refs": [
@@ -1022,6 +1277,9 @@
   {
     "id": "dish:cca2018-420000-6",
     "title": "葱烧武昌鱼",
+    "cuisines": [
+      "hubei"
+    ],
     "region": "cn:420000",
     "listed": 2018,
     "refs": [
@@ -1034,6 +1292,9 @@
   {
     "id": "dish:cca2018-420000-7",
     "title": "潜江油焖小龙虾",
+    "cuisines": [
+      "jingnan"
+    ],
     "region": "cn:420000",
     "listed": 2018,
     "refs": [
@@ -1046,6 +1307,9 @@
   {
     "id": "dish:cca2018-420000-8",
     "title": "钟祥盘龙菜",
+    "cuisines": [
+      "jingnan"
+    ],
     "region": "cn:420000",
     "listed": 2018,
     "refs": [
@@ -1058,6 +1322,9 @@
   {
     "id": "dish:cca2018-420000-9",
     "title": "粉蒸鮰鱼",
+    "cuisines": [
+      "hubei"
+    ],
     "region": "cn:420000",
     "listed": 2018,
     "refs": [
@@ -1070,6 +1337,9 @@
   {
     "id": "dish:cca2018-420000-10",
     "title": "腊肉炒菜苔",
+    "cuisines": [
+      "hubei"
+    ],
     "region": "cn:420000",
     "listed": 2018,
     "refs": [
@@ -1082,6 +1352,9 @@
   {
     "id": "dish:cca2018-410000-1",
     "title": "豫式黄河大鲤鱼（红烧、清蒸、糖醋软熘）",
+    "cuisines": [
+      "henan"
+    ],
     "region": "cn:410000",
     "listed": 2018,
     "refs": [
@@ -1094,6 +1367,9 @@
   {
     "id": "dish:cca2018-410000-2",
     "title": "煎扒鲭鱼头尾",
+    "cuisines": [
+      "yudong"
+    ],
     "region": "cn:410000",
     "listed": 2018,
     "refs": [
@@ -1106,6 +1382,9 @@
   {
     "id": "dish:cca2018-410000-3",
     "title": "炸紫酥肉",
+    "cuisines": [
+      "henan"
+    ],
     "region": "cn:410000",
     "listed": 2018,
     "refs": [
@@ -1118,6 +1397,9 @@
   {
     "id": "dish:cca2018-410000-4",
     "title": "扒广肚",
+    "cuisines": [
+      "yudong"
+    ],
     "region": "cn:410000",
     "listed": 2018,
     "refs": [
@@ -1130,6 +1412,9 @@
   {
     "id": "dish:cca2018-410000-5",
     "title": "牡丹燕菜",
+    "cuisines": [
+      "yuxi"
+    ],
     "region": "cn:410000",
     "listed": 2018,
     "refs": [
@@ -1142,6 +1427,9 @@
   {
     "id": "dish:cca2018-410000-6",
     "title": "清汤鲍鱼",
+    "cuisines": [
+      "henan"
+    ],
     "region": "cn:410000",
     "listed": 2018,
     "refs": [
@@ -1154,6 +1442,9 @@
   {
     "id": "dish:cca2018-410000-7",
     "title": "大葱烧海参",
+    "cuisines": [
+      "henan"
+    ],
     "region": "cn:410000",
     "listed": 2018,
     "refs": [
@@ -1166,6 +1457,9 @@
   {
     "id": "dish:cca2018-410000-8",
     "title": "葱扒羊肉",
+    "cuisines": [
+      "henan"
+    ],
     "region": "cn:410000",
     "listed": 2018,
     "refs": [
@@ -1178,6 +1472,9 @@
   {
     "id": "dish:cca2018-410000-9",
     "title": "汴京烤鸭",
+    "cuisines": [
+      "yudong"
+    ],
     "region": "cn:410000",
     "listed": 2018,
     "refs": [
@@ -1190,6 +1487,9 @@
   {
     "id": "dish:cca2018-410000-10",
     "title": "炸八块",
+    "cuisines": [
+      "yudong"
+    ],
     "region": "cn:410000",
     "listed": 2018,
     "refs": [
@@ -1202,6 +1502,9 @@
   {
     "id": "dish:cca2018-130000-1",
     "title": "白玉鸡脯",
+    "cuisines": [
+      "jingdong"
+    ],
     "region": "cn:130000",
     "listed": 2018,
     "refs": [
@@ -1214,6 +1517,9 @@
   {
     "id": "dish:cca2018-130000-2",
     "title": "白洋淀炖杂鱼",
+    "cuisines": [
+      "jizhongnan"
+    ],
     "region": "cn:130000",
     "listed": 2018,
     "refs": [
@@ -1226,6 +1532,9 @@
   {
     "id": "dish:cca2018-130000-3",
     "title": "金毛狮子鱼",
+    "cuisines": [
+      "jizhongnan"
+    ],
     "region": "cn:130000",
     "listed": 2018,
     "refs": [
@@ -1238,6 +1547,9 @@
   {
     "id": "dish:cca2018-130000-4",
     "title": "皇家御品锅",
+    "cuisines": [
+      "hebei"
+    ],
     "region": "cn:130000",
     "listed": 2018,
     "refs": [
@@ -1250,6 +1562,9 @@
   {
     "id": "dish:cca2018-130000-5",
     "title": "脆皮虾",
+    "cuisines": [
+      "hebei"
+    ],
     "region": "cn:130000",
     "listed": 2018,
     "refs": [
@@ -1262,6 +1577,9 @@
   {
     "id": "dish:cca2018-130000-6",
     "title": "烩南北",
+    "cuisines": [
+      "jizhongnan"
+    ],
     "region": "cn:130000",
     "listed": 2018,
     "refs": [
@@ -1274,6 +1592,9 @@
   {
     "id": "dish:cca2018-130000-7",
     "title": "锅包肘子",
+    "cuisines": [
+      "jizhongnan"
+    ],
     "region": "cn:130000",
     "listed": 2018,
     "refs": [
@@ -1286,6 +1607,9 @@
   {
     "id": "dish:cca2018-130000-8",
     "title": "滋补羊脖",
+    "cuisines": [
+      "hebei"
+    ],
     "region": "cn:130000",
     "listed": 2018,
     "refs": [
@@ -1298,6 +1622,9 @@
   {
     "id": "dish:cca2018-130000-9",
     "title": "煨肘子",
+    "cuisines": [
+      "jingdong"
+    ],
     "region": "cn:130000",
     "listed": 2018,
     "refs": [
@@ -1310,6 +1637,9 @@
   {
     "id": "dish:cca2018-130000-10",
     "title": "熘腰花",
+    "cuisines": [
+      "jingdong"
+    ],
     "region": "cn:130000",
     "listed": 2018,
     "refs": [
@@ -1322,6 +1652,9 @@
   {
     "id": "dish:cca2018-370000-1",
     "title": "爆炒腰花",
+    "cuisines": [
+      "jinan"
+    ],
     "region": "cn:370000",
     "listed": 2018,
     "refs": [
@@ -1334,6 +1667,9 @@
   {
     "id": "dish:cca2018-370000-2",
     "title": "博山豆腐箱",
+    "cuisines": [
+      "jinan"
+    ],
     "region": "cn:370000",
     "listed": 2018,
     "refs": [
@@ -1346,6 +1682,9 @@
   {
     "id": "dish:cca2018-370000-3",
     "title": "春和楼香酥鸡",
+    "cuisines": [
+      "jiaodong"
+    ],
     "region": "cn:370000",
     "listed": 2018,
     "refs": [
@@ -1358,6 +1697,9 @@
   {
     "id": "dish:cca2018-370000-4",
     "title": "葱烧海参",
+    "cuisines": [
+      "jiaodong"
+    ],
     "region": "cn:370000",
     "listed": 2018,
     "refs": [
@@ -1370,6 +1712,9 @@
   {
     "id": "dish:cca2018-370000-5",
     "title": "滑炒里脊丝",
+    "cuisines": [
+      "shandong"
+    ],
     "region": "cn:370000",
     "listed": 2018,
     "refs": [
@@ -1382,6 +1727,9 @@
   {
     "id": "dish:cca2018-370000-6",
     "title": "九转大肠",
+    "cuisines": [
+      "jinan"
+    ],
     "region": "cn:370000",
     "listed": 2018,
     "refs": [
@@ -1394,6 +1742,9 @@
   {
     "id": "dish:cca2018-370000-7",
     "title": "孔府一品锅",
+    "cuisines": [
+      "kongfu"
+    ],
     "region": "cn:370000",
     "listed": 2018,
     "refs": [
@@ -1406,6 +1757,9 @@
   {
     "id": "dish:cca2018-370000-8",
     "title": "糖醋里脊",
+    "cuisines": [
+      "shandong"
+    ],
     "region": "cn:370000",
     "listed": 2018,
     "refs": [
@@ -1418,6 +1772,9 @@
   {
     "id": "dish:cca2018-370000-9",
     "title": "汆西施舌",
+    "cuisines": [
+      "jiaodong"
+    ],
     "region": "cn:370000",
     "listed": 2018,
     "refs": [
@@ -1430,6 +1787,9 @@
   {
     "id": "dish:cca2018-370000-10",
     "title": "潍坊朝天锅",
+    "cuisines": [
+      "shandong"
+    ],
     "region": "cn:370000",
     "listed": 2018,
     "refs": [
@@ -1442,6 +1802,9 @@
   {
     "id": "dish:cca2018-140000-1",
     "title": "土豆焖鲍鱼",
+    "cuisines": [
+      "shanxi"
+    ],
     "region": "cn:140000",
     "listed": 2018,
     "refs": [
@@ -1454,6 +1817,9 @@
   {
     "id": "dish:cca2018-140000-2",
     "title": "山西什锦火锅",
+    "cuisines": [
+      "jinbei"
+    ],
     "region": "cn:140000",
     "listed": 2018,
     "refs": [
@@ -1466,6 +1832,9 @@
   {
     "id": "dish:cca2018-140000-3",
     "title": "山西糖醋鱼",
+    "cuisines": [
+      "jinzhong"
+    ],
     "region": "cn:140000",
     "listed": 2018,
     "refs": [
@@ -1478,6 +1847,9 @@
   {
     "id": "dish:cca2018-140000-4",
     "title": "西红柿烩莜面鱼鱼",
+    "cuisines": [
+      "shanxi"
+    ],
     "region": "cn:140000",
     "listed": 2018,
     "refs": [
@@ -1490,6 +1862,9 @@
   {
     "id": "dish:cca2018-140000-5",
     "title": "黄芪煨羊肉",
+    "cuisines": [
+      "shanxi"
+    ],
     "region": "cn:140000",
     "listed": 2018,
     "refs": [
@@ -1502,6 +1877,9 @@
   {
     "id": "dish:cca2018-140000-6",
     "title": "小米炖辽参",
+    "cuisines": [
+      "shanxi"
+    ],
     "region": "cn:140000",
     "listed": 2018,
     "refs": [
@@ -1514,6 +1892,9 @@
   {
     "id": "dish:cca2018-140000-7",
     "title": "山西过油肉",
+    "cuisines": [
+      "jinzhong"
+    ],
     "region": "cn:140000",
     "listed": 2018,
     "refs": [
@@ -1526,6 +1907,9 @@
   {
     "id": "dish:cca2018-140000-8",
     "title": "牛肉窝窝头",
+    "cuisines": [
+      "shanxi"
+    ],
     "region": "cn:140000",
     "listed": 2018,
     "refs": [
@@ -1538,6 +1922,9 @@
   {
     "id": "dish:cca2018-140000-9",
     "title": "红枣蒸黄米",
+    "cuisines": [
+      "shanxi"
+    ],
     "region": "cn:140000",
     "listed": 2018,
     "refs": [
@@ -1550,6 +1937,9 @@
   {
     "id": "dish:cca2018-140000-10",
     "title": "酱梅肉荷叶饼",
+    "cuisines": [
+      "shanxi"
+    ],
     "region": "cn:140000",
     "listed": 2018,
     "refs": [
@@ -1562,6 +1952,9 @@
   {
     "id": "dish:cca2018-330000-1",
     "title": "三丝敲鱼",
+    "cuisines": [
+      "wenzhou"
+    ],
     "region": "cn:330000",
     "listed": 2018,
     "refs": [
@@ -1574,6 +1967,9 @@
   {
     "id": "dish:cca2018-330000-2",
     "title": "千岛湖砂锅鱼头",
+    "cuisines": [
+      "hangzhou"
+    ],
     "region": "cn:330000",
     "listed": 2018,
     "refs": [
@@ -1586,6 +1982,9 @@
   {
     "id": "dish:cca2018-330000-3",
     "title": "西湖醋鱼",
+    "cuisines": [
+      "hangzhou"
+    ],
     "region": "cn:330000",
     "listed": 2018,
     "refs": [
@@ -1598,6 +1997,9 @@
   {
     "id": "dish:cca2018-330000-4",
     "title": "新二锦馅",
+    "cuisines": [
+      "zhejiang"
+    ],
     "region": "cn:330000",
     "listed": 2018,
     "refs": [
@@ -1610,6 +2012,9 @@
   {
     "id": "dish:cca2018-330000-5",
     "title": "鲳鱼年糕",
+    "cuisines": [
+      "zhejiang"
+    ],
     "region": "cn:330000",
     "listed": 2018,
     "refs": [
@@ -1622,6 +2027,9 @@
   {
     "id": "dish:cca2018-330000-6",
     "title": "烂糊鳝丝",
+    "cuisines": [
+      "zhejiang"
+    ],
     "region": "cn:330000",
     "listed": 2018,
     "refs": [
@@ -1634,6 +2042,9 @@
   {
     "id": "dish:cca2018-330000-7",
     "title": "雪菜笋丝大汤黄鱼",
+    "cuisines": [
+      "ningbo"
+    ],
     "region": "cn:330000",
     "listed": 2018,
     "refs": [
@@ -1646,6 +2057,9 @@
   {
     "id": "dish:cca2018-330000-8",
     "title": "干菜焖肉",
+    "cuisines": [
+      "shaoxing"
+    ],
     "region": "cn:330000",
     "listed": 2018,
     "refs": [
@@ -1658,6 +2072,9 @@
   {
     "id": "dish:cca2018-330000-9",
     "title": "手剥龙井虾仁",
+    "cuisines": [
+      "hangzhou"
+    ],
     "region": "cn:330000",
     "listed": 2018,
     "refs": [
@@ -1670,6 +2087,9 @@
   {
     "id": "dish:cca2018-330000-10",
     "title": "里叶莲子鸡",
+    "cuisines": [
+      "hangzhou"
+    ],
     "region": "cn:330000",
     "listed": 2018,
     "refs": [
@@ -1682,6 +2102,9 @@
   {
     "id": "dish:cca2018-320000-1",
     "title": "大煮干丝",
+    "cuisines": [
+      "huaiyang"
+    ],
     "region": "cn:320000",
     "listed": 2018,
     "refs": [
@@ -1694,6 +2117,9 @@
   {
     "id": "dish:cca2018-320000-2",
     "title": "无锡酱排骨",
+    "cuisines": [
+      "suxi"
+    ],
     "region": "cn:320000",
     "listed": 2018,
     "refs": [
@@ -1706,6 +2132,9 @@
   {
     "id": "dish:cca2018-320000-3",
     "title": "水晶肴肉",
+    "cuisines": [
+      "huaiyang"
+    ],
     "region": "cn:320000",
     "listed": 2018,
     "refs": [
@@ -1718,6 +2147,9 @@
   {
     "id": "dish:cca2018-320000-4",
     "title": "红烧河豚",
+    "cuisines": [
+      "jiangsu"
+    ],
     "region": "cn:320000",
     "listed": 2018,
     "refs": [
@@ -1730,6 +2162,9 @@
   {
     "id": "dish:cca2018-320000-5",
     "title": "松鼠鳜鱼",
+    "cuisines": [
+      "suxi"
+    ],
     "region": "cn:320000",
     "listed": 2018,
     "refs": [
@@ -1742,6 +2177,9 @@
   {
     "id": "dish:cca2018-320000-6",
     "title": "软兜长鱼",
+    "cuisines": [
+      "huaiyang"
+    ],
     "region": "cn:320000",
     "listed": 2018,
     "refs": [
@@ -1754,6 +2192,9 @@
   {
     "id": "dish:cca2018-320000-7",
     "title": "盱眙小龙虾",
+    "cuisines": [
+      "huaiyang"
+    ],
     "region": "cn:320000",
     "listed": 2018,
     "refs": [
@@ -1766,6 +2207,9 @@
   {
     "id": "dish:cca2018-320000-8",
     "title": "金陵盐水鸭",
+    "cuisines": [
+      "jinling"
+    ],
     "region": "cn:320000",
     "listed": 2018,
     "refs": [
@@ -1778,6 +2222,9 @@
   {
     "id": "dish:cca2018-320000-9",
     "title": "砂锅鱼头",
+    "cuisines": [
+      "jiangsu"
+    ],
     "region": "cn:320000",
     "listed": 2018,
     "refs": [
@@ -1790,6 +2237,9 @@
   {
     "id": "dish:cca2018-320000-10",
     "title": "砂锅狮子头",
+    "cuisines": [
+      "huaiyang"
+    ],
     "region": "cn:320000",
     "listed": 2018,
     "refs": [
@@ -1802,6 +2252,9 @@
   {
     "id": "dish:cca2018-350000-1",
     "title": "大黄鱼吐银丝",
+    "cuisines": [
+      "fujian"
+    ],
     "region": "cn:350000",
     "listed": 2018,
     "refs": [
@@ -1814,6 +2267,9 @@
   {
     "id": "dish:cca2018-350000-2",
     "title": "白斩河田鸡",
+    "cuisines": [
+      "minxi"
+    ],
     "region": "cn:350000",
     "listed": 2018,
     "refs": [
@@ -1826,6 +2282,9 @@
   {
     "id": "dish:cca2018-350000-3",
     "title": "半月沉江",
+    "cuisines": [
+      "minnan"
+    ],
     "region": "cn:350000",
     "listed": 2018,
     "refs": [
@@ -1838,6 +2297,9 @@
   {
     "id": "dish:cca2018-350000-4",
     "title": "竹香南日鲍",
+    "cuisines": [
+      "fujian"
+    ],
     "region": "cn:350000",
     "listed": 2018,
     "refs": [
@@ -1850,6 +2312,9 @@
   {
     "id": "dish:cca2018-350000-5",
     "title": "佛跳墙",
+    "cuisines": [
+      "fuzhou"
+    ],
     "region": "cn:350000",
     "listed": 2018,
     "refs": [
@@ -1862,6 +2327,9 @@
   {
     "id": "dish:cca2018-350000-6",
     "title": "鸡汤汆海蚌",
+    "cuisines": [
+      "fuzhou"
+    ],
     "region": "cn:350000",
     "listed": 2018,
     "refs": [
@@ -1874,6 +2342,9 @@
   {
     "id": "dish:cca2018-350000-7",
     "title": "武夷熏鹅",
+    "cuisines": [
+      "fuzhou"
+    ],
     "region": "cn:350000",
     "listed": 2018,
     "refs": [
@@ -1886,6 +2357,9 @@
   {
     "id": "dish:cca2018-350000-8",
     "title": "客家生鱼片",
+    "cuisines": [
+      "minxi"
+    ],
     "region": "cn:350000",
     "listed": 2018,
     "refs": [
@@ -1898,6 +2372,9 @@
   {
     "id": "dish:cca2018-350000-9",
     "title": "海蛎煎（蠔仔煎）",
+    "cuisines": [
+      "minnan"
+    ],
     "region": "cn:350000",
     "listed": 2018,
     "refs": [
@@ -1910,6 +2387,9 @@
   {
     "id": "dish:cca2018-350000-10",
     "title": "涮九门头",
+    "cuisines": [
+      "minxi"
+    ],
     "region": "cn:350000",
     "listed": 2018,
     "refs": [
@@ -1922,6 +2402,9 @@
   {
     "id": "dish:cca2018-360000-1",
     "title": "三杯鸡",
+    "cuisines": [
+      "jiangxi"
+    ],
     "region": "cn:360000",
     "listed": 2018,
     "refs": [
@@ -1934,6 +2417,9 @@
   {
     "id": "dish:cca2018-360000-2",
     "title": "永和豆腐",
+    "cuisines": [
+      "jiangxi"
+    ],
     "region": "cn:360000",
     "listed": 2018,
     "refs": [
@@ -1946,6 +2432,9 @@
   {
     "id": "dish:cca2018-360000-3",
     "title": "余干辣椒炒肉",
+    "cuisines": [
+      "jiangxi"
+    ],
     "region": "cn:360000",
     "listed": 2018,
     "refs": [
@@ -1958,6 +2447,9 @@
   {
     "id": "dish:cca2018-360000-4",
     "title": "啤酒烧麻鸭",
+    "cuisines": [
+      "jiangxi"
+    ],
     "region": "cn:360000",
     "listed": 2018,
     "refs": [
@@ -1970,6 +2462,9 @@
   {
     "id": "dish:cca2018-360000-5",
     "title": "鄱湖鳙鱼头",
+    "cuisines": [
+      "jiangxi"
+    ],
     "region": "cn:360000",
     "listed": 2018,
     "refs": [
@@ -1982,6 +2477,9 @@
   {
     "id": "dish:cca2018-360000-6",
     "title": "井冈烟笋炒肉",
+    "cuisines": [
+      "jiangxi"
+    ],
     "region": "cn:360000",
     "listed": 2018,
     "refs": [
@@ -1994,6 +2492,9 @@
   {
     "id": "dish:cca2018-360000-7",
     "title": "米粉蒸肉",
+    "cuisines": [
+      "jiangxi"
+    ],
     "region": "cn:360000",
     "listed": 2018,
     "refs": [
@@ -2006,6 +2507,9 @@
   {
     "id": "dish:cca2018-360000-8",
     "title": "莲花血鸭",
+    "cuisines": [
+      "jiangxi"
+    ],
     "region": "cn:360000",
     "listed": 2018,
     "refs": [
@@ -2018,6 +2522,9 @@
   {
     "id": "dish:cca2018-360000-9",
     "title": "景德镇泥煨鸡",
+    "cuisines": [
+      "jiangxi"
+    ],
     "region": "cn:360000",
     "listed": 2018,
     "refs": [
@@ -2030,6 +2537,9 @@
   {
     "id": "dish:cca2018-360000-10",
     "title": "黎蒿炒腊肉",
+    "cuisines": [
+      "jiangxi"
+    ],
     "region": "cn:360000",
     "listed": 2018,
     "refs": [
@@ -2042,6 +2552,9 @@
   {
     "id": "dish:cca2018-450000-1",
     "title": "阳朔啤酒鱼",
+    "cuisines": [
+      "guibei"
+    ],
     "region": "cn:450000",
     "listed": 2018,
     "refs": [
@@ -2054,6 +2567,9 @@
   {
     "id": "dish:cca2018-450000-2",
     "title": "沙蟹汁豆角",
+    "cuisines": [
+      "guangxi"
+    ],
     "region": "cn:450000",
     "listed": 2018,
     "refs": [
@@ -2066,6 +2582,9 @@
   {
     "id": "dish:cca2018-450000-3",
     "title": "环江香牛扣",
+    "cuisines": [
+      "zhuang"
+    ],
     "region": "cn:450000",
     "listed": 2018,
     "refs": [
@@ -2078,6 +2597,9 @@
   {
     "id": "dish:cca2018-450000-4",
     "title": "荔浦芋扣肉",
+    "cuisines": [
+      "guibei"
+    ],
     "region": "cn:450000",
     "listed": 2018,
     "refs": [
@@ -2090,6 +2612,9 @@
   {
     "id": "dish:cca2018-450000-5",
     "title": "柚皮渡笋扣",
+    "cuisines": [
+      "guangxi"
+    ],
     "region": "cn:450000",
     "listed": 2018,
     "refs": [
@@ -2102,6 +2627,9 @@
   {
     "id": "dish:cca2018-450000-6",
     "title": "柠檬鸭",
+    "cuisines": [
+      "guangxi"
+    ],
     "region": "cn:450000",
     "listed": 2018,
     "refs": [
@@ -2114,6 +2642,9 @@
   {
     "id": "dish:cca2018-450000-7",
     "title": "贺州三宝酿",
+    "cuisines": [
+      "guidongnan"
+    ],
     "region": "cn:450000",
     "listed": 2018,
     "refs": [
@@ -2126,6 +2657,9 @@
   {
     "id": "dish:cca2018-450000-8",
     "title": "梧州纸包鸡",
+    "cuisines": [
+      "guidongnan"
+    ],
     "region": "cn:450000",
     "listed": 2018,
     "refs": [
@@ -2138,6 +2672,9 @@
   {
     "id": "dish:cca2018-450000-9",
     "title": "横县鱼生",
+    "cuisines": [
+      "guidongnan"
+    ],
     "region": "cn:450000",
     "listed": 2018,
     "refs": [
@@ -2150,6 +2687,9 @@
   {
     "id": "dish:cca2018-450000-10",
     "title": "螺蛳鸭脚煲",
+    "cuisines": [
+      "guangxi"
+    ],
     "region": "cn:450000",
     "listed": 2018,
     "refs": [
@@ -2162,6 +2702,9 @@
   {
     "id": "dish:cca2018-340000-1",
     "title": "八公山豆腐",
+    "cuisines": [
+      "anhui"
+    ],
     "region": "cn:340000",
     "listed": 2018,
     "refs": [
@@ -2174,6 +2717,9 @@
   {
     "id": "dish:cca2018-340000-2",
     "title": "老蚌怀珠",
+    "cuisines": [
+      "anhui"
+    ],
     "region": "cn:340000",
     "listed": 2018,
     "refs": [
@@ -2186,6 +2732,9 @@
   {
     "id": "dish:cca2018-340000-3",
     "title": "胡适一品锅",
+    "cuisines": [
+      "huizhou"
+    ],
     "region": "cn:340000",
     "listed": 2018,
     "refs": [
@@ -2198,6 +2747,9 @@
   {
     "id": "dish:cca2018-340000-4",
     "title": "蜜汁红芋",
+    "cuisines": [
+      "anhui"
+    ],
     "region": "cn:340000",
     "listed": 2018,
     "refs": [
@@ -2210,6 +2762,9 @@
   {
     "id": "dish:cca2018-340000-5",
     "title": "徽州臭鳜鱼",
+    "cuisines": [
+      "huizhou"
+    ],
     "region": "cn:340000",
     "listed": 2018,
     "refs": [
@@ -2222,6 +2777,9 @@
   {
     "id": "dish:cca2018-340000-6",
     "title": "火烘鱼",
+    "cuisines": [
+      "anhui"
+    ],
     "region": "cn:340000",
     "listed": 2018,
     "refs": [
@@ -2234,6 +2792,9 @@
   {
     "id": "dish:cca2018-340000-7",
     "title": "李鸿章杂烩",
+    "cuisines": [
+      "anhui"
+    ],
     "region": "cn:340000",
     "listed": 2018,
     "refs": [
@@ -2246,6 +2807,9 @@
   {
     "id": "dish:cca2018-340000-8",
     "title": "椒盐米鸡",
+    "cuisines": [
+      "anhui"
+    ],
     "region": "cn:340000",
     "listed": 2018,
     "refs": [
@@ -2258,6 +2822,9 @@
   {
     "id": "dish:cca2018-340000-9",
     "title": "霍山风干羊",
+    "cuisines": [
+      "anhui"
+    ],
     "region": "cn:340000",
     "listed": 2018,
     "refs": [
@@ -2270,6 +2837,9 @@
   {
     "id": "dish:cca2018-340000-10",
     "title": "霸王别姬",
+    "cuisines": [
+      "anhui"
+    ],
     "region": "cn:340000",
     "listed": 2018,
     "refs": [
@@ -2282,6 +2852,9 @@
   {
     "id": "dish:cca2018-520000-1",
     "title": "乌江豆腐鱼",
+    "cuisines": [
+      "guizhou"
+    ],
     "region": "cn:520000",
     "listed": 2018,
     "refs": [
@@ -2294,6 +2867,9 @@
   {
     "id": "dish:cca2018-520000-2",
     "title": "花江狗肉",
+    "cuisines": [
+      "qiannan"
+    ],
     "region": "cn:520000",
     "listed": 2018,
     "refs": [
@@ -2306,6 +2882,9 @@
   {
     "id": "dish:cca2018-520000-3",
     "title": "青岩状元蹄",
+    "cuisines": [
+      "guiyang"
+    ],
     "region": "cn:520000",
     "listed": 2018,
     "refs": [
@@ -2318,6 +2897,9 @@
   {
     "id": "dish:cca2018-520000-4",
     "title": "苗家酸汤鱼",
+    "cuisines": [
+      "qiannan"
+    ],
     "region": "cn:520000",
     "listed": 2018,
     "refs": [
@@ -2330,6 +2912,9 @@
   {
     "id": "dish:cca2018-520000-5",
     "title": "贵州辣子鸡",
+    "cuisines": [
+      "guizhou"
+    ],
     "region": "cn:520000",
     "listed": 2018,
     "refs": [
@@ -2342,6 +2927,9 @@
   {
     "id": "dish:cca2018-520000-6",
     "title": "宫保鸡丁",
+    "cuisines": [
+      "qianbei"
+    ],
     "region": "cn:520000",
     "listed": 2018,
     "refs": [
@@ -2354,6 +2942,9 @@
   {
     "id": "dish:cca2018-520000-7",
     "title": "素瓜豆",
+    "cuisines": [
+      "guizhou"
+    ],
     "region": "cn:520000",
     "listed": 2018,
     "refs": [
@@ -2366,6 +2957,9 @@
   {
     "id": "dish:cca2018-520000-8",
     "title": "盗汗鸡",
+    "cuisines": [
+      "guizhou"
+    ],
     "region": "cn:520000",
     "listed": 2018,
     "refs": [
@@ -2378,6 +2972,9 @@
   {
     "id": "dish:cca2018-520000-9",
     "title": "骟鸡点豆腐",
+    "cuisines": [
+      "guizhou"
+    ],
     "region": "cn:520000",
     "listed": 2018,
     "refs": [
@@ -2390,6 +2987,9 @@
   {
     "id": "dish:cca2018-520000-10",
     "title": "糟辣肉片",
+    "cuisines": [
+      "guizhou"
+    ],
     "region": "cn:520000",
     "listed": 2018,
     "refs": [
@@ -2402,6 +3002,9 @@
   {
     "id": "dish:cca2018-610000-1",
     "title": "奶汤锅子鱼",
+    "cuisines": [
+      "guanzhong"
+    ],
     "region": "cn:610000",
     "listed": 2018,
     "refs": [
@@ -2414,6 +3017,9 @@
   {
     "id": "dish:cca2018-610000-2",
     "title": "带把肘子",
+    "cuisines": [
+      "guanzhong"
+    ],
     "region": "cn:610000",
     "listed": 2018,
     "refs": [
@@ -2426,6 +3032,9 @@
   {
     "id": "dish:cca2018-610000-3",
     "title": "莲菜炒肉",
+    "cuisines": [
+      "shaanxi"
+    ],
     "region": "cn:610000",
     "listed": 2018,
     "refs": [
@@ -2438,6 +3047,9 @@
   {
     "id": "dish:cca2018-610000-4",
     "title": "烧三鲜",
+    "cuisines": [
+      "guanzhong"
+    ],
     "region": "cn:610000",
     "listed": 2018,
     "refs": [
@@ -2450,6 +3062,9 @@
   {
     "id": "dish:cca2018-610000-5",
     "title": "海参烀蹄子",
+    "cuisines": [
+      "shaanxi"
+    ],
     "region": "cn:610000",
     "listed": 2018,
     "refs": [
@@ -2462,6 +3077,9 @@
   {
     "id": "dish:cca2018-610000-6",
     "title": "商芝肉",
+    "cuisines": [
+      "shannan"
+    ],
     "region": "cn:610000",
     "listed": 2018,
     "refs": [
@@ -2474,6 +3092,9 @@
   {
     "id": "dish:cca2018-610000-7",
     "title": "葫芦鸡",
+    "cuisines": [
+      "guanzhong"
+    ],
     "region": "cn:610000",
     "listed": 2018,
     "refs": [
@@ -2486,6 +3107,9 @@
   {
     "id": "dish:cca2018-610000-8",
     "title": "温拌腰丝",
+    "cuisines": [
+      "guanzhong"
+    ],
     "region": "cn:610000",
     "listed": 2018,
     "refs": [
@@ -2498,6 +3122,9 @@
   {
     "id": "dish:cca2018-610000-9",
     "title": "蒸盆子",
+    "cuisines": [
+      "shannan"
+    ],
     "region": "cn:610000",
     "listed": 2018,
     "refs": [
@@ -2510,6 +3137,9 @@
   {
     "id": "dish:cca2018-610000-10",
     "title": "糟肉",
+    "cuisines": [
+      "shaanxi"
+    ],
     "region": "cn:610000",
     "listed": 2018,
     "refs": [
@@ -2522,6 +3152,9 @@
   {
     "id": "dish:cca2018-640000-1",
     "title": "大蒜烧黄河鲶鱼",
+    "cuisines": [
+      "xibei"
+    ],
     "region": "cn:640000",
     "listed": 2018,
     "refs": [
@@ -2534,6 +3167,9 @@
   {
     "id": "dish:cca2018-640000-2",
     "title": "亚宝蒸全羊",
+    "cuisines": [
+      "halal"
+    ],
     "region": "cn:640000",
     "listed": 2018,
     "refs": [
@@ -2546,6 +3182,9 @@
   {
     "id": "dish:cca2018-640000-3",
     "title": "手抓羊肉",
+    "cuisines": [
+      "halal"
+    ],
     "region": "cn:640000",
     "listed": 2018,
     "refs": [
@@ -2558,6 +3197,9 @@
   {
     "id": "dish:cca2018-640000-4",
     "title": "白水鸡",
+    "cuisines": [
+      "halal"
+    ],
     "region": "cn:640000",
     "listed": 2018,
     "refs": [
@@ -2570,6 +3212,9 @@
   {
     "id": "dish:cca2018-640000-5",
     "title": "宁夏烤全羊",
+    "cuisines": [
+      "halal"
+    ],
     "region": "cn:640000",
     "listed": 2018,
     "refs": [
@@ -2582,6 +3227,9 @@
   {
     "id": "dish:cca2018-640000-6",
     "title": "沙湖大鱼头",
+    "cuisines": [
+      "xibei"
+    ],
     "region": "cn:640000",
     "listed": 2018,
     "refs": [
@@ -2594,6 +3242,9 @@
   {
     "id": "dish:cca2018-640000-7",
     "title": "热切牛肉",
+    "cuisines": [
+      "halal"
+    ],
     "region": "cn:640000",
     "listed": 2018,
     "refs": [
@@ -2606,6 +3257,9 @@
   {
     "id": "dish:cca2018-640000-8",
     "title": "烩羊杂",
+    "cuisines": [
+      "halal"
+    ],
     "region": "cn:640000",
     "listed": 2018,
     "refs": [
@@ -2618,6 +3272,9 @@
   {
     "id": "dish:cca2018-640000-9",
     "title": "清炖土鸡",
+    "cuisines": [
+      "xibei"
+    ],
     "region": "cn:640000",
     "listed": 2018,
     "refs": [
@@ -2630,6 +3287,9 @@
   {
     "id": "dish:cca2018-640000-10",
     "title": "碗蒸羊羔肉",
+    "cuisines": [
+      "halal"
+    ],
     "region": "cn:640000",
     "listed": 2018,
     "refs": [
@@ -2642,6 +3302,9 @@
   {
     "id": "dish:cca2018-630000-1",
     "title": "西城牛排",
+    "cuisines": [
+      "xibei"
+    ],
     "region": "cn:630000",
     "listed": 2018,
     "refs": [
@@ -2654,6 +3317,9 @@
   {
     "id": "dish:cca2018-630000-2",
     "title": "百花金瓜羊肉",
+    "cuisines": [
+      "halal"
+    ],
     "region": "cn:630000",
     "listed": 2018,
     "refs": [
@@ -2666,6 +3332,9 @@
   {
     "id": "dish:cca2018-630000-3",
     "title": "富贵牛大运",
+    "cuisines": [
+      "xibei"
+    ],
     "region": "cn:630000",
     "listed": 2018,
     "refs": [
@@ -2678,6 +3347,9 @@
   {
     "id": "dish:cca2018-630000-4",
     "title": "如意发菜",
+    "cuisines": [
+      "xibei"
+    ],
     "region": "cn:630000",
     "listed": 2018,
     "refs": [
@@ -2690,6 +3362,9 @@
   {
     "id": "dish:cca2018-630000-5",
     "title": "杏花羊肠",
+    "cuisines": [
+      "xibei"
+    ],
     "region": "cn:630000",
     "listed": 2018,
     "refs": [
@@ -2702,6 +3377,9 @@
   {
     "id": "dish:cca2018-630000-6",
     "title": "青海三烧",
+    "cuisines": [
+      "xibei"
+    ],
     "region": "cn:630000",
     "listed": 2018,
     "refs": [
@@ -2714,6 +3392,9 @@
   {
     "id": "dish:cca2018-630000-7",
     "title": "青海酸辣里脊",
+    "cuisines": [
+      "xibei"
+    ],
     "region": "cn:630000",
     "listed": 2018,
     "refs": [
@@ -2726,6 +3407,9 @@
   {
     "id": "dish:cca2018-630000-8",
     "title": "茶道香薰羊排",
+    "cuisines": [
+      "xibei"
+    ],
     "region": "cn:630000",
     "listed": 2018,
     "refs": [
@@ -2738,6 +3422,9 @@
   {
     "id": "dish:cca2018-630000-9",
     "title": "乾坤牛掌",
+    "cuisines": [
+      "xibei"
+    ],
     "region": "cn:630000",
     "listed": 2018,
     "refs": [
@@ -2750,6 +3437,9 @@
   {
     "id": "dish:cca2018-630000-10",
     "title": "虫草福禄牛骨髓",
+    "cuisines": [
+      "xibei"
+    ],
     "region": "cn:630000",
     "listed": 2018,
     "refs": [
@@ -2762,6 +3452,9 @@
   {
     "id": "dish:cca2018-530000-1",
     "title": "大救驾",
+    "cuisines": [
+      "yunnan"
+    ],
     "region": "cn:530000",
     "listed": 2018,
     "refs": [
@@ -2774,6 +3467,9 @@
   {
     "id": "dish:cca2018-530000-2",
     "title": "山官牛头",
+    "cuisines": [
+      "yunnan"
+    ],
     "region": "cn:530000",
     "listed": 2018,
     "refs": [
@@ -2786,6 +3482,9 @@
   {
     "id": "dish:cca2018-530000-3",
     "title": "水煎乳饼",
+    "cuisines": [
+      "yunnan"
+    ],
     "region": "cn:530000",
     "listed": 2018,
     "refs": [
@@ -2798,6 +3497,9 @@
   {
     "id": "dish:cca2018-530000-4",
     "title": "白油鸡枞",
+    "cuisines": [
+      "yunnan"
+    ],
     "region": "cn:530000",
     "listed": 2018,
     "refs": [
@@ -2810,6 +3512,9 @@
   {
     "id": "dish:cca2018-530000-5",
     "title": "老昆明羊汤锅",
+    "cuisines": [
+      "yunnan"
+    ],
     "region": "cn:530000",
     "listed": 2018,
     "refs": [
@@ -2822,6 +3527,9 @@
   {
     "id": "dish:cca2018-530000-6",
     "title": "汽锅鸡",
+    "cuisines": [
+      "diannan"
+    ],
     "region": "cn:530000",
     "listed": 2018,
     "refs": [
@@ -2834,6 +3542,9 @@
   {
     "id": "dish:cca2018-530000-7",
     "title": "宣威小炒肉",
+    "cuisines": [
+      "yunnan"
+    ],
     "region": "cn:530000",
     "listed": 2018,
     "refs": [
@@ -2846,6 +3557,9 @@
   {
     "id": "dish:cca2018-530000-8",
     "title": "圆子鸡",
+    "cuisines": [
+      "yunnan"
+    ],
     "region": "cn:530000",
     "listed": 2018,
     "refs": [
@@ -2858,6 +3572,9 @@
   {
     "id": "dish:cca2018-530000-9",
     "title": "野生菌火锅",
+    "cuisines": [
+      "yunnan"
+    ],
     "region": "cn:530000",
     "listed": 2018,
     "refs": [
@@ -2870,6 +3587,9 @@
   {
     "id": "dish:cca2018-530000-10",
     "title": "酥炸云虫",
+    "cuisines": [
+      "yunnan"
+    ],
     "region": "cn:530000",
     "listed": 2018,
     "refs": [
@@ -2882,6 +3602,9 @@
   {
     "id": "dish:cca2018-540000-1",
     "title": "咖喱牛肚",
+    "cuisines": [
+      "tibetan"
+    ],
     "region": "cn:540000",
     "listed": 2018,
     "refs": [
@@ -2894,6 +3617,9 @@
   {
     "id": "dish:cca2018-540000-2",
     "title": "香猪薄饼配松茸酱",
+    "cuisines": [
+      "tibetan"
+    ],
     "region": "cn:540000",
     "listed": 2018,
     "refs": [
@@ -2906,6 +3632,9 @@
   {
     "id": "dish:cca2018-540000-3",
     "title": "夏布精",
+    "cuisines": [
+      "tibetan"
+    ],
     "region": "cn:540000",
     "listed": 2018,
     "refs": [
@@ -2918,6 +3647,9 @@
   {
     "id": "dish:cca2018-540000-4",
     "title": "原味牛舌",
+    "cuisines": [
+      "tibetan"
+    ],
     "region": "cn:540000",
     "listed": 2018,
     "refs": [
@@ -2930,6 +3662,9 @@
   {
     "id": "dish:cca2018-540000-5",
     "title": "酱烧牦牛蹄",
+    "cuisines": [
+      "tibetan"
+    ],
     "region": "cn:540000",
     "listed": 2018,
     "refs": [
@@ -2942,6 +3677,9 @@
   {
     "id": "dish:cca2018-540000-6",
     "title": "烤羊排",
+    "cuisines": [
+      "tibetan"
+    ],
     "region": "cn:540000",
     "listed": 2018,
     "refs": [
@@ -2954,6 +3692,9 @@
   {
     "id": "dish:cca2018-540000-7",
     "title": "萝卜拉锅",
+    "cuisines": [
+      "tibetan"
+    ],
     "region": "cn:540000",
     "listed": 2018,
     "refs": [
@@ -2966,6 +3707,9 @@
   {
     "id": "dish:cca2018-540000-8",
     "title": "雪域羊头",
+    "cuisines": [
+      "tibetan"
+    ],
     "region": "cn:540000",
     "listed": 2018,
     "refs": [
@@ -2978,6 +3722,9 @@
   {
     "id": "dish:cca2018-540000-9",
     "title": "酸萝卜炒牛肉丝",
+    "cuisines": [
+      "tibetan"
+    ],
     "region": "cn:540000",
     "listed": 2018,
     "refs": [
@@ -2990,6 +3737,9 @@
   {
     "id": "dish:cca2018-540000-10",
     "title": "灌羊肺",
+    "cuisines": [
+      "tibetan"
+    ],
     "region": "cn:540000",
     "listed": 2018,
     "refs": [
@@ -3002,6 +3752,9 @@
   {
     "id": "dish:cca2018-650000-1",
     "title": "大盘鸡",
+    "cuisines": [
+      "xinjiang"
+    ],
     "region": "cn:650000",
     "listed": 2018,
     "refs": [
@@ -3014,6 +3767,9 @@
   {
     "id": "dish:cca2018-650000-2",
     "title": "天山雪莲牛排",
+    "cuisines": [
+      "xinjiang"
+    ],
     "region": "cn:650000",
     "listed": 2018,
     "refs": [
@@ -3026,6 +3782,9 @@
   {
     "id": "dish:cca2018-650000-3",
     "title": "煮熏马肉",
+    "cuisines": [
+      "kazakh"
+    ],
     "region": "cn:650000",
     "listed": 2018,
     "refs": [
@@ -3038,6 +3797,9 @@
   {
     "id": "dish:cca2018-650000-4",
     "title": "葱爆羊肉",
+    "cuisines": [
+      "xinjiang"
+    ],
     "region": "cn:650000",
     "listed": 2018,
     "refs": [
@@ -3050,6 +3812,9 @@
   {
     "id": "dish:cca2018-650000-5",
     "title": "戈壁烤鱼",
+    "cuisines": [
+      "xinjiang"
+    ],
     "region": "cn:650000",
     "listed": 2018,
     "refs": [
@@ -3062,6 +3827,9 @@
   {
     "id": "dish:cca2018-650000-6",
     "title": "手抓肉",
+    "cuisines": [
+      "xinjiang"
+    ],
     "region": "cn:650000",
     "listed": 2018,
     "refs": [
@@ -3074,6 +3842,9 @@
   {
     "id": "dish:cca2018-650000-7",
     "title": "椒麻鸡",
+    "cuisines": [
+      "xinjiang"
+    ],
     "region": "cn:650000",
     "listed": 2018,
     "refs": [
@@ -3086,6 +3857,9 @@
   {
     "id": "dish:cca2018-650000-8",
     "title": "新疆烤全羊",
+    "cuisines": [
+      "uyghur"
+    ],
     "region": "cn:650000",
     "listed": 2018,
     "refs": [
@@ -3098,6 +3872,9 @@
   {
     "id": "dish:cca2018-650000-9",
     "title": "羊肉焖饼",
+    "cuisines": [
+      "xinjiang"
+    ],
     "region": "cn:650000",
     "listed": 2018,
     "refs": [
@@ -3110,6 +3887,9 @@
   {
     "id": "dish:cca2018-650000-10",
     "title": "馕包肉",
+    "cuisines": [
+      "uyghur"
+    ],
     "region": "cn:650000",
     "listed": 2018,
     "refs": [
@@ -3122,6 +3902,9 @@
   {
     "id": "dish:cca2018-150000-1",
     "title": "大汉牛尾",
+    "cuisines": [
+      "neimenggu"
+    ],
     "region": "cn:150000",
     "listed": 2018,
     "refs": [
@@ -3134,6 +3917,9 @@
   {
     "id": "dish:cca2018-150000-2",
     "title": "内蒙古烤全羊",
+    "cuisines": [
+      "mongolian"
+    ],
     "region": "cn:150000",
     "listed": 2018,
     "refs": [
@@ -3146,6 +3932,9 @@
   {
     "id": "dish:cca2018-150000-3",
     "title": "风干羊背子",
+    "cuisines": [
+      "mongolian"
+    ],
     "region": "cn:150000",
     "listed": 2018,
     "refs": [
@@ -3158,6 +3947,9 @@
   {
     "id": "dish:cca2018-150000-4",
     "title": "欢庆敕勒川",
+    "cuisines": [
+      "neimenggu"
+    ],
     "region": "cn:150000",
     "listed": 2018,
     "refs": [
@@ -3170,6 +3962,9 @@
   {
     "id": "dish:cca2018-150000-5",
     "title": "金汤滋补牛尾",
+    "cuisines": [
+      "neimenggu"
+    ],
     "region": "cn:150000",
     "listed": 2018,
     "refs": [
@@ -3182,6 +3977,9 @@
   {
     "id": "dish:cca2018-150000-6",
     "title": "金穗羊宝",
+    "cuisines": [
+      "neimenggu"
+    ],
     "region": "cn:150000",
     "listed": 2018,
     "refs": [
@@ -3194,6 +3992,9 @@
   {
     "id": "dish:cca2018-150000-7",
     "title": "烤羊脊",
+    "cuisines": [
+      "mongolian"
+    ],
     "region": "cn:150000",
     "listed": 2018,
     "refs": [
@@ -3206,6 +4007,9 @@
   {
     "id": "dish:cca2018-150000-8",
     "title": "鸿运当头",
+    "cuisines": [
+      "neimenggu"
+    ],
     "region": "cn:150000",
     "listed": 2018,
     "refs": [
@@ -3218,6 +4022,9 @@
   {
     "id": "dish:cca2018-150000-9",
     "title": "鸿运羊腩",
+    "cuisines": [
+      "neimenggu"
+    ],
     "region": "cn:150000",
     "listed": 2018,
     "refs": [
@@ -3230,6 +4037,9 @@
   {
     "id": "dish:cca2018-150000-10",
     "title": "鹅蛋盐焗菊花羊宝",
+    "cuisines": [
+      "neimenggu"
+    ],
     "region": "cn:150000",
     "listed": 2018,
     "refs": [
@@ -3242,6 +4052,9 @@
   {
     "id": "dish:cca2018-230000-1",
     "title": "杀猪烩菜",
+    "cuisines": [
+      "longjiang"
+    ],
     "region": "cn:230000",
     "listed": 2018,
     "refs": [
@@ -3254,6 +4067,9 @@
   {
     "id": "dish:cca2018-230000-2",
     "title": "鱼面知了",
+    "cuisines": [
+      "longjiang"
+    ],
     "region": "cn:230000",
     "listed": 2018,
     "refs": [
@@ -3266,6 +4082,9 @@
   {
     "id": "dish:cca2018-230000-3",
     "title": "烤奶汁鳜鱼",
+    "cuisines": [
+      "longjiang"
+    ],
     "region": "cn:230000",
     "listed": 2018,
     "refs": [
@@ -3278,6 +4097,9 @@
   {
     "id": "dish:cca2018-230000-4",
     "title": "野生猴头蒸肉",
+    "cuisines": [
+      "longjiang"
+    ],
     "region": "cn:230000",
     "listed": 2018,
     "refs": [
@@ -3290,6 +4112,9 @@
   {
     "id": "dish:cca2018-230000-5",
     "title": "黑龙江狮子头",
+    "cuisines": [
+      "longjiang"
+    ],
     "region": "cn:230000",
     "listed": 2018,
     "refs": [
@@ -3302,6 +4127,9 @@
   {
     "id": "dish:cca2018-230000-6",
     "title": "黑龙江葱烧海参",
+    "cuisines": [
+      "longjiang"
+    ],
     "region": "cn:230000",
     "listed": 2018,
     "refs": [
@@ -3314,6 +4142,9 @@
   {
     "id": "dish:cca2018-230000-7",
     "title": "御品赛熊掌",
+    "cuisines": [
+      "longjiang"
+    ],
     "region": "cn:230000",
     "listed": 2018,
     "refs": [
@@ -3326,6 +4157,9 @@
   {
     "id": "dish:cca2018-230000-8",
     "title": "御品鳇鱼骨",
+    "cuisines": [
+      "longjiang"
+    ],
     "region": "cn:230000",
     "listed": 2018,
     "refs": [
@@ -3338,6 +4172,9 @@
   {
     "id": "dish:cca2018-230000-9",
     "title": "榛蘑蒸肉",
+    "cuisines": [
+      "longjiang"
+    ],
     "region": "cn:230000",
     "listed": 2018,
     "refs": [
@@ -3350,6 +4187,9 @@
   {
     "id": "dish:cca2018-230000-10",
     "title": "赛鱼翅",
+    "cuisines": [
+      "longjiang"
+    ],
     "region": "cn:230000",
     "listed": 2018,
     "refs": [
@@ -3362,6 +4202,9 @@
   {
     "id": "dish:cca2018-220000-1",
     "title": "白肉血肠",
+    "cuisines": [
+      "jilin"
+    ],
     "region": "cn:220000",
     "listed": 2018,
     "refs": [
@@ -3374,6 +4217,9 @@
   {
     "id": "dish:cca2018-220000-2",
     "title": "砂锅鹿宝",
+    "cuisines": [
+      "jilin"
+    ],
     "region": "cn:220000",
     "listed": 2018,
     "refs": [
@@ -3386,6 +4232,9 @@
   {
     "id": "dish:cca2018-220000-3",
     "title": "雪衣豆沙",
+    "cuisines": [
+      "jilin"
+    ],
     "region": "cn:220000",
     "listed": 2018,
     "refs": [
@@ -3398,6 +4247,9 @@
   {
     "id": "dish:cca2018-220000-4",
     "title": "锅塌豆腐",
+    "cuisines": [
+      "jilin"
+    ],
     "region": "cn:220000",
     "listed": 2018,
     "refs": [
@@ -3410,6 +4262,9 @@
   {
     "id": "dish:cca2018-220000-5",
     "title": "溜三样",
+    "cuisines": [
+      "jilin"
+    ],
     "region": "cn:220000",
     "listed": 2018,
     "refs": [
@@ -3422,6 +4277,9 @@
   {
     "id": "dish:cca2018-220000-6",
     "title": "拔丝白果",
+    "cuisines": [
+      "jilin"
+    ],
     "region": "cn:220000",
     "listed": 2018,
     "refs": [
@@ -3434,6 +4292,9 @@
   {
     "id": "dish:cca2018-220000-7",
     "title": "家鸡榛蘑粉",
+    "cuisines": [
+      "jilin"
+    ],
     "region": "cn:220000",
     "listed": 2018,
     "refs": [
@@ -3446,6 +4307,9 @@
   {
     "id": "dish:cca2018-220000-8",
     "title": "锅包肉",
+    "cuisines": [
+      "jilin"
+    ],
     "region": "cn:220000",
     "listed": 2018,
     "refs": [
@@ -3458,6 +4322,9 @@
   {
     "id": "dish:cca2018-220000-9",
     "title": "滑炒长白山松茸山药",
+    "cuisines": [
+      "jilin"
+    ],
     "region": "cn:220000",
     "listed": 2018,
     "refs": [
@@ -3470,6 +4337,9 @@
   {
     "id": "dish:cca2018-220000-10",
     "title": "溜肉段",
+    "cuisines": [
+      "jilin"
+    ],
     "region": "cn:220000",
     "listed": 2018,
     "refs": [
@@ -3482,6 +4352,9 @@
   {
     "id": "dish:cca2018-210000-1",
     "title": "三鲜火锅",
+    "cuisines": [
+      "liaoning"
+    ],
     "region": "cn:210000",
     "listed": 2018,
     "refs": [
@@ -3494,6 +4367,9 @@
   {
     "id": "dish:cca2018-210000-2",
     "title": "小鸡炖蘑菇",
+    "cuisines": [
+      "liaoning"
+    ],
     "region": "cn:210000",
     "listed": 2018,
     "refs": [
@@ -3506,6 +4382,9 @@
   {
     "id": "dish:cca2018-210000-3",
     "title": "扒三白",
+    "cuisines": [
+      "liaoning"
+    ],
     "region": "cn:210000",
     "listed": 2018,
     "refs": [
@@ -3518,6 +4397,9 @@
   {
     "id": "dish:cca2018-210000-4",
     "title": "辽宁㸆大虾",
+    "cuisines": [
+      "liaoning"
+    ],
     "region": "cn:210000",
     "listed": 2018,
     "refs": [
@@ -3530,6 +4412,9 @@
   {
     "id": "dish:cca2018-210000-5",
     "title": "拔丝地瓜",
+    "cuisines": [
+      "liaoning"
+    ],
     "region": "cn:210000",
     "listed": 2018,
     "refs": [
@@ -3542,6 +4427,9 @@
   {
     "id": "dish:cca2018-210000-6",
     "title": "葱烧辽参",
+    "cuisines": [
+      "liaoning"
+    ],
     "region": "cn:210000",
     "listed": 2018,
     "refs": [
@@ -3554,6 +4442,9 @@
   {
     "id": "dish:cca2018-210000-7",
     "title": "锅爆肉",
+    "cuisines": [
+      "liaoning"
+    ],
     "region": "cn:210000",
     "listed": 2018,
     "refs": [
@@ -3566,6 +4457,9 @@
   {
     "id": "dish:cca2018-210000-8",
     "title": "焦熘里脊",
+    "cuisines": [
+      "liaoning"
+    ],
     "region": "cn:210000",
     "listed": 2018,
     "refs": [
@@ -3578,6 +4472,9 @@
   {
     "id": "dish:cca2018-210000-9",
     "title": "熘鱼片",
+    "cuisines": [
+      "liaoning"
+    ],
     "region": "cn:210000",
     "listed": 2018,
     "refs": [
@@ -3590,6 +4487,9 @@
   {
     "id": "dish:cca2018-210000-10",
     "title": "赛熊掌",
+    "cuisines": [
+      "liaoning"
+    ],
     "region": "cn:210000",
     "listed": 2018,
     "refs": [
@@ -3602,6 +4502,9 @@
   {
     "id": "dish:cca2018-460000-1",
     "title": "干煸五脚猪",
+    "cuisines": [
+      "hainan"
+    ],
     "region": "cn:460000",
     "listed": 2018,
     "refs": [
@@ -3614,6 +4517,9 @@
   {
     "id": "dish:cca2018-460000-2",
     "title": "文昌鸡",
+    "cuisines": [
+      "hainan"
+    ],
     "region": "cn:460000",
     "listed": 2018,
     "refs": [
@@ -3626,6 +4532,9 @@
   {
     "id": "dish:cca2018-460000-3",
     "title": "加积鸭",
+    "cuisines": [
+      "hainan"
+    ],
     "region": "cn:460000",
     "listed": 2018,
     "refs": [
@@ -3638,6 +4547,9 @@
   {
     "id": "dish:cca2018-460000-4",
     "title": "红烧东山羊",
+    "cuisines": [
+      "hainan"
+    ],
     "region": "cn:460000",
     "listed": 2018,
     "refs": [
@@ -3650,6 +4562,9 @@
   {
     "id": "dish:cca2018-460000-5",
     "title": "红焖小黄牛杂汤",
+    "cuisines": [
+      "hainan"
+    ],
     "region": "cn:460000",
     "listed": 2018,
     "refs": [
@@ -3662,6 +4577,9 @@
   {
     "id": "dish:cca2018-460000-6",
     "title": "烤乳猪",
+    "cuisines": [
+      "hainan"
+    ],
     "region": "cn:460000",
     "listed": 2018,
     "refs": [
@@ -3674,6 +4592,9 @@
   {
     "id": "dish:cca2018-460000-7",
     "title": "海南全家福煲",
+    "cuisines": [
+      "hainan"
+    ],
     "region": "cn:460000",
     "listed": 2018,
     "refs": [
@@ -3686,6 +4607,9 @@
   {
     "id": "dish:cca2018-460000-8",
     "title": "清蒸和乐蟹",
+    "cuisines": [
+      "hainan"
+    ],
     "region": "cn:460000",
     "listed": 2018,
     "refs": [
@@ -3698,6 +4622,9 @@
   {
     "id": "dish:cca2018-460000-9",
     "title": "椰子蛊",
+    "cuisines": [
+      "hainan"
+    ],
     "region": "cn:460000",
     "listed": 2018,
     "refs": [
@@ -3710,6 +4637,9 @@
   {
     "id": "dish:cca2018-460000-10",
     "title": "温泉鹅",
+    "cuisines": [
+      "hainan"
+    ],
     "region": "cn:460000",
     "listed": 2018,
     "refs": [
@@ -3722,6 +4652,9 @@
   {
     "id": "dish:cca2018-810000-1",
     "title": "过桥客家咸鸡",
+    "cuisines": [
+      "guangdong"
+    ],
     "region": "cn:810000",
     "listed": 2018,
     "refs": [
@@ -3734,6 +4667,9 @@
   {
     "id": "dish:cca2018-810000-2",
     "title": "招牌大煲翅",
+    "cuisines": [
+      "guangdong"
+    ],
     "region": "cn:810000",
     "listed": 2018,
     "refs": [
@@ -3746,6 +4682,9 @@
   {
     "id": "dish:cca2018-810000-3",
     "title": "金奖乳鸽",
+    "cuisines": [
+      "guangdong"
+    ],
     "region": "cn:810000",
     "listed": 2018,
     "refs": [
@@ -3758,6 +4697,9 @@
   {
     "id": "dish:cca2018-810000-4",
     "title": "金牌酱焗龙虾",
+    "cuisines": [
+      "guangdong"
+    ],
     "region": "cn:810000",
     "listed": 2018,
     "refs": [
@@ -3770,6 +4712,9 @@
   {
     "id": "dish:cca2018-810000-5",
     "title": "鸿运烤乳猪",
+    "cuisines": [
+      "guangdong"
+    ],
     "region": "cn:810000",
     "listed": 2018,
     "refs": [
@@ -3782,6 +4727,9 @@
   {
     "id": "dish:cca2018-810000-6",
     "title": "窝烧溏心鲍鱼",
+    "cuisines": [
+      "guangdong"
+    ],
     "region": "cn:810000",
     "listed": 2018,
     "refs": [
@@ -3794,6 +4742,9 @@
   {
     "id": "dish:cca2018-810000-7",
     "title": "蜜汁叉烧",
+    "cuisines": [
+      "guangdong"
+    ],
     "region": "cn:810000",
     "listed": 2018,
     "refs": [
@@ -3806,6 +4757,9 @@
   {
     "id": "dish:cca2018-810000-8",
     "title": "飘香东星斑",
+    "cuisines": [
+      "guangdong"
+    ],
     "region": "cn:810000",
     "listed": 2018,
     "refs": [
@@ -3818,6 +4772,9 @@
   {
     "id": "dish:cca2018-810000-9",
     "title": "避风塘炒蟹",
+    "cuisines": [
+      "guangdong"
+    ],
     "region": "cn:810000",
     "listed": 2018,
     "refs": [
@@ -3830,6 +4787,9 @@
   {
     "id": "dish:cca2018-810000-10",
     "title": "烧鹅皇",
+    "cuisines": [
+      "guangdong"
+    ],
     "region": "cn:810000",
     "listed": 2018,
     "refs": [
@@ -3842,6 +4802,9 @@
   {
     "id": "dish:cca2018-820000-1",
     "title": "干煎大虾碌",
+    "cuisines": [
+      "guangdong"
+    ],
     "region": "cn:820000",
     "listed": 2018,
     "refs": [
@@ -3854,6 +4817,9 @@
   {
     "id": "dish:cca2018-820000-2",
     "title": "白烚马介休",
+    "cuisines": [
+      "macanese"
+    ],
     "region": "cn:820000",
     "listed": 2018,
     "refs": [
@@ -3866,6 +4832,9 @@
   {
     "id": "dish:cca2018-820000-3",
     "title": "姜葱奄仔蟹",
+    "cuisines": [
+      "guangdong"
+    ],
     "region": "cn:820000",
     "listed": 2018,
     "refs": [
@@ -3878,6 +4847,9 @@
   {
     "id": "dish:cca2018-820000-4",
     "title": "焗葡国鸡",
+    "cuisines": [
+      "macanese"
+    ],
     "region": "cn:820000",
     "listed": 2018,
     "refs": [
@@ -3890,6 +4862,9 @@
   {
     "id": "dish:cca2018-820000-5",
     "title": "澳门脆皮烧肉",
+    "cuisines": [
+      "guangdong"
+    ],
     "region": "cn:820000",
     "listed": 2018,
     "refs": [
@@ -3902,6 +4877,9 @@
   {
     "id": "dish:cca2018-820000-6",
     "title": "瓦罐浓汤鸡煲翅",
+    "cuisines": [
+      "guangdong"
+    ],
     "region": "cn:820000",
     "listed": 2018,
     "refs": [
@@ -3914,6 +4892,9 @@
   {
     "id": "dish:cca2018-820000-7",
     "title": "金钱脆蟹盒",
+    "cuisines": [
+      "guangdong"
+    ],
     "region": "cn:820000",
     "listed": 2018,
     "refs": [
@@ -3926,6 +4907,9 @@
   {
     "id": "dish:cca2018-820000-8",
     "title": "骨香鲳鱼球",
+    "cuisines": [
+      "guangdong"
+    ],
     "region": "cn:820000",
     "listed": 2018,
     "refs": [
@@ -3938,6 +4922,9 @@
   {
     "id": "dish:cca2018-820000-9",
     "title": "清蒸澳门龙脷",
+    "cuisines": [
+      "guangdong"
+    ],
     "region": "cn:820000",
     "listed": 2018,
     "refs": [
@@ -3950,6 +4937,9 @@
   {
     "id": "dish:cca2018-820000-10",
     "title": "霸王八宝扒大鸭",
+    "cuisines": [
+      "guangdong"
+    ],
     "region": "cn:820000",
     "listed": 2018,
     "refs": [
@@ -3962,6 +4952,9 @@
   {
     "id": "dish:cca2018-710000-1",
     "title": "凤梨苦瓜鸡",
+    "cuisines": [
+      "taiwan"
+    ],
     "region": "cn:710000",
     "listed": 2018,
     "refs": [
@@ -3974,6 +4967,9 @@
   {
     "id": "dish:cca2018-710000-2",
     "title": "鸡仔猪肚鳖",
+    "cuisines": [
+      "taiwan"
+    ],
     "region": "cn:710000",
     "listed": 2018,
     "refs": [
@@ -3986,6 +4982,9 @@
   {
     "id": "dish:cca2018-710000-3",
     "title": "荫豉蚵仔",
+    "cuisines": [
+      "taiwan"
+    ],
     "region": "cn:710000",
     "listed": 2018,
     "refs": [
@@ -3998,6 +4997,9 @@
   {
     "id": "dish:cca2018-710000-4",
     "title": "咸蛋黄瓜仔肉",
+    "cuisines": [
+      "taiwan"
+    ],
     "region": "cn:710000",
     "listed": 2018,
     "refs": [
@@ -4010,6 +5012,9 @@
   {
     "id": "dish:cca2018-710000-5",
     "title": "香菇肉羹",
+    "cuisines": [
+      "taiwan"
+    ],
     "region": "cn:710000",
     "listed": 2018,
     "refs": [
@@ -4022,6 +5027,9 @@
   {
     "id": "dish:cca2018-710000-6",
     "title": "菜脯蛋",
+    "cuisines": [
+      "taiwan"
+    ],
     "region": "cn:710000",
     "listed": 2018,
     "refs": [
@@ -4034,6 +5042,9 @@
   {
     "id": "dish:cca2018-710000-7",
     "title": "蚵仔面线",
+    "cuisines": [
+      "taiwan"
+    ],
     "region": "cn:710000",
     "listed": 2018,
     "refs": [
@@ -4046,6 +5057,9 @@
   {
     "id": "dish:cca2018-710000-8",
     "title": "酥炸鸡卷",
+    "cuisines": [
+      "taiwan"
+    ],
     "region": "cn:710000",
     "listed": 2018,
     "refs": [
@@ -4058,6 +5072,9 @@
   {
     "id": "dish:cca2018-710000-9",
     "title": "鱿鱼螺肉蒜",
+    "cuisines": [
+      "taiwan"
+    ],
     "region": "cn:710000",
     "listed": 2018,
     "refs": [
@@ -4070,12 +5087,2509 @@
   {
     "id": "dish:cca2018-710000-10",
     "title": "鲳鱼米粉",
+    "cuisines": [
+      "taiwan"
+    ],
     "region": "cn:710000",
     "listed": 2018,
     "refs": [
       {
         "w": "cca-2018",
         "loc": "十大经典名菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:shandong-1",
+    "title": "糖醋黄河鲤鱼",
+    "cuisines": [
+      "jinan"
+    ],
+    "region": "cn:370000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第43页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "鲁菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:shandong-2",
+    "title": "油爆双脆",
+    "cuisines": [
+      "jinan"
+    ],
+    "region": "cn:370000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第43页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "鲁菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:shandong-3",
+    "title": "奶汤蒲菜",
+    "cuisines": [
+      "jinan"
+    ],
+    "region": "cn:370000",
+    "refs": [
+      {
+        "w": "zh-wikipedia",
+        "loc": "鲁菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:shandong-4",
+    "title": "扒原壳鲍鱼",
+    "cuisines": [
+      "jiaodong"
+    ],
+    "region": "cn:370000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第43页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "鲁菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:shandong-5",
+    "title": "油爆海螺",
+    "cuisines": [
+      "jiaodong"
+    ],
+    "region": "cn:370000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第43页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "鲁菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:shandong-6",
+    "title": "清蒸加吉鱼",
+    "cuisines": [
+      "jiaodong"
+    ],
+    "region": "cn:370000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第43页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "鲁菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:shandong-7",
+    "title": "炸蛎黄",
+    "cuisines": [
+      "jiaodong"
+    ],
+    "region": "cn:370000",
+    "refs": [
+      {
+        "w": "zh-wikipedia",
+        "loc": "鲁菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:shandong-8",
+    "title": "诗礼银杏",
+    "cuisines": [
+      "kongfu"
+    ],
+    "region": "cn:370000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第43页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "鲁菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:shandong-9",
+    "title": "带子上朝",
+    "cuisines": [
+      "kongfu"
+    ],
+    "region": "cn:370000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第43页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "鲁菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:shandong-10",
+    "title": "怀抱鲤",
+    "cuisines": [
+      "kongfu"
+    ],
+    "region": "cn:370000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第43页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "鲁菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:shandong-11",
+    "title": "御笔猴头",
+    "cuisines": [
+      "kongfu"
+    ],
+    "region": "cn:370000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第43页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "鲁菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:shandong-12",
+    "title": "玉带虾仁",
+    "cuisines": [
+      "kongfu"
+    ],
+    "region": "cn:370000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第43页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "鲁菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:shandong-13",
+    "title": "福山拉面",
+    "cuisines": [
+      "jiaodong"
+    ],
+    "region": "cn:370000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第160页"
+      }
+    ]
+  },
+  {
+    "id": "dish:shandong-14",
+    "title": "德州扒鸡",
+    "cuisines": [
+      "jinan"
+    ],
+    "region": "cn:370000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第350、778页"
+      }
+    ]
+  },
+  {
+    "id": "dish:sichuan-1",
+    "title": "樟茶鸭子",
+    "cuisines": [
+      "shanghe"
+    ],
+    "region": "cn:510000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第43页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "川菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:sichuan-2",
+    "title": "怪味鸡",
+    "cuisines": [
+      "shanghe"
+    ],
+    "region": "cn:510000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第43页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "川菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:sichuan-3",
+    "title": "蒜泥白肉",
+    "cuisines": [
+      "shanghe"
+    ],
+    "region": "cn:510000",
+    "refs": [
+      {
+        "w": "zh-wikipedia",
+        "loc": "川菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:sichuan-4",
+    "title": "水煮牛肉",
+    "cuisines": [
+      "xiaohe"
+    ],
+    "region": "cn:510000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第43页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "川菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:sichuan-5",
+    "title": "干煸牛肉丝",
+    "cuisines": [
+      "xiaohe"
+    ],
+    "region": "cn:510000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第43页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "川菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:sichuan-6",
+    "title": "担担面",
+    "cuisines": [
+      "sichuan"
+    ],
+    "region": "cn:510000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第50页"
+      },
+      {
+        "w": "ecph-cuisine",
+        "loc": "第105页"
+      }
+    ]
+  },
+  {
+    "id": "dish:guangdong-1",
+    "title": "豆酱鸡",
+    "cuisines": [
+      "chaozhou"
+    ],
+    "region": "cn:440000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第44页"
+      }
+    ]
+  },
+  {
+    "id": "dish:guangdong-2",
+    "title": "护国菜",
+    "cuisines": [
+      "chaozhou"
+    ],
+    "region": "cn:440000",
+    "refs": [
+      {
+        "w": "ich-national",
+        "loc": "Ⅷ-271"
+      }
+    ]
+  },
+  {
+    "id": "dish:guangdong-3",
+    "title": "明炉烧螺",
+    "cuisines": [
+      "chaozhou"
+    ],
+    "region": "cn:440000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第44页"
+      },
+      {
+        "w": "ich-national",
+        "loc": "Ⅷ-271"
+      }
+    ]
+  },
+  {
+    "id": "dish:guangdong-4",
+    "title": "烧雁鹅",
+    "cuisines": [
+      "chaozhou"
+    ],
+    "region": "cn:440000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第44页"
+      },
+      {
+        "w": "ich-national",
+        "loc": "Ⅷ-271"
+      }
+    ]
+  },
+  {
+    "id": "dish:guangdong-5",
+    "title": "沙河粉",
+    "cuisines": [
+      "guangfu"
+    ],
+    "region": "cn:440000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第50页"
+      },
+      {
+        "w": "ecph-cuisine",
+        "loc": "第493页"
+      }
+    ]
+  },
+  {
+    "id": "dish:guangdong-6",
+    "title": "肠粉",
+    "cuisines": [
+      "guangfu"
+    ],
+    "region": "cn:440000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第74、193页"
+      }
+    ]
+  },
+  {
+    "id": "dish:hainan-1",
+    "title": "海南粉",
+    "cuisines": [
+      "hainan"
+    ],
+    "region": "cn:460000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第51页"
+      },
+      {
+        "w": "ecph-cuisine",
+        "loc": "第212页"
+      }
+    ]
+  },
+  {
+    "id": "dish:jiangsu-1",
+    "title": "三套鸭",
+    "cuisines": [
+      "huaiyang"
+    ],
+    "region": "cn:320000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第44页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "淮扬菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:jiangsu-2",
+    "title": "拆烩鲢鱼头",
+    "cuisines": [
+      "huaiyang"
+    ],
+    "region": "cn:320000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第44页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "淮扬菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:jiangsu-3",
+    "title": "扒烧整猪头",
+    "cuisines": [
+      "huaiyang"
+    ],
+    "region": "cn:320000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第44页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "淮扬菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:jiangsu-4",
+    "title": "炝虎尾",
+    "cuisines": [
+      "huaiyang"
+    ],
+    "region": "cn:320000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第44页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "淮扬菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:jiangsu-5",
+    "title": "文思豆腐",
+    "cuisines": [
+      "huaiyang"
+    ],
+    "region": "cn:320000",
+    "refs": [
+      {
+        "w": "zh-wikipedia",
+        "loc": "淮扬菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:jiangsu-6",
+    "title": "平桥豆腐",
+    "cuisines": [
+      "huaiyang"
+    ],
+    "region": "cn:320000",
+    "refs": [
+      {
+        "w": "zh-wikipedia",
+        "loc": "淮扬菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:jiangsu-7",
+    "title": "碧螺虾仁",
+    "cuisines": [
+      "suxi"
+    ],
+    "region": "cn:320000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第44页"
+      }
+    ]
+  },
+  {
+    "id": "dish:jiangsu-8",
+    "title": "霸王别姬",
+    "cuisines": [
+      "xuhai"
+    ],
+    "region": "cn:320000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第44页"
+      }
+    ]
+  },
+  {
+    "id": "dish:jiangsu-9",
+    "title": "彭城鱼丸",
+    "cuisines": [
+      "xuhai"
+    ],
+    "region": "cn:320000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第44页"
+      }
+    ]
+  },
+  {
+    "id": "dish:jiangsu-10",
+    "title": "羊方藏鱼",
+    "cuisines": [
+      "xuhai"
+    ],
+    "region": "cn:320000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第282、673页"
+      }
+    ]
+  },
+  {
+    "id": "dish:jiangsu-11",
+    "title": "三丁包子",
+    "cuisines": [
+      "huaiyang"
+    ],
+    "region": "cn:320000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第50页"
+      },
+      {
+        "w": "ecph-cuisine",
+        "loc": "第488页"
+      }
+    ]
+  },
+  {
+    "id": "dish:fujian-1",
+    "title": "荔枝肉",
+    "cuisines": [
+      "fuzhou"
+    ],
+    "region": "cn:350000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第45页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "闽菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:fujian-2",
+    "title": "醉糟鸡",
+    "cuisines": [
+      "fuzhou"
+    ],
+    "region": "cn:350000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第45页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "闽菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:fujian-3",
+    "title": "锅边糊",
+    "cuisines": [
+      "fuzhou"
+    ],
+    "region": "cn:350000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第45页"
+      }
+    ]
+  },
+  {
+    "id": "dish:fujian-4",
+    "title": "淡糟香螺片",
+    "cuisines": [
+      "fuzhou"
+    ],
+    "region": "cn:350000",
+    "refs": [
+      {
+        "w": "zh-wikipedia",
+        "loc": "闽菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:fujian-5",
+    "title": "福州鱼丸",
+    "cuisines": [
+      "fuzhou"
+    ],
+    "region": "cn:350000",
+    "refs": [
+      {
+        "w": "zh-wikipedia",
+        "loc": "闽菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:fujian-6",
+    "title": "扁肉燕",
+    "cuisines": [
+      "fuzhou"
+    ],
+    "region": "cn:350000",
+    "refs": [
+      {
+        "w": "zh-wikipedia",
+        "loc": "闽菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:fujian-7",
+    "title": "醉排骨",
+    "cuisines": [
+      "fuzhou"
+    ],
+    "region": "cn:350000",
+    "refs": [
+      {
+        "w": "zh-wikipedia",
+        "loc": "闽菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:zhejiang-1",
+    "title": "东坡肉",
+    "cuisines": [
+      "hangzhou"
+    ],
+    "region": "cn:330000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第45页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "浙菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:zhejiang-2",
+    "title": "宋嫂鱼羹",
+    "cuisines": [
+      "hangzhou"
+    ],
+    "region": "cn:330000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第45页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "浙菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:zhejiang-3",
+    "title": "生爆鳝片",
+    "cuisines": [
+      "hangzhou"
+    ],
+    "region": "cn:330000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第45页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "浙菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:zhejiang-4",
+    "title": "叫化童鸡",
+    "cuisines": [
+      "hangzhou"
+    ],
+    "region": "cn:330000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第45页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "浙菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:zhejiang-5",
+    "title": "荷叶粉蒸肉",
+    "cuisines": [
+      "hangzhou"
+    ],
+    "region": "cn:330000",
+    "refs": [
+      {
+        "w": "zh-wikipedia",
+        "loc": "浙菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:zhejiang-6",
+    "title": "西湖莼菜汤",
+    "cuisines": [
+      "hangzhou"
+    ],
+    "region": "cn:330000",
+    "refs": [
+      {
+        "w": "zh-wikipedia",
+        "loc": "浙菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:zhejiang-7",
+    "title": "锅烧鳗",
+    "cuisines": [
+      "ningbo"
+    ],
+    "region": "cn:330000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第45页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "浙菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:zhejiang-8",
+    "title": "三丝拌蛏",
+    "cuisines": [
+      "ningbo"
+    ],
+    "region": "cn:330000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第45页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "浙菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:zhejiang-9",
+    "title": "冰糖甲鱼",
+    "cuisines": [
+      "ningbo"
+    ],
+    "region": "cn:330000",
+    "refs": [
+      {
+        "w": "zh-wikipedia",
+        "loc": "浙菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:zhejiang-10",
+    "title": "糟熘虾仁",
+    "cuisines": [
+      "shaoxing"
+    ],
+    "region": "cn:330000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第45页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "浙菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:zhejiang-11",
+    "title": "爆墨鱼花",
+    "cuisines": [
+      "wenzhou"
+    ],
+    "region": "cn:330000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第45页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "浙菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:zhejiang-12",
+    "title": "马铃黄鱼",
+    "cuisines": [
+      "wenzhou"
+    ],
+    "region": "cn:330000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第45页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "浙菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:zhejiang-13",
+    "title": "蒜子鱼皮",
+    "cuisines": [
+      "wenzhou"
+    ],
+    "region": "cn:330000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第45页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "浙菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:zhejiang-14",
+    "title": "双味蝤蛑",
+    "cuisines": [
+      "wenzhou"
+    ],
+    "region": "cn:330000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第45页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "浙菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:hunan-1",
+    "title": "冰糖湘莲",
+    "cuisines": [
+      "dongting"
+    ],
+    "region": "cn:430000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第45页"
+      }
+    ]
+  },
+  {
+    "id": "dish:hunan-2",
+    "title": "湘西酸肉",
+    "cuisines": [
+      "xiangxi"
+    ],
+    "region": "cn:430000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第45页"
+      }
+    ]
+  },
+  {
+    "id": "dish:hunan-3",
+    "title": "东安鸡",
+    "cuisines": [
+      "hunan"
+    ],
+    "region": "cn:430000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第117、242页"
+      }
+    ]
+  },
+  {
+    "id": "dish:hunan-4",
+    "title": "火宫殿臭豆腐",
+    "cuisines": [
+      "xiangjiang"
+    ],
+    "region": "cn:430000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第263页"
+      }
+    ]
+  },
+  {
+    "id": "dish:hunan-5",
+    "title": "合菜",
+    "cuisines": [
+      "xiangxi"
+    ],
+    "region": "cn:430000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第591页"
+      }
+    ]
+  },
+  {
+    "id": "dish:hunan-6",
+    "title": "盖碗肉",
+    "cuisines": [
+      "xiangxi"
+    ],
+    "region": "cn:430000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第591页"
+      }
+    ]
+  },
+  {
+    "id": "dish:anhui-1",
+    "title": "火腿炖甲鱼",
+    "cuisines": [
+      "huizhou"
+    ],
+    "region": "cn:340000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第46页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "徽菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:anhui-2",
+    "title": "黄山炖鸽",
+    "cuisines": [
+      "huizhou"
+    ],
+    "region": "cn:340000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第46页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "徽菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:anhui-3",
+    "title": "虎皮毛豆腐",
+    "cuisines": [
+      "huizhou"
+    ],
+    "region": "cn:340000",
+    "refs": [
+      {
+        "w": "zh-wikipedia",
+        "loc": "徽菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:anhui-4",
+    "title": "清香砂焐鸡",
+    "cuisines": [
+      "yanjiang"
+    ],
+    "region": "cn:340000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第46页"
+      }
+    ]
+  },
+  {
+    "id": "dish:anhui-5",
+    "title": "无为熏鸭",
+    "cuisines": [
+      "yanjiang"
+    ],
+    "region": "cn:340000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第46页"
+      }
+    ]
+  },
+  {
+    "id": "dish:anhui-6",
+    "title": "葡萄鱼",
+    "cuisines": [
+      "huaibei"
+    ],
+    "region": "cn:340000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第46页"
+      }
+    ]
+  },
+  {
+    "id": "dish:anhui-7",
+    "title": "奶汁肥王鱼",
+    "cuisines": [
+      "huaibei"
+    ],
+    "region": "cn:340000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第46页"
+      }
+    ]
+  },
+  {
+    "id": "dish:anhui-8",
+    "title": "香炸琵琶虾",
+    "cuisines": [
+      "huaibei"
+    ],
+    "region": "cn:340000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第46页"
+      }
+    ]
+  },
+  {
+    "id": "dish:beijing-1",
+    "title": "糟熘鱼片",
+    "cuisines": [
+      "beijing"
+    ],
+    "region": "cn:110000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第46页"
+      }
+    ]
+  },
+  {
+    "id": "dish:beijing-2",
+    "title": "三元牛头",
+    "cuisines": [
+      "beijing"
+    ],
+    "region": "cn:110000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第46页"
+      }
+    ]
+  },
+  {
+    "id": "dish:beijing-3",
+    "title": "罗汉大虾",
+    "cuisines": [
+      "beijing"
+    ],
+    "region": "cn:110000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第46页"
+      }
+    ]
+  },
+  {
+    "id": "dish:beijing-4",
+    "title": "柴把鸭子",
+    "cuisines": [
+      "beijing"
+    ],
+    "region": "cn:110000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第46页"
+      }
+    ]
+  },
+  {
+    "id": "dish:beijing-5",
+    "title": "醋椒鱼",
+    "cuisines": [
+      "beijing"
+    ],
+    "region": "cn:110000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第46页"
+      }
+    ]
+  },
+  {
+    "id": "dish:beijing-6",
+    "title": "三鲜烧卖",
+    "cuisines": [
+      "beijing"
+    ],
+    "region": "cn:110000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第491页"
+      }
+    ]
+  },
+  {
+    "id": "dish:hebei-1",
+    "title": "一品寿桃",
+    "cuisines": [
+      "jizhongnan"
+    ],
+    "region": "cn:130000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第47页"
+      }
+    ]
+  },
+  {
+    "id": "dish:hebei-2",
+    "title": "八仙过海",
+    "cuisines": [
+      "saiwai"
+    ],
+    "region": "cn:130000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第47页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "河北菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:hebei-3",
+    "title": "酱汁瓦块鱼",
+    "cuisines": [
+      "jingdong"
+    ],
+    "region": "cn:130000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第47页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "河北菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:liaoning-1",
+    "title": "白肉血肠",
+    "cuisines": [
+      "liaoning"
+    ],
+    "region": "cn:210000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第47页"
+      }
+    ]
+  },
+  {
+    "id": "dish:liaoning-2",
+    "title": "金鱼卧莲",
+    "cuisines": [
+      "liaoning"
+    ],
+    "region": "cn:210000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第47页"
+      }
+    ]
+  },
+  {
+    "id": "dish:liaoning-3",
+    "title": "八大锤",
+    "cuisines": [
+      "liaoning"
+    ],
+    "region": "cn:210000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第47页"
+      }
+    ]
+  },
+  {
+    "id": "dish:liaoning-4",
+    "title": "铁板烤肉",
+    "cuisines": [
+      "liaoning"
+    ],
+    "region": "cn:210000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第47页"
+      }
+    ]
+  },
+  {
+    "id": "dish:liaoning-5",
+    "title": "游龙戏凤",
+    "cuisines": [
+      "liaoning"
+    ],
+    "region": "cn:210000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第47页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "辽菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:shanghai-1",
+    "title": "虾子大乌参",
+    "cuisines": [
+      "shanghai"
+    ],
+    "region": "cn:310000",
+    "refs": [
+      {
+        "w": "ich-national",
+        "loc": "Ⅷ-230"
+      },
+      {
+        "w": "tup-banquet",
+        "loc": "第47页"
+      }
+    ]
+  },
+  {
+    "id": "dish:shanghai-2",
+    "title": "扣三丝",
+    "cuisines": [
+      "shanghai"
+    ],
+    "region": "cn:310000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第47页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "上海菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:shanghai-3",
+    "title": "宫保鳝背",
+    "cuisines": [
+      "shanghai"
+    ],
+    "region": "cn:310000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第47页"
+      }
+    ]
+  },
+  {
+    "id": "dish:shanghai-4",
+    "title": "糟鸡",
+    "cuisines": [
+      "shanghai"
+    ],
+    "region": "cn:310000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第47页"
+      }
+    ]
+  },
+  {
+    "id": "dish:shanghai-5",
+    "title": "生煸草头",
+    "cuisines": [
+      "shanghai"
+    ],
+    "region": "cn:310000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第47页"
+      }
+    ]
+  },
+  {
+    "id": "dish:shanghai-6",
+    "title": "金瓜肉丝",
+    "cuisines": [
+      "shanghai"
+    ],
+    "region": "cn:310000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第47页"
+      }
+    ]
+  },
+  {
+    "id": "dish:shanghai-7",
+    "title": "芙蓉鲜贝",
+    "cuisines": [
+      "shanghai"
+    ],
+    "region": "cn:310000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第47页"
+      }
+    ]
+  },
+  {
+    "id": "dish:shanghai-8",
+    "title": "糟钵头",
+    "cuisines": [
+      "shanghai"
+    ],
+    "region": "cn:310000",
+    "refs": [
+      {
+        "w": "ich-national",
+        "loc": "Ⅷ-230"
+      }
+    ]
+  },
+  {
+    "id": "dish:shanghai-9",
+    "title": "青鱼秃肺",
+    "cuisines": [
+      "shanghai"
+    ],
+    "region": "cn:310000",
+    "refs": [
+      {
+        "w": "ich-national",
+        "loc": "Ⅷ-230"
+      }
+    ]
+  },
+  {
+    "id": "dish:shanghai-10",
+    "title": "南翔小笼馒头",
+    "cuisines": [
+      "shanghai"
+    ],
+    "region": "cn:310000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第50页"
+      },
+      {
+        "w": "ecph-cuisine",
+        "loc": "第403页"
+      }
+    ]
+  },
+  {
+    "id": "dish:henan-1",
+    "title": "桂花皮丝",
+    "cuisines": [
+      "yunan"
+    ],
+    "region": "cn:410000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第47页"
+      }
+    ]
+  },
+  {
+    "id": "dish:henan-2",
+    "title": "黄河醋鱼",
+    "cuisines": [
+      "henan"
+    ],
+    "region": "cn:410000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第47页"
+      }
+    ]
+  },
+  {
+    "id": "dish:henan-3",
+    "title": "清汤芙蓉猴头",
+    "cuisines": [
+      "henan"
+    ],
+    "region": "cn:410000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第47页"
+      }
+    ]
+  },
+  {
+    "id": "dish:hubei-1",
+    "title": "清蒸武昌鱼",
+    "cuisines": [
+      "hubei"
+    ],
+    "region": "cn:420000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第46页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "楚菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:hubei-2",
+    "title": "红烧鮰鱼",
+    "cuisines": [
+      "hubei"
+    ],
+    "region": "cn:420000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第46页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "楚菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:hubei-3",
+    "title": "冬瓜鳖裙羹",
+    "cuisines": [
+      "jingnan"
+    ],
+    "region": "cn:420000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第46页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "楚菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:hubei-4",
+    "title": "瓦罐煨鸡汤",
+    "cuisines": [
+      "hubei"
+    ],
+    "region": "cn:420000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第46页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "楚菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:hubei-5",
+    "title": "板栗烧子鸡",
+    "cuisines": [
+      "edongnan"
+    ],
+    "region": "cn:420000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第46页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "楚菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:hubei-6",
+    "title": "鸡茸笔架鱼肚",
+    "cuisines": [
+      "jingnan"
+    ],
+    "region": "cn:420000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第46页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "楚菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:hubei-7",
+    "title": "江陵千张肉",
+    "cuisines": [
+      "jingnan"
+    ],
+    "region": "cn:420000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第46页"
+      }
+    ]
+  },
+  {
+    "id": "dish:hubei-8",
+    "title": "襄阳缠蹄",
+    "cuisines": [
+      "xiangyun"
+    ],
+    "region": "cn:420000",
+    "refs": [
+      {
+        "w": "zh-wikipedia",
+        "loc": "楚菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:hubei-9",
+    "title": "应山滑肉",
+    "cuisines": [
+      "hanmian"
+    ],
+    "region": "cn:420000",
+    "refs": [
+      {
+        "w": "zh-wikipedia",
+        "loc": "楚菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:hubei-10",
+    "title": "热干面",
+    "cuisines": [
+      "hanmian"
+    ],
+    "region": "cn:420000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第481页"
+      }
+    ]
+  },
+  {
+    "id": "dish:hubei-11",
+    "title": "三鲜豆皮",
+    "cuisines": [
+      "hanmian"
+    ],
+    "region": "cn:420000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第50页"
+      },
+      {
+        "w": "ecph-cuisine",
+        "loc": "第490页"
+      }
+    ]
+  },
+  {
+    "id": "dish:yunnan-1",
+    "title": "鸡茸金雀花",
+    "cuisines": [
+      "yunnan"
+    ],
+    "region": "cn:530000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第47页"
+      }
+    ]
+  },
+  {
+    "id": "dish:yunnan-2",
+    "title": "生煎鸡枞",
+    "cuisines": [
+      "yunnan"
+    ],
+    "region": "cn:530000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第47页"
+      }
+    ]
+  },
+  {
+    "id": "dish:yunnan-3",
+    "title": "酿宝珠梨",
+    "cuisines": [
+      "yunnan"
+    ],
+    "region": "cn:530000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第47页"
+      }
+    ]
+  },
+  {
+    "id": "dish:yunnan-4",
+    "title": "竹荪烩乳饼",
+    "cuisines": [
+      "yunnan"
+    ],
+    "region": "cn:530000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第47页"
+      }
+    ]
+  },
+  {
+    "id": "dish:yunnan-5",
+    "title": "汤爆肚",
+    "cuisines": [
+      "diandongbei"
+    ],
+    "region": "cn:530000",
+    "refs": [
+      {
+        "w": "cfep-yunnan",
+        "loc": "第3页"
+      }
+    ]
+  },
+  {
+    "id": "dish:yunnan-6",
+    "title": "酥红豆",
+    "cuisines": [
+      "diandongbei"
+    ],
+    "region": "cn:530000",
+    "refs": [
+      {
+        "w": "cfep-yunnan",
+        "loc": "第3页"
+      }
+    ]
+  },
+  {
+    "id": "dish:yunnan-7",
+    "title": "香茅草鸡",
+    "cuisines": [
+      "dianxinan"
+    ],
+    "region": "cn:530000",
+    "refs": [
+      {
+        "w": "cfep-yunnan",
+        "loc": "第3页"
+      }
+    ]
+  },
+  {
+    "id": "dish:yunnan-8",
+    "title": "火烧猪",
+    "cuisines": [
+      "yi"
+    ],
+    "region": "cn:530000",
+    "refs": [
+      {
+        "w": "cfep-yunnan",
+        "loc": "第3页"
+      }
+    ]
+  },
+  {
+    "id": "dish:yunnan-9",
+    "title": "坨坨肉",
+    "cuisines": [
+      "yi"
+    ],
+    "region": "cn:510000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第594、684、743页"
+      }
+    ]
+  },
+  {
+    "id": "dish:yunnan-10",
+    "title": "荞粑",
+    "cuisines": [
+      "yi"
+    ],
+    "region": "cn:510000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第683至684页"
+      }
+    ]
+  },
+  {
+    "id": "dish:yunnan-11",
+    "title": "白水煮乳猪",
+    "cuisines": [
+      "yi"
+    ],
+    "region": "cn:530000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第684至685页"
+      }
+    ]
+  },
+  {
+    "id": "dish:yunnan-12",
+    "title": "锅巴油粉",
+    "cuisines": [
+      "yi"
+    ],
+    "region": "cn:530000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第685页"
+      }
+    ]
+  },
+  {
+    "id": "dish:yunnan-13",
+    "title": "捶料锅贴乳饼",
+    "cuisines": [
+      "yi"
+    ],
+    "region": "cn:530000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第89页"
+      }
+    ]
+  },
+  {
+    "id": "dish:yunnan-14",
+    "title": "粉蒸乳饼",
+    "cuisines": [
+      "yi"
+    ],
+    "region": "cn:530000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第153页"
+      }
+    ]
+  },
+  {
+    "id": "dish:yunnan-15",
+    "title": "竹筒鸡",
+    "cuisines": [
+      "dianxinan"
+    ],
+    "region": "cn:530000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第208页"
+      },
+      {
+        "w": "cfep-yunnan",
+        "loc": "第26页"
+      }
+    ]
+  },
+  {
+    "id": "dish:yunnan-16",
+    "title": "清汤橄榄鱼",
+    "cuisines": [
+      "dianxinan"
+    ],
+    "region": "cn:530000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第207页、第209页"
+      },
+      {
+        "w": "cfep-yunnan",
+        "loc": "第82页"
+      }
+    ]
+  },
+  {
+    "id": "dish:yunnan-17",
+    "title": "过桥米线",
+    "cuisines": [
+      "diannan"
+    ],
+    "region": "cn:530000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第205页"
+      },
+      {
+        "w": "cfep-yunnan",
+        "loc": "第3页"
+      }
+    ]
+  },
+  {
+    "id": "dish:yunnan-18",
+    "title": "大理砂锅鱼",
+    "cuisines": [
+      "dianxibei"
+    ],
+    "region": "cn:530000",
+    "refs": [
+      {
+        "w": "cfep-yunnan",
+        "loc": "第72页"
+      }
+    ]
+  },
+  {
+    "id": "dish:yunnan-19",
+    "title": "炒乳扇丝",
+    "cuisines": [
+      "dianxibei"
+    ],
+    "region": "cn:530000",
+    "refs": [
+      {
+        "w": "cfep-yunnan",
+        "loc": "第138页"
+      }
+    ]
+  },
+  {
+    "id": "dish:yunnan-20",
+    "title": "红烧琵琶肉",
+    "cuisines": [
+      "dianxibei"
+    ],
+    "region": "cn:530000",
+    "refs": [
+      {
+        "w": "cfep-yunnan",
+        "loc": "第111页"
+      }
+    ]
+  },
+  {
+    "id": "dish:yunnan-21",
+    "title": "丽春铜火锅",
+    "cuisines": [
+      "dianxibei"
+    ],
+    "region": "cn:530000",
+    "refs": [
+      {
+        "w": "cfep-yunnan",
+        "loc": "第241页"
+      }
+    ]
+  },
+  {
+    "id": "dish:shanxi-1",
+    "title": "烧大葱",
+    "cuisines": [
+      "jindongnan"
+    ],
+    "region": "cn:140000",
+    "refs": [
+      {
+        "w": "dadi-sanjin",
+        "loc": "第2、217页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "山西菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:shanxi-2",
+    "title": "酱汁鸭子",
+    "cuisines": [
+      "jindongnan"
+    ],
+    "region": "cn:140000",
+    "refs": [
+      {
+        "w": "dadi-sanjin",
+        "loc": "第2、169页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "山西菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:shanxi-3",
+    "title": "拔丝葫芦",
+    "cuisines": [
+      "jinnan"
+    ],
+    "region": "cn:140000",
+    "refs": [
+      {
+        "w": "dadi-sanjin",
+        "loc": "第2、220页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "山西菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:shanxi-4",
+    "title": "醋熘肉片",
+    "cuisines": [
+      "jinnan"
+    ],
+    "region": "cn:140000",
+    "refs": [
+      {
+        "w": "dadi-sanjin",
+        "loc": "第2、66页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "山西菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:shanxi-5",
+    "title": "焖柏籽羊肉",
+    "cuisines": [
+      "jinbei"
+    ],
+    "region": "cn:140000",
+    "refs": [
+      {
+        "w": "dadi-sanjin",
+        "loc": "第2、115页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "山西菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:shanxi-6",
+    "title": "锅烧羊肉",
+    "cuisines": [
+      "jinbei"
+    ],
+    "region": "cn:140000",
+    "refs": [
+      {
+        "w": "dadi-sanjin",
+        "loc": "第2、113页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "山西菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:shanxi-7",
+    "title": "刀削面",
+    "cuisines": [
+      "shanxi"
+    ],
+    "region": "cn:140000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第50页"
+      },
+      {
+        "w": "ecph-cuisine",
+        "loc": "第111页"
+      }
+    ]
+  },
+  {
+    "id": "dish:shaanxi-1",
+    "title": "手抓羊肉",
+    "cuisines": [
+      "shanbei"
+    ],
+    "region": "cn:610000",
+    "refs": [
+      {
+        "w": "cfep-shaanxi",
+        "loc": "第5页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "陕西菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:shaanxi-2",
+    "title": "羊肉冻豆腐",
+    "cuisines": [
+      "shanbei"
+    ],
+    "region": "cn:610000",
+    "refs": [
+      {
+        "w": "cfep-shaanxi",
+        "loc": "第5、267页"
+      },
+      {
+        "w": "zh-wikipedia",
+        "loc": "陕西菜"
+      }
+    ]
+  },
+  {
+    "id": "dish:shaanxi-3",
+    "title": "牛羊肉泡馍",
+    "cuisines": [
+      "guanzhong"
+    ],
+    "region": "cn:610000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第50页"
+      },
+      {
+        "w": "ecph-cuisine",
+        "loc": "第411页"
+      }
+    ]
+  },
+  {
+    "id": "dish:shaanxi-4",
+    "title": "岐山臊子面",
+    "cuisines": [
+      "guanzhong"
+    ],
+    "region": "cn:610000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第455页"
+      }
+    ]
+  },
+  {
+    "id": "dish:guangxi-1",
+    "title": "葵花扣鲜鱿",
+    "cuisines": [
+      "guibinhai"
+    ],
+    "region": "cn:450000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第195、313页"
+      }
+    ]
+  },
+  {
+    "id": "dish:guangxi-2",
+    "title": "桂林米粉",
+    "cuisines": [
+      "guibei"
+    ],
+    "region": "cn:450000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第201页"
+      }
+    ]
+  },
+  {
+    "id": "dish:xibei-1",
+    "title": "筏子肉团",
+    "cuisines": [
+      "xibei"
+    ],
+    "region": "cn:630000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第140、743页"
+      }
+    ]
+  },
+  {
+    "id": "dish:xibei-2",
+    "title": "蜂尔里脊",
+    "cuisines": [
+      "xibei"
+    ],
+    "region": "cn:630000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第155、743页"
+      }
+    ]
+  },
+  {
+    "id": "dish:xibei-3",
+    "title": "兰州牛肉面",
+    "cuisines": [
+      "halal"
+    ],
+    "region": "cn:620000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第319页"
+      }
+    ]
+  },
+  {
+    "id": "dish:xinjiang-1",
+    "title": "那仁",
+    "cuisines": [
+      "kazakh"
+    ],
+    "region": "cn:650000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第209页"
+      }
+    ]
+  },
+  {
+    "id": "dish:xinjiang-2",
+    "title": "馕",
+    "cuisines": [
+      "uyghur"
+    ],
+    "region": "cn:650000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第403页"
+      }
+    ]
+  },
+  {
+    "id": "dish:tianjin-1",
+    "title": "“狗不理”包子",
+    "cuisines": [
+      "tianjin"
+    ],
+    "region": "cn:120000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第50页"
+      },
+      {
+        "w": "ecph-cuisine",
+        "loc": "第178至179页"
+      }
+    ]
+  },
+  {
+    "id": "dish:tianjin-2",
+    "title": "“桂发祥”什锦麻花",
+    "cuisines": [
+      "tianjin"
+    ],
+    "region": "cn:120000",
+    "refs": [
+      {
+        "w": "tup-banquet",
+        "loc": "第50页"
+      },
+      {
+        "w": "ecph-cuisine",
+        "loc": "第197页"
+      }
+    ]
+  },
+  {
+    "id": "dish:dongbei-1",
+    "title": "李连贵熏肉大饼",
+    "cuisines": [
+      "jilin"
+    ],
+    "region": "cn:220000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第328页"
+      }
+    ]
+  },
+  {
+    "id": "dish:dongbei-2",
+    "title": "朝鲜冷面",
+    "cuisines": [
+      "korean"
+    ],
+    "region": "cn:220000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第76、325页"
+      }
+    ]
+  },
+  {
+    "id": "dish:dongbei-3",
+    "title": "朝鲜打糕",
+    "cuisines": [
+      "korean"
+    ],
+    "region": "cn:220000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第76、97页"
+      }
+    ]
+  },
+  {
+    "id": "dish:guizhou-1",
+    "title": "肠旺面",
+    "cuisines": [
+      "guiyang"
+    ],
+    "region": "cn:520000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第74页"
+      }
+    ]
+  },
+  {
+    "id": "dish:hainan-2",
+    "title": "海南鸡饭",
+    "cuisines": [
+      "hainan"
+    ],
+    "region": "cn:460000",
+    "refs": [
+      {
+        "w": "zh-wikipedia",
+        "loc": "海南鸡饭"
+      }
+    ]
+  },
+  {
+    "id": "dish:hainan-3",
+    "title": "鱼茶",
+    "cuisines": [
+      "li"
+    ],
+    "region": "cn:460000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第327页"
+      }
+    ]
+  },
+  {
+    "id": "dish:hainan-4",
+    "title": "竹筒饭",
+    "cuisines": [
+      "li"
+    ],
+    "region": "cn:460000",
+    "refs": [
+      {
+        "w": "ecph-cuisine",
+        "loc": "第326至327页"
       }
     ]
   }

@@ -63,7 +63,10 @@
     "曹范": "曹范",
     "姜湖": "姜湖",
     "个中国": "個中國",
-    "车厘子": "車厘子"
+    "车厘子": "車厘子",
+    "里下河": "裡下河",
+    "特曲": "特麴",
+    "曲药": "麴藥"
   },
   "why_phrases": {
     "传统": "Stops 传统制作 from being read as 传 + 统制 + 作, which gave 傳統制作.",
@@ -72,6 +75,7 @@
     "新干": "The county in Jiangxi, renamed from 新淦 with the character 干. The tables give 新幹.",
     "姜堰, 姜家, 姜格庄": "The surname, not ginger.",
     "湖里": "The district of Xiamen. The tables give 湖裡, in the lake.",
+    "里下河": "The plain east of the inner canal (里运河), from which it has its 里: inside, not a place name's plain 里.",
     "里脊": "The tables give 裡脊 for 里脊 but 里脊 for 糖醋里脊. One form for both.",
     "苞谷, 毛毛谷, 马庙金谷, 金谷小米, 春谷种植": "Grain, not a valley. The last three are judgements from the product, which is millet.",
     "凤台, 奇台": "The tables give 鳳臺縣 and 奇臺縣 but 鳳台 and 奇台 for the short names.",
@@ -94,7 +98,8 @@
     "曹范": "The town in Zhangqiu. The tables read 范 as 範, a pattern.",
     "姜湖": "The place in Tancheng. The tables read 姜 as ginger.",
     "个中国": "A count followed by 中国 (100个中国地理标志): the tables read 个中 as 箇中 (therein).",
-    "车厘子": "Cherries, a loan from English, written 車厘子 in Taiwan and Hong Kong. The tables give 車釐子."
+    "车厘子": "Cherries, a loan from English, written 車厘子 in Taiwan and Hong Kong. The tables give 車釐子.",
+    "特曲, 曲药": "A liquor made with 麴, and the 麴 itself, as in the tables' 大麴."
   },
   "texts": {}
 }

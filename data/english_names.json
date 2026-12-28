@@ -1,5 +1,5 @@
 {
-  "note": "English names of entries, shown on an entry's page in the English interface and searched in every interface. kind \"official\": the name the source w gives for the entry. kind \"partial\": a name built on part, the official English name the source w gives for what the entry is about, the rest translated for this map. kind \"translated\": not official. A national register item with a page of its own has one too, by its id (heritage:VIII-148): the name its entries' English names give before the brackets, official where theirs is.",
+  "note": "English names of entries, shown on an entry's page in the English interface and searched in every interface. kind \"official\": the name the source w gives for the entry. kind \"partial\": a name built on part, the official English name the source w gives for what the entry is about, the rest translated for this map. kind \"translated\": not official. A national register item with a page of its own has one too, by its id (heritage:VIII-148): the name its entries' English names give before the brackets, official where theirs is. also: other English names of an entry, searched, never shown on its page.",
   "names": {
     "dish:cca2018-110000-1": {
       "en": "Yipin Tofu",
@@ -1196,8 +1196,11 @@
       "kind": "translated"
     },
     "dish:cca2018-650000-10": {
-      "en": "Mutton on Naan",
-      "kind": "translated"
+      "en": "Mutton on Nang",
+      "kind": "translated",
+      "also": [
+        "Mutton on Naan"
+      ]
     },
     "dish:cca2018-650000-2": {
       "en": "Tian Shan Snow Lotus Steak",
@@ -20758,7 +20761,10 @@
     "heritage:VIII-160:650000": {
       "en": "Traditional Noodle and Pastry Making Techniques (Nang Making Techniques)",
       "kind": "official",
-      "w": "unesco-02444"
+      "w": "unesco-02444",
+      "also": [
+        "Naan"
+      ]
     },
     "heritage:VIII-160:654201": {
       "en": "Traditional Noodle and Pastry Making Techniques (Traditional Pastry Making Techniques of Tatar Ethnic Group)",
@@ -21258,7 +21264,7 @@
       "w": "hk-ich-inventory"
     },
     "heritage:hk:4.1.4.1": {
-      "en": " Kam Wo Tea / Hop Chai Tea",
+      "en": "Kam Wo Tea / Hop Chai Tea",
       "kind": "official",
       "w": "hk-ich-inventory"
     },
@@ -22170,6 +22176,1479 @@
       "en": "Fishermen’s Kaiyang and Xieyang Festivals",
       "kind": "official",
       "w": "unesco-02444"
+    },
+    "dish:shandong-1": {
+      "en": "Sweet and Sour Yellow River Carp",
+      "kind": "translated"
+    },
+    "dish:shandong-2": {
+      "en": "Quick-Fried Tripe and Gizzards",
+      "kind": "translated"
+    },
+    "dish:shandong-3": {
+      "en": "Cattail Shoots in Milky Broth",
+      "kind": "translated"
+    },
+    "dish:shandong-4": {
+      "en": "Braised Abalone in the Shell",
+      "kind": "translated"
+    },
+    "dish:shandong-5": {
+      "en": "Quick-Fried Whelks",
+      "kind": "translated"
+    },
+    "dish:shandong-6": {
+      "en": "Steamed Red Sea Bream",
+      "kind": "translated"
+    },
+    "dish:shandong-7": {
+      "en": "Deep-Fried Oysters",
+      "kind": "translated"
+    },
+    "dish:shandong-8": {
+      "en": "Poetry and Rites Ginkgo Nuts",
+      "kind": "translated"
+    },
+    "dish:shandong-9": {
+      "en": "Bringing the Son to Court",
+      "kind": "translated"
+    },
+    "dish:shandong-10": {
+      "en": "Carp in Arms",
+      "kind": "translated"
+    },
+    "dish:shandong-11": {
+      "en": "Imperial Brush Lion's Mane Mushrooms",
+      "kind": "translated"
+    },
+    "dish:shandong-12": {
+      "en": "Jade Belt Shrimp",
+      "kind": "translated"
+    },
+    "dish:sichuan-1": {
+      "en": "Camphor and Tea Smoked Duck",
+      "kind": "translated"
+    },
+    "dish:sichuan-2": {
+      "en": "Strange-Flavour Chicken",
+      "kind": "translated"
+    },
+    "dish:sichuan-3": {
+      "en": "Sliced Pork with Garlic Sauce",
+      "kind": "translated"
+    },
+    "dish:sichuan-4": {
+      "en": "Shuizhu Beef",
+      "kind": "translated"
+    },
+    "dish:sichuan-5": {
+      "en": "Dry-Fried Shredded Beef",
+      "kind": "translated"
+    },
+    "dish:guangdong-1": {
+      "en": "Chicken with Soybean Paste",
+      "kind": "translated"
+    },
+    "dish:guangdong-2": {
+      "en": "Protect-the-Country Greens Soup",
+      "kind": "translated"
+    },
+    "dish:guangdong-3": {
+      "en": "Charcoal-Grilled Whelk",
+      "kind": "translated"
+    },
+    "dish:guangdong-4": {
+      "en": "Chaozhou Roast Goose",
+      "kind": "translated"
+    },
+    "dish:jiangsu-1": {
+      "en": "Triple-Stuffed Duck",
+      "kind": "translated"
+    },
+    "dish:jiangsu-2": {
+      "en": "Braised Boned Fish Head",
+      "kind": "translated"
+    },
+    "dish:jiangsu-3": {
+      "en": "Braised Whole Pig's Head",
+      "kind": "translated"
+    },
+    "dish:jiangsu-4": {
+      "en": "Tiger Tail Eel",
+      "kind": "translated"
+    },
+    "dish:jiangsu-5": {
+      "en": "Wensi Tofu",
+      "kind": "translated"
+    },
+    "dish:jiangsu-6": {
+      "en": "Pingqiao Tofu",
+      "kind": "translated"
+    },
+    "dish:jiangsu-7": {
+      "en": "Biluochun Shrimp",
+      "kind": "translated"
+    },
+    "dish:jiangsu-8": {
+      "en": "Farewell My Concubine",
+      "kind": "translated"
+    },
+    "dish:jiangsu-9": {
+      "en": "Pengcheng Fish Balls",
+      "kind": "translated"
+    },
+    "dish:jiangsu-10": {
+      "en": "Fish Hidden in Lamb",
+      "kind": "translated"
+    },
+    "dish:fujian-1": {
+      "en": "Lychee Pork",
+      "kind": "translated"
+    },
+    "dish:fujian-2": {
+      "en": "Drunken Chicken in Red Lees",
+      "kind": "translated"
+    },
+    "dish:fujian-3": {
+      "en": "Pot-Side Rice Batter Soup",
+      "kind": "translated"
+    },
+    "dish:fujian-4": {
+      "en": "Sliced Whelk in Light Red Lees",
+      "kind": "translated"
+    },
+    "dish:fujian-5": {
+      "en": "Fuzhou Fish Balls",
+      "kind": "translated"
+    },
+    "dish:fujian-6": {
+      "en": "Pork-Skin Wontons",
+      "kind": "translated"
+    },
+    "dish:fujian-7": {
+      "en": "Drunken Spare Ribs",
+      "kind": "translated"
+    },
+    "dish:zhejiang-1": {
+      "en": "Dongpo Pork",
+      "kind": "translated"
+    },
+    "dish:zhejiang-2": {
+      "en": "Sister Song's Fish Soup",
+      "kind": "translated"
+    },
+    "dish:zhejiang-3": {
+      "en": "Quick-Fried Eel Slices",
+      "kind": "translated"
+    },
+    "dish:zhejiang-4": {
+      "en": "Beggar's Chicken",
+      "kind": "translated"
+    },
+    "dish:zhejiang-5": {
+      "en": "Steamed Pork with Rice Flour in Lotus Leaf",
+      "kind": "translated"
+    },
+    "dish:zhejiang-6": {
+      "en": "West Lake Water Shield Soup",
+      "kind": "translated"
+    },
+    "dish:zhejiang-7": {
+      "en": "Pot-Braised Eel",
+      "kind": "translated"
+    },
+    "dish:zhejiang-8": {
+      "en": "Razor Clams with Three Shreds",
+      "kind": "translated"
+    },
+    "dish:zhejiang-9": {
+      "en": "Softshell Turtle with Rock Sugar",
+      "kind": "translated"
+    },
+    "dish:zhejiang-10": {
+      "en": "Shrimp in Wine Lees Sauce",
+      "kind": "translated"
+    },
+    "dish:zhejiang-11": {
+      "en": "Quick-Fried Cuttlefish Flowers",
+      "kind": "translated"
+    },
+    "dish:zhejiang-12": {
+      "en": "Horse Bell Yellow Croaker",
+      "kind": "translated"
+    },
+    "dish:zhejiang-13": {
+      "en": "Fish Skin with Garlic",
+      "kind": "translated"
+    },
+    "dish:zhejiang-14": {
+      "en": "Mud Crab in Two Flavours",
+      "kind": "translated"
+    },
+    "dish:hunan-1": {
+      "en": "Xiang Lotus Seeds with Rock Sugar",
+      "kind": "translated"
+    },
+    "dish:hunan-2": {
+      "en": "Xiangxi Sour Pork",
+      "kind": "translated"
+    },
+    "dish:hunan-3": {
+      "en": "Dong'an Chicken",
+      "kind": "translated"
+    },
+    "dish:hunan-5": {
+      "en": "Tujia Festival Stew (Hecai)",
+      "kind": "translated"
+    },
+    "dish:hunan-6": {
+      "en": "Bowl-Covering Pork (Gaiwan Rou)",
+      "kind": "translated"
+    },
+    "dish:anhui-1": {
+      "en": "Softshell Turtle Stewed with Ham",
+      "kind": "translated"
+    },
+    "dish:anhui-2": {
+      "en": "Huangshan Stewed Pigeon",
+      "kind": "translated"
+    },
+    "dish:anhui-3": {
+      "en": "Tiger Skin Hairy Tofu",
+      "kind": "translated"
+    },
+    "dish:anhui-4": {
+      "en": "Fragrant Sand-Baked Chicken",
+      "kind": "translated"
+    },
+    "dish:anhui-5": {
+      "en": "Wuwei Smoked Duck",
+      "kind": "translated"
+    },
+    "dish:anhui-6": {
+      "en": "Grape-Shaped Fish",
+      "kind": "translated"
+    },
+    "dish:anhui-7": {
+      "en": "Longsnout Catfish in Milky Broth",
+      "kind": "translated"
+    },
+    "dish:anhui-8": {
+      "en": "Fried Pipa Prawns",
+      "kind": "translated"
+    },
+    "dish:beijing-1": {
+      "en": "Fish Slices in Wine Lees Sauce",
+      "kind": "translated"
+    },
+    "dish:beijing-2": {
+      "en": "Sanyuan Ox Head",
+      "kind": "translated"
+    },
+    "dish:beijing-3": {
+      "en": "Arhat Prawns",
+      "kind": "translated"
+    },
+    "dish:beijing-4": {
+      "en": "Firewood-Bundle Duck",
+      "kind": "translated"
+    },
+    "dish:beijing-5": {
+      "en": "Fish with Vinegar and Pepper",
+      "kind": "translated"
+    },
+    "dish:hebei-1": {
+      "en": "First-Rank Longevity Peaches",
+      "kind": "translated"
+    },
+    "dish:hebei-2": {
+      "en": "Eight Immortals Crossing the Sea",
+      "kind": "translated"
+    },
+    "dish:hebei-3": {
+      "en": "Fish Pieces in Bean Sauce",
+      "kind": "translated"
+    },
+    "dish:liaoning-1": {
+      "en": "Sliced Pork and Blood Sausage",
+      "kind": "translated"
+    },
+    "dish:liaoning-2": {
+      "en": "Goldfish Resting on a Lotus",
+      "kind": "translated"
+    },
+    "dish:liaoning-3": {
+      "en": "Eight Great Hammers",
+      "kind": "translated"
+    },
+    "dish:liaoning-4": {
+      "en": "Meat Grilled on an Iron Plate",
+      "kind": "translated"
+    },
+    "dish:liaoning-5": {
+      "en": "Dragon Playing with a Phoenix",
+      "kind": "translated"
+    },
+    "dish:shanghai-1": {
+      "en": "Sea Cucumber with Shrimp Roe",
+      "kind": "translated"
+    },
+    "dish:shanghai-2": {
+      "en": "Moulded Three Shreds",
+      "kind": "translated"
+    },
+    "dish:shanghai-3": {
+      "en": "Kung Pao Eel",
+      "kind": "translated"
+    },
+    "dish:shanghai-4": {
+      "en": "Chicken in Wine Lees",
+      "kind": "translated"
+    },
+    "dish:shanghai-5": {
+      "en": "Stir-Fried Burclover",
+      "kind": "translated"
+    },
+    "dish:shanghai-6": {
+      "en": "Shredded Pork with Spaghetti Squash",
+      "kind": "translated"
+    },
+    "dish:shanghai-7": {
+      "en": "Scallops with Egg White",
+      "kind": "translated"
+    },
+    "dish:shanghai-8": {
+      "en": "Pork Offal in Wine Lees",
+      "kind": "translated"
+    },
+    "dish:shanghai-9": {
+      "en": "Braised Black Carp Liver",
+      "kind": "translated"
+    },
+    "dish:henan-1": {
+      "en": "Osmanthus Pork Skin Shreds",
+      "kind": "translated"
+    },
+    "dish:henan-2": {
+      "en": "Yellow River Fish in Vinegar",
+      "kind": "translated"
+    },
+    "dish:henan-3": {
+      "en": "Lion's Mane Mushrooms with Egg White in Clear Broth",
+      "kind": "translated"
+    },
+    "dish:hubei-1": {
+      "en": "Steamed Wuchang Bream",
+      "kind": "translated"
+    },
+    "dish:hubei-2": {
+      "en": "Braised Longsnout Catfish in Brown Sauce",
+      "kind": "translated"
+    },
+    "dish:hubei-3": {
+      "en": "Softshell Turtle Rim and Winter Melon Soup",
+      "kind": "translated"
+    },
+    "dish:hubei-4": {
+      "en": "Chicken Soup Simmered in an Earthen Jar",
+      "kind": "translated"
+    },
+    "dish:hubei-5": {
+      "en": "Young Chicken Braised with Chestnuts",
+      "kind": "translated"
+    },
+    "dish:hubei-6": {
+      "en": "Bijia Fish Maw with Minced Chicken",
+      "kind": "translated"
+    },
+    "dish:hubei-7": {
+      "en": "Jiangling Thousand-Sheet Pork",
+      "kind": "translated"
+    },
+    "dish:hubei-8": {
+      "en": "Xiangyang Bound Pig's Trotter",
+      "kind": "translated"
+    },
+    "dish:hubei-9": {
+      "en": "Yingshan Smooth Pork",
+      "kind": "translated"
+    },
+    "dish:yunnan-1": {
+      "en": "Caragana Flowers with Minced Chicken",
+      "kind": "translated"
+    },
+    "dish:yunnan-2": {
+      "en": "Pan-Fried Termite Mushrooms",
+      "kind": "translated"
+    },
+    "dish:yunnan-3": {
+      "en": "Stuffed Baozhu Pears",
+      "kind": "translated"
+    },
+    "dish:yunnan-4": {
+      "en": "Bamboo Fungus Braised with Rubing Goat Cheese",
+      "kind": "translated"
+    },
+    "dish:yunnan-5": {
+      "en": "Quick-Boiled Tripe",
+      "kind": "translated"
+    },
+    "dish:yunnan-6": {
+      "en": "Crispy Red Beans",
+      "kind": "translated"
+    },
+    "dish:yunnan-7": {
+      "en": "Lemongrass Chicken",
+      "kind": "translated"
+    },
+    "dish:yunnan-8": {
+      "en": "Fire-Roasted Pig",
+      "kind": "translated"
+    },
+    "dish:yunnan-9": {
+      "en": "Tuotuo Pork",
+      "kind": "translated"
+    },
+    "dish:yunnan-10": {
+      "en": "Buckwheat Cakes",
+      "kind": "translated"
+    },
+    "dish:yunnan-11": {
+      "en": "Boiled Suckling Pig",
+      "kind": "translated"
+    },
+    "dish:yunnan-12": {
+      "en": "Pea Jelly with Its Crust",
+      "kind": "translated"
+    },
+    "dish:yunnan-13": {
+      "en": "Pan-Fried Goat's Cheese with Minced Chicken",
+      "kind": "translated"
+    },
+    "dish:yunnan-14": {
+      "en": "Steamed Goat's Cheese with Lotus Root",
+      "kind": "translated"
+    },
+    "dish:shanxi-1": {
+      "en": "Braised Chinese Onions",
+      "kind": "translated"
+    },
+    "dish:shanxi-2": {
+      "en": "Duck in Sweet Flour Sauce",
+      "kind": "translated"
+    },
+    "dish:shanxi-3": {
+      "en": "Candied Gourd-Shaped Yam Dumplings",
+      "kind": "translated"
+    },
+    "dish:shanxi-4": {
+      "en": "Vinegar-Glazed Mutton Slices",
+      "kind": "translated"
+    },
+    "dish:shanxi-5": {
+      "en": "Braised Cypress-Seed Goat",
+      "kind": "translated"
+    },
+    "dish:shanxi-6": {
+      "en": "Crisp-Fried Mutton",
+      "kind": "translated"
+    },
+    "dish:shaanxi-1": {
+      "en": "Hand-Held Mutton",
+      "kind": "translated"
+    },
+    "dish:shaanxi-2": {
+      "en": "Mutton with Frozen Tofu",
+      "kind": "translated"
+    },
+    "dish:guangxi-1": {
+      "en": "Sunflower Steamed Squid",
+      "kind": "translated"
+    },
+    "dish:xibei-1": {
+      "en": "Raft-Shaped Meat Roll",
+      "kind": "translated"
+    },
+    "dish:xibei-2": {
+      "en": "Feng'er Pork Tenderloin Balls",
+      "kind": "translated"
+    },
+    "gi:2002-6-1": {
+      "en": "Ruyang Dukang Liquor",
+      "kind": "translated"
+    },
+    "gi:2002-17-1": {
+      "en": "Changyu Wine",
+      "kind": "translated"
+    },
+    "gi:2002-17-2": {
+      "en": "Dong'e Donkey-Hide Gelatin",
+      "kind": "translated"
+    },
+    "gi:2002-29-1": {
+      "en": "Taihu Lake Cuizhu Tea",
+      "kind": "translated"
+    },
+    "gi:2002-29-2": {
+      "en": "Wuxi Xishan Rice Wine",
+      "kind": "translated"
+    },
+    "gi:2002-33-1": {
+      "en": "Tongliao Marbled Beef",
+      "kind": "translated"
+    },
+    "gi:2002-38-1": {
+      "en": "Luoyang Yichuan Dukang Liquor",
+      "kind": "translated"
+    },
+    "gi:2002-43-1": {
+      "en": "Nanyang Yellow Cattle",
+      "kind": "translated"
+    },
+    "gi:2002-66-1": {
+      "en": "Xinzheng Red Jujube",
+      "kind": "translated"
+    },
+    "gi:2002-67-1": {
+      "en": "Guizhouchun Liquor",
+      "kind": "translated"
+    },
+    "gi:2002-67-2": {
+      "en": "Qixiang Guizhouchun Liquor",
+      "kind": "translated"
+    },
+    "gi:2002-85-2": {
+      "en": "Gujing Liquor",
+      "kind": "translated"
+    },
+    "gi:2002-85-3": {
+      "en": "Jinzhongzi Liquor",
+      "kind": "translated"
+    },
+    "gi:2002-96-2": {
+      "en": "Beijingchun Liquor",
+      "kind": "translated"
+    },
+    "gi:2002-104-1": {
+      "en": "Guojiao 1573 Liquor",
+      "kind": "translated"
+    },
+    "gi:2002-104-2": {
+      "en": "Luzhou Laojiao Tequ Liquor",
+      "kind": "translated"
+    },
+    "gi:2002-104-3": {
+      "en": "Mianzhu Daqu Liquor",
+      "kind": "translated"
+    },
+    "gi:2002-105-1": {
+      "en": "Baofeng Liquor",
+      "kind": "translated"
+    },
+    "gi:2002-105-2": {
+      "en": "Zhumadian Thirteen-Spice",
+      "kind": "translated"
+    },
+    "gi:2002-108-1": {
+      "en": "Xiaguan Tuocha Tea",
+      "kind": "translated"
+    },
+    "gi:2002-108-2": {
+      "en": "Yunnan Red Wine",
+      "kind": "translated"
+    },
+    "gi:2002-108-3": {
+      "en": "Guilin Sanhua Liquor",
+      "kind": "translated"
+    },
+    "gi:2002-108-4": {
+      "en": "Guilin Chilli Sauce",
+      "kind": "translated"
+    },
+    "gi:2002-108-5": {
+      "en": "Guilin Fermented Tofu",
+      "kind": "translated"
+    },
+    "gi:2002-116-1": {
+      "en": "Yongchuan Fermented Black Beans",
+      "kind": "translated"
+    },
+    "gi:2002-116-2": {
+      "en": "Pan'an Shiitake",
+      "kind": "translated"
+    },
+    "gi:2002-116-3": {
+      "en": "Gushi Egg",
+      "kind": "translated"
+    },
+    "gi:2002-117-1": {
+      "en": "Site Liquor",
+      "kind": "translated"
+    },
+    "gi:2002-133-1": {
+      "en": "Taihu Lake Water Shield",
+      "kind": "translated"
+    },
+    "gi:2002-133-2": {
+      "en": "Taihu Lake Eel",
+      "kind": "translated"
+    },
+    "gi:2002-133-3": {
+      "en": "Taihu Lake Chinese Mitten Crab",
+      "kind": "translated"
+    },
+    "gi:2003-4-1": {
+      "en": "Laiwu Garlic",
+      "kind": "translated"
+    },
+    "gi:2003-4-2": {
+      "en": "Laiwu Sichuan Pepper",
+      "kind": "translated"
+    },
+    "gi:2003-4-3": {
+      "en": "Huzhou Deqing Soft-Shelled Turtle",
+      "kind": "translated"
+    },
+    "gi:2003-4-4": {
+      "en": "Chifeng Lamb",
+      "kind": "translated"
+    },
+    "gi:2003-5-3": {
+      "en": "Danyang Rice Wine",
+      "kind": "translated"
+    },
+    "gi:2003-5-4": {
+      "en": "Shangri-La Matsutake",
+      "kind": "translated"
+    },
+    "gi:2003-5-5": {
+      "en": "Yuanjiang Jasmine Tea",
+      "kind": "translated"
+    },
+    "gi:2003-5-6": {
+      "en": "Anqing Huyumei Broad Bean Chilli Paste",
+      "kind": "translated"
+    },
+    "gi:2003-20-1": {
+      "en": "Dynasty Wine",
+      "kind": "translated"
+    },
+    "gi:2003-20-2": {
+      "en": "Tianjin Jinjiu Liquor",
+      "kind": "translated"
+    },
+    "gi:2003-20-3": {
+      "en": "Tongxu Peanut",
+      "kind": "translated"
+    },
+    "gi:2003-20-4": {
+      "en": "Fengqiu Honeysuckle",
+      "kind": "translated"
+    },
+    "gi:2003-25-1": {
+      "en": "Zhangzi Island Sea Cucumber",
+      "kind": "translated"
+    },
+    "gi:2003-25-2": {
+      "en": "Zhangzi Island Abalone",
+      "kind": "translated"
+    },
+    "gi:2003-25-3": {
+      "en": "Zhangzi Island Scallop",
+      "kind": "translated"
+    },
+    "gi:2003-25-4": {
+      "en": "Minquan Wine",
+      "kind": "translated"
+    },
+    "gi:2003-25-5": {
+      "en": "Chaoshan Olive Vegetable",
+      "kind": "translated"
+    },
+    "gi:2003-25-6": {
+      "en": "Chaoshan Gongcai Pickled Mustard",
+      "kind": "translated"
+    },
+    "gi:2003-41-1": {
+      "en": "Chun'an Qiandao Yuye Tea",
+      "kind": "translated"
+    },
+    "gi:2003-41-2": {
+      "en": "Changxing Ginkgo Nut",
+      "kind": "translated"
+    },
+    "gi:2003-41-3": {
+      "en": "Jiaxing Zongzi",
+      "kind": "translated"
+    },
+    "gi:2003-41-4": {
+      "en": "Jiashan Rice Wine",
+      "kind": "translated"
+    },
+    "gi:2003-59-1": {
+      "en": "West Lake Water Shield",
+      "kind": "translated"
+    },
+    "gi:2003-60-1": {
+      "en": "Huanjiang Xiang Pig",
+      "kind": "translated"
+    },
+    "gi:2003-66-1": {
+      "en": "Chengde Almond Milk",
+      "kind": "translated"
+    },
+    "gi:2003-67-1": {
+      "en": "Pan'an Medicinal Herbs",
+      "kind": "translated"
+    },
+    "gi:2003-67-2": {
+      "en": "Eyu Island Oyster Extract",
+      "kind": "translated"
+    },
+    "gi:2003-67-3": {
+      "en": "Eyu Island Oyster Sauce",
+      "kind": "translated"
+    },
+    "gi:2003-82-1": {
+      "en": "Xianju Honey Pear",
+      "kind": "translated"
+    },
+    "gi:2003-82-2": {
+      "en": "Chengde Kuancheng Chestnut",
+      "kind": "translated"
+    },
+    "gi:2003-89-1": {
+      "en": "Xiaoshan Large Green Plum",
+      "kind": "translated"
+    },
+    "gi:2003-92-1": {
+      "en": "Shanghai Milk Candy",
+      "kind": "translated"
+    },
+    "gi:2003-95-1": {
+      "en": "Cicheng Rice Cake",
+      "kind": "translated"
+    },
+    "gi:2003-100-1": {
+      "en": "Qiandao Lake Fish",
+      "kind": "translated"
+    },
+    "gi:2003-105-1": {
+      "en": "Sihui Gonggan Mandarin",
+      "kind": "translated"
+    },
+    "gi:2003-108-2": {
+      "en": "Dingxi Weiyuan Seed Potato",
+      "kind": "translated"
+    },
+    "gi:2003-111-1": {
+      "en": "Guangshan Partridge Duck",
+      "kind": "translated"
+    },
+    "gi:2003-111-2": {
+      "en": "Wanzai Nansuanzao Fruit Cake",
+      "kind": "translated"
+    },
+    "gi:2003-111-3": {
+      "en": "Yichun Fengcheng River Snail Chilli Sauce",
+      "kind": "translated"
+    },
+    "gi:2003-111-4": {
+      "en": "Yichun Fengcheng Century Egg",
+      "kind": "translated"
+    },
+    "gi:2003-111-5": {
+      "en": "Ganzhou Xinfeng Navel Orange",
+      "kind": "translated"
+    },
+    "gi:2003-112-1": {
+      "en": "Chifeng Yellow Maize",
+      "kind": "translated"
+    },
+    "gi:2003-112-2": {
+      "en": "Chifeng Lüniao Chicken",
+      "kind": "translated"
+    },
+    "gi:2003-112-3": {
+      "en": "Yakeshi Wild Fruit Wine",
+      "kind": "translated"
+    },
+    "gi:2003-112-4": {
+      "en": "Hulunbuir Wild Blueberry Juice",
+      "kind": "translated"
+    },
+    "gi:2003-116-1": {
+      "en": "Yangma Chrysanthemum",
+      "kind": "translated"
+    },
+    "gi:2003-116-2": {
+      "en": "Mashan Black Goat",
+      "kind": "translated"
+    },
+    "gi:2004-3-2": {
+      "en": "Luzhou Laojiao Distiller's Yeast",
+      "kind": "translated"
+    },
+    "gi:2004-3-3": {
+      "en": "Longxi Cured Pork",
+      "kind": "translated"
+    },
+    "gi:2004-3-4": {
+      "en": "Lihong Fresh Sichuan Pepper Oil",
+      "kind": "translated"
+    },
+    "gi:2004-3-5": {
+      "en": "Zhitang White Lotus Seed",
+      "kind": "translated"
+    },
+    "gi:2004-4-1": {
+      "en": "Tonghai Radish Red Colouring",
+      "kind": "translated"
+    },
+    "gi:2004-4-2": {
+      "en": "Fuxian Lake Icefish",
+      "kind": "translated"
+    },
+    "gi:2004-4-3": {
+      "en": "Xiushui Cyclocarya Tea",
+      "kind": "translated"
+    },
+    "gi:2004-4-4": {
+      "en": "Yongfeng Camellia Oil",
+      "kind": "translated"
+    },
+    "gi:2004-4-5": {
+      "en": "Dazhangshan Tea",
+      "kind": "translated"
+    },
+    "gi:2004-4-6": {
+      "en": "Putian Longan",
+      "kind": "translated"
+    },
+    "gi:2004-14-1": {
+      "en": "Zini Jinding Duck",
+      "kind": "translated"
+    },
+    "gi:2004-14-2": {
+      "en": "Fuding Green Tea",
+      "kind": "translated"
+    },
+    "gi:2004-14-3": {
+      "en": "Fuding Four-Season Pomelo",
+      "kind": "translated"
+    },
+    "gi:2004-14-4": {
+      "en": "Mount Taimu Lüxueya Tea",
+      "kind": "translated"
+    },
+    "gi:2004-26-1": {
+      "en": "Tuopai Liquor",
+      "kind": "translated"
+    },
+    "gi:2004-26-2": {
+      "en": "Shede Liquor",
+      "kind": "translated"
+    },
+    "gi:2004-42-1": {
+      "en": "Zhumadian Stone-Ground Sesame Oil",
+      "kind": "translated"
+    },
+    "gi:2004-42-2": {
+      "en": "Luanchuan Baitu Seedless Persimmon",
+      "kind": "translated"
+    },
+    "gi:2004-59-1": {
+      "en": "Jiangshan White Mushroom",
+      "kind": "translated"
+    },
+    "gi:2004-59-2": {
+      "en": "Shaoxing Fermented Tofu",
+      "kind": "translated"
+    },
+    "gi:2004-69-1": {
+      "en": "Nantong Tongzhou Fermented Tofu",
+      "kind": "translated"
+    },
+    "gi:2004-77-1": {
+      "en": "Suzhou Xishan Chinese Bayberry",
+      "kind": "translated"
+    },
+    "gi:2004-77-2": {
+      "en": "Suzhou Xishan Chestnut",
+      "kind": "translated"
+    },
+    "gi:2004-77-3": {
+      "en": "Suzhou Xishan Ginkgo",
+      "kind": "translated"
+    },
+    "gi:2004-88-1": {
+      "en": "Shanghai Nutritional Rice Wine",
+      "kind": "translated"
+    },
+    "gi:2004-107-2": {
+      "en": "Maoming Baitangying Lychee",
+      "kind": "translated"
+    },
+    "gi:2004-107-3": {
+      "en": "Maoming Chuliang Longan",
+      "kind": "translated"
+    },
+    "gi:2004-107-4": {
+      "en": "Maoming Gaojiao Dundilei Banana",
+      "kind": "translated"
+    },
+    "gi:2004-107-5": {
+      "en": "Jinxiu Jiaogulan",
+      "kind": "translated"
+    },
+    "gi:2004-107-6": {
+      "en": "Dayao Mountains Sweet Tea",
+      "kind": "translated"
+    },
+    "gi:2004-107-7": {
+      "en": "Luocheng Wild Hairy Grape Wine",
+      "kind": "translated"
+    },
+    "gi:2004-107-8": {
+      "en": "Funiu Mountains Forsythia",
+      "kind": "translated"
+    },
+    "gi:2004-123-1": {
+      "en": "Fenghua Taro",
+      "kind": "translated"
+    },
+    "gi:2004-123-2": {
+      "en": "Xikou Layered Cake",
+      "kind": "translated"
+    },
+    "gi:2004-140-1": {
+      "en": "Wenchang Chicken",
+      "kind": "translated"
+    },
+    "gi:2004-150-1": {
+      "en": "Dongtou Hijiki",
+      "kind": "translated"
+    },
+    "gi:2004-150-2": {
+      "en": "Pingyang Mati Bamboo Shoots",
+      "kind": "translated"
+    },
+    "gi:2004-150-3": {
+      "en": "Guangshan Oriental River Prawn",
+      "kind": "translated"
+    },
+    "gi:2004-150-4": {
+      "en": "Nanwan Lake Silver Carp",
+      "kind": "translated"
+    },
+    "gi:2004-150-5": {
+      "en": "Nanwan Lake Topmouth Culter",
+      "kind": "translated"
+    },
+    "gi:2004-150-6": {
+      "en": "Nanwan Lake Shrimp",
+      "kind": "translated"
+    },
+    "gi:2004-150-7": {
+      "en": "Nagqu Cordyceps",
+      "kind": "translated"
+    },
+    "gi:2004-151-1": {
+      "en": "Hainan Island Salt",
+      "kind": "translated"
+    },
+    "gi:2004-151-2": {
+      "en": "Baipu Rice Wine",
+      "kind": "translated"
+    },
+    "gi:2004-152-1": {
+      "en": "Congjiang Ponkan",
+      "kind": "translated"
+    },
+    "gi:2004-152-2": {
+      "en": "Yang'ai Maofeng Tea",
+      "kind": "translated"
+    },
+    "gi:2004-152-3": {
+      "en": "Yang'ai Bilüchun Tea",
+      "kind": "translated"
+    },
+    "gi:2004-152-4": {
+      "en": "Yang'ai Tezhen Tea (Special Grade)",
+      "kind": "translated"
+    },
+    "gi:2004-152-5": {
+      "en": "Yang'ai Songbai Changqing Tea",
+      "kind": "translated"
+    },
+    "gi:2004-152-6": {
+      "en": "Yang'ai Small-Leaf Kuding Tea",
+      "kind": "translated"
+    },
+    "gi:2004-152-7": {
+      "en": "Xi Pinellia",
+      "kind": "translated"
+    },
+    "gi:2004-152-8": {
+      "en": "Xinyang Xixian Xiangdaowan Rice",
+      "kind": "translated"
+    },
+    "gi:2004-152-9": {
+      "en": "Shang Platycodon",
+      "kind": "translated"
+    },
+    "gi:2004-152-10": {
+      "en": "Shang Gastrodia",
+      "kind": "translated"
+    },
+    "gi:2004-152-11": {
+      "en": "Shang Poria",
+      "kind": "translated"
+    },
+    "gi:2004-152-12": {
+      "en": "Dabie Mountains Tianxiangcai",
+      "kind": "translated"
+    },
+    "gi:2004-152-13": {
+      "en": "Xinyang Shangcheng Camellia Oil",
+      "kind": "translated"
+    },
+    "gi:2004-152-14": {
+      "en": "Yare Fruit Wine",
+      "kind": "translated"
+    },
+    "gi:2004-152-15": {
+      "en": "Dingxi Virus-Free Seed Potato",
+      "kind": "translated"
+    },
+    "gi:2004-152-16": {
+      "en": "Wenzhou Aged Rice Wine",
+      "kind": "translated"
+    },
+    "gi:2004-152-17": {
+      "en": "Langjiu Liquor",
+      "kind": "translated"
+    },
+    "gi:2004-152-18": {
+      "en": "Ziliujing Refined Salt",
+      "kind": "translated"
+    },
+    "gi:2004-152-19": {
+      "en": "Linjiangsi Bean Paste",
+      "kind": "translated"
+    },
+    "gi:2004-152-20": {
+      "en": "Linjiangsi Fermented Tofu",
+      "kind": "translated"
+    },
+    "gi:2004-152-21": {
+      "en": "Zhongba Mushroom Soy Sauce",
+      "kind": "translated"
+    },
+    "gi:2004-152-22": {
+      "en": "Tianmu Lake Fish Head Casserole",
+      "kind": "translated"
+    },
+    "gi:2004-152-23": {
+      "en": "Nantong Maxia Shrimp Paste",
+      "kind": "translated"
+    },
+    "gi:2004-152-24": {
+      "en": "Xinyang Black Pig",
+      "kind": "translated"
+    },
+    "gi:2004-152-25": {
+      "en": "Dabie Mountains Ginkgo",
+      "kind": "translated"
+    },
+    "gi:2004-152-26": {
+      "en": "Shedian Laojiu Liquor",
+      "kind": "translated"
+    },
+    "gi:2004-158-1": {
+      "en": "Tongkou Dried Rice Noodles",
+      "kind": "translated"
+    },
+    "gi:2004-158-2": {
+      "en": "Fujian Cooking Wine",
+      "kind": "translated"
+    },
+    "gi:2004-158-3": {
+      "en": "Fuzhou Qinghong Rice Wine",
+      "kind": "translated"
+    },
+    "gi:2005-7-1": {
+      "en": "Yichun Wild Camellia Oil",
+      "kind": "translated"
+    },
+    "gi:2005-7-2": {
+      "en": "Huizhou Meicai",
+      "kind": "translated"
+    },
+    "gi:2005-7-3": {
+      "en": "Mount Emei Zhuyeqing Tea",
+      "kind": "translated"
+    },
+    "gi:2005-7-4": {
+      "en": "Yuquan Hot Pickled Mustard Tuber",
+      "kind": "translated"
+    },
+    "gi:2005-7-5": {
+      "en": "Tianhu Gujiu Liquor",
+      "kind": "translated"
+    },
+    "gi:2005-7-6": {
+      "en": "Nanji Island Large Yellow Croaker",
+      "kind": "translated"
+    },
+    "gi:2005-7-7": {
+      "en": "Rui'an Qindiao Condensed Milk",
+      "kind": "translated"
+    },
+    "gi:2005-7-8": {
+      "en": "Dujia Chinese Bayberry",
+      "kind": "translated"
+    },
+    "gi:2005-7-9": {
+      "en": "Kaihua Suzhuang Camellia Oil",
+      "kind": "translated"
+    },
+    "gi:2005-7-10": {
+      "en": "Quzhou Ponkan",
+      "kind": "translated"
+    },
+    "gi:2005-7-11": {
+      "en": "Lianshi Rice Wine",
+      "kind": "translated"
+    },
+    "gi:2005-7-12": {
+      "en": "Anji Spicy Bamboo Shoots",
+      "kind": "translated"
+    },
+    "gi:2005-7-13": {
+      "en": "Mount Mogan Candied Fruit",
+      "kind": "translated"
+    },
+    "gi:2005-7-14": {
+      "en": "Xinshi Mutton",
+      "kind": "translated"
+    },
+    "gi:2005-7-15": {
+      "en": "Xieqiao Hot Pickled Mustard Tuber",
+      "kind": "translated"
+    },
+    "gi:2005-7-16": {
+      "en": "Pinghu Watermelon",
+      "kind": "translated"
+    },
+    "gi:2005-7-17": {
+      "en": "Jiahe Black Carp",
+      "kind": "translated"
+    },
+    "gi:2005-7-18": {
+      "en": "Jiashan Jinxiang Yellow Peach",
+      "kind": "translated"
+    },
+    "gi:2005-7-19": {
+      "en": "Wuzhen Soy-Braised Poultry",
+      "kind": "translated"
+    },
+    "gi:2005-7-20": {
+      "en": "Linhai Panhao Tea",
+      "kind": "translated"
+    },
+    "gi:2005-7-21": {
+      "en": "Yangyan Gouqing Tea",
+      "kind": "translated"
+    },
+    "gi:2005-7-22": {
+      "en": "Jingning Pickled Bamboo Shoots",
+      "kind": "translated"
+    },
+    "gi:2005-7-23": {
+      "en": "Shaoxing Partridge Duck",
+      "kind": "translated"
+    },
+    "gi:2005-8-1": {
+      "en": "Fuding Baihao Yinzhen White Tea",
+      "kind": "translated"
+    },
+    "gi:2005-8-2": {
+      "en": "Fuding Dabai Tea",
+      "kind": "translated"
+    },
+    "gi:2005-8-3": {
+      "en": "Fuding Bailin Gongfu Black Tea",
+      "kind": "translated"
+    },
+    "gi:2005-8-4": {
+      "en": "Changtai Ponkan",
+      "kind": "translated"
+    },
+    "gi:2005-8-5": {
+      "en": "Zhangcun Zhejiang Fritillary",
+      "kind": "translated"
+    },
+    "gi:2005-41-2": {
+      "en": "Foping Cornelian Cherry",
+      "kind": "translated"
+    },
+    "gi:2005-41-3": {
+      "en": "Ganquan Adzuki Bean",
+      "kind": "translated"
+    },
+    "gi:2005-41-4": {
+      "en": "Ji'an Natural Borneol",
+      "kind": "translated"
+    },
+    "gi:2005-41-5": {
+      "en": "Shandong Small-Tailed Han Sheep",
+      "kind": "translated"
+    },
+    "gi:2005-41-6": {
+      "en": "Kaihua Black Fungus",
+      "kind": "translated"
+    },
+    "gi:2005-41-7": {
+      "en": "Qinghai Yak",
+      "kind": "translated"
+    },
+    "gi:2001-30-1": {
+      "en": "Keemun Black Tea",
+      "kind": "translated"
+    },
+    "gi:2001-30-2": {
+      "en": "Dongguan Rice Noodles",
+      "kind": "translated"
+    },
+    "gi:2001-30-3": {
+      "en": "Taihu Lake Frozen Icefish",
+      "kind": "translated"
+    },
+    "gi:2001-30-4": {
+      "en": "Dengchuan Sweetened Whole Milk Powder",
+      "kind": "translated"
+    },
+    "gi:2001-30-5": {
+      "en": "Dengchuan Milk",
+      "kind": "translated"
+    },
+    "gi:2001-31-1": {
+      "en": "Yancheng Crayfish",
+      "kind": "translated"
+    },
+    "gi:2001-31-2": {
+      "en": "Dafeng Crayfish",
+      "kind": "translated"
+    },
+    "gi:2001-10-1": {
+      "en": "Nanjing Salted Duck",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2002-28-1": {
+      "en": "Xiaozhan Rice",
+      "kind": "translated"
+    },
+    "gi:2002-29-3": {
+      "en": "Wuxi Yangshan Honey Peach",
+      "kind": "translated"
+    },
+    "gi:2002-38-2": {
+      "en": "Qixian Garlic",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2002-87-1": {
+      "en": "Xinyang Maojian Tea",
+      "kind": "translated"
+    },
+    "gi:2002-101-1": {
+      "en": "Yuhuan Wendan Pomelo",
+      "kind": "translated"
+    },
+    "gi:2003-4-5": {
+      "en": "Tongliao Yellow Maize",
+      "kind": "translated"
+    },
+    "gi:2003-41-5": {
+      "en": "Kaihua Longding Tea",
+      "kind": "translated"
+    },
+    "gi:2003-59-2": {
+      "en": "Lingbao Apple",
+      "kind": "official",
+      "w": "eu-china-gi-agreement"
+    },
+    "gi:2003-82-3": {
+      "en": "Xianju Chinese Bayberry",
+      "kind": "translated"
+    },
+    "gi:2004-59-3": {
+      "en": "Jiangshan Green Peony Tea",
+      "kind": "translated"
+    },
+    "gi:2004-140-2": {
+      "en": "Linhai Sweet Orange",
+      "kind": "translated"
+    },
+    "gi:2004-152-27": {
+      "en": "Congjiang Xiang Pig",
+      "kind": "translated"
+    },
+    "gi:2004-152-28": {
+      "en": "Tieling Hazelnut",
+      "kind": "translated"
+    },
+    "gi:2005-8-6": {
+      "en": "Ningbo Yinzhou Potherb Mustard",
+      "kind": "translated"
+    },
+    "dish:yunnan-15": {
+      "en": "Chicken Cooked in Bamboo",
+      "kind": "translated"
+    },
+    "dish:yunnan-16": {
+      "en": "Fish in Clear Soup with Emblic Bark",
+      "kind": "translated"
+    },
+    "dish:yunnan-17": {
+      "en": "Crossing-the-Bridge Rice Noodles (Guoqiao Mixian)",
+      "kind": "translated"
+    },
+    "dish:yunnan-18": {
+      "en": "Dali Fish Casserole",
+      "kind": "translated"
+    },
+    "dish:yunnan-19": {
+      "en": "Stir-Fried Rushan Cheese Strips",
+      "kind": "translated"
+    },
+    "dish:yunnan-20": {
+      "en": "Red-Braised Pipa Pork",
+      "kind": "translated"
+    },
+    "dish:yunnan-21": {
+      "en": "Lijiang Spring Festival Copper Hot Pot",
+      "kind": "translated"
+    },
+    "dish:xinjiang-1": {
+      "en": "Naren Noodles",
+      "kind": "translated"
+    },
+    "dish:hainan-2": {
+      "en": "Hainanese Chicken Rice",
+      "kind": "translated"
+    },
+    "dish:hainan-3": {
+      "en": "Fish Soured with Rice (Yucha)",
+      "kind": "translated"
+    },
+    "dish:hainan-4": {
+      "en": "Rice Cooked in Bamboo",
+      "kind": "translated"
+    },
+    "dish:shandong-13": {
+      "en": "Fushan Hand-Pulled Noodles",
+      "kind": "translated"
+    },
+    "dish:shandong-14": {
+      "en": "Dezhou Braised Chicken",
+      "kind": "translated"
+    },
+    "dish:sichuan-6": {
+      "en": "Dandan Noodles",
+      "kind": "translated"
+    },
+    "dish:guangdong-5": {
+      "en": "Shahe Rice Noodles (Shahe Fen)",
+      "kind": "translated"
+    },
+    "dish:guangdong-6": {
+      "en": "Steamed Rice Rolls (Cheung Fun)",
+      "kind": "translated"
+    },
+    "dish:hainan-1": {
+      "en": "Hainan Rice Noodles",
+      "kind": "translated"
+    },
+    "dish:jiangsu-11": {
+      "en": "Steamed Buns with Diced Chicken, Pork and Bamboo Shoots",
+      "kind": "translated"
+    },
+    "dish:hunan-4": {
+      "en": "Huogongdian Stinky Tofu",
+      "kind": "translated"
+    },
+    "dish:beijing-6": {
+      "en": "Shaomai with Pork, Sea Cucumber and Shrimp",
+      "kind": "translated"
+    },
+    "dish:shanghai-10": {
+      "en": "Nanxiang Soup Dumplings (Xiaolong Mantou)",
+      "kind": "translated"
+    },
+    "dish:hubei-10": {
+      "en": "Hot Dry Noodles (Reganmian)",
+      "kind": "translated"
+    },
+    "dish:hubei-11": {
+      "en": "Stuffed Bean and Rice Pancake (Sanxian Doupi)",
+      "kind": "translated"
+    },
+    "dish:shanxi-7": {
+      "en": "Knife-Shaved Noodles (Daoxiaomian)",
+      "kind": "translated"
+    },
+    "dish:shaanxi-3": {
+      "en": "Crumbled Flatbread in Beef or Mutton Soup (Paomo)",
+      "kind": "translated"
+    },
+    "dish:shaanxi-4": {
+      "en": "Qishan Noodles with Diced Pork (Saozi Mian)",
+      "kind": "translated"
+    },
+    "dish:guangxi-2": {
+      "en": "Guilin Rice Noodles",
+      "kind": "translated"
+    },
+    "dish:xibei-3": {
+      "en": "Lanzhou Beef Noodles",
+      "kind": "translated"
+    },
+    "dish:xinjiang-2": {
+      "en": "Nang Flatbread",
+      "kind": "translated",
+      "also": [
+        "Naan"
+      ]
+    },
+    "dish:tianjin-1": {
+      "en": "Goubuli Steamed Buns",
+      "kind": "translated"
+    },
+    "dish:tianjin-2": {
+      "en": "Guifaxiang Fried Dough Twists with Assorted Filling",
+      "kind": "translated"
+    },
+    "dish:dongbei-1": {
+      "en": "Li Liangui Smoked Pork Pancakes",
+      "kind": "translated"
+    },
+    "dish:dongbei-2": {
+      "en": "Korean Cold Noodles (Naengmyeon)",
+      "kind": "translated"
+    },
+    "dish:dongbei-3": {
+      "en": "Korean Pounded Rice Cakes (Injeolmi)",
+      "kind": "translated",
+      "also": [
+        "Tteok"
+      ]
+    },
+    "dish:guizhou-1": {
+      "en": "Noodles with Pork Intestines and Blood Curd (Changwang Mian)",
+      "kind": "translated"
     }
   }
 }

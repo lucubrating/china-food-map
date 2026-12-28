@@ -1,0 +1,1086 @@
+[
+  {
+    "id": "gi:2002-6-1",
+    "title": "汝阳杜康酒",
+    "kinds": [
+      "baijiu"
+    ],
+    "region": "cn:410000",
+    "areas": [
+      "cn:410326"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-6"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      112.429,
+      34.057
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-17-1",
+    "title": "张裕葡萄酒",
+    "kinds": [
+      "wine"
+    ],
+    "region": "cn:370000",
+    "areas": [
+      "cn:370600"
+    ],
+    "placed_by": "hand",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-17"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      120.805,
+      37.242
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-17-2",
+    "title": "东阿阿胶",
+    "kinds": [
+      "animal-medicine"
+    ],
+    "region": "cn:370000",
+    "areas": [
+      "cn:371524"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-17"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      116.29,
+      36.323
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-29-1",
+    "title": "太湖翠竹茶",
+    "kinds": [
+      "green-tea"
+    ],
+    "region": "cn:320000",
+    "areas": [
+      "cn:320205"
+    ],
+    "placed_by": "sinogi",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-29"
+      },
+      {
+        "w": "caqi-notices"
+      },
+      {
+        "w": "sinogi"
+      }
+    ],
+    "coord": [
+      120.483,
+      31.625
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-29-2",
+    "title": "锡山黄酒",
+    "kinds": [
+      "huangjiu"
+    ],
+    "region": "cn:320000",
+    "areas": [
+      "cn:320205"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-29"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      120.483,
+      31.625
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-33-1",
+    "title": "通辽肥牛",
+    "kinds": [
+      "beef"
+    ],
+    "region": "cn:150000",
+    "areas": [
+      "cn:150500"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-33"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      121.57,
+      43.834
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-38-1",
+    "title": "伊川杜康酒",
+    "kinds": [
+      "baijiu"
+    ],
+    "region": "cn:410000",
+    "areas": [
+      "cn:410329"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-38"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      112.462,
+      34.4
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-43-1",
+    "title": "南阳黄牛",
+    "kinds": [
+      "beef"
+    ],
+    "region": "cn:410000",
+    "areas": [
+      "cn:411300"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-43"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      112.288,
+      33.045
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-66-1",
+    "title": "新郑红枣",
+    "kinds": [
+      "jujube"
+    ],
+    "region": "cn:410000",
+    "areas": [
+      "cn:410184"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-66"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      113.729,
+      34.453
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-67-1",
+    "title": "贵州醇",
+    "kinds": [
+      "baijiu"
+    ],
+    "region": "cn:520000",
+    "areas": [
+      "cn:522301"
+    ],
+    "placed_by": "hand",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-67"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      104.851,
+      24.997
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-67-2",
+    "title": "奇香贵州醇",
+    "kinds": [
+      "baijiu"
+    ],
+    "region": "cn:520000",
+    "areas": [
+      "cn:522301"
+    ],
+    "placed_by": "hand",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-67"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      104.851,
+      24.997
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-85-2",
+    "title": "古井酒",
+    "kinds": [
+      "baijiu"
+    ],
+    "region": "cn:340000",
+    "areas": [
+      "cn:341602"
+    ],
+    "placed_by": "hand",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-85"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      115.806,
+      33.777
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-85-3",
+    "title": "金种子酒",
+    "kinds": [
+      "baijiu"
+    ],
+    "region": "cn:340000",
+    "areas": [
+      "cn:341202"
+    ],
+    "placed_by": "sinogi",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-85"
+      },
+      {
+        "w": "caqi-notices"
+      },
+      {
+        "w": "sinogi"
+      }
+    ],
+    "coord": [
+      115.72,
+      32.862
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-96-2",
+    "title": "北京醇",
+    "kinds": [
+      "baijiu"
+    ],
+    "region": "cn:110000",
+    "areas": [
+      "cn:110113"
+    ],
+    "placed_by": "sinogi",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-96"
+      },
+      {
+        "w": "aqsiq-mark-2002-103"
+      },
+      {
+        "w": "caqi-notices"
+      },
+      {
+        "w": "sinogi"
+      }
+    ],
+    "coord": [
+      116.726,
+      40.152
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-104-1",
+    "title": "国窖1573",
+    "kinds": [
+      "baijiu"
+    ],
+    "region": "cn:510000",
+    "areas": [
+      "cn:510502"
+    ],
+    "placed_by": "sinogi",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-104"
+      },
+      {
+        "w": "caqi-notices"
+      },
+      {
+        "w": "sinogi"
+      }
+    ],
+    "coord": [
+      105.405,
+      28.853
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-104-2",
+    "title": "泸州老窖特曲",
+    "kinds": [
+      "baijiu"
+    ],
+    "region": "cn:510000",
+    "areas": [
+      "cn:510500"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-104"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      105.534,
+      28.815
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-104-3",
+    "title": "绵竹大曲",
+    "kinds": [
+      "baijiu"
+    ],
+    "region": "cn:510000",
+    "areas": [
+      "cn:510683"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-104"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      104.123,
+      31.431
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-105-1",
+    "title": "宝丰酒",
+    "kinds": [
+      "baijiu"
+    ],
+    "region": "cn:410000",
+    "areas": [
+      "cn:410421"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-105"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      113.027,
+      33.911
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-105-2",
+    "title": "驻马店十三香",
+    "kinds": [
+      "other-spice"
+    ],
+    "region": "cn:410000",
+    "areas": [
+      "cn:411700"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-105"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      114.156,
+      32.923
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-108-1",
+    "title": "下关沱茶",
+    "kinds": [
+      "dark-tea"
+    ],
+    "region": "cn:530000",
+    "areas": [
+      "cn:532901"
+    ],
+    "placed_by": "sinogi",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-108"
+      },
+      {
+        "w": "caqi-notices"
+      },
+      {
+        "w": "sinogi"
+      }
+    ],
+    "coord": [
+      100.211,
+      25.743
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-108-2",
+    "title": "云南红葡萄酒",
+    "kinds": [
+      "wine"
+    ],
+    "region": "cn:530000",
+    "areas": [
+      "cn:532504"
+    ],
+    "placed_by": "hand",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-108"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      103.383,
+      24.219
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-108-3",
+    "title": "桂林三花酒",
+    "kinds": [
+      "baijiu"
+    ],
+    "region": "cn:450000",
+    "areas": [
+      "cn:450300"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-108"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      110.518,
+      25.355
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-108-4",
+    "title": "桂林辣椒酱",
+    "kinds": [
+      "bean-paste"
+    ],
+    "region": "cn:450000",
+    "areas": [
+      "cn:450300"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-108"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      110.518,
+      25.355
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-108-5",
+    "title": "桂林腐乳",
+    "kinds": [
+      "fermented-tofu"
+    ],
+    "region": "cn:450000",
+    "areas": [
+      "cn:450300"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-108"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      110.518,
+      25.355
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-116-1",
+    "title": "永川豆豉",
+    "kinds": [
+      "douchi"
+    ],
+    "region": "cn:500000",
+    "areas": [
+      "cn:500118"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-116"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      105.873,
+      29.29
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-116-2",
+    "title": "磐安香菇",
+    "kinds": [
+      "shiitake"
+    ],
+    "region": "cn:330000",
+    "areas": [
+      "cn:330727"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-116"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      120.56,
+      29.038
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-116-3",
+    "title": "固始鸡蛋",
+    "kinds": [
+      "chicken-egg"
+    ],
+    "region": "cn:410000",
+    "areas": [
+      "cn:411525"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-116"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      115.704,
+      32.131
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-117-1",
+    "title": "四特酒",
+    "kinds": [
+      "baijiu"
+    ],
+    "region": "cn:360000",
+    "areas": [
+      "cn:360982"
+    ],
+    "placed_by": "sinogi",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-117"
+      },
+      {
+        "w": "caqi-notices"
+      },
+      {
+        "w": "sinogi"
+      }
+    ],
+    "coord": [
+      115.416,
+      27.996
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-133-1",
+    "title": "太湖莼菜",
+    "kinds": [
+      "water-shield"
+    ],
+    "region": "cn:320000",
+    "areas": [
+      "cn:320506"
+    ],
+    "placed_by": "sinogi",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-133"
+      },
+      {
+        "w": "caqi-notices"
+      },
+      {
+        "w": "sinogi"
+      }
+    ],
+    "coord": [
+      120.37,
+      31.165
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-133-2",
+    "title": "太湖河鳗",
+    "kinds": [
+      "eel"
+    ],
+    "region": "cn:320000",
+    "areas": [
+      "cn:320509"
+    ],
+    "placed_by": "sinogi",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-133"
+      },
+      {
+        "w": "caqi-notices"
+      },
+      {
+        "w": "sinogi"
+      }
+    ],
+    "coord": [
+      120.632,
+      31.008
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-133-3",
+    "title": "太湖大闸蟹",
+    "kinds": [
+      "mitten-crab"
+    ],
+    "region": "cn:320000",
+    "areas": [
+      "cn:320509"
+    ],
+    "placed_by": "sinogi",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-133"
+      },
+      {
+        "w": "caqi-notices"
+      },
+      {
+        "w": "sinogi"
+      }
+    ],
+    "coord": [
+      120.632,
+      31.008
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-28-1",
+    "title": "小站稻",
+    "kinds": [
+      "rice"
+    ],
+    "region": "cn:120000",
+    "areas": [
+      "cn:120112"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-28"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      117.388,
+      38.963
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-29-3",
+    "title": "阳山水蜜桃",
+    "kinds": [
+      "peach"
+    ],
+    "region": "cn:320000",
+    "areas": [
+      "cn:320206"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-29"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      120.211,
+      31.652
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-38-2",
+    "title": "杞县大蒜",
+    "kinds": [
+      "garlic"
+    ],
+    "region": "cn:410000",
+    "areas": [
+      "cn:410221"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-38"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "bbox": [
+      114.6,
+      34.7333,
+      114.9,
+      34.7333
+    ],
+    "coord": [
+      114.75,
+      34.7333
+    ],
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-87-1",
+    "title": "信阳毛尖",
+    "kinds": [
+      "green-tea"
+    ],
+    "region": "cn:410000",
+    "areas": [
+      "cn:411500"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-87"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "bbox": [
+      113.75,
+      31.3833,
+      115.9167,
+      32.4
+    ],
+    "coord": [
+      114.8333,
+      31.8916
+    ],
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2002-101-1",
+    "title": "玉环文旦",
+    "kinds": [
+      "pomelo"
+    ],
+    "region": "cn:330000",
+    "areas": [
+      "cn:331083"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2002,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2002-101"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      121.257,
+      28.17
+    ],
+    "approx": true,
+    "scheme": "mark"
+  }
+]

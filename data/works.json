@@ -16,27 +16,1353 @@
     "note": "Food and drink entries chosen item by item from all ten categories: mostly traditional craftsmanship, with a few from customs, fine art and traditional medicine.",
     "noteZh": "从全部十个类别中逐项选出的饮食类项目，以“传统技艺”为主，另有少量来自民俗、传统美术和传统医药。"
   },
+  "csbts-2000-3": {
+    "zh": "国家质量技术监督局公告（2000年第3号）",
+    "en": "Former State Bureau of Quality and Technical Supervision notice 2000 no. 3",
+    "enShort": "State Bureau of Quality and Technical Supervision notice 2000 no. 3",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2000
+  },
+  "csbts-2001-4": {
+    "zh": "国家质量技术监督局公告（2001年第4号）",
+    "en": "Former State Bureau of Quality and Technical Supervision notice 2001 no. 4",
+    "enShort": "State Bureau of Quality and Technical Supervision notice 2001 no. 4",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2001
+  },
+  "aqsiq-mark-2001-10": {
+    "zh": "国家质量监督检验检疫总局公告（2001年第10号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2001 no. 10",
+    "enShort": "AQSIQ notice 2001 no. 10",
+    "kind": "notice",
+    "year": 2001
+  },
+  "aqsiq-mark-2001-30": {
+    "zh": "国家质量监督检验检疫总局公告（2001年第30号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2001 no. 30",
+    "enShort": "AQSIQ notice 2001 no. 30",
+    "kind": "notice",
+    "year": 2001
+  },
+  "aqsiq-mark-2001-31": {
+    "zh": "国家质量监督检验检疫总局公告（2001年第31号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2001 no. 31",
+    "enShort": "AQSIQ notice 2001 no. 31",
+    "kind": "notice",
+    "year": 2001
+  },
+  "aqsiq-mark-2001-32": {
+    "zh": "国家质量监督检验检疫总局公告（2001年第32号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2001 no. 32",
+    "enShort": "AQSIQ notice 2001 no. 32",
+    "kind": "notice",
+    "year": 2001
+  },
+  "aqsiq-mark-2002-6": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第6号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 6",
+    "enShort": "AQSIQ notice 2002 no. 6",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-7": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第7号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 7",
+    "enShort": "AQSIQ notice 2002 no. 7",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-17": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第17号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 17",
+    "enShort": "AQSIQ notice 2002 no. 17",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-19": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第19号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 19",
+    "enShort": "AQSIQ notice 2002 no. 19",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-20": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第20号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 20",
+    "enShort": "AQSIQ notice 2002 no. 20",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-22": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第22号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 22",
+    "enShort": "AQSIQ notice 2002 no. 22",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-28": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第28号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 28",
+    "enShort": "AQSIQ notice 2002 no. 28",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-29": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第29号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 29",
+    "enShort": "AQSIQ notice 2002 no. 29",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-30": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第30号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 30",
+    "enShort": "AQSIQ notice 2002 no. 30",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-33": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第33号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 33",
+    "enShort": "AQSIQ notice 2002 no. 33",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-38": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第38号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 38",
+    "enShort": "AQSIQ notice 2002 no. 38",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-43": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第43号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 43",
+    "enShort": "AQSIQ notice 2002 no. 43",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-44": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第44号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 44",
+    "enShort": "AQSIQ notice 2002 no. 44",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-63": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第63号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 63",
+    "enShort": "AQSIQ notice 2002 no. 63",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-64": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第64号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 64",
+    "enShort": "AQSIQ notice 2002 no. 64",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-66": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第66号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 66",
+    "enShort": "AQSIQ notice 2002 no. 66",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-67": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第67号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 67",
+    "enShort": "AQSIQ notice 2002 no. 67",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-85": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第85号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 85",
+    "enShort": "AQSIQ notice 2002 no. 85",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-86": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第86号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 86",
+    "enShort": "AQSIQ notice 2002 no. 86",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-87": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第87号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 87",
+    "enShort": "AQSIQ notice 2002 no. 87",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-96": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第96号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 96",
+    "enShort": "AQSIQ notice 2002 no. 96",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-101": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第101号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 101",
+    "enShort": "AQSIQ notice 2002 no. 101",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-103": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第103号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 103",
+    "enShort": "AQSIQ notice 2002 no. 103",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-104": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第104号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 104",
+    "enShort": "AQSIQ notice 2002 no. 104",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-105": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第105号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 105",
+    "enShort": "AQSIQ notice 2002 no. 105",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-108": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第108号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 108",
+    "enShort": "AQSIQ notice 2002 no. 108",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-116": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第116号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 116",
+    "enShort": "AQSIQ notice 2002 no. 116",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-117": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第117号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 117",
+    "enShort": "AQSIQ notice 2002 no. 117",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2002-133": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第133号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 133",
+    "enShort": "AQSIQ notice 2002 no. 133",
+    "kind": "notice",
+    "year": 2002
+  },
+  "aqsiq-mark-2003-4": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第4号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 4",
+    "enShort": "AQSIQ notice 2003 no. 4",
+    "kind": "notice",
+    "year": 2003
+  },
+  "aqsiq-mark-2003-5": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第5号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 5",
+    "enShort": "AQSIQ notice 2003 no. 5",
+    "kind": "notice",
+    "year": 2003
+  },
+  "aqsiq-mark-2003-20": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第20号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 20",
+    "enShort": "AQSIQ notice 2003 no. 20",
+    "kind": "notice",
+    "year": 2003
+  },
+  "aqsiq-mark-2003-25": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第25号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 25",
+    "enShort": "AQSIQ notice 2003 no. 25",
+    "kind": "notice",
+    "year": 2003
+  },
+  "aqsiq-mark-2003-29": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第29号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 29",
+    "enShort": "AQSIQ notice 2003 no. 29",
+    "kind": "notice",
+    "year": 2003
+  },
+  "aqsiq-mark-2003-41": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第41号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 41",
+    "enShort": "AQSIQ notice 2003 no. 41",
+    "kind": "notice",
+    "year": 2003
+  },
+  "aqsiq-mark-2003-45": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第45号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 45",
+    "enShort": "AQSIQ notice 2003 no. 45",
+    "kind": "notice",
+    "year": 2003
+  },
+  "aqsiq-mark-2003-59": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第59号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 59",
+    "enShort": "AQSIQ notice 2003 no. 59",
+    "kind": "notice",
+    "year": 2003
+  },
+  "aqsiq-mark-2003-60": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第60号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 60",
+    "enShort": "AQSIQ notice 2003 no. 60",
+    "kind": "notice",
+    "year": 2003
+  },
+  "aqsiq-mark-2003-66": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第66号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 66",
+    "enShort": "AQSIQ notice 2003 no. 66",
+    "kind": "notice",
+    "year": 2003
+  },
+  "aqsiq-mark-2003-67": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第67号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 67",
+    "enShort": "AQSIQ notice 2003 no. 67",
+    "kind": "notice",
+    "year": 2003
+  },
+  "aqsiq-mark-2003-70": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第70号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 70",
+    "enShort": "AQSIQ notice 2003 no. 70",
+    "kind": "notice",
+    "year": 2003
+  },
+  "aqsiq-mark-2003-82": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第82号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 82",
+    "enShort": "AQSIQ notice 2003 no. 82",
+    "kind": "notice",
+    "year": 2003
+  },
+  "aqsiq-mark-2003-89": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第89号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 89",
+    "enShort": "AQSIQ notice 2003 no. 89",
+    "kind": "notice",
+    "year": 2003
+  },
+  "aqsiq-mark-2003-92": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第92号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 92",
+    "enShort": "AQSIQ notice 2003 no. 92",
+    "kind": "notice",
+    "year": 2003
+  },
+  "aqsiq-mark-2003-95": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第95号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 95",
+    "enShort": "AQSIQ notice 2003 no. 95",
+    "kind": "notice",
+    "year": 2003
+  },
+  "aqsiq-mark-2003-99": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第99号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 99",
+    "enShort": "AQSIQ notice 2003 no. 99",
+    "kind": "notice",
+    "year": 2003
+  },
+  "aqsiq-mark-2003-100": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第100号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 100",
+    "enShort": "AQSIQ notice 2003 no. 100",
+    "kind": "notice",
+    "year": 2003
+  },
+  "aqsiq-mark-2003-105": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第105号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 105",
+    "enShort": "AQSIQ notice 2003 no. 105",
+    "kind": "notice",
+    "year": 2003
+  },
+  "aqsiq-mark-2003-108": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第108号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 108",
+    "enShort": "AQSIQ notice 2003 no. 108",
+    "kind": "notice",
+    "year": 2003
+  },
+  "aqsiq-mark-2003-111": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第111号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 111",
+    "enShort": "AQSIQ notice 2003 no. 111",
+    "kind": "notice",
+    "year": 2003
+  },
+  "aqsiq-mark-2003-112": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第112号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 112",
+    "enShort": "AQSIQ notice 2003 no. 112",
+    "kind": "notice",
+    "year": 2003
+  },
+  "aqsiq-mark-2003-114": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第114号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 114",
+    "enShort": "AQSIQ notice 2003 no. 114",
+    "kind": "notice",
+    "year": 2003
+  },
+  "aqsiq-mark-2003-116": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第116号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 116",
+    "enShort": "AQSIQ notice 2003 no. 116",
+    "kind": "notice",
+    "year": 2003
+  },
+  "aqsiq-mark-2004-3": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第3号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 3",
+    "enShort": "AQSIQ notice 2004 no. 3",
+    "kind": "notice",
+    "year": 2004
+  },
+  "aqsiq-mark-2004-4": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第4号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 4",
+    "enShort": "AQSIQ notice 2004 no. 4",
+    "kind": "notice",
+    "year": 2004
+  },
+  "aqsiq-mark-2004-14": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第14号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 14",
+    "enShort": "AQSIQ notice 2004 no. 14",
+    "kind": "notice",
+    "year": 2004
+  },
+  "aqsiq-mark-2004-26": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第26号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 26",
+    "enShort": "AQSIQ notice 2004 no. 26",
+    "kind": "notice",
+    "year": 2004
+  },
+  "aqsiq-mark-2004-42": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第42号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 42",
+    "enShort": "AQSIQ notice 2004 no. 42",
+    "kind": "notice",
+    "year": 2004
+  },
+  "aqsiq-mark-2004-59": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第59号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 59",
+    "enShort": "AQSIQ notice 2004 no. 59",
+    "kind": "notice",
+    "year": 2004
+  },
+  "aqsiq-mark-2004-69": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第69号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 69",
+    "enShort": "AQSIQ notice 2004 no. 69",
+    "kind": "notice",
+    "year": 2004
+  },
+  "aqsiq-mark-2004-77": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第77号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 77",
+    "enShort": "AQSIQ notice 2004 no. 77",
+    "kind": "notice",
+    "year": 2004
+  },
+  "aqsiq-mark-2004-88": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第88号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 88",
+    "enShort": "AQSIQ notice 2004 no. 88",
+    "kind": "notice",
+    "year": 2004
+  },
+  "aqsiq-mark-2004-107": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第107号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 107",
+    "enShort": "AQSIQ notice 2004 no. 107",
+    "kind": "notice",
+    "year": 2004
+  },
+  "aqsiq-mark-2004-109": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第109号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 109",
+    "enShort": "AQSIQ notice 2004 no. 109",
+    "kind": "notice",
+    "year": 2004
+  },
+  "aqsiq-mark-2004-123": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第123号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 123",
+    "enShort": "AQSIQ notice 2004 no. 123",
+    "kind": "notice",
+    "year": 2004
+  },
+  "aqsiq-mark-2004-140": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第140号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 140",
+    "enShort": "AQSIQ notice 2004 no. 140",
+    "kind": "notice",
+    "year": 2004
+  },
+  "aqsiq-mark-2004-150": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第150号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 150",
+    "enShort": "AQSIQ notice 2004 no. 150",
+    "kind": "notice",
+    "year": 2004
+  },
+  "aqsiq-mark-2004-151": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第151号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 151",
+    "enShort": "AQSIQ notice 2004 no. 151",
+    "kind": "notice",
+    "year": 2004
+  },
+  "aqsiq-mark-2004-152": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第152号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 152",
+    "enShort": "AQSIQ notice 2004 no. 152",
+    "kind": "notice",
+    "year": 2004
+  },
+  "aqsiq-mark-2004-158": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第158号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 158",
+    "enShort": "AQSIQ notice 2004 no. 158",
+    "kind": "notice",
+    "year": 2004
+  },
+  "aqsiq-mark-2005-7": {
+    "zh": "国家质量监督检验检疫总局公告（2005年第7号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2005 no. 7",
+    "enShort": "AQSIQ notice 2005 no. 7",
+    "kind": "notice",
+    "year": 2005
+  },
+  "aqsiq-mark-2005-8": {
+    "zh": "国家质量监督检验检疫总局公告（2005年第8号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2005 no. 8",
+    "enShort": "AQSIQ notice 2005 no. 8",
+    "kind": "notice",
+    "year": 2005
+  },
+  "aqsiq-mark-2005-41": {
+    "zh": "国家质量监督检验检疫总局公告（2005年第41号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2005 no. 41",
+    "enShort": "AQSIQ notice 2005 no. 41",
+    "kind": "notice",
+    "year": 2005
+  },
+  "aqsiq-2001-28": {
+    "zh": "国家质量监督检验检疫总局公告（2001年第28号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2001 no. 28",
+    "enShort": "AQSIQ notice 2001 no. 28",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2001
+  },
+  "aqsiq-2001-34": {
+    "zh": "国家质量监督检验检疫总局公告（2001年第34号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2001 no. 34",
+    "enShort": "AQSIQ notice 2001 no. 34",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2001
+  },
+  "aqsiq-2001-35": {
+    "zh": "国家质量监督检验检疫总局公告（2001年第35号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2001 no. 35",
+    "enShort": "AQSIQ notice 2001 no. 35",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2001
+  },
+  "aqsiq-2001-36": {
+    "zh": "国家质量监督检验检疫总局公告（2001年第36号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2001 no. 36",
+    "enShort": "AQSIQ notice 2001 no. 36",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2001
+  },
+  "aqsiq-2001-43": {
+    "zh": "国家质量监督检验检疫总局公告（2001年第43号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2001 no. 43",
+    "enShort": "AQSIQ notice 2001 no. 43",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2001
+  },
+  "aqsiq-2002-48": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第48号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 48",
+    "enShort": "AQSIQ notice 2002 no. 48",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2002
+  },
+  "aqsiq-2002-49": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第49号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 49",
+    "enShort": "AQSIQ notice 2002 no. 49",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2002
+  },
+  "aqsiq-2002-50": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第50号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 50",
+    "enShort": "AQSIQ notice 2002 no. 50",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2002
+  },
+  "aqsiq-2002-57": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第57号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 57",
+    "enShort": "AQSIQ notice 2002 no. 57",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2002
+  },
+  "aqsiq-2002-73": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第73号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 73",
+    "enShort": "AQSIQ notice 2002 no. 73",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2002
+  },
+  "aqsiq-2002-83": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第83号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 83",
+    "enShort": "AQSIQ notice 2002 no. 83",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2002
+  },
+  "aqsiq-2002-84": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第84号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 84",
+    "enShort": "AQSIQ notice 2002 no. 84",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2002
+  },
+  "aqsiq-2002-91": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第91号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 91",
+    "enShort": "AQSIQ notice 2002 no. 91",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2002
+  },
+  "aqsiq-2002-92": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第92号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 92",
+    "enShort": "AQSIQ notice 2002 no. 92",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2002
+  },
+  "aqsiq-2002-111": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第111号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 111",
+    "enShort": "AQSIQ notice 2002 no. 111",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2002
+  },
+  "aqsiq-2002-113": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第113号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 113",
+    "enShort": "AQSIQ notice 2002 no. 113",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2002
+  },
+  "aqsiq-2002-124": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第124号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 124",
+    "enShort": "AQSIQ notice 2002 no. 124",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2002
+  },
+  "aqsiq-2002-125": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第125号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 125",
+    "enShort": "AQSIQ notice 2002 no. 125",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2002
+  },
+  "aqsiq-2002-126": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第126号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 126",
+    "enShort": "AQSIQ notice 2002 no. 126",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2002
+  },
+  "aqsiq-2002-127": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第127号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 127",
+    "enShort": "AQSIQ notice 2002 no. 127",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2002
+  },
+  "aqsiq-2002-129": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第129号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 129",
+    "enShort": "AQSIQ notice 2002 no. 129",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2002
+  },
+  "aqsiq-2002-130": {
+    "zh": "国家质量监督检验检疫总局公告（2002年第130号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2002 no. 130",
+    "enShort": "AQSIQ notice 2002 no. 130",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2002
+  },
+  "aqsiq-2003-12": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第12号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 12",
+    "enShort": "AQSIQ notice 2003 no. 12",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2003
+  },
+  "aqsiq-2003-27": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第27号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 27",
+    "enShort": "AQSIQ notice 2003 no. 27",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2003
+  },
+  "aqsiq-2003-34": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第34号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 34",
+    "enShort": "AQSIQ notice 2003 no. 34",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2003
+  },
+  "aqsiq-2003-42": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第42号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 42",
+    "enShort": "AQSIQ notice 2003 no. 42",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2003
+  },
+  "aqsiq-2003-44": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第44号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 44",
+    "enShort": "AQSIQ notice 2003 no. 44",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2003
+  },
+  "aqsiq-2003-46": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第46号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 46",
+    "enShort": "AQSIQ notice 2003 no. 46",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2003
+  },
+  "aqsiq-2003-48": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第48号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 48",
+    "enShort": "AQSIQ notice 2003 no. 48",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2003
+  },
+  "aqsiq-2003-52": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第52号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 52",
+    "enShort": "AQSIQ notice 2003 no. 52",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2003
+  },
+  "aqsiq-2003-53": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第53号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 53",
+    "enShort": "AQSIQ notice 2003 no. 53",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2003
+  },
+  "aqsiq-2003-62": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第62号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 62",
+    "enShort": "AQSIQ notice 2003 no. 62",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2003
+  },
+  "aqsiq-2003-72": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第72号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 72",
+    "enShort": "AQSIQ notice 2003 no. 72",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2003
+  },
+  "aqsiq-2003-73": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第73号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 73",
+    "enShort": "AQSIQ notice 2003 no. 73",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2003
+  },
+  "aqsiq-2003-74": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第74号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 74",
+    "enShort": "AQSIQ notice 2003 no. 74",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2003
+  },
+  "aqsiq-2003-75": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第75号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 75",
+    "enShort": "AQSIQ notice 2003 no. 75",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2003
+  },
+  "aqsiq-2003-84": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第84号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 84",
+    "enShort": "AQSIQ notice 2003 no. 84",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2003
+  },
+  "aqsiq-2003-86": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第86号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 86",
+    "enShort": "AQSIQ notice 2003 no. 86",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2003
+  },
+  "aqsiq-2003-90": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第90号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 90",
+    "enShort": "AQSIQ notice 2003 no. 90",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2003
+  },
+  "aqsiq-2003-91": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第91号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 91",
+    "enShort": "AQSIQ notice 2003 no. 91",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2003
+  },
+  "aqsiq-2003-93": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第93号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 93",
+    "enShort": "AQSIQ notice 2003 no. 93",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2003
+  },
+  "aqsiq-2003-119": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第119号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 119",
+    "enShort": "AQSIQ notice 2003 no. 119",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2003
+  },
+  "aqsiq-2003-120": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第120号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 120",
+    "enShort": "AQSIQ notice 2003 no. 120",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2003
+  },
+  "aqsiq-2003-121": {
+    "zh": "国家质量监督检验检疫总局公告（2003年第121号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2003 no. 121",
+    "enShort": "AQSIQ notice 2003 no. 121",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2003
+  },
+  "aqsiq-2004-1": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第1号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 1",
+    "enShort": "AQSIQ notice 2004 no. 1",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-33": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第33号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 33",
+    "enShort": "AQSIQ notice 2004 no. 33",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-54": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第54号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 54",
+    "enShort": "AQSIQ notice 2004 no. 54",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-55": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第55号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 55",
+    "enShort": "AQSIQ notice 2004 no. 55",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-63": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第63号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 63",
+    "enShort": "AQSIQ notice 2004 no. 63",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-72": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第72号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 72",
+    "enShort": "AQSIQ notice 2004 no. 72",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-83": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第83号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 83",
+    "enShort": "AQSIQ notice 2004 no. 83",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-91": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第91号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 91",
+    "enShort": "AQSIQ notice 2004 no. 91",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-95": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第95号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 95",
+    "enShort": "AQSIQ notice 2004 no. 95",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-101": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第101号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 101",
+    "enShort": "AQSIQ notice 2004 no. 101",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-104": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第104号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 104",
+    "enShort": "AQSIQ notice 2004 no. 104",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-105": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第105号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 105",
+    "enShort": "AQSIQ notice 2004 no. 105",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-106": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第106号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 106",
+    "enShort": "AQSIQ notice 2004 no. 106",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-110": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第110号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 110",
+    "enShort": "AQSIQ notice 2004 no. 110",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-113": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第113号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 113",
+    "enShort": "AQSIQ notice 2004 no. 113",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-114": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第114号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 114",
+    "enShort": "AQSIQ notice 2004 no. 114",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-126": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第126号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 126",
+    "enShort": "AQSIQ notice 2004 no. 126",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-127": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第127号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 127",
+    "enShort": "AQSIQ notice 2004 no. 127",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-128": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第128号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 128",
+    "enShort": "AQSIQ notice 2004 no. 128",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-130": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第130号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 130",
+    "enShort": "AQSIQ notice 2004 no. 130",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-131": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第131号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 131",
+    "enShort": "AQSIQ notice 2004 no. 131",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-135": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第135号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 135",
+    "enShort": "AQSIQ notice 2004 no. 135",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-136": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第136号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 136",
+    "enShort": "AQSIQ notice 2004 no. 136",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-144": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第144号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 144",
+    "enShort": "AQSIQ notice 2004 no. 144",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-148": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第148号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 148",
+    "enShort": "AQSIQ notice 2004 no. 148",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-149": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第149号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 149",
+    "enShort": "AQSIQ notice 2004 no. 149",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-165": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第165号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 165",
+    "enShort": "AQSIQ notice 2004 no. 165",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-183": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第183号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 183",
+    "enShort": "AQSIQ notice 2004 no. 183",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-184": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第184号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 184",
+    "enShort": "AQSIQ notice 2004 no. 184",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-185": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第185号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 185",
+    "enShort": "AQSIQ notice 2004 no. 185",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-186": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第186号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 186",
+    "enShort": "AQSIQ notice 2004 no. 186",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-187": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第187号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 187",
+    "enShort": "AQSIQ notice 2004 no. 187",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-188": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第188号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 188",
+    "enShort": "AQSIQ notice 2004 no. 188",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-189": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第189号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 189",
+    "enShort": "AQSIQ notice 2004 no. 189",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-190": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第190号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 190",
+    "enShort": "AQSIQ notice 2004 no. 190",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-192": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第192号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 192",
+    "enShort": "AQSIQ notice 2004 no. 192",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-198": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第198号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 198",
+    "enShort": "AQSIQ notice 2004 no. 198",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-199": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第199号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 199",
+    "enShort": "AQSIQ notice 2004 no. 199",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2004-200": {
+    "zh": "国家质量监督检验检疫总局公告（2004年第200号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2004 no. 200",
+    "enShort": "AQSIQ notice 2004 no. 200",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2004
+  },
+  "aqsiq-2005-13": {
+    "zh": "国家质量监督检验检疫总局公告（2005年第13号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2005 no. 13",
+    "enShort": "AQSIQ notice 2005 no. 13",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2005
+  },
+  "aqsiq-2005-14": {
+    "zh": "国家质量监督检验检疫总局公告（2005年第14号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2005 no. 14",
+    "enShort": "AQSIQ notice 2005 no. 14",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2005
+  },
+  "aqsiq-2005-19": {
+    "zh": "国家质量监督检验检疫总局公告（2005年第19号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2005 no. 19",
+    "enShort": "AQSIQ notice 2005 no. 19",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2005
+  },
+  "aqsiq-2005-25": {
+    "zh": "国家质量监督检验检疫总局公告（2005年第25号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2005 no. 25",
+    "enShort": "AQSIQ notice 2005 no. 25",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2005
+  },
+  "aqsiq-2005-29": {
+    "zh": "国家质量监督检验检疫总局公告（2005年第29号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2005 no. 29",
+    "enShort": "AQSIQ notice 2005 no. 29",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2005
+  },
+  "aqsiq-2005-30": {
+    "zh": "国家质量监督检验检疫总局公告（2005年第30号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2005 no. 30",
+    "enShort": "AQSIQ notice 2005 no. 30",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2005
+  },
+  "aqsiq-2005-49": {
+    "zh": "国家质量监督检验检疫总局公告（2005年第49号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2005 no. 49",
+    "enShort": "AQSIQ notice 2005 no. 49",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2005
+  },
+  "aqsiq-2005-50": {
+    "zh": "国家质量监督检验检疫总局公告（2005年第50号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2005 no. 50",
+    "enShort": "AQSIQ notice 2005 no. 50",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2005
+  },
+  "aqsiq-2005-51": {
+    "zh": "国家质量监督检验检疫总局公告（2005年第51号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2005 no. 51",
+    "enShort": "AQSIQ notice 2005 no. 51",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2005
+  },
+  "aqsiq-2005-59": {
+    "zh": "国家质量监督检验检疫总局公告（2005年第59号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2005 no. 59",
+    "enShort": "AQSIQ notice 2005 no. 59",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2005
+  },
+  "aqsiq-2005-62": {
+    "zh": "国家质量监督检验检疫总局公告（2005年第62号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2005 no. 62",
+    "enShort": "AQSIQ notice 2005 no. 62",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2005
+  },
   "aqsiq-2005-71": {
     "zh": "国家质量监督检验检疫总局公告（2005年第71号）",
-    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2005 no. 71, protecting geographical indication products",
-    "enShort": "AQSIQ notice 2005 no. 71, protecting geographical indication products",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2005 no. 71",
+    "enShort": "AQSIQ notice 2005 no. 71",
     "kind": "register",
+    "scheme": "origin",
     "year": 2005,
     "url": "https://ggfw.cnipa.gov.cn/dlbzsq/detail?id=508&name=%E5%9B%BD%E5%AE%B6%E8%B4%A8%E9%87%8F%E7%9B%91%E7%9D%A3%E6%A3%80%E9%AA%8C%E6%A3%80%E7%96%AB%E6%80%BB%E5%B1%80%E5%85%AC%E5%91%8A%EF%BC%882005%E5%B9%B4%E7%AC%AC71%E5%8F%B7%EF%BC%89"
   },
   "aqsiq-2005-77": {
     "zh": "国家质量监督检验检疫总局公告（2005年第77号）",
-    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2005 no. 77, protecting geographical indication products",
-    "enShort": "AQSIQ notice 2005 no. 77, protecting geographical indication products",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2005 no. 77",
+    "enShort": "AQSIQ notice 2005 no. 77",
     "kind": "register",
+    "scheme": "origin",
     "year": 2005,
     "url": "https://ggfw.cnipa.gov.cn/dlbzsq/detail?id=414&name=%E5%9B%BD%E5%AE%B6%E8%B4%A8%E9%87%8F%E7%9B%91%E7%9D%A3%E6%A3%80%E9%AA%8C%E6%A3%80%E7%96%AB%E6%80%BB%E5%B1%80%E5%85%AC%E5%91%8A%EF%BC%882005%E5%B9%B4%E7%AC%AC77%E5%8F%B7%EF%BC%89"
   },
+  "aqsiq-2005-78": {
+    "zh": "国家质量监督检验检疫总局公告（2005年第78号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2005 no. 78",
+    "enShort": "AQSIQ notice 2005 no. 78",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2005
+  },
+  "aqsiq-2005-79": {
+    "zh": "国家质量监督检验检疫总局公告（2005年第79号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2005 no. 79",
+    "enShort": "AQSIQ notice 2005 no. 79",
+    "kind": "notice",
+    "scheme": "origin",
+    "year": 2005
+  },
   "aqsiq-2005-80": {
     "zh": "国家质量监督检验检疫总局公告（2005年第80号）",
-    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2005 no. 80, protecting geographical indication products",
-    "enShort": "AQSIQ notice 2005 no. 80, protecting geographical indication products",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2005 no. 80",
+    "enShort": "AQSIQ notice 2005 no. 80",
     "kind": "register",
+    "scheme": "origin",
     "year": 2005,
     "url": "https://ggfw.cnipa.gov.cn/dlbzsq/detail?id=494&name=%E5%9B%BD%E5%AE%B6%E8%B4%A8%E9%87%8F%E7%9B%91%E7%9D%A3%E6%A3%80%E9%AA%8C%E6%A3%80%E7%96%AB%E6%80%BB%E5%B1%80%E5%85%AC%E5%91%8A%EF%BC%882005%E5%B9%B4%E7%AC%AC80%E5%8F%B7%EF%BC%89"
   },
@@ -224,6 +1550,13 @@
     "year": 2005,
     "url": "https://ggfw.cnipa.gov.cn/dlbzsq/detail?id=394&name=%E5%9B%BD%E5%AE%B6%E8%B4%A8%E9%87%8F%E7%9B%91%E7%9D%A3%E6%A3%80%E9%AA%8C%E6%A3%80%E7%96%AB%E6%80%BB%E5%B1%80%E5%85%AC%E5%91%8A%20%EF%BC%882005%E5%B9%B4%E7%AC%AC182%E5%8F%B7%EF%BC%89"
   },
+  "aqsiq-2005-185": {
+    "zh": "国家质量监督检验检疫总局公告（2005年第185号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2005 no. 185, protecting geographical indication products",
+    "enShort": "AQSIQ notice 2005 no. 185, protecting geographical indication products",
+    "kind": "notice",
+    "year": 2005
+  },
   "aqsiq-2005-186": {
     "zh": "国家质量监督检验检疫总局公告 （2005年第186号）",
     "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2005 no. 186, protecting geographical indication products",
@@ -239,6 +1572,13 @@
     "kind": "register",
     "year": 2005,
     "url": "https://ggfw.cnipa.gov.cn/dlbzsq/detail?id=396&name=%E5%9B%BD%E5%AE%B6%E8%B4%A8%E9%87%8F%E7%9B%91%E7%9D%A3%E6%A3%80%E9%AA%8C%E6%A3%80%E7%96%AB%E6%80%BB%E5%B1%80%E5%85%AC%E5%91%8A%20%EF%BC%882005%E5%B9%B4%E7%AC%AC187%E5%8F%B7%EF%BC%89"
+  },
+  "aqsiq-2005-188": {
+    "zh": "国家质量监督检验检疫总局公告（2005年第188号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2005 no. 188, protecting geographical indication products",
+    "enShort": "AQSIQ notice 2005 no. 188, protecting geographical indication products",
+    "kind": "notice",
+    "year": 2005
   },
   "aqsiq-2005-190": {
     "zh": "国家质量监督检验检疫总局公告 （2005年第190号）",
@@ -1039,6 +2379,13 @@
     "kind": "register",
     "year": 2007,
     "url": "https://ggfw.cnipa.gov.cn/dlbzsq/detail?id=3&name=%E3%80%8A%E5%85%B3%E4%BA%8E%E6%89%B9%E5%87%86%E5%AF%B9%E6%A8%AA%E5%B3%B0%E8%91%9B%E5%AE%9E%E6%96%BD%E5%9C%B0%E7%90%86%E6%A0%87%E5%BF%97%E4%BA%A7%E5%93%81%E4%BF%9D%E6%8A%A4%E7%9A%84%E5%85%AC%E5%91%8A%E3%80%8B%282007%E5%B9%B4%E7%AC%AC6%E5%8F%B7%29"
+  },
+  "aqsiq-2007-15": {
+    "zh": "国家质量监督检验检疫总局公告（2007年第15号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2007 no. 15, protecting geographical indication products",
+    "enShort": "AQSIQ notice 2007 no. 15, protecting geographical indication products",
+    "kind": "notice",
+    "year": 2007
   },
   "aqsiq-2007-16": {
     "zh": "《关于批准对孙吴大果沙棘实施地理标志产品保护的公告》(2007年第16号)",
@@ -3000,6 +4347,13 @@
     "year": 2013,
     "url": "https://ggfw.cnipa.gov.cn/dlbzsq/detail?id=425&name=%E8%B4%A8%E6%A3%80%E6%80%BB%E5%B1%80%E5%85%B3%E4%BA%8E%E6%89%B9%E5%87%86%E5%AF%B9%E5%8C%97%E7%A5%A8%E9%87%91%E4%B8%9D%E7%8E%8B%E5%A4%A7%E6%9E%A3%E3%80%81%E9%BB%91%E6%B0%B4%E8%A5%BF%E7%93%9C%E3%80%81%E5%90%89%E6%9E%97%E9%AB%98%E7%B2%B1%E9%85%92%E3%80%81%E6%9D%A5%E5%87%A4%E8%97%A4%E8%8C%B6%E3%80%81%E8%B5%A4%E5%A3%81%E7%AB%B9%E7%AC%8B%E5%AE%9E%E6%96%BD%E5%9C%B0%E7%90%86%E6%A0%87%E5%BF%97%E4%BA%A7%E5%93%81%E4%BF%9D%E6%8A%A4%E7%9A%84%E5%85%AC%E5%91%8A%EF%BC%882013%E5%B9%B4%E7%AC%AC41%E5%8F%B7%EF%BC%89"
   },
+  "aqsiq-2013-44": {
+    "zh": "国家质量监督检验检疫总局公告（2013年第44号）",
+    "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2013 no. 44, protecting geographical indication products",
+    "enShort": "AQSIQ notice 2013 no. 44, protecting geographical indication products",
+    "kind": "notice",
+    "year": 2013
+  },
   "aqsiq-2013-55": {
     "zh": "质检总局关于批准对张家湾葡萄（张湾葡萄）、黑龙江大豆（九三垦区）、邳州苔干、隆昌夏布、太白贝母（咀头产区）实施地理标志产品保护的公告（2013年第55号）",
     "en": "Former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ) notice 2013 no. 55, protecting geographical indication products",
@@ -3840,17 +5194,25 @@
   },
   "sinogi": {
     "zh": "地理标志原产地特产信息共享平台：收集中国地理标志的民间网站",
-    "en": "SinoGI: a private website collecting China's geographical indications",
+    "en": "SinoGI: an unofficial website collecting China's geographical indications",
     "kind": "aggregator",
     "url": "https://www.sinogi.cn/",
-    "note": "Not a government source. Used only for products whose official pages are no longer online and that CNIPA's product search lacks, those protected before mid-2005 and four from 2005 to 2007: the notice that protected each, its year and its area, taken as facts.",
-    "noteZh": "非政府来源。仅用于官方网页已无法访问、国家知识产权局地理标志产品检索亦未收录的产品，即2005年中以前受保护的产品及2005至2007年的四项产品：各产品的保护公告、年份和产地范围，只取事实。"
+    "note": "Not a government source. Used only for products whose official pages are no longer online and that CNIPA's product search lacks, those protected before mid-2005 and four from 2005 to 2007: the notice that protected each, its year and its area, taken as facts. Also for the counties of 54 origin marks whose names and notices do not give a place.",
+    "noteZh": "非政府来源。仅用于官方网页已无法访问、国家知识产权局地理标志产品检索亦未收录的产品，即2005年中以前受保护的产品及2005至2007年的四项产品：各产品的保护公告、年份和产地范围，只取事实；另有54项原产地标记，名称和公告均未指明产地，其所在区县亦据此。"
+  },
+  "caqi-notices": {
+    "zh": "中国质量网：国家质检总局公告转载",
+    "en": "China Quality Net: reposts of the notices of the former General Administration of Quality Supervision, Inspection and Quarantine (AQSIQ)",
+    "kind": "repost",
+    "url": "https://www.chinatt315.org.cn/gggs/list.html",
+    "note": "Not a government source: the website of the China Association for Quality Inspection. Used for the notices of 2001 to 2005 that registered origin marks, which are not served by CNIPA's product search: each product's name, notice and year. These notices state no area.",
+    "noteZh": "非政府来源，由中国质量检验协会主办。用于2001至2005年批准原产地标记注册的公告，国家知识产权局地理标志产品检索未收录：取其产品名称、公告号和年份。这些公告未载明产地范围。"
   },
   "jldlbz": {
     "zh": "吉林省地理标志产品保护协会：地理标志产品批准公告",
     "en": "Jilin Provincial Association for the Protection of Geographical Indication Products: approval notices",
     "kind": "association",
-    "url": "http://www.jldlbz.com/content/list/xwdt",
+    "url": "http://www.jldlbz.com/content/list/xwdt0302",
     "note": "Not a government source. Copies of the former authority's notices, used only for the areas of six products protected in 2003 and 2004 whose other sources name too few or too many places: the area each notice states, taken as fact.",
     "noteZh": "非政府来源。收录原国家质检总局公告的副本，仅用于2003至2004年受保护的六项产品的产地范围（其他来源所列地点过少或过多）：取各公告所述的产地范围，只取事实。"
   },
@@ -3866,7 +5228,7 @@
     "zh": "中国绿色食品发展中心：农产品地理标志登记产品查询",
     "en": "China Green Food Development Center: register of agricultural product geographical indications",
     "kind": "register",
-    "url": "http://www.greenfood.agri.cn/",
+    "url": "http://www.greenfood.agri.cn/xxcx/dlbzcx/",
     "note": "The agricultural product geographical indications the Ministry of Agriculture (now of Agriculture and Rural Affairs) registered from 2008 to 2022: each one's certificate number, name, year of registration and holder.",
     "noteZh": "农业部（今农业农村部）2008年至2022年登记的农产品地理标志：证书编号、产品名称、登记年份、证书持有人。"
   },
@@ -4290,5 +5652,105 @@
     "kind": "notice",
     "year": 2022,
     "url": "https://jgs.moa.gov.cn/rzde/202203/t20220309_6391362.htm"
+  },
+  "tup-banquet": {
+    "zh": "《宴会概论》第一章，清华大学出版社，ISBN 9787302376781",
+    "en": "Introduction to Banquets (宴会概论), chapter 1, Tsinghua University Press, ISBN 9787302376781",
+    "enShort": "Introduction to Banquets, chapter 1",
+    "kind": "book",
+    "url": "https://www.tup.tsinghua.edu.cn/upload/books/yz/056772-01.pdf",
+    "note": "A textbook, read in the sample chapter its publisher posts. Only facts are taken: the branches of each cuisine, its flavours, techniques and ingredients, and the names of its dishes.",
+    "noteZh": "教材，据出版社公开的样章整理。只取事实：各菜系的分支、味型、技法、食材和代表菜名称。"
+  },
+  "jindun-nanbei": {
+    "zh": "《中国南北名菜谱》第四次修订版，金盾出版社，ISBN 9787508242200",
+    "en": "Famous Recipes of North and South China (中国南北名菜谱), fourth revised edition, Jindun Press, ISBN 9787508242200",
+    "enShort": "Famous Recipes of North and South China",
+    "kind": "book",
+    "note": "A cookbook, read in its fourth revised edition. Only facts are taken: the names and places of a cuisine's branches.",
+    "noteZh": "烹饪书，据第四次修订版整理。只取事实：菜系分支的名称和地区。"
+  },
+  "cfep-yunnan": {
+    "zh": "《中国名菜谱·云南风味》，中国财政经济出版社，ISBN 9787500520726",
+    "en": "Famous Recipes of China: Yunnan Flavour (中国名菜谱·云南风味), China Financial and Economic Publishing House, ISBN 9787500520726",
+    "enShort": "Famous Recipes of China: Yunnan Flavour",
+    "kind": "book",
+    "note": "The Yunnan volume of a series of cookbooks by province, written by the province's catering service company. Only facts are taken, from its overview: the regions of Yunnan's cooking, their places and dishes, and its flavours, techniques and ingredients.",
+    "noteZh": "按地方分辑的烹饪书中的云南分辑，云南省饮食服务公司编写。只取事实，据其概述：云南菜的地区及其地方和菜品，以及味型、技法和食材。"
+  },
+  "cfep-heilongjiang": {
+    "zh": "《中国名菜谱·黑龙江风味》，中国财政经济出版社，ISBN 9787500527367",
+    "en": "Famous Recipes of China: Heilongjiang Flavour (中国名菜谱·黑龙江风味), China Financial and Economic Publishing House, ISBN 9787500527367",
+    "enShort": "Famous Recipes of China: Heilongjiang Flavour",
+    "kind": "book",
+    "note": "The Heilongjiang volume of a series of cookbooks by province, compiled by the province's service trade bureau and its cuisine association. Only facts are taken, from its overview and the introductions to its recipes: the flavours of Heilongjiang's cooking, and what it and the cooking of the north-east use, by technique and by ingredient.",
+    "noteZh": "按地方分辑的烹饪书中的黑龙江分辑，黑龙江省服务局、黑龙江省烹饪协会组织编写。只取事实，据其概述和各菜小引：龙江菜的味型、技法和食材，以及东北菜的食材。"
+  },
+  "cfep-liaoning": {
+    "zh": "《中国名菜谱·辽宁风味》，中国财政经济出版社，ISBN 9787500527473",
+    "en": "Famous Recipes of China: Liaoning Flavour (中国名菜谱·辽宁风味), China Financial and Economic Publishing House, ISBN 9787500527473",
+    "enShort": "Famous Recipes of China: Liaoning Flavour",
+    "kind": "book",
+    "note": "The Liaoning volume of a series of cookbooks by province, compiled by the province's food service company. Only facts are taken, from its overview and the introductions to its recipes: what the cooking of Liaoning and the north-east uses, by technique and by ingredient.",
+    "noteZh": "按地方分辑的烹饪书中的辽宁分辑，辽宁省饮食服务公司组织编写。只取事实，据其概述和各菜小引：辽宁菜的技法和食材，以及东北菜的食材。"
+  },
+  "cfep-shaanxi": {
+    "zh": "《中国名菜谱·陕西风味》，中国财政经济出版社，ISBN 9787500517351",
+    "en": "Famous Recipes of China: Shaanxi Flavour (中国名菜谱·陕西风味), China Financial and Economic Publishing House, ISBN 9787500517351",
+    "enShort": "Famous Recipes of China: Shaanxi Flavour",
+    "kind": "book",
+    "note": "The Shaanxi volume of a series of cookbooks by province, compiled by an office of the province's commerce department and its cuisine association. Only facts are taken, from its overview: the regions of Shaanxi's cooking, their places and dishes, and its flavours, techniques and ingredients.",
+    "noteZh": "按地方分辑的烹饪书中的陕西分辑，陕西省商业厅副食品局、陕西省烹饪协会组织编写。只取事实，据其概述：陕西菜的地区及其地方和菜品，以及味型、技法和食材。"
+  },
+  "dadi-sanjin": {
+    "zh": "《中国名菜·三晋风味》，中国大地出版社，ISBN 9787800971785",
+    "en": "Famous Dishes of China: Shanxi Flavour (中国名菜·三晋风味), China Land Press, ISBN 9787800971785",
+    "enShort": "Famous Dishes of China: Shanxi Flavour",
+    "kind": "book",
+    "note": "The Shanxi volume of a series of cookbooks by regional cuisine. Only facts are taken, from its overview and its notes on dishes: the regions of Shanxi's cooking, their places and dishes, and its flavours, techniques and ingredients.",
+    "noteZh": "按菜系分册的烹饪丛书中的山西分册。只取事实，据其概述及各菜说明：山西菜的地区及其地方和菜品，以及味型、技法和食材。"
+  },
+  "dadi-dianqian": {
+    "zh": "《中国名菜·滇黔风味》，中国大地出版社，ISBN 9787800971822",
+    "en": "Famous Dishes of China: Yunnan and Guizhou Flavour (中国名菜·滇黔风味), China Land Press, ISBN 9787800971822",
+    "enShort": "Famous Dishes of China: Yunnan and Guizhou Flavour",
+    "kind": "book",
+    "note": "The Yunnan and Guizhou volume of a series of cookbooks by regional cuisine, which treats the two provinces' cooking as one. Only facts are taken, from its introduction and its notes on dishes: how the food of the two is cooked, and with what.",
+    "noteZh": "按菜系分册的烹饪丛书中的云南、贵州分册，将两省菜合为一系。只取事实，据其概述及各菜说明：两省菜的技法和食材。"
+  },
+  "ecph-cuisine": {
+    "zh": "《中国烹饪百科全书》，中国大百科全书出版社，ISBN 9787500050704",
+    "en": "Encyclopedia of Chinese Cooking (中国烹饪百科全书), Encyclopedia of China Publishing House, ISBN 9787500050704",
+    "enShort": "Encyclopedia of Chinese Cooking",
+    "kind": "encyclopedia",
+    "note": "An encyclopedia of Chinese cooking, with an article on the cuisine of nearly every province. Only facts are taken, from those articles and its table of cuisines: the area of a cuisine, and its flavours, techniques and ingredients.",
+    "noteZh": "中国烹饪的专科百科全书，几乎每省的菜肴都有专条。只取事实，据各条目及其地方风味流派表：菜系的地区、味型、技法和食材。"
+  },
+  "zh-wikipedia": {
+    "zh": "维基百科中文版：各菜系条目",
+    "en": "Chinese Wikipedia, articles on the regional cuisines",
+    "enShort": "Chinese Wikipedia",
+    "kind": "encyclopedia",
+    "url": "https://zh.wikipedia.org/wiki/%E5%85%AB%E5%A4%A7%E8%8F%9C%E7%B3%BB",
+    "note": "An open encyclopedia anyone can edit, not an official source. Used beside the other sources on cuisines, and as the only source where they do not name a cuisine, a dish, an ingredient or a place. Only facts are taken.",
+    "noteZh": "任何人均可编辑的开放百科，并非官方来源。与其他菜系来源对照使用，仅在其他来源未列出某菜系、菜品、食材或地区时单独引用。只取事实。"
+  },
+  "census-2000-peoples": {
+    "zh": "2000年第五次全国人口普查：分县各民族人口",
+    "en": "Fifth National Population Census (2000), population by ethnic group and county",
+    "enShort": "2000 census, population by ethnic group",
+    "kind": "statistics",
+    "year": 2000,
+    "url": "https://pop-stat.mashke.org/china-ethnic-2000-comm/total.htm",
+    "note": "Read in a copy of the tables on a private website, not in the printed census. Only the figures are taken, to tell where the people of a cuisine live.",
+    "noteZh": "据一个私人网站转录的表格，并非普查资料原书。只取数字，用以确定各菜系所属民族的居住地。"
+  },
+  "hainan-minorities": {
+    "zh": "海南各市县人口资料：2000年普查的少数民族比例与历年户籍人口",
+    "en": "Population of Hainan's counties: the share of minorities in the 2000 census, and later registers",
+    "kind": "statistics",
+    "url": "https://www.hongheiku.com/xianjirank/hainanrenkou/5710.html",
+    "note": "Read on a private website that compiles official figures, whose pages are one for each county (this one is Dongfang's). Only the figures are taken, to work out how many Li live in the counties whose peoples the census tables leave out.",
+    "noteZh": "据一个汇集官方数字的私人网站，每个市县一页（此为东方市）。只取数字，用以推算普查表未列民族的市县的黎族人数。"
   }
 }

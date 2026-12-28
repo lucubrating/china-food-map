@@ -1,0 +1,243 @@
+[
+  {
+    "id": "gi:2001-30-1",
+    "title": "祁门红茶",
+    "kinds": [
+      "black-tea"
+    ],
+    "region": "cn:340000",
+    "areas": [
+      "cn:341024"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2001,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2001-30"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      117.594,
+      29.867
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2001-30-2",
+    "title": "东莞米粉",
+    "kinds": [
+      "rice-noodles"
+    ],
+    "region": "cn:440000",
+    "areas": [
+      "cn:441900"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2001,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2001-30"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      113.88,
+      22.932
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2001-30-3",
+    "title": "太湖冻银鱼",
+    "kinds": [
+      "icefish"
+    ],
+    "region": "cn:320000",
+    "areas": [
+      "cn:320412"
+    ],
+    "placed_by": "sinogi",
+    "applicant": "",
+    "area": "",
+    "since": 2001,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2001-30"
+      },
+      {
+        "w": "caqi-notices"
+      },
+      {
+        "w": "sinogi"
+      }
+    ],
+    "coord": [
+      119.941,
+      31.639
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2001-30-4",
+    "title": "邓川全脂甜奶粉",
+    "kinds": [
+      "cow-milk"
+    ],
+    "region": "cn:530000",
+    "areas": [
+      "cn:532930"
+    ],
+    "placed_by": "sinogi",
+    "applicant": "",
+    "area": "",
+    "since": 2001,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2001-30"
+      },
+      {
+        "w": "caqi-notices"
+      },
+      {
+        "w": "sinogi"
+      }
+    ],
+    "coord": [
+      99.865,
+      26.081
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2001-30-5",
+    "title": "邓川牛奶",
+    "kinds": [
+      "cow-milk"
+    ],
+    "region": "cn:530000",
+    "areas": [
+      "cn:532930"
+    ],
+    "placed_by": "sinogi",
+    "applicant": "",
+    "area": "",
+    "since": 2001,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2001-30"
+      },
+      {
+        "w": "caqi-notices"
+      },
+      {
+        "w": "sinogi"
+      }
+    ],
+    "coord": [
+      99.865,
+      26.081
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2001-31-1",
+    "title": "盐城龙虾",
+    "kinds": [
+      "crayfish"
+    ],
+    "region": "cn:320000",
+    "areas": [
+      "cn:320900"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2001,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2001-31"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      120.199,
+      33.517
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2001-31-2",
+    "title": "大丰龙虾",
+    "kinds": [
+      "crayfish"
+    ],
+    "region": "cn:320000",
+    "areas": [
+      "cn:320904"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2001,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2001-31"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      120.568,
+      33.198
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2001-10-1",
+    "title": "南京盐水鸭",
+    "kinds": [
+      "duck"
+    ],
+    "region": "cn:320000",
+    "areas": [
+      "cn:320100"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2001,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2001-10"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      118.848,
+      31.928
+    ],
+    "approx": true,
+    "scheme": "mark"
+  }
+]

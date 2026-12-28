@@ -43,6 +43,42 @@
   --unit-hover: rgba(11, 11, 11, 0.08);
   --unit-lit-hover: rgba(255, 255, 255, 0.55);
   --faint: 0.6; /* how strongly the quiet dots of closed provinces show */
+  --faint-area: 0.6; /* the same dots over the areas of the cuisines, whose colours they would cover */
+  /* The areas of the cuisines (js/areas.js), amber over the land: on the overview, one of the eight and one
+     beyond them; on a cuisine's page the cuisine and its branches; on a branch's page the branch, the others
+     beside it and the rest of their cuisine. Then any other cuisine, and a branch next door the page marks. */
+  --area-eight: #e5d2a2;
+  --area-beyond: #e7dec5;
+  --area-whole: var(--area-eight); /* in both themes, as is --area-parent */
+  --area-branch: #e3c479;
+  --area-own: #e4cd91;
+  --area-sibling: #e6d7af;
+  --area-parent: var(--area-beyond);
+  --area-other: #e3e1db;
+  --area-near: #dbd4c3;
+  --area-ethnic-1: #a1c5bf; /* the ethnic cuisines, four colours between them, and the same on the page of a branch beside them */
+  --area-ethnic-2: #d3c9eb;
+  --area-ethnic-3: #e0b6ba;
+  --area-ethnic-4: #b5b487;
+  --area-kin-1: #bdd2cb;
+  --area-kin-2: #dbd5e5;
+  --area-kin-3: #e3c9c8;
+  --area-kin-4: #c9c8a9;
+  --area-label: var(--text-2); /* the names of places over them */
+  --area-edge: #a8780a; /* the lines around them */
+  --area-other-edge: rgba(168, 120, 10, 0.75); /* and, softer, those between the other cuisines */
+  --area-casing: rgba(252, 252, 251, 0.7);
+  --boundary: 0.85; /* how strongly the boundaries of the cuisines show on the other pages */
+  --area-near-edge: #85837e;
+  --area-lit-branch: rgba(222, 164, 24, 0.286); /* over an area under the pointer */
+  --area-lit-sibling: rgba(222, 164, 24, 0.426);
+  --area-lit-other: rgba(96, 96, 96, 0.172);
+  --cuisine-bar: #dea418; /* beside the name of a branch or an ethnic cuisine: the areas' colours, stronger, as a bar is thin; a cuisine has --area-whole */
+  --cuisine-bar-1: #5d9485;
+  --cuisine-bar-2: #9d84dc;
+  --cuisine-bar-3: #cf6f80;
+  --cuisine-bar-4: #85844d;
+  --brush: #f0e5c8; /* the characters behind the rows of the eight great cuisines; the text over them must stay easy to read */
   --others: #8f8d86; /* the faint dots of entries outside the families singled out */
   --others-faint: 0.5;
   --radius: 8px;
@@ -90,6 +126,42 @@
   --unit-hover: rgba(255, 255, 255, 0.08);
   --unit-lit-hover: rgba(255, 255, 255, 0.14);
   --faint: 0.7;
+  --faint-area: 0.45;
+  --area-eight: #6e5b2e;
+  --area-beyond: #4c442f;
+  --area-branch: #8a6f33;
+  --area-own: #7c6632;
+  --area-sibling: #5f5130;
+  --area-other: #2b2c2e;
+  --area-near: #43413b;
+  --area-ethnic-1: #265f66;
+  --area-ethnic-2: #6e5f8f;
+  --area-ethnic-3: #844a55;
+  --area-ethnic-4: #4a6e46;
+  --area-kin-1: #284a4d;
+  --area-kin-2: #534a65;
+  --area-kin-3: #603d43;
+  --area-kin-4: #3e533a;
+  --area-striped-eight: #89713a; /* in stripes with an ethnic colour the weaker ambers would not show, so they are stronger there */
+  --area-striped-beyond: #846d3a;
+  --area-striped-whole: #846d3a;
+  --area-striped-sibling: #846d3a;
+  --area-striped-parent: #846d3a;
+  --area-label: #e4e2dc;
+  --area-edge: #d9ab45;
+  --area-other-edge: rgba(217, 171, 69, 0.6);
+  --area-casing: rgba(21, 21, 20, 0.7);
+  --boundary: 0.6;
+  --area-near-edge: #9b9992;
+  --area-lit-branch: rgba(236, 186, 70, 0.244);
+  --area-lit-sibling: rgba(236, 186, 70, 0.371);
+  --area-lit-other: rgba(210, 210, 210, 0.13);
+  --cuisine-bar: #d9ab45;
+  --cuisine-bar-1: #4f9a94;
+  --cuisine-bar-2: #a294d0;
+  --cuisine-bar-3: #c9747f;
+  --cuisine-bar-4: #7ea47a;
+  --brush: #3b331f;
   --others: #8c8a83;
   --others-faint: 0.5;
 }
@@ -450,6 +522,12 @@ a.rec:focus-visible,
   white-space: nowrap;
 }
 
+/* A switch for what the page always shows. */
+.toggle.is-fixed {
+  color: var(--muted);
+  cursor: default;
+}
+
 /* A switch shows a short name. Its full name appears on hover or keyboard focus. */
 .toggle[data-tip]::after {
   content: attr(data-tip);
@@ -503,6 +581,38 @@ a.rec:focus-visible,
 
 .swatch-others {
   background: var(--others);
+}
+
+/* The boundaries of the cuisines, a line. */
+.swatch-line {
+  flex: none;
+  width: 14px;
+  margin: 0 -2px;
+  border-top: 2px solid var(--area-edge);
+}
+
+/* The colours of the cuisines' areas: a small field, of the four of the ethnic cuisines, or in the stripes of a shared place. */
+.swatch-area {
+  display: flex;
+  flex: none;
+  width: 14px;
+  height: 10px;
+  margin: 0 -2px;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--area-edge);
+}
+
+.is-edgeless .swatch-area {
+  box-shadow: 0 0 0 1px var(--border); /* while the map draws no boundaries */
+}
+
+.swatch-area span {
+  flex: 1;
+}
+
+.swatch-area.is-shared {
+  background: repeating-linear-gradient(135deg, var(--area-ethnic-2) 0 3px, var(--area-branch) 3px 4.5px);
 }
 
 /* The legend's marks: a hollow dot, and a dot of the collection's category in its ring. */
@@ -563,6 +673,11 @@ a.rec:focus-visible,
   user-select: none;
   -webkit-user-select: none;
   font-family: var(--sans);
+}
+
+/* A click on the map gives it the keys; only its places are reached with Tab and need a ring. */
+#map:focus {
+  outline: none;
 }
 
 #map.is-dragging {
@@ -634,6 +749,15 @@ a.rec:focus-visible,
   outline: none;
 }
 
+/* A city outlined for its counties in a cuisine's area: a border like its neighbours', in place of
+   the one hidden with its coarser shape. */
+.base.is-thin {
+  stroke: var(--border);
+  stroke-width: 0.7px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
 .border {
   fill: none;
   stroke: var(--border);
@@ -671,7 +795,8 @@ a.rec:focus-visible,
 /* On a province shaded by a number, light borders read better than dark ones, and the selected
    unit keeps the province's colour, because a tint would look like a different value. (The page
    sets that colour on each `.base` itself.) */
-#map.has-metric .border {
+#map.has-metric .border,
+#map.has-metric .base.is-thin {
   stroke: var(--border-shaded);
 }
 
@@ -685,6 +810,215 @@ a.rec:focus-visible,
   stroke-width: 1px;
   vector-effect: non-scaling-stroke;
   pointer-events: none;
+}
+
+/* The areas of the cuisines (js/app.js, "areas of cuisines"), each filled by the script with a colour
+   above or with stripes of two. A hair of the same around each closes the seams between them. */
+.area {
+  fill-rule: evenodd;
+  stroke-width: 0.7px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+/* An area that opens a page. */
+.area-link .area {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+#map.is-dragging .area-link .area {
+  cursor: grabbing;
+}
+
+/* The outlines of the provinces are coarser than the areas and would show beside them. */
+#map.has-areas .prov {
+  stroke: none;
+}
+
+.area-lit,
+.area-line,
+.area-border,
+.area-focus {
+  pointer-events: none;
+}
+
+.area-focus {
+  fill: none;
+  stroke: var(--series-1);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.area-lit path {
+  fill-rule: evenodd;
+}
+
+.area-line,
+.area-border {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Between the parts of an opened place, as .border. */
+.area-border.is-city {
+  stroke: var(--border-2);
+  stroke-width: 0.6px;
+}
+
+.area-border.is-county {
+  stroke: var(--border-2);
+  stroke-width: 0.4px;
+}
+
+/* The edge of an area, and finer lines within one, where it goes on into another province. */
+.area-line {
+  stroke: var(--area-edge);
+  stroke-width: 1.25px;
+}
+
+.area-line.is-inner {
+  stroke-width: 0.6px;
+  opacity: 0.5;
+}
+
+/* Around the other branches, on the page of one; between the other cuisines; and between the provinces within
+   those, in the land's own border colour, to be told from a cuisine's. */
+.area-line.is-kin {
+  opacity: 0.55;
+}
+
+.area-line.is-other {
+  stroke: var(--area-other-edge);
+  stroke-width: 1px;
+}
+
+.area-line.is-province {
+  stroke: var(--surface);
+  stroke-width: 1px;
+}
+
+/* Around a branch next door that the page marks, around all of the page's own, and around what is under the pointer. */
+.area-line.is-near {
+  stroke: var(--area-near-edge);
+  stroke-width: 2px;
+}
+
+.area-line.is-outer,
+.area-line.is-reach {
+  stroke: var(--text);
+  stroke-width: 2px;
+}
+
+.area-line.is-islet {
+  stroke-width: 0.8px;
+}
+
+/* With a shading chosen over them, the areas are outlines alone, still there for the pointer. Each line
+   has a wider one under it, light or dark as the edge of a name is, to be read on any shade. */
+#map:not(.has-tints) #g-areas .area {
+  opacity: 0;
+}
+
+#map:not(.has-tints) #g-areas .area-border,
+#map.has-tints .area-casing,
+#g-within .area-casing {
+  display: none;
+}
+
+.area-line.area-casing {
+  stroke: var(--area-casing);
+  stroke-width: 3px;
+}
+
+.area-casing.is-inner,
+.area-casing.is-province,
+#map:not(.has-metric) .area-casing.is-other {
+  display: none;
+}
+
+.area-casing.is-other {
+  stroke-width: 2.2px;
+}
+
+/* The softer lines of the other cuisines too are at full strength over a shading, which would muddy them. */
+#map.has-metric .area-line.is-other:not(.area-casing) {
+  stroke: var(--area-edge);
+}
+
+.area-casing.is-near,
+.area-casing.is-outer,
+.area-casing.is-reach {
+  stroke-width: 4.5px;
+}
+
+.area-casing.is-islet {
+  stroke-width: 2px;
+}
+
+#map:not(.has-tints) .area-lit path {
+  fill: var(--unit-hover);
+}
+
+/* The rest of a place, or of a cuisine's area, while a cuisine of it is pointed at in the panel, faded from the cuisines' colours to the land's. */
+.within-rest {
+  fill: var(--land-open);
+  fill-opacity: 0.8;
+  fill-rule: evenodd;
+  pointer-events: none;
+}
+
+/* The colours of the cuisines without their boundaries, where the provinces' borders stay. */
+#map.no-boundaries .area-lines .area-line:not(.is-province) {
+  display: none;
+}
+
+/* The boundaries of the cuisines on the other pages: the same lines, softer, and finer between the branches of an opened province. */
+#g-boundaries .area-line:not(.area-casing) {
+  stroke-opacity: var(--boundary);
+}
+
+/* Over a shading, whose colours would show through and muddy them, at full strength. */
+#map.has-metric #g-boundaries .area-line:not(.area-casing) {
+  stroke-opacity: 1;
+}
+
+.area-line.is-between {
+  stroke-width: 0.8px;
+}
+
+#g-boundaries .area-casing.is-between {
+  stroke-width: 2.2px;
+}
+
+/* What a click would open, lit as one. */
+.area-lit .is-branch {
+  fill: var(--area-lit-branch);
+}
+
+.area-lit .is-sibling {
+  fill: var(--area-lit-sibling);
+}
+
+.area-lit .is-other {
+  fill: var(--area-lit-other);
+}
+
+.area-lit .is-colour {
+  fill: var(--unit-hover);
+}
+
+/* The names of the cuisines among those of the places; that of a branch next door, which the page marks, is weaker. */
+.area-names .place-label {
+  fill: var(--text);
+  font-weight: 600;
+}
+
+.area-names .place-label.is-near {
+  fill: var(--text-2);
 }
 
 #selection-outline,
@@ -716,8 +1050,14 @@ a.rec:focus-visible,
   pointer-events: none;
 }
 
+/* As weak a rule as the one above: the cuisines' own names and those over deep shading keep their colours. */
+:where(#map.has-tints) .place-label {
+  fill: var(--area-label);
+}
+
 .prov-name.on-dark .place-label,
-.unit-labels.on-dark .place-label {
+.unit-labels.on-dark .place-label,
+.area-names .place-label.on-dark {
   fill: var(--label-strong);
   stroke: var(--label-strong-halo);
 }
@@ -761,6 +1101,11 @@ a.rec:focus-visible,
   vector-effect: non-scaling-stroke;
   opacity: var(--faint);
   pointer-events: none;
+}
+
+/* Over the areas of the cuisines. As weak a rule as the one above, so that any for some of the dots still holds. */
+:where(#map.has-tints) #g-faint path {
+  opacity: var(--faint-area);
 }
 
 #map.is-far #g-faint path {
@@ -821,7 +1166,14 @@ a.rec:focus-visible,
   pointer-events: stroke;
 }
 
-.pt.is-stacked .pt-hit {
+/* Over the dots of an opened province a ringed one answers no farther than its ring, so that those beside it can be
+   picked too. */
+#g-points .member .pt-hit {
+  stroke-width: 15px;
+}
+
+.pt.is-stacked .pt-hit,
+#g-points .member.is-stacked .pt-hit {
   stroke-width: 11px;
 }
 
@@ -954,6 +1306,11 @@ a.rec:focus-visible,
   stroke-width: 8.5px;
 }
 
+/* While a kind or way is pointed at on its overview: the counts under the provinces are of whole families. */
+#map.is-pointed .badge {
+  visibility: hidden;
+}
+
 /* ---------- map overlays ---------- */
 
 .map-tools {
@@ -1030,6 +1387,12 @@ a.rec:focus-visible,
 .legend-layers li.is-off,
 .legend-marks li.is-off {
   opacity: 0.45;
+}
+
+.legend-areas {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  column-gap: 16px;
 }
 
 .legend .legend-marks {
@@ -1257,8 +1620,8 @@ a.rec:focus-visible,
 }
 
 /* Where the browser has :has, the head is a grid in which the title's lines take part on their
-   own (display: contents): the back line across the whole width, and the close button in the
-   name's row, so it stays level with the name however many lines the back line takes. Without
+   own (display: contents): the line above the name across the whole width, and the close button in the
+   name's row, so it stays level with the name however many lines that one takes. Without
    it, the button stands at the top beside the whole title. */
 @supports selector(:has(a)) {
   .panel-head {
@@ -1291,11 +1654,10 @@ a.rec:focus-visible,
 }
 
 /* The link back up to the unit a place sits in, above the place's name: a line of its own, the
-   arrow and the name side by side (js/app.js, backLine), so a long name wraps in line with its
+   arrow and the name side by side (js/app.js, upLine), so a long name wraps in line with its
    first word, the arrow hanging before it. */
 .up {
   display: flex;
-  gap: 0.3em;
   width: max-content;
   max-width: 100%;
   margin-bottom: 2px;
@@ -1306,6 +1668,13 @@ a.rec:focus-visible,
   color: var(--link);
   font-size: 13px;
   cursor: pointer;
+}
+
+/* As wide as a cuisine's bar and the space after it (.cuisine-bar), so that the name here and the lines beside
+   the bar start at one edge, whatever the font. */
+.up-arrow {
+  flex: none;
+  width: 11px;
 }
 
 /* Only the name is underlined, not the arrow before it. */
@@ -1366,6 +1735,125 @@ a.rec:focus-visible,
 .close:active {
   background: var(--hover);
   color: var(--text);
+}
+
+/* The Chinese name of a cuisine or a food before its English one never breaks inside. */
+.cuisine-zh,
+.zh-name {
+  white-space: nowrap;
+}
+
+/* The second name of a food, after the one in the other language. */
+.second-name {
+  color: var(--text-2);
+}
+
+/* The colour a cuisine or branch has on the map, as a bar at the left of its name's lines (js/app.js,
+   cuisineBar). */
+.cuisine-bar {
+  padding-left: 8px;
+  border-left: 3px solid var(--cuisine-bar);
+}
+
+.cuisine-bar.is-whole {
+  border-color: var(--area-whole); /* a cuisine's own colour on the map, where it is in no branch */
+}
+
+.cuisine-bar.is-ethnic-1 {
+  border-color: var(--cuisine-bar-1);
+}
+
+.cuisine-bar.is-ethnic-2 {
+  border-color: var(--cuisine-bar-2);
+}
+
+.cuisine-bar.is-ethnic-3 {
+  border-color: var(--cuisine-bar-3);
+}
+
+.cuisine-bar.is-ethnic-4 {
+  border-color: var(--cuisine-bar-4);
+}
+
+/* The lines of a row or of a hover box, one under another beside their bar. */
+.records .cuisine-bar,
+.tooltip .cuisine-bar,
+.search-results .cuisine-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Before a cuisine named inside a sentence (js/app.js, cuisineSquare): its colour and edge on the map. A square,
+   as round marks are entries. */
+.cuisine-square {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  border: 1px solid var(--area-edge);
+  border-radius: 2px;
+  background: var(--area-whole);
+  vertical-align: -0.5px;
+}
+
+.has-square {
+  white-space: nowrap; /* without it a line may break after the square, in spite of the word joiner there */
+}
+
+/* The bar runs on from a page's name down the line under it. */
+.kind.cuisine-bar {
+  margin-top: -1px; /* over the end of the name's own, whose height may be a fraction, so that no seam shows */
+  padding-top: 3px;
+}
+
+/* A group of dishes beside its branch's bar. */
+.fold-body > .cuisine-bar + .cuisine-bar {
+  margin-top: 16px;
+}
+
+/* Cuisines, a line each, and their branches indented under them, beside the cuisine's bar
+   (js/app.js, cuisineList). */
+.cuisine-list,
+.cuisine-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cuisine-list {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cuisine-list ul {
+  margin: 6px 0 0 4px;
+}
+
+.cuisine-list li + li {
+  margin-top: 6px;
+}
+
+.cuisine-list .n,
+.cuisine-list .counties {
+  white-space: nowrap;
+}
+
+/* What the pointer finds of a line: its bar and its text, but nothing to the right of that. The room above and
+   below reaches that of the next line. */
+.cuisine-text {
+  margin-left: -11px;
+  padding: 6px 0 6px 11px;
+}
+
+/* The text of a line that lights up the map (js/app.js, textShows): reaching the lines above and below, so that
+   nothing goes out between two lines of one text. */
+.line-text {
+  padding: 3px 0;
+}
+
+.cuisine-list .n {
+  color: var(--text-2);
 }
 
 .lede {
@@ -1452,6 +1940,106 @@ a.rec:focus-visible,
   }
 }
 
+/* What sorts the entries, on the home panel: a row for each, its name with its size and what is inside
+   under them, and a chevron at the right. */
+.browse {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  list-style: none;
+}
+
+.browse li + li {
+  border-top: 1px solid var(--hairline);
+}
+
+.browse-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 9px 34px 9px 12px;
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+}
+
+.browse-link:hover {
+  background: var(--hover);
+}
+
+.browse-link:focus-visible {
+  outline: 2px solid var(--series-1);
+  outline-offset: 2px;
+}
+
+.browse-link strong {
+  margin-right: 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.browse-link .size,
+.browse-link .inside {
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+
+.browse-link .chevron {
+  position: absolute;
+  top: calc(50% - 7px);
+  right: 11px;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Behind the row of each of the eight great cuisines, at its right end: its name in brush characters, small
+   enough for a row of three lines. Of two, each is as large as the width of one and the row's height allow. */
+.records li.has-brush {
+  position: relative;
+}
+
+.has-brush > .cuisine-bar {
+  position: relative;
+}
+
+.cuisine-brush {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  bottom: 0;
+  width: 70px;
+  pointer-events: none;
+}
+
+.cuisine-brush svg {
+  position: absolute;
+  top: calc(50% - 35px);
+  left: 0;
+  width: 70px;
+  height: 70px;
+  fill: var(--brush);
+}
+
+.cuisine-brush.is-two svg {
+  --size: min(49px, 55.6%);
+  top: max(calc(3px - 0.05 * var(--size)), calc(50% - 0.94 * var(--size)));
+  width: auto;
+  height: var(--size);
+}
+
+.cuisine-brush.is-two svg:last-child {
+  top: auto;
+  right: 0;
+  bottom: max(calc(3px - 0.08 * var(--size)), calc(50% - 0.94 * var(--size)));
+  left: auto;
+}
+
 .panel-section {
   margin-top: 20px;
 }
@@ -1504,6 +2092,12 @@ a.rec:focus-visible,
   text-align: left;
   text-transform: inherit;
   cursor: pointer;
+}
+
+/* On the overviews of kinds, ways and cuisines, where a title and its count show on the map what they are of: no gap between them. */
+.panel-section .is-shown > .count {
+  margin-left: -8px;
+  padding-left: 8px;
 }
 
 .panel-section h3 .fold::after {
@@ -1693,12 +2287,49 @@ a.rec:focus-visible,
   list-style: none;
 }
 
+/* A note under some pills is about those above it, so the next ones stand further off. */
+.fold-body > .chips + .hint + .chips {
+  margin-top: 16px;
+}
+
 .chips li {
   padding: 3px 10px;
   border: 1px solid var(--hairline);
   border-radius: 999px;
   background: var(--field);
   font-size: 14px;
+}
+
+/* On a cuisine's page, the heading of a branch above its dishes: its name, its cities, and how
+   many dishes it has. They run on as text, so the cities follow a name that takes two lines. */
+.panel-section .branch {
+  display: block;
+  margin: 0;
+  font-size: 14px;
+}
+
+.branch + .chips,
+.branch + .hint + .chips {
+  margin-top: 8px;
+}
+
+/* The gap is the name's, so that cities on a line of their own start at its left edge. */
+.branch > .cuisine-text > :first-child {
+  margin-right: 8px;
+}
+
+/* The cities and the count move to the next line together. Where they take more than one, they
+   break between cities, never inside a name or before the count. */
+.branch-meta {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 400;
+  word-break: keep-all;
+  color: var(--muted);
+}
+
+.branch-meta [lang] + .count {
+  padding-left: 8px;
 }
 
 /* The places a unit divides into: one pill each, with a count. */
@@ -1749,7 +2380,12 @@ a.rec:focus-visible,
   margin-top: 20px;
 }
 
-.hint .rec {
+/* A link within a line of text is of the line's size. */
+.kind .rec,
+.hint .rec,
+.facts .rec,
+.meta .rec,
+.cuisine-list .rec {
   font-size: inherit;
 }
 
@@ -1775,6 +2411,15 @@ a.rec:focus-visible,
   border-top: 1px solid var(--hairline);
 }
 
+/* The comma after an item of a list stays with it; the item itself may break. */
+.with-comma {
+  white-space: nowrap;
+}
+
+.with-comma > * {
+  white-space: normal;
+}
+
 .rec {
   padding: 0;
   border: 0;
@@ -1795,6 +2440,11 @@ a.rec {
 
 a.rec:hover {
   text-decoration: underline;
+}
+
+/* Between a link and the Chinese character beside it (js/app.js, spaceLinks). */
+.gap {
+  margin-right: 3px;
 }
 
 .meta {
@@ -1922,21 +2572,18 @@ td {
   font-weight: 400;
 }
 
+/* Headings sit on the bottom line, so a one-line heading lines up with the last line of a
+   wrapped one (see the narrowest screens below). */
 th {
   color: var(--text-2);
   font-size: 12px;
+  vertical-align: bottom;
 }
 
 .num {
   text-align: right;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-}
-
-/* Headings sit on the bottom line, so a one-line heading lines up with the last line of a
-   wrapped one (see the narrowest screens below). */
-th {
-  vertical-align: bottom;
 }
 
 /* On the narrowest phones a column heading over figures may wrap between words ("Inner
@@ -2824,6 +3471,43 @@ th {
 :root.is-bare .timeline,
 :root.is-bare .map-tools {
   visibility: hidden;
+}
+
+/* The names on the map, with the counts under them; still there for whatever measures or moves them. */
+:root.is-nameless #g-labels {
+  visibility: hidden;
+}
+
+/* The steps of the dots (js/app.js, cycleDots): the full ones alone, all faint, none. A grey dot of an opened
+   place counts as faint. */
+:root.dots-selected #g-faint,
+:root.dots-selected .pt.is-other,
+:root.dots-faint #g-rings,
+:root.dots-faint .pt-hit,
+:root.dots-faint .pt-ring,
+:root.dots-faint .pt-hole,
+:root.dots-faint .member-ring,
+:root.dots-none #g-faint,
+:root.dots-none #g-rings,
+:root.dots-none #g-points {
+  display: none;
+}
+
+/* Those of an opened place where they are, as small and quiet as the rest. */
+:root.dots-faint #map .pt .pt-dot {
+  stroke-width: 3px;
+}
+
+:root.dots-faint #map.is-far .pt .pt-dot {
+  stroke-width: 2.4px;
+}
+
+:root.dots-faint .pt:not(.is-other) .pt-dot {
+  stroke-opacity: var(--faint);
+}
+
+:root.dots-faint #map.has-tints .pt:not(.is-other) .pt-dot {
+  stroke-opacity: var(--faint-area);
 }
 
 @media (max-width: 743px), (pointer: coarse) and (max-height: 500px) {

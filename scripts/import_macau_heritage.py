@@ -27,7 +27,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import DATA_DIR, read_json, write_json  # noqa: E402
+from common import DATA_DIR, write_json  # noqa: E402
 from import_taiwan import T2S, simplified_chinese  # noqa: E402
 from kinds import of_entry  # noqa: E402
 

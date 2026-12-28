@@ -839,7 +839,7 @@
           "zh": "南京盐水鸭",
           "en": "Nanjing Salted Duck",
           "members": [
-            "agi:00891"
+            "gi:2001-10-1"
           ]
         },
         "III-75": {
@@ -1056,7 +1056,7 @@
           "zh": "杞县大蒜",
           "en": "Qixian Garlic",
           "members": [
-            "agi:00179"
+            "gi:2002-38-2"
           ]
         },
         "V-6": {
@@ -1686,7 +1686,7 @@
           "zh": "灵宝苹果",
           "en": "Lingbao Apple",
           "members": [
-            "agi:02561"
+            "gi:2003-59-2"
           ]
         },
         "V-117": {
@@ -1701,6 +1701,13 @@
           "en": "Zhecheng Chili",
           "members": [
             "gi:2017-117-3"
+          ]
+        },
+        "V-119": {
+          "zh": "泸州老窖酒",
+          "en": "Luzhou Laojiao Liquor",
+          "members": [
+            "gi:2002-104-2"
           ]
         },
         "V-121": {
@@ -2120,10 +2127,6 @@
           "title": "水沟庙大蒜",
           "reason": "mark"
         },
-        "V-119": {
-          "title": "泸州老窖酒",
-          "reason": "origin"
-        },
         "V-120": {
           "title": "赤壁青砖茶",
           "reason": "mark"
@@ -2169,7 +2172,7 @@
           "reason": "mark"
         }
       },
-      "members": 238
+      "members": 239
     }
   },
   "items": {

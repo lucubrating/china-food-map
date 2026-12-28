@@ -58,11 +58,3 @@ def read(shp_path, encoding="utf-8"):
     if len(rows) != len(shapes):
         raise ValueError("%s: %d shapes but %d rows" % (shp_path, len(shapes), len(rows)))
     return list(zip(rows, shapes))
-
-
-def signed_area(ring):
-    """Twice the area is not needed: this is the area itself, negative for a clockwise ring."""
-    total = 0.0
-    for (x1, y1), (x2, y2) in zip(ring, ring[1:]):
-        total += x1 * y2 - x2 * y1
-    return total / 2

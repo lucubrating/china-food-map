@@ -9,6 +9,7 @@ Sources (in research/downloads/):
   datav-geoatlas/100000_full.json         label points of the first level
   datav-geoatlas/100000_full_city.json    label points of the second level
   datav-geoatlas/level-3/*_full.json      label points of the third level
+                                          (where one is missing: label_point() in shapes.py)
   modood-divisions/areas.json             the statistics bureau's 2023 list, used to check codes
 
 Taiwan's cities, counties, townships and districts are read from data/regions/taiwan-units.json,
@@ -36,6 +37,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import DATA_DIR, DOWNLOADS_DIR, PROVINCES, read_json, region_id  # noqa: E402
 from divisions import TABLE_PATH, kind_of, short_name  # noqa: E402
 from place_names import find_names  # noqa: E402
+from shapes import label_point  # noqa: E402
 
 # Words that mark a row of the statistics list as a development zone or similar, not a unit.
 ZONE = re.compile(r"开发区|园区|管理区|示范区|试验区|保税|工业园|产业园|旅游|度假|风景|管委会|合作区|集聚区|基地|高新|"
@@ -104,9 +106,14 @@ def main():
             code = str(props.get("adcode"))
             if not code.isdigit():
                 continue
-            if props.get("centroid") or props.get("center"):
-                labels[code] = props.get("centroid") or props.get("center")
-            if (feature.get("geometry") or {}).get("coordinates"):
+            has_shape = bool((feature.get("geometry") or {}).get("coordinates"))
+            if props.get("centroid"):
+                labels[code] = props["centroid"]
+            elif props.get("center"):
+                # The provinces keep their seats.
+                below = has_shape and path != paths[0]
+                labels[code] = label_point(feature["geometry"], props["center"]) if below else props["center"]
+            if has_shape:
                 shaped.add(code)
 
     def unit_id(code):

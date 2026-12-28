@@ -8,6 +8,9 @@
     "kinds": [
       "western-pastry"
     ],
+    "cuisines": [
+      "macanese"
+    ],
     "level": "regional",
     "region": "cn:820000",
     "areas": [
@@ -205,6 +208,9 @@
     },
     "kinds": [
       "tea-custom"
+    ],
+    "cuisines": [
+      "macanese"
     ],
     "level": "regional",
     "region": "cn:820000",

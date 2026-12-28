@@ -1,0 +1,7167 @@
+{
+  "note": "The regional cuisines of China and their branches, by the ids of scripts/kinds.py (CUISINES); their names are in data/text.json. area: the places the cuisine or branch is of, by id, shown on the map; a branch has its core cities, with those around them that a source names or that an entry of it is from, or that join them into one piece. No place is of two regional cuisines, but for one that is a branch of another; except: a part of the area left out, as it is another cuisine's or lies apart, within another province. peoples: for a cuisine of one or more peoples, those in data/peoples.json it is of (others: all but the Han and those with another cuisine looked for there; the key others gives the places where that holds beside the peoples named); its area is then where it is looked for (a people of two cuisines, as the Miao, in different places for each), and the counties that have it, some of them beside a regional one, follow from how many of its people live there (scripts/cuisine_areas.py); macanese, of whom there are no figures, only where \"places\" says so. refs: the sources, each with where in it. tastes, techniques: terms the sources agree on, or that one names and none disputes, in Chinese, as they are shown in every interface, each with the sources that say it (w). ingredients: foods typical of it, each leading to an entry (item, with the food's name in English, en, and in Chinese, zh, where the entry's is another) or to a kind of food (kind, with a narrower name of its own where it has one). also: for a branch that some count as a cuisine of its own, the entries and places on the map that its text \"cuisine.<id>.also\" links, if any; noteLinks: the cuisines and branches that its text \"cuisine.<id>.note\" links, each in the order of the text's {a}, {b}… The entries of a cuisine carry it themselves (cuisines, set in data/overrides/kinds.json). counted: peoples without a cuisine who are counted with those of one, or with the Han, everywhere or only in some places (in), with why; any other people without a cuisine is counted with none. places: those whose cuisines are set by hand, the larger first (regional: the regional one there), with why; of: the page that names it as an exception. influences: a cuisine that influences a branch or another cuisine next door, or one city of it, as the sources say (mild: the page of the influenced one does not call it strong; plain: nor does the page of the other; by: the branch of the cuisine it is of in particular, whose page says so too; noted: the note on the influenced one's page says so, in place of a sentence of its own; framed: the map is moved to show a part of the influenced one when the page of the other opens, as it would be behind the legend), and alike: two branches with something in common over a border (close: close to each other; hakka: both Hakka cooking); the pages of both say so, and those of their cuisines.",
+  "cuisines": {
+    "shandong": {
+      "area": [
+        "cn:370000"
+      ],
+      "refs": [
+        {
+          "w": "tup-banquet",
+          "loc": "第43页"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "鲁菜"
+        }
+      ],
+      "tastes": [
+        {
+          "zh": "咸鲜",
+          "w": [
+            "tup-banquet"
+          ]
+        },
+        {
+          "zh": "鲜嫩",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "葱香",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "爆",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "扒",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "炸",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "汆",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "制汤",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "kind": "sea-cucumber",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "abalone",
+          "w": [
+            "tup-banquet"
+          ]
+        },
+        {
+          "kind": "snail",
+          "zh": "海螺",
+          "en": "Whelks",
+          "w": [
+            "tup-banquet"
+          ]
+        },
+        {
+          "kind": "carp",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "chinese-onion",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "garlic",
+          "w": [
+            "tup-banquet"
+          ]
+        },
+        {
+          "kind": "cattail",
+          "w": [
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "branches": {
+        "jinan": {
+          "area": [
+            "cn:370100",
+            "cn:371400",
+            "cn:370900",
+            "cn:370300"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第43页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "鲁菜"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "咸鲜",
+              "w": [
+                "tup-banquet"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "制汤",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "zh": "爆",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            }
+          ]
+        },
+        "jiaodong": {
+          "area": [
+            "cn:370600",
+            "cn:370200",
+            "cn:371000"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第43页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "鲁菜"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "清淡",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "鲜嫩",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "清蒸",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "扒",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "zh": "爆",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "sea-cucumber",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "kind": "abalone",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "kind": "snail",
+              "zh": "海螺",
+              "en": "Whelks",
+              "w": [
+                "tup-banquet"
+              ]
+            }
+          ]
+        },
+        "kongfu": {
+          "area": [
+            "cn:370881"
+          ],
+          "refs": [
+            {
+              "w": "ich-national",
+              "loc": "Ⅷ-206"
+            },
+            {
+              "w": "tup-banquet",
+              "loc": "第43页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "鲁菜"
+            }
+          ],
+          "also": [
+            "heritage:VIII-206:370881"
+          ],
+          "techniques": [
+            {
+              "zh": "烧",
+              "w": [
+                "ich-national"
+              ]
+            },
+            {
+              "zh": "炒",
+              "w": [
+                "ich-national"
+              ]
+            },
+            {
+              "zh": "煨",
+              "w": [
+                "ich-national"
+              ]
+            },
+            {
+              "zh": "靠",
+              "w": [
+                "ich-national"
+              ]
+            },
+            {
+              "zh": "炸",
+              "w": [
+                "ich-national"
+              ]
+            },
+            {
+              "zh": "扒",
+              "w": [
+                "ich-national"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sichuan": {
+      "area": [
+        "cn:510000",
+        "cn:500000"
+      ],
+      "refs": [
+        {
+          "w": "ich-national",
+          "loc": "Ⅷ-272"
+        },
+        {
+          "w": "tup-banquet",
+          "loc": "第43页"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "川菜"
+        }
+      ],
+      "tastes": [
+        {
+          "zh": "麻辣",
+          "w": [
+            "ich-national",
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "鱼香",
+          "w": [
+            "ich-national",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "怪味",
+          "w": [
+            "ich-national",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "红油",
+          "w": [
+            "ich-national",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "小煎",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "小炒",
+          "w": [
+            "ich-national",
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "干煸",
+          "w": [
+            "ich-national",
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "干烧",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "kind": "chilli",
+          "w": [
+            "ich-national",
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "sichuan-pepper",
+          "w": [
+            "ich-national",
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "pepper",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "ginger",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "item": "gi:2005-212-1",
+          "en": "Pixian bean paste",
+          "w": [
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "item": "gi:2002-116-1",
+          "zh": "永川豆豉",
+          "en": "Yongchuan fermented black beans",
+          "w": [
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "branches": {
+        "shanghe": {
+          "area": [
+            "cn:510100",
+            "cn:511400",
+            "cn:511100"
+          ],
+          "except": [
+            "cn:510185"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第43页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "川菜"
+            }
+          ]
+        },
+        "xiahe": {
+          "area": [
+            "cn:500000",
+            "cn:511700",
+            "cn:511900",
+            "cn:511623"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第43页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "川菜"
+            }
+          ]
+        },
+        "xiaohe": {
+          "area": [
+            "cn:510300",
+            "cn:511000",
+            "cn:511500",
+            "cn:510500",
+            "cn:512000",
+            "cn:510185"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第43页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "川菜"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "麻辣",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "guangdong": {
+      "area": [
+        "cn:440000",
+        "cn:810000",
+        "cn:820000"
+      ],
+      "refs": [
+        {
+          "w": "tup-banquet",
+          "loc": "第44页"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "粤菜"
+        },
+        {
+          "w": "ich-national",
+          "loc": "Ⅷ-271"
+        },
+        {
+          "w": "jindun-nanbei",
+          "loc": "第306页"
+        }
+      ],
+      "tastes": [
+        {
+          "zh": "清淡",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "清蒸",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "焗",
+          "w": [
+            "tup-banquet",
+            "ich-national"
+          ]
+        },
+        {
+          "zh": "炖",
+          "w": [
+            "tup-banquet",
+            "ich-national"
+          ]
+        },
+        {
+          "zh": "烤",
+          "w": [
+            "tup-banquet"
+          ]
+        },
+        {
+          "zh": "煲汤",
+          "w": [
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "kind": "seafood-sauce",
+          "zh": "鱼露",
+          "en": "Fish sauce",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "seafood-sauce",
+          "zh": "蚝油",
+          "en": "Oyster sauce",
+          "w": [
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "abalone",
+          "w": [
+            "tup-banquet"
+          ]
+        },
+        {
+          "kind": "bean-paste",
+          "zh": "沙茶酱",
+          "en": "Shacha sauce",
+          "w": [
+            "tup-banquet"
+          ]
+        },
+        {
+          "kind": "mei",
+          "zh": "梅膏",
+          "en": "Plum paste",
+          "w": [
+            "tup-banquet"
+          ]
+        }
+      ],
+      "branches": {
+        "guangfu": {
+          "area": [
+            "cn:440100",
+            "cn:440600",
+            "cn:442000",
+            "cn:440400",
+            "cn:440700",
+            "cn:441200",
+            "cn:445300",
+            "cn:440200",
+            "cn:441800",
+            "cn:441700",
+            "cn:440900",
+            "cn:440800"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第44页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "粤菜、广州菜"
+            },
+            {
+              "w": "ecph-cuisine",
+              "loc": "第192页"
+            }
+          ],
+          "noteLinks": [
+            "chaozhou",
+            "kejia"
+          ],
+          "tastes": [
+            {
+              "zh": "清淡",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "清蒸",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia",
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "焗",
+              "w": [
+                "tup-banquet",
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "烤",
+              "w": [
+                "tup-banquet"
+              ]
+            }
+          ]
+        },
+        "chaozhou": {
+          "area": [
+            "cn:445100",
+            "cn:440500",
+            "cn:445200",
+            "cn:441500"
+          ],
+          "except": [
+            "cn:441523"
+          ],
+          "refs": [
+            {
+              "w": "ich-national",
+              "loc": "Ⅷ-271"
+            },
+            {
+              "w": "tup-banquet",
+              "loc": "第44页"
+            }
+          ],
+          "also": [
+            "heritage:VIII-271:445100"
+          ],
+          "tastes": [
+            {
+              "zh": "香浓偏甜",
+              "w": [
+                "tup-banquet"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "seafood-sauce",
+              "zh": "鱼露",
+              "en": "Fish sauce",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "kind": "bean-paste",
+              "zh": "沙茶酱",
+              "en": "Shacha sauce",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "kind": "mei",
+              "zh": "梅膏",
+              "en": "Plum paste",
+              "w": [
+                "tup-banquet"
+              ]
+            }
+          ]
+        },
+        "kejia": {
+          "area": [
+            "cn:441400",
+            "cn:441600",
+            "cn:441300",
+            "cn:441523"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第44页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "粤菜"
+            },
+            {
+              "w": "hk-ich-inventory",
+              "loc": "清单第5.27、5.28项"
+            }
+          ],
+          "also": [
+            "heritage:hk:5.27",
+            "heritage:hk:5.28"
+          ],
+          "tastes": [
+            {
+              "zh": "偏咸",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "重油",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "焗",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "酿",
+              "w": [
+                "tup-banquet"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "huaiyang": {
+      "area": [
+        "cn:321000",
+        "cn:320800",
+        "cn:321100",
+        "cn:321200",
+        "cn:320923",
+        "cn:320925",
+        "cn:320903"
+      ],
+      "refs": [
+        {
+          "w": "tup-banquet",
+          "loc": "第44页"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "淮扬菜"
+        },
+        {
+          "w": "ecph-cuisine",
+          "loc": "第282页"
+        }
+      ],
+      "tastes": [
+        {
+          "zh": "咸甜适中",
+          "w": [
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "炖",
+          "w": [
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "焖",
+          "w": [
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "煨",
+          "w": [
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "吊汤",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "kind": "other-freshwater-fish",
+          "zh": "黄鳝",
+          "en": "Swamp eels",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia",
+            "ecph-cuisine"
+          ]
+        }
+      ]
+    },
+    "fujian": {
+      "area": [
+        "cn:350000"
+      ],
+      "refs": [
+        {
+          "w": "tup-banquet",
+          "loc": "第45至46页"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "闽菜"
+        }
+      ],
+      "tastes": [
+        {
+          "zh": "清鲜",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "酸甜",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "制汤",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "炒",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "煨",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "蒸",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "熘",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "糟",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "kind": "huangjiu",
+          "zh": "红糟",
+          "en": "Red wine lees",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "clam",
+          "zh": "海蚌",
+          "en": "Sea clams",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "seafood-sauce",
+          "zh": "虾油",
+          "en": "Shrimp sauce",
+          "w": [
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "branches": {
+        "fuzhou": {
+          "area": [
+            "cn:350100",
+            "cn:350900",
+            "cn:350700",
+            "cn:350400"
+          ],
+          "except": [
+            "cn:350424",
+            "cn:350423",
+            "cn:350421"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第45页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "闽菜"
+            },
+            {
+              "w": "ecph-cuisine",
+              "loc": "第159页"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "清鲜",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "酸甜",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia",
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "制汤",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia",
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "糟",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "huangjiu",
+              "zh": "红糟",
+              "en": "Red wine lees",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia",
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        },
+        "minnan": {
+          "area": [
+            "cn:350500",
+            "cn:350200",
+            "cn:350600"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第45页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "闽菜"
+            },
+            {
+              "w": "ecph-cuisine",
+              "loc": "第159页"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "鲜醇",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "香嫩",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "清淡",
+              "w": [
+                "zh-wikipedia",
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "bean-paste",
+              "zh": "沙茶酱",
+              "en": "Shacha sauce",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        },
+        "minxi": {
+          "area": [
+            "cn:350800",
+            "cn:350424",
+            "cn:350423",
+            "cn:350421"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第45至46页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "闽菜"
+            },
+            {
+              "w": "ecph-cuisine",
+              "loc": "第160页"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "咸辣",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "zh": "鲜嫩",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "浓香",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "醇厚",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "item": "gi:640-595",
+              "zh": "河田鸡",
+              "en": "Hetian chicken",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "zhejiang": {
+      "area": [
+        "cn:330000"
+      ],
+      "refs": [
+        {
+          "w": "tup-banquet",
+          "loc": "第45页"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "浙菜"
+        }
+      ],
+      "tastes": [
+        {
+          "zh": "清鲜",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "清淡",
+          "w": [
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "炒",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "炸",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "烩",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "熘",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "蒸",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "烧",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "kind": "marine-fish",
+          "zh": "黄鱼",
+          "en": "Yellow croaker",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "shrimp",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "bamboo",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "water-shield",
+          "w": [
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "mustard",
+          "zh": "雪菜",
+          "en": "Xuecai",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "item": "gi:2000-3-1",
+          "en": "Shaoxing rice wine",
+          "w": [
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "item": "gi:2001-28-1",
+          "en": "Longjing tea",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "branches": {
+        "hangzhou": {
+          "area": [
+            "cn:330100"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第45页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "浙菜"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "清鲜",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "zh": "爽脆",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "炒",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "zh": "烩",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "item": "gi:2001-28-1",
+              "en": "Longjing tea",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "kind": "water-shield",
+              "w": [
+                "zh-wikipedia"
+              ]
+            }
+          ]
+        },
+        "ningbo": {
+          "area": [
+            "cn:330200",
+            "cn:330900"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第45页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "浙菜"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "咸鲜",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "蒸",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "marine-fish",
+              "zh": "黄鱼",
+              "en": "Yellow croaker",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "kind": "mustard",
+              "zh": "雪菜",
+              "en": "Xuecai",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            }
+          ]
+        },
+        "shaoxing": {
+          "area": [
+            "cn:330600"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第45页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "浙菜"
+            },
+            {
+              "w": "ecph-cuisine",
+              "loc": "第730页"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "咸鲜",
+              "w": [
+                "tup-banquet",
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "香酥绵糯",
+              "w": [
+                "zh-wikipedia",
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "汁浓味重",
+              "w": [
+                "zh-wikipedia",
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "糟",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "轻油",
+              "w": [
+                "zh-wikipedia",
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "焖",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "熘",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "烧",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "煮",
+              "w": [
+                "tup-banquet"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "item": "gi:2000-3-1",
+              "en": "Shaoxing rice wine",
+              "w": [
+                "zh-wikipedia",
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        },
+        "wenzhou": {
+          "area": [
+            "cn:330300"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第45页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "浙菜"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "清鲜",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "轻油",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "zh": "轻芡",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "zh": "重刀工",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "hunan": {
+      "area": [
+        "cn:430000"
+      ],
+      "refs": [
+        {
+          "w": "tup-banquet",
+          "loc": "第44至45页"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "湘菜"
+        }
+      ],
+      "tastes": [
+        {
+          "zh": "酸辣",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "腊香",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "煨",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "炖",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "蒸",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "炒",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "腊",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "kind": "chilli",
+          "w": [
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "bean-paste",
+          "zh": "剁辣椒",
+          "en": "Chopped salted chillies",
+          "w": [
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "item": "gi:640-997",
+          "en": "Hunan lotus seeds",
+          "w": [
+            "tup-banquet"
+          ]
+        },
+        {
+          "kind": "softshell-turtle",
+          "w": [
+            "tup-banquet"
+          ]
+        }
+      ],
+      "branches": {
+        "xiangjiang": {
+          "area": [
+            "cn:430100",
+            "cn:430300",
+            "cn:430400",
+            "cn:430200"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第44至45页"
+            },
+            {
+              "w": "ecph-cuisine",
+              "loc": "第242页"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "鲜香",
+              "w": [
+                "tup-banquet",
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "酸辣",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "软嫩",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "煨",
+              "w": [
+                "tup-banquet",
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "腊",
+              "w": [
+                "tup-banquet",
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "炖",
+              "w": [
+                "tup-banquet",
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "蒸",
+              "w": [
+                "tup-banquet",
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "炒",
+              "w": [
+                "tup-banquet",
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        },
+        "dongting": {
+          "area": [
+            "cn:430600",
+            "cn:430700",
+            "cn:430900",
+            "cn:430821"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第45页"
+            },
+            {
+              "w": "ecph-cuisine",
+              "loc": "第242页"
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "烧",
+              "w": [
+                "tup-banquet",
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "蒸",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "腊",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "softshell-turtle",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "item": "gi:640-997",
+              "en": "Hunan lotus seeds",
+              "w": [
+                "tup-banquet"
+              ]
+            }
+          ]
+        },
+        "xiangxi": {
+          "peoples": [
+            "tujia",
+            "miao"
+          ],
+          "area": [
+            "cn:433100",
+            "cn:430800",
+            "cn:430726",
+            "cn:431222",
+            "cn:431226",
+            "cn:420000",
+            "cn:500000",
+            "cn:520602",
+            "cn:520621",
+            "cn:520624",
+            "cn:520625",
+            "cn:520626",
+            "cn:520627",
+            "cn:520628",
+            "cn:520325",
+            "cn:520326"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第45页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "湘菜"
+            },
+            {
+              "w": "ecph-cuisine",
+              "loc": "第242页、第391至392页、第590至591页"
+            }
+          ],
+          "noteLinks": [
+            "qiannan"
+          ],
+          "tastes": [
+            {
+              "zh": "咸香",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "酸辣",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "腌腊",
+              "w": [
+                "tup-banquet",
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "熏",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "pickle",
+              "zh": "酸菜",
+              "en": "Soured vegetables",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "pork",
+              "zh": "腊肉",
+              "en": "Cured pork",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "chilli",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "huizhou": {
+      "area": [
+        "cn:341000",
+        "cn:341824",
+        "cn:361130"
+      ],
+      "refs": [
+        {
+          "w": "ich-national",
+          "loc": "Ⅷ-270"
+        },
+        {
+          "w": "tup-banquet",
+          "loc": "第46页"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "徽菜"
+        }
+      ],
+      "tastes": [
+        {
+          "zh": "重油",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "重色",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "烧",
+          "w": [
+            "ich-national",
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "炖",
+          "w": [
+            "ich-national",
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "蒸",
+          "w": [
+            "ich-national",
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "重火功",
+          "w": [
+            "ich-national",
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "熏",
+          "w": [
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "kind": "pork",
+          "zh": "火腿",
+          "en": "Ham",
+          "w": [
+            "ich-national",
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "sugar",
+          "zh": "冰糖",
+          "en": "Rock sugar",
+          "w": [
+            "ich-national",
+            "tup-banquet"
+          ]
+        },
+        {
+          "kind": "softshell-turtle",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "mandarin-fish",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "bamboo",
+          "w": [
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "shiitake",
+          "w": [
+            "zh-wikipedia"
+          ]
+        }
+      ]
+    },
+    "anhui": {
+      "area": [
+        "cn:340000",
+        "cn:361130"
+      ],
+      "refs": [
+        {
+          "w": "tup-banquet",
+          "loc": "第46页"
+        },
+        {
+          "w": "ecph-cuisine",
+          "loc": "第2至3页"
+        }
+      ],
+      "tastes": [
+        {
+          "zh": "重油",
+          "w": [
+            "tup-banquet"
+          ]
+        },
+        {
+          "zh": "重色",
+          "w": [
+            "tup-banquet"
+          ]
+        },
+        {
+          "zh": "咸鲜微甜",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "烧",
+          "w": [
+            "tup-banquet",
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "炖",
+          "w": [
+            "tup-banquet",
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "蒸",
+          "w": [
+            "tup-banquet",
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "重火功",
+          "w": [
+            "tup-banquet",
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "熏",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "kind": "softshell-turtle",
+          "w": [
+            "tup-banquet"
+          ]
+        },
+        {
+          "kind": "mandarin-fish",
+          "w": [
+            "tup-banquet"
+          ]
+        }
+      ],
+      "branches": {
+        "yanjiang": {
+          "area": [
+            "cn:340200",
+            "cn:340700",
+            "cn:341700",
+            "cn:340800",
+            "cn:340181",
+            "cn:340124",
+            "cn:340522",
+            "cn:340523",
+            "cn:341800"
+          ],
+          "except": [
+            "cn:341824"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第46页"
+            },
+            {
+              "w": "ecph-cuisine",
+              "loc": "第2页"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "酥嫩",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "鲜醇",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "清爽",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "浓香",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "咸鲜微甜",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "红烧",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "清蒸",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "烟熏",
+              "w": [
+                "tup-banquet"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "sugar",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        },
+        "huaibei": {
+          "area": [
+            "cn:340300",
+            "cn:341300",
+            "cn:340406",
+            "cn:340421",
+            "cn:341200",
+            "cn:340600",
+            "cn:341600"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第46页"
+            },
+            {
+              "w": "jindun-nanbei",
+              "loc": "第567页"
+            },
+            {
+              "w": "ecph-cuisine",
+              "loc": "第2页"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "酥脆",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "咸鲜",
+              "w": [
+                "tup-banquet",
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "爽口",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "辣",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "烧",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "炸",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "熘",
+              "w": [
+                "tup-banquet"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "coriander",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "chilli",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "ginger",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "anise-cassia",
+              "zh": "八角",
+              "en": "Star anise",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "jiangsu": {
+      "area": [
+        "cn:320000"
+      ],
+      "refs": [
+        {
+          "w": "tup-banquet",
+          "loc": "第43至44页"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "苏菜"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "淮扬菜"
+        }
+      ],
+      "tastes": [
+        {
+          "zh": "清鲜",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "咸甜适中",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "炖",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "焖",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "煨",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "焐",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "吊汤",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "kind": "mitten-crab",
+          "w": [
+            "tup-banquet"
+          ]
+        },
+        {
+          "kind": "shrimp",
+          "w": [
+            "tup-banquet"
+          ]
+        },
+        {
+          "kind": "mandarin-fish",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "icefish",
+          "w": [
+            "tup-banquet"
+          ]
+        },
+        {
+          "kind": "duck",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "other-freshwater-fish",
+          "zh": "黄鳝",
+          "en": "Swamp eels",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "branches": {
+        "jinling": {
+          "area": [
+            "cn:320100"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第44页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "苏菜"
+            },
+            {
+              "w": "ecph-cuisine",
+              "loc": "第282页"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "醇和",
+              "w": [
+                "tup-banquet",
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "焖",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "炖",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "烤",
+              "w": [
+                "tup-banquet"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "duck",
+              "w": [
+                "tup-banquet",
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        },
+        "suxi": {
+          "area": [
+            "cn:320500",
+            "cn:320200",
+            "cn:320400"
+          ],
+          "except": [
+            "cn:320481"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第44页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "苏菜"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "偏甜",
+              "w": [
+                "zh-wikipedia"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "炸",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "熘",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "蒸",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "烧",
+              "w": [
+                "tup-banquet"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "mitten-crab",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "kind": "icefish",
+              "w": [
+                "tup-banquet"
+              ]
+            }
+          ]
+        },
+        "xuhai": {
+          "area": [
+            "cn:320300",
+            "cn:320700",
+            "cn:321300"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第44页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "苏菜"
+            },
+            {
+              "w": "ecph-cuisine",
+              "loc": "第282页"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "咸鲜",
+              "w": [
+                "tup-banquet",
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "炖",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "爆",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "烧",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "熘",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "炸",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "蒸",
+              "w": [
+                "tup-banquet"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "dongbei": {
+      "area": [
+        "cn:210000",
+        "cn:220000",
+        "cn:230000",
+        "cn:150700",
+        "cn:152200",
+        "cn:150500",
+        "cn:150400"
+      ],
+      "refs": [
+        {
+          "w": "zh-wikipedia",
+          "loc": "东北菜"
+        },
+        {
+          "w": "tup-banquet",
+          "loc": "第47页"
+        },
+        {
+          "w": "cfep-heilongjiang",
+          "loc": "第2至5页、第111页、第239页"
+        },
+        {
+          "w": "cfep-liaoning",
+          "loc": "第5页、第12页、第244页"
+        }
+      ],
+      "ingredients": [
+        {
+          "kind": "pickle",
+          "zh": "酸菜",
+          "en": "Pickled Chinese cabbage",
+          "w": [
+            "cfep-heilongjiang",
+            "cfep-liaoning",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "farmed-mushroom",
+          "zh": "猴头菇",
+          "en": "Lion's mane mushrooms",
+          "w": [
+            "cfep-heilongjiang",
+            "cfep-liaoning"
+          ]
+        },
+        {
+          "item": "gi:677-5",
+          "en": "Yichun hazel mushrooms",
+          "w": [
+            "cfep-heilongjiang",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "branches": {
+        "longjiang": {
+          "area": [
+            "cn:230000"
+          ],
+          "except": [
+            "cn:232761"
+          ],
+          "refs": [
+            {
+              "w": "cfep-heilongjiang",
+              "loc": "第1至9页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "龙江菜"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "香醇",
+              "w": [
+                "cfep-heilongjiang"
+              ]
+            },
+            {
+              "zh": "鲜嫩",
+              "w": [
+                "cfep-heilongjiang"
+              ]
+            },
+            {
+              "zh": "爽润",
+              "w": [
+                "cfep-heilongjiang"
+              ]
+            },
+            {
+              "zh": "咸淡相宜",
+              "w": [
+                "cfep-heilongjiang"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "烧",
+              "w": [
+                "cfep-heilongjiang"
+              ]
+            },
+            {
+              "zh": "烤",
+              "w": [
+                "cfep-heilongjiang"
+              ]
+            },
+            {
+              "zh": "炖",
+              "w": [
+                "cfep-heilongjiang"
+              ]
+            },
+            {
+              "zh": "焖",
+              "w": [
+                "cfep-heilongjiang"
+              ]
+            },
+            {
+              "zh": "煨",
+              "w": [
+                "cfep-heilongjiang"
+              ]
+            },
+            {
+              "zh": "扒",
+              "w": [
+                "cfep-heilongjiang"
+              ]
+            },
+            {
+              "zh": "蒸",
+              "w": [
+                "cfep-heilongjiang"
+              ]
+            },
+            {
+              "zh": "熘",
+              "w": [
+                "cfep-heilongjiang"
+              ]
+            },
+            {
+              "zh": "炒",
+              "w": [
+                "cfep-heilongjiang"
+              ]
+            },
+            {
+              "zh": "汆",
+              "w": [
+                "cfep-heilongjiang"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "item": "gi:2017-39-10",
+              "en": "Hailin lion's mane mushrooms",
+              "w": [
+                "cfep-heilongjiang"
+              ]
+            },
+            {
+              "item": "gi:640-202",
+              "en": "Xingkai Lake topmouth culter",
+              "w": [
+                "cfep-heilongjiang"
+              ]
+            },
+            {
+              "item": "gi:640-221",
+              "en": "Fuyuan mandarin fish",
+              "w": [
+                "cfep-heilongjiang"
+              ]
+            },
+            {
+              "item": "gi:640-211",
+              "en": "Fuyuan chum salmon",
+              "w": [
+                "cfep-heilongjiang"
+              ]
+            }
+          ]
+        },
+        "jilin": {
+          "area": [
+            "cn:220000"
+          ],
+          "refs": [
+            {
+              "w": "ecph-cuisine",
+              "loc": "第274至275页"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "辣",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "油重",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "偏咸",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "㸆",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "扒",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "炖",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "煮",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "wild-mushroom",
+              "zh": "松茸",
+              "en": "Matsutake",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "farmed-mushroom",
+              "zh": "猴头菇",
+              "en": "Lion's mane mushrooms",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "wild-vegetable",
+              "zh": "蕨菜",
+              "en": "Bracken fiddleheads",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        },
+        "korean": {
+          "peoples": [
+            "korean"
+          ],
+          "area": [
+            "cn:220000"
+          ],
+          "refs": [
+            {
+              "w": "ecph-cuisine",
+              "loc": "第76至77页、第275页、第743页"
+            }
+          ],
+          "noteLinks": [
+            "jilin"
+          ],
+          "tastes": [
+            {
+              "zh": "麻辣香",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "生拌",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "明烤",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "腌渍",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "汤煮",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "marine-fish",
+              "zh": "明太鱼",
+              "en": "Pollock",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "beef",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "item": "gi:2006-220-1",
+              "en": "Yanbian rice",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "beijing": {
+      "area": [
+        "cn:110000"
+      ],
+      "refs": [
+        {
+          "w": "tup-banquet",
+          "loc": "第46页"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "京菜"
+        }
+      ],
+      "tastes": [
+        {
+          "zh": "酥脆",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "鲜嫩",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "爆",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "烤",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "涮",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "熘",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "扒",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "kind": "duck",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "sheep",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        }
+      ]
+    },
+    "hebei": {
+      "area": [
+        "cn:130000"
+      ],
+      "refs": [
+        {
+          "w": "tup-banquet",
+          "loc": "第47页"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "河北菜"
+        },
+        {
+          "w": "ecph-cuisine",
+          "loc": "第221至222页"
+        }
+      ],
+      "tastes": [
+        {
+          "zh": "咸鲜",
+          "w": [
+            "zh-wikipedia",
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "醇香",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "熘",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia",
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "炒",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia",
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "kind": "wild-mushroom",
+          "zh": "张家口口蘑",
+          "en": "Zhangjiakou mushrooms",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "item": "gi:2006-222-1",
+          "en": "Jingdong chestnuts",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "shrimp",
+          "zh": "对虾",
+          "en": "Prawns",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "item": "gi:2010-162-1",
+          "en": "Wangdu chillies",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "item": "gi:2009-108-1",
+          "en": "Yongnian garlic",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "item": "gi:2005-123-1",
+          "en": "Shexian Sichuan pepper",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "item": "agi:00756",
+          "zh": "隆尧鸡腿葱",
+          "en": "Longyao Chinese onions",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "branches": {
+        "jizhongnan": {
+          "area": [
+            "cn:130600",
+            "cn:130100",
+            "cn:131100",
+            "cn:130500",
+            "cn:130400"
+          ],
+          "refs": [
+            {
+              "w": "ich-national",
+              "loc": "Ⅷ-205"
+            },
+            {
+              "w": "tup-banquet",
+              "loc": "第47页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "河北菜"
+            },
+            {
+              "w": "ecph-cuisine",
+              "loc": "第221至222页"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "咸鲜",
+              "w": [
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "zh": "重色",
+              "w": [
+                "tup-banquet",
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "味香",
+              "w": [
+                "tup-banquet",
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "炒",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "zh": "熘",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "zh": "爆",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "zh": "套汤",
+              "w": [
+                "tup-banquet",
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "crucian",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "softshell-turtle",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "shrimp",
+              "zh": "青虾",
+              "en": "River shrimp",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "mitten-crab",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "item": "gi:2011-99-2",
+              "zh": "白洋淀松花蛋",
+              "en": "Baiyangdian century eggs",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        },
+        "saiwai": {
+          "area": [
+            "cn:130800",
+            "cn:130700",
+            "cn:130321"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第47页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "河北菜"
+            },
+            {
+              "w": "ecph-cuisine",
+              "loc": "第222页"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "香酥",
+              "w": [
+                "tup-banquet",
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "咸鲜",
+              "w": [
+                "tup-banquet",
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "炸",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "zh": "烤",
+              "w": [
+                "tup-banquet",
+                "zh-wikipedia"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "chicken",
+              "w": [
+                "tup-banquet",
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "duck",
+              "w": [
+                "tup-banquet",
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "wild-mushroom",
+              "zh": "张家口口蘑",
+              "en": "Zhangjiakou mushrooms",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        },
+        "jingdong": {
+          "area": [
+            "cn:130200",
+            "cn:130300",
+            "cn:130900"
+          ],
+          "except": [
+            "cn:130321"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第47页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "河北菜"
+            },
+            {
+              "w": "ecph-cuisine",
+              "loc": "第222页"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "清鲜",
+              "w": [
+                "zh-wikipedia",
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "清淡",
+              "w": [
+                "tup-banquet"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "炸",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "熘",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "爆",
+              "w": [
+                "tup-banquet"
+              ]
+            },
+            {
+              "zh": "扒",
+              "w": [
+                "tup-banquet"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "shrimp",
+              "zh": "对虾",
+              "en": "Prawns",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "item": "gi:2006-222-1",
+              "en": "Jingdong chestnuts",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "shanxi": {
+      "area": [
+        "cn:140000"
+      ],
+      "refs": [
+        {
+          "w": "dadi-sanjin",
+          "loc": "第1至2页"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "山西菜"
+        }
+      ],
+      "tastes": [
+        {
+          "zh": "咸香",
+          "w": [
+            "dadi-sanjin",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "酸",
+          "w": [
+            "dadi-sanjin",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "烧",
+          "w": [
+            "dadi-sanjin",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "炒",
+          "w": [
+            "dadi-sanjin",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "熘",
+          "w": [
+            "dadi-sanjin",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "煨",
+          "w": [
+            "dadi-sanjin",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "item": "gi:2004-104-1",
+          "en": "Shanxi aged vinegar",
+          "w": [
+            "dadi-sanjin"
+          ]
+        },
+        {
+          "kind": "sheep",
+          "w": [
+            "dadi-sanjin",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "branches": {
+        "jinzhong": {
+          "area": [
+            "cn:140100",
+            "cn:140700",
+            "cn:141182",
+            "cn:141181",
+            "cn:141121",
+            "cn:141122",
+            "cn:140321",
+            "cn:140322"
+          ],
+          "refs": [
+            {
+              "w": "dadi-sanjin",
+              "loc": "第2页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "山西菜"
+            },
+            {
+              "w": "ecph-cuisine",
+              "loc": "第498页"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "咸",
+              "w": [
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "zh": "酸甜",
+              "w": [
+                "zh-wikipedia",
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "重油",
+              "w": [
+                "zh-wikipedia"
+              ]
+            }
+          ]
+        },
+        "jinnan": {
+          "area": [
+            "cn:141000",
+            "cn:140800"
+          ],
+          "refs": [
+            {
+              "w": "dadi-sanjin",
+              "loc": "第2页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "山西菜"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "偏辣",
+              "w": [
+                "dadi-sanjin",
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "zh": "甜",
+              "w": [
+                "dadi-sanjin",
+                "zh-wikipedia"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "熘",
+              "w": [
+                "dadi-sanjin",
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "zh": "炒",
+              "w": [
+                "dadi-sanjin",
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "zh": "汆",
+              "w": [
+                "dadi-sanjin",
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "zh": "烩",
+              "w": [
+                "dadi-sanjin",
+                "zh-wikipedia"
+              ]
+            }
+          ]
+        },
+        "jindongnan": {
+          "area": [
+            "cn:140400",
+            "cn:140500"
+          ],
+          "refs": [
+            {
+              "w": "dadi-sanjin",
+              "loc": "第2页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "山西菜"
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "熏",
+              "w": [
+                "dadi-sanjin",
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "zh": "卤",
+              "w": [
+                "dadi-sanjin",
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "zh": "焖",
+              "w": [
+                "dadi-sanjin",
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "zh": "烧",
+              "w": [
+                "dadi-sanjin",
+                "zh-wikipedia"
+              ]
+            }
+          ]
+        },
+        "jinbei": {
+          "area": [
+            "cn:140200",
+            "cn:140600",
+            "cn:140900"
+          ],
+          "refs": [
+            {
+              "w": "dadi-sanjin",
+              "loc": "第2页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "山西菜"
+            },
+            {
+              "w": "ecph-cuisine",
+              "loc": "第499页"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "咸香",
+              "w": [
+                "dadi-sanjin",
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "zh": "重油",
+              "w": [
+                "dadi-sanjin",
+                "zh-wikipedia",
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "烧",
+              "w": [
+                "dadi-sanjin",
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "炖",
+              "w": [
+                "dadi-sanjin",
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "烤",
+              "w": [
+                "dadi-sanjin"
+              ]
+            },
+            {
+              "zh": "涮",
+              "w": [
+                "dadi-sanjin"
+              ]
+            },
+            {
+              "zh": "蒸",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "焖",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "sheep",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "liaoning": {
+      "area": [
+        "cn:210000"
+      ],
+      "refs": [
+        {
+          "w": "ich-national",
+          "loc": "Ⅷ-227"
+        },
+        {
+          "w": "tup-banquet",
+          "loc": "第47页"
+        },
+        {
+          "w": "cfep-liaoning",
+          "loc": "第1至7页"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "辽菜"
+        },
+        {
+          "w": "ecph-cuisine",
+          "loc": "第338至339页"
+        }
+      ],
+      "also": [
+        "heritage:VIII-227:210100"
+      ],
+      "tastes": [
+        {
+          "zh": "一菜多味",
+          "w": [
+            "ich-national",
+            "tup-banquet"
+          ]
+        },
+        {
+          "zh": "咸甜分明",
+          "w": [
+            "ich-national",
+            "tup-banquet"
+          ]
+        },
+        {
+          "zh": "酥烂香脆",
+          "w": [
+            "ich-national",
+            "tup-banquet"
+          ]
+        },
+        {
+          "zh": "咸鲜",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "味浓",
+          "w": [
+            "tup-banquet",
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "扒",
+          "w": [
+            "ich-national",
+            "tup-banquet",
+            "cfep-liaoning",
+            "zh-wikipedia",
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "炸",
+          "w": [
+            "ich-national",
+            "tup-banquet",
+            "cfep-liaoning"
+          ]
+        },
+        {
+          "zh": "熘",
+          "w": [
+            "ich-national",
+            "cfep-liaoning",
+            "zh-wikipedia",
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "烧",
+          "w": [
+            "ich-national",
+            "cfep-liaoning",
+            "zh-wikipedia",
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "炖",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "㸆",
+          "w": [
+            "tup-banquet",
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "item": "gi:2005-167-1",
+          "en": "Dalian sea cucumbers",
+          "w": [
+            "cfep-liaoning",
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "item": "gi:2005-168-1",
+          "en": "Dalian abalone",
+          "w": [
+            "cfep-liaoning",
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "shrimp",
+          "zh": "对虾",
+          "en": "Prawns",
+          "w": [
+            "cfep-liaoning",
+            "ecph-cuisine"
+          ]
+        }
+      ]
+    },
+    "shanghai": {
+      "area": [
+        "cn:310000"
+      ],
+      "refs": [
+        {
+          "w": "ich-national",
+          "loc": "Ⅷ-230"
+        },
+        {
+          "w": "tup-banquet",
+          "loc": "第47页"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "上海菜"
+        }
+      ],
+      "tastes": [
+        {
+          "zh": "浓油赤酱",
+          "w": [
+            "ich-national",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "糖重",
+          "w": [
+            "ich-national",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "红烧",
+          "w": [
+            "ich-national",
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "糟",
+          "w": [
+            "ich-national",
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "煨",
+          "w": [
+            "ich-national",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "kind": "huangjiu",
+          "zh": "香糟",
+          "en": "Fragrant wine lees",
+          "w": [
+            "ich-national"
+          ]
+        }
+      ]
+    },
+    "henan": {
+      "area": [
+        "cn:410000"
+      ],
+      "refs": [
+        {
+          "w": "ich-national",
+          "loc": "Ⅷ-173"
+        },
+        {
+          "w": "tup-banquet",
+          "loc": "第47页"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "豫菜"
+        },
+        {
+          "w": "ecph-cuisine",
+          "loc": "第222至223页"
+        }
+      ],
+      "tastes": [
+        {
+          "zh": "咸鲜",
+          "w": [
+            "tup-banquet",
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "扒",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia",
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "烧烤",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "抓炒",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "item": "gi:646-414",
+          "zh": "黄河鲤鱼",
+          "en": "Yellow River carp",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia",
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "item": "gi:646-395",
+          "en": "Qihe River crucian carp",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "item": "gi:2002-43-1",
+          "zh": "南阳黄牛",
+          "en": "Nanyang beef",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "item": "gi:2006-123-1",
+          "en": "Gushi chicken",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "farmed-mushroom",
+          "zh": "猴头菇",
+          "en": "Lion's mane mushrooms",
+          "w": [
+            "tup-banquet",
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "branches": {
+        "yudong": {
+          "area": [
+            "cn:410200",
+            "cn:411400",
+            "cn:411600"
+          ],
+          "refs": [
+            {
+              "w": "zh-wikipedia",
+              "loc": "豫菜"
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "扒",
+              "w": [
+                "zh-wikipedia"
+              ]
+            }
+          ]
+        },
+        "yuxi": {
+          "area": [
+            "cn:410300",
+            "cn:411200"
+          ],
+          "refs": [
+            {
+              "w": "zh-wikipedia",
+              "loc": "豫菜"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "稍偏酸",
+              "w": [
+                "zh-wikipedia"
+              ]
+            }
+          ]
+        },
+        "yunan": {
+          "area": [
+            "cn:411500",
+            "cn:411700"
+          ],
+          "refs": [
+            {
+              "w": "zh-wikipedia",
+              "loc": "豫菜"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "稍偏辣",
+              "w": [
+                "zh-wikipedia"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "炖",
+              "w": [
+                "zh-wikipedia"
+              ]
+            }
+          ]
+        },
+        "yubei": {
+          "area": [
+            "cn:410500",
+            "cn:410600",
+            "cn:410900",
+            "cn:410700",
+            "cn:410800",
+            "cn:419001"
+          ],
+          "refs": [
+            {
+              "w": "zh-wikipedia",
+              "loc": "豫菜"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "稍重",
+              "w": [
+                "zh-wikipedia"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "熏",
+              "w": [
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "zh": "卤",
+              "w": [
+                "zh-wikipedia"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "hubei": {
+      "area": [
+        "cn:420000"
+      ],
+      "refs": [
+        {
+          "w": "tup-banquet",
+          "loc": "第46页"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "楚菜"
+        }
+      ],
+      "tastes": [
+        {
+          "zh": "汁浓",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "蒸",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "煨",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "烧",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "炸",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "炒",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "kind": "other-freshwater-fish",
+          "zh": "武昌鱼",
+          "en": "Wuchang bream",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "catfish",
+          "zh": "鮰鱼",
+          "en": "Longsnout catfish",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "item": "gi:646-506",
+          "en": "Hongshan flowering stalks",
+          "w": [
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "branches": {
+        "hanmian": {
+          "area": [
+            "cn:420100",
+            "cn:429004",
+            "cn:420900"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第46页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "楚菜"
+            },
+            {
+              "w": "ecph-cuisine",
+              "loc": "第241页"
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "蒸",
+              "w": [
+                "zh-wikipedia",
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "煨汤",
+              "w": [
+                "zh-wikipedia",
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "烧",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        },
+        "jingnan": {
+          "area": [
+            "cn:421000",
+            "cn:420500",
+            "cn:420800",
+            "cn:429005",
+            "cn:429006"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第46页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "楚菜"
+            },
+            {
+              "w": "ecph-cuisine",
+              "loc": "第241页"
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "烧",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "炖",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        },
+        "xiangyun": {
+          "area": [
+            "cn:420600",
+            "cn:420300",
+            "cn:421300"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第46页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "楚菜"
+            },
+            {
+              "w": "ecph-cuisine",
+              "loc": "第241页"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "偏辣",
+              "w": [
+                "zh-wikipedia"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "红扒",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "熘",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "炒",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        },
+        "edongnan": {
+          "area": [
+            "cn:420700",
+            "cn:421100",
+            "cn:420200",
+            "cn:421200"
+          ],
+          "refs": [
+            {
+              "w": "tup-banquet",
+              "loc": "第46页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "楚菜"
+            },
+            {
+              "w": "ecph-cuisine",
+              "loc": "第241页"
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "烧",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "炸",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "yunnan": {
+      "area": [
+        "cn:530000"
+      ],
+      "refs": [
+        {
+          "w": "tup-banquet",
+          "loc": "第47页"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "滇菜"
+        },
+        {
+          "w": "cfep-yunnan",
+          "loc": "第1至5页"
+        },
+        {
+          "w": "dadi-dianqian",
+          "loc": "第1页"
+        }
+      ],
+      "tastes": [
+        {
+          "zh": "鲜嫩回甜",
+          "w": [
+            "cfep-yunnan",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "酸辣微麻",
+          "w": [
+            "cfep-yunnan",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "蒸",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia",
+            "cfep-yunnan"
+          ]
+        },
+        {
+          "zh": "炖",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia",
+            "cfep-yunnan"
+          ]
+        },
+        {
+          "zh": "卤",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia",
+            "cfep-yunnan"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "kind": "wild-mushroom",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia",
+            "cfep-yunnan"
+          ]
+        },
+        {
+          "kind": "other-flower",
+          "zh": "食用鲜花",
+          "en": "Edible flowers",
+          "w": [
+            "tup-banquet",
+            "zh-wikipedia",
+            "cfep-yunnan"
+          ]
+        },
+        {
+          "item": "gi:2001-34-1",
+          "en": "Xuanwei ham",
+          "w": [
+            "dadi-dianqian"
+          ]
+        }
+      ],
+      "branches": {
+        "diandongbei": {
+          "area": [
+            "cn:530600",
+            "cn:530113"
+          ],
+          "refs": [
+            {
+              "w": "cfep-yunnan",
+              "loc": "第3页"
+            }
+          ]
+        },
+        "diannan": {
+          "area": [
+            "cn:530400",
+            "cn:532500"
+          ],
+          "refs": [
+            {
+              "w": "cfep-yunnan",
+              "loc": "第3页"
+            }
+          ]
+        },
+        "dianxibei": {
+          "peoples": [
+            "others"
+          ],
+          "area": [
+            "cn:532900",
+            "cn:530700",
+            "cn:533300",
+            "cn:533400"
+          ],
+          "refs": [
+            {
+              "w": "ecph-cuisine",
+              "loc": "第20至22页、第130至131页、第333至335页、第399至400页、第412至413页、第452至453页、第716至717页"
+            },
+            {
+              "w": "cfep-yunnan",
+              "loc": "第3页、第111页、第137至138页、第247至249页"
+            }
+          ],
+          "noteLinks": [
+            "dianxinan",
+            "yi"
+          ],
+          "tastes": [
+            {
+              "zh": "酸辣",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "甜",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "煮",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "蒸",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "烤",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "腌腊",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "cheese",
+              "zh": "乳扇",
+              "en": "Rushan cheese",
+              "w": [
+                "ecph-cuisine",
+                "cfep-yunnan"
+              ]
+            },
+            {
+              "kind": "butter",
+              "zh": "酥油",
+              "en": "Tibetan butter",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "pork",
+              "zh": "琵琶猪",
+              "en": "Pipa pork (whole cured pig)",
+              "w": [
+                "ecph-cuisine",
+                "cfep-yunnan"
+              ]
+            },
+            {
+              "kind": "buckwheat",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "barley",
+              "zh": "青稞",
+              "en": "Highland barley",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        },
+        "dianxinan": {
+          "peoples": [
+            "hani"
+          ],
+          "others": [
+            "cn:533100",
+            "cn:530900",
+            "cn:530800",
+            "cn:532800"
+          ],
+          "area": [
+            "cn:533100",
+            "cn:530900",
+            "cn:530800",
+            "cn:532800",
+            "cn:532500",
+            "cn:530400"
+          ],
+          "refs": [
+            {
+              "w": "ecph-cuisine",
+              "loc": "第1至2页、第48至49页、第102至104页、第112至113页、第207至209页、第272至274页、第296至297页、第315至316页、第596至598页、第716至717页"
+            },
+            {
+              "w": "cfep-yunnan",
+              "loc": "第3页、第26页、第82页、第247至249页"
+            }
+          ],
+          "noteLinks": [
+            "dianxibei",
+            "yi"
+          ],
+          "tastes": [
+            {
+              "zh": "酸辣",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "糯香",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "烤",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "舂",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "凉拌",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "腌",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "rice",
+              "zh": "糯米",
+              "en": "Glutinous rice",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "pickle",
+              "zh": "酸笋",
+              "en": "Sour bamboo shoots",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "other-spice",
+              "zh": "香茅草",
+              "en": "Lemongrass",
+              "w": [
+                "ecph-cuisine",
+                "cfep-yunnan"
+              ]
+            },
+            {
+              "kind": "douchi",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "chilli",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        },
+        "yi": {
+          "peoples": [
+            "yi"
+          ],
+          "area": [
+            "cn:530000",
+            "cn:510000",
+            "cn:520000"
+          ],
+          "refs": [
+            {
+              "w": "ecph-cuisine",
+              "loc": "第594页、第683至684页、第743页"
+            },
+            {
+              "w": "cfep-yunnan",
+              "loc": "第3页"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "咸",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "香",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "麻",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "辣",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "煮",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "烤",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "炸",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "buckwheat",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "pork",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "item": "gi:625-67",
+              "en": "Shilin rubing goat cheese",
+              "w": [
+                "ecph-cuisine",
+                "cfep-yunnan"
+              ]
+            },
+            {
+              "kind": "pickle",
+              "zh": "酸菜",
+              "en": "Soured vegetables",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "guizhou": {
+      "area": [
+        "cn:520000"
+      ],
+      "refs": [
+        {
+          "w": "ecph-cuisine",
+          "loc": "第196至197页"
+        },
+        {
+          "w": "dadi-dianqian",
+          "loc": "第1至2页、第9页、第141至143页"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "黔菜"
+        }
+      ],
+      "tastes": [
+        {
+          "zh": "酸辣香鲜",
+          "w": [
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "醇厚浓郁",
+          "w": [
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "蒸",
+          "w": [
+            "ecph-cuisine",
+            "dadi-dianqian",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "炖",
+          "w": [
+            "ecph-cuisine",
+            "dadi-dianqian",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "炒",
+          "w": [
+            "ecph-cuisine",
+            "dadi-dianqian",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "酿",
+          "w": [
+            "ecph-cuisine",
+            "dadi-dianqian",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "item": "gi:2013-167-10",
+          "en": "Dushan salted pickled greens",
+          "w": [
+            "ecph-cuisine",
+            "dadi-dianqian"
+          ]
+        },
+        {
+          "kind": "bean-paste",
+          "zh": "糍粑辣椒",
+          "en": "Pounded chilli paste",
+          "w": [
+            "dadi-dianqian"
+          ]
+        },
+        {
+          "item": "gi:637-18",
+          "en": "Zhenyuan aged daocai",
+          "w": [
+            "ecph-cuisine",
+            "dadi-dianqian"
+          ]
+        },
+        {
+          "item": "gi:2015-96-15",
+          "en": "Chishui sun-brewed vinegar",
+          "w": [
+            "ecph-cuisine",
+            "dadi-dianqian"
+          ]
+        }
+      ],
+      "branches": {
+        "guiyang": {
+          "area": [
+            "cn:520100",
+            "cn:520400"
+          ],
+          "refs": [
+            {
+              "w": "ecph-cuisine",
+              "loc": "第197页"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "辣香",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        },
+        "qianbei": {
+          "area": [
+            "cn:520300"
+          ],
+          "refs": [
+            {
+              "w": "ecph-cuisine",
+              "loc": "第197页"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "辣香",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "麻辣",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "咸鲜",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        },
+        "qiannan": {
+          "peoples": [
+            "miao",
+            "dong"
+          ],
+          "area": [
+            "cn:520000",
+            "cn:430000",
+            "cn:450000"
+          ],
+          "except": [
+            "cn:520204",
+            "cn:520525",
+            "cn:433100",
+            "cn:430800",
+            "cn:430726",
+            "cn:431222",
+            "cn:431226",
+            "cn:520602",
+            "cn:520621",
+            "cn:520624",
+            "cn:520625",
+            "cn:520626",
+            "cn:520627",
+            "cn:520628",
+            "cn:520325",
+            "cn:520326"
+          ],
+          "others": [
+            "cn:522600",
+            "cn:522700",
+            "cn:522300",
+            "cn:520423",
+            "cn:520424",
+            "cn:520425"
+          ],
+          "refs": [
+            {
+              "w": "ecph-cuisine",
+              "loc": "第125页、第197页、第391至392页"
+            }
+          ],
+          "noteLinks": [
+            "xiangxi"
+          ],
+          "tastes": [
+            {
+              "zh": "酸辣",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "guangxi": {
+      "area": [
+        "cn:450000"
+      ],
+      "refs": [
+        {
+          "w": "ecph-cuisine",
+          "loc": "第194至195页、第743页"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "广西菜"
+        }
+      ],
+      "tastes": [
+        {
+          "zh": "咸鲜",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "偏酸辣",
+          "w": [
+            "zh-wikipedia",
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "炒",
+          "w": [
+            "zh-wikipedia",
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "炸",
+          "w": [
+            "zh-wikipedia",
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "蒸",
+          "w": [
+            "zh-wikipedia",
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "煎",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "煀",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "灼",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "item": "gi:2005-124-1",
+          "en": "Bama Xiang pig",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "beef",
+          "zh": "环江菜牛",
+          "en": "Huanjiang beef",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "item": "gi:640-1073",
+          "en": "Lipu taro",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "water-chestnut",
+          "zh": "桂林马蹄",
+          "en": "Guilin water chestnuts",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "lotus-root",
+          "zh": "贵港莲藕",
+          "en": "Guigang lotus root",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "octopus",
+          "zh": "廉州鱿鱼",
+          "en": "Lianzhou squid",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "branches": {
+        "guibei": {
+          "area": [
+            "cn:450300",
+            "cn:450200",
+            "cn:451300"
+          ],
+          "refs": [
+            {
+              "w": "ecph-cuisine",
+              "loc": "第195页"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "醇厚",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "辛辣",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "炖",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "扣",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        },
+        "guidongnan": {
+          "area": [
+            "cn:450100",
+            "cn:450400",
+            "cn:450900",
+            "cn:450800",
+            "cn:451100",
+            "cn:451400"
+          ],
+          "refs": [
+            {
+              "w": "ecph-cuisine",
+              "loc": "第195页"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "鲜嫩爽滑",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        },
+        "guibinhai": {
+          "area": [
+            "cn:450500",
+            "cn:450700",
+            "cn:450600"
+          ],
+          "refs": [
+            {
+              "w": "ecph-cuisine",
+              "loc": "第194至195页"
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "oyster",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "shrimp",
+              "zh": "对虾",
+              "en": "Prawns",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "sea-crab",
+              "zh": "青蟹",
+              "en": "Mud crabs",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        },
+        "zhuang": {
+          "peoples": [
+            "zhuang"
+          ],
+          "area": [
+            "cn:450000",
+            "cn:530000",
+            "cn:440000"
+          ],
+          "refs": [
+            {
+              "w": "ecph-cuisine",
+              "loc": "第195页、第763至765页"
+            }
+          ],
+          "noteLinks": [
+            "qiannan"
+          ],
+          "techniques": [
+            {
+              "zh": "煮",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "hainan": {
+      "area": [
+        "cn:460000"
+      ],
+      "refs": [
+        {
+          "w": "ecph-cuisine",
+          "loc": "第211至213页、第743页"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "海南菜"
+        }
+      ],
+      "noteLinks": [
+        "guangdong",
+        "fujian"
+      ],
+      "tastes": [
+        {
+          "zh": "清鲜",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "原汁原味",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "蒸",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "煲",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "炖",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "灼",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "item": "gi:2004-140-1",
+          "zh": "文昌鸡",
+          "en": "Wenchang chicken",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "duck",
+          "zh": "嘉积鸭",
+          "en": "Jiaji duck",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "item": "gi:632-203",
+          "zh": "东山羊",
+          "en": "Dongshan goat",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "item": "gi:2007-205-1",
+          "en": "Hele crabs",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "coconut",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "branches": {
+        "li": {
+          "peoples": [
+            "li"
+          ],
+          "area": [
+            "cn:460000"
+          ],
+          "refs": [
+            {
+              "w": "ecph-cuisine",
+              "loc": "第326至327页"
+            },
+            {
+              "w": "hainan-minorities",
+              "loc": "所列各市县"
+            }
+          ],
+          "ingredients": [
+            {
+              "item": "farm:7-37",
+              "zh": "山兰米",
+              "en": "Shanlan upland rice",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "rice",
+              "zh": "香糯米",
+              "en": "Fragrant glutinous rice",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "jiangxi": {
+      "area": [
+        "cn:360000"
+      ],
+      "except": [
+        "cn:361130"
+      ],
+      "refs": [
+        {
+          "w": "zh-wikipedia",
+          "loc": "赣菜"
+        }
+      ],
+      "tastes": [
+        {
+          "zh": "咸鲜微辣",
+          "w": [
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "油而不腻",
+          "w": [
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "烧",
+          "w": [
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "炒",
+          "w": [
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "炖",
+          "w": [
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "焖",
+          "w": [
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "蒸",
+          "w": [
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "item": "gi:640-630",
+          "en": "Taihe silk chicken",
+          "w": [
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "wild-vegetable",
+          "zh": "藜蒿",
+          "en": "Artemisia selengensis",
+          "w": [
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "icefish",
+          "w": [
+            "zh-wikipedia"
+          ]
+        }
+      ]
+    },
+    "shaanxi": {
+      "area": [
+        "cn:610000"
+      ],
+      "refs": [
+        {
+          "w": "cfep-shaanxi",
+          "loc": "第1至6页"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "陕西菜"
+        }
+      ],
+      "tastes": [
+        {
+          "zh": "鲜香",
+          "w": [
+            "cfep-shaanxi",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "酥烂",
+          "w": [
+            "cfep-shaanxi",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "炒",
+          "w": [
+            "cfep-shaanxi",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "酿",
+          "w": [
+            "cfep-shaanxi",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "蒸",
+          "w": [
+            "cfep-shaanxi",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "炖",
+          "w": [
+            "cfep-shaanxi",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "汆",
+          "w": [
+            "cfep-shaanxi",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "炝",
+          "w": [
+            "cfep-shaanxi",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "烩",
+          "w": [
+            "cfep-shaanxi",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "kind": "chilli",
+          "w": [
+            "cfep-shaanxi",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "sichuan-pepper",
+          "w": [
+            "cfep-shaanxi",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "garlic",
+          "w": [
+            "cfep-shaanxi",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "branches": {
+        "guanzhong": {
+          "area": [
+            "cn:610100",
+            "cn:610200",
+            "cn:610300",
+            "cn:610400",
+            "cn:610500"
+          ],
+          "refs": [
+            {
+              "w": "cfep-shaanxi",
+              "loc": "第4至5页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "陕西菜"
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "炒",
+              "w": [
+                "cfep-shaanxi"
+              ]
+            },
+            {
+              "zh": "炖",
+              "w": [
+                "cfep-shaanxi"
+              ]
+            },
+            {
+              "zh": "煨",
+              "w": [
+                "cfep-shaanxi"
+              ]
+            },
+            {
+              "zh": "烩",
+              "w": [
+                "cfep-shaanxi"
+              ]
+            },
+            {
+              "zh": "炝",
+              "w": [
+                "cfep-shaanxi"
+              ]
+            },
+            {
+              "zh": "汆",
+              "w": [
+                "cfep-shaanxi"
+              ]
+            },
+            {
+              "zh": "酿",
+              "w": [
+                "cfep-shaanxi"
+              ]
+            },
+            {
+              "zh": "蒸",
+              "w": [
+                "cfep-shaanxi"
+              ]
+            }
+          ]
+        },
+        "shanbei": {
+          "area": [
+            "cn:610800",
+            "cn:610600"
+          ],
+          "refs": [
+            {
+              "w": "cfep-shaanxi",
+              "loc": "第5页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "陕西菜"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "鲜香",
+              "w": [
+                "cfep-shaanxi",
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "zh": "酥烂",
+              "w": [
+                "cfep-shaanxi",
+                "zh-wikipedia"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "炖",
+              "w": [
+                "cfep-shaanxi",
+                "zh-wikipedia"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "sheep",
+              "w": [
+                "cfep-shaanxi",
+                "zh-wikipedia"
+              ]
+            }
+          ]
+        },
+        "shannan": {
+          "area": [
+            "cn:610700",
+            "cn:611000",
+            "cn:610900"
+          ],
+          "refs": [
+            {
+              "w": "cfep-shaanxi",
+              "loc": "第5页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "陕西菜"
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "酿",
+              "w": [
+                "cfep-shaanxi",
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "zh": "熏",
+              "w": [
+                "cfep-shaanxi",
+                "zh-wikipedia"
+              ]
+            },
+            {
+              "zh": "炖",
+              "w": [
+                "cfep-shaanxi",
+                "zh-wikipedia"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "tianjin": {
+      "area": [
+        "cn:120000"
+      ],
+      "refs": [
+        {
+          "w": "ecph-cuisine",
+          "loc": "第578至579页、第742页"
+        }
+      ],
+      "tastes": [
+        {
+          "zh": "咸鲜",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "清淡",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "勺扒",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "软熘",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "清炒",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "笃",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "kind": "shrimp",
+          "zh": "对虾",
+          "en": "Prawns",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "icefish",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "mitten-crab",
+          "zh": "紫蟹",
+          "en": "Purple crabs",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "sea-crab",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "chinese-cabbage",
+          "zh": "青麻叶大白菜",
+          "en": "Qingmaye cabbage",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "radish",
+          "zh": "沙窝萝卜",
+          "en": "Shawo radishes",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "item": "gi:2010-17-1",
+          "zh": "天津板栗",
+          "en": "Tianjin chestnuts",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ]
+    },
+    "neimenggu": {
+      "area": [
+        "cn:150000"
+      ],
+      "except": [
+        "cn:150400",
+        "cn:150500",
+        "cn:150700",
+        "cn:152200"
+      ],
+      "refs": [
+        {
+          "w": "ecph-cuisine",
+          "loc": "第404至405页、第743页"
+        }
+      ],
+      "noteLinks": [
+        "dongbei"
+      ],
+      "tastes": [
+        {
+          "zh": "咸鲜",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "胡辣",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "奶香",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "烤",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "煮",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "烧",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "炸",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "kind": "sheep",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "beef",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "cheese",
+          "zh": "奶豆腐",
+          "en": "Milk curd",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "fennel-cumin",
+          "zh": "小茴香",
+          "en": "Fennel",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "item": "gi:687-12",
+          "zh": "河套枸杞",
+          "en": "Hetao goji berries",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "branches": {
+        "mongolian": {
+          "peoples": [
+            "mongol"
+          ],
+          "area": [
+            "cn:150000",
+            "cn:130000",
+            "cn:210000",
+            "cn:230000",
+            "cn:620000",
+            "cn:630000",
+            "cn:650000"
+          ],
+          "refs": [
+            {
+              "w": "ecph-cuisine",
+              "loc": "第372页、第404页、第743页"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "油重",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "味浓",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "奶香",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "煮",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "炖",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "烤",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "炸",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "烧",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "sheep",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "beef",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "cheese",
+              "zh": "奶豆腐",
+              "en": "Milk curd",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "xibei": {
+      "area": [
+        "cn:620000",
+        "cn:630000",
+        "cn:640000"
+      ],
+      "refs": [
+        {
+          "w": "ecph-cuisine",
+          "loc": "第167至168页、第407至408页、第463页、第743页"
+        }
+      ],
+      "noteLinks": [
+        "shaanxi",
+        "xinjiang"
+      ],
+      "tastes": [
+        {
+          "zh": "酸辣",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "醇厚",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "醇浓",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "香",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "咸",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "蒸",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "炸",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "烤",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "焖",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "炖",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "炒",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "烩",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "烧",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "煮",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "kind": "sheep",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "sheep",
+          "zh": "藏羊",
+          "en": "Tibetan mutton",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "yak",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "item": "gi:640-1339",
+          "en": "Lanzhou lily",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "pork",
+          "zh": "陇西火腿",
+          "en": "Longxi ham",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "chinese-chive",
+          "zh": "韭黄",
+          "en": "Yellow chives",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "muskmelon",
+          "zh": "白兰瓜",
+          "en": "Bailan melons",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "carp",
+          "zh": "黄河鲤鱼",
+          "en": "Yellow River carp",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "item": "gi:2004-54-1",
+          "en": "Ningxia goji berries",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "item": "gi:640-1368",
+          "en": "Pengyang chillies",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "garlic",
+          "zh": "紫皮大蒜",
+          "en": "Purple-skinned garlic",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "silverweed",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "branches": {
+        "halal": {
+          "peoples": [
+            "hui",
+            "dongxiang",
+            "salar",
+            "bonan"
+          ],
+          "area": [
+            "cn:620000",
+            "cn:630000",
+            "cn:640000",
+            "cn:650000"
+          ],
+          "refs": [
+            {
+              "w": "ecph-cuisine",
+              "loc": "第472页"
+            }
+          ],
+          "tastes": [
+            {
+              "zh": "咸鲜",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "汁浓味厚",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "techniques": [
+            {
+              "zh": "炮",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "烤",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "涮",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "炒",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "熘",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "爆",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "扒",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "烩",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "烧",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "煎",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "zh": "炸",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "sheep",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "beef",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "cow-milk",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "item": "gi:2008-140-5",
+              "en": "Hami melons",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "item": "gi:2003-62-1",
+              "zh": "葡萄干",
+              "en": "Raisins",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "xinjiang": {
+      "area": [
+        "cn:650000"
+      ],
+      "refs": [
+        {
+          "w": "ecph-cuisine",
+          "loc": "第652页、第743页"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "大盘鸡"
+        }
+      ],
+      "tastes": [
+        {
+          "zh": "油大",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "味重",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "香辣",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "烤",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "炸",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "蒸",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "煮",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "kind": "sheep",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "beef",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "branches": {
+        "uyghur": {
+          "peoples": [
+            "uyghur"
+          ],
+          "area": [
+            "cn:650000"
+          ],
+          "refs": [
+            {
+              "w": "ecph-cuisine",
+              "loc": "第471页、第608至609页、第743页"
+            },
+            {
+              "w": "zh-wikipedia",
+              "loc": "新疆菜"
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "sheep",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "beef",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        },
+        "kazakh": {
+          "peoples": [
+            "kazakh"
+          ],
+          "area": [
+            "cn:650000",
+            "cn:620924"
+          ],
+          "refs": [
+            {
+              "w": "ecph-cuisine",
+              "loc": "第209页、第307至308页"
+            }
+          ],
+          "ingredients": [
+            {
+              "kind": "sheep",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "beef",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "other-meat",
+              "zh": "马肉",
+              "en": "Horse meat",
+              "w": [
+                "ecph-cuisine"
+              ]
+            },
+            {
+              "kind": "cheese",
+              "zh": "奶疙瘩",
+              "en": "Dried milk curds",
+              "w": [
+                "ecph-cuisine"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "tibetan": {
+      "peoples": [
+        "tibetan"
+      ],
+      "area": [
+        "cn:540000",
+        "cn:630000",
+        "cn:620000",
+        "cn:513200",
+        "cn:513300",
+        "cn:513422",
+        "cn:533400"
+      ],
+      "refs": [
+        {
+          "w": "ecph-cuisine",
+          "loc": "第591至592页、第625至626页、第743页"
+        }
+      ],
+      "tastes": [
+        {
+          "zh": "酸",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "辣",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "重油",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "厚味",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "烤",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "炸",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "煎",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "煮",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "kind": "barley",
+          "zh": "糌粑",
+          "en": "Tsampa",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "butter",
+          "zh": "酥油",
+          "en": "Tibetan butter",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "sheep",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "beef",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "silverweed",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ]
+    },
+    "taiwan": {
+      "area": [
+        "cn:710000"
+      ],
+      "refs": [
+        {
+          "w": "ecph-cuisine",
+          "loc": "第567至568页、第743页"
+        }
+      ],
+      "tastes": [
+        {
+          "zh": "清淡",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "鲜美",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "略带酸辣",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "焖",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "炒",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "炖",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "zh": "蒸",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "kind": "marine-fish",
+          "zh": "虱目鱼",
+          "en": "Milkfish",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "abalone",
+          "zh": "九孔",
+          "en": "Small abalone",
+          "w": [
+            "ecph-cuisine"
+          ]
+        },
+        {
+          "kind": "oyster",
+          "w": [
+            "ecph-cuisine"
+          ]
+        }
+      ]
+    },
+    "macanese": {
+      "peoples": [
+        "macanese"
+      ],
+      "area": [
+        "cn:820000"
+      ],
+      "refs": [
+        {
+          "w": "ich-national",
+          "loc": "Ⅷ-280"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "澳门土生葡菜"
+        }
+      ],
+      "techniques": [
+        {
+          "zh": "焖",
+          "w": [
+            "ich-national",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "烤",
+          "w": [
+            "ich-national",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "焗",
+          "w": [
+            "ich-national",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "炸",
+          "w": [
+            "ich-national",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "炒",
+          "w": [
+            "ich-national",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "zh": "蒸",
+          "w": [
+            "ich-national",
+            "zh-wikipedia"
+          ]
+        }
+      ],
+      "ingredients": [
+        {
+          "kind": "fish-product",
+          "zh": "马介休",
+          "en": "Bacalhau (salt cod)",
+          "w": [
+            "ich-national",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "pork",
+          "zh": "西洋腊肠",
+          "en": "Portuguese sausage",
+          "w": [
+            "ich-national",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "olive",
+          "zh": "黑水榄",
+          "en": "Black olives",
+          "w": [
+            "ich-national",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "potato",
+          "w": [
+            "ich-national",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "seafood-sauce",
+          "zh": "咸虾酱",
+          "en": "Shrimp paste",
+          "w": [
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "other-spice",
+          "zh": "黄姜粉",
+          "en": "Turmeric",
+          "w": [
+            "ich-national",
+            "zh-wikipedia"
+          ]
+        },
+        {
+          "kind": "other-spice",
+          "zh": "番红花",
+          "en": "Saffron",
+          "w": [
+            "ich-national",
+            "zh-wikipedia"
+          ]
+        }
+      ]
+    }
+  },
+  "counted": [
+    {
+      "peoples": [
+        "bouyei",
+        "maonan",
+        "mulao"
+      ],
+      "with": "zhuang",
+      "why": "They are similar to the Zhuang."
+    },
+    {
+      "peoples": [
+        "kyrgyz"
+      ],
+      "with": "kazakh",
+      "why": "Herders of the same mountains, with much the same food."
+    },
+    {
+      "peoples": [
+        "tu"
+      ],
+      "with": "tibetan",
+      "in": [
+        "cn:632301"
+      ],
+      "why": "In Tongren they live among the Tibetans and share their religion and much of their food; elsewhere they are of no cuisine."
+    },
+    {
+      "peoples": [
+        "manchu"
+      ],
+      "with": "han",
+      "why": "They now live and eat much as the Han around them do."
+    }
+  ],
+  "places": {
+    "cn:513223": {
+      "name": "茂县",
+      "cuisines": [
+        "tibetan",
+        "regional"
+      ],
+      "of": "tibetan",
+      "why": "Mostly Qiang, who have no cuisine here: both, as the Tibetans and the Han around it."
+    },
+    "cn:632324": {
+      "name": "河南蒙古族自治县",
+      "cuisines": [
+        "tibetan"
+      ],
+      "of": "tibetan",
+      "why": "Mostly Mongols who took on Tibetan food."
+    },
+    "cn:620100": {
+      "name": "兰州市",
+      "cuisines": [
+        "regional",
+        "halal"
+      ],
+      "of": "halal",
+      "why": "The Hui are under the share asked for, but three entries of their cuisine are of the city, its beef noodles among them."
+    },
+    "cn:820000": {
+      "name": "澳门特别行政区",
+      "cuisines": [
+        "regional",
+        "macanese"
+      ],
+      "why": "The Macanese have a cuisine of their own beside the Cantonese cooking of most of the city; the figures of the census do not cover Macau."
+    }
+  },
+  "influences": [
+    {
+      "from": "sichuan",
+      "to": "diandongbei",
+      "refs": [
+        {
+          "w": "ecph-cuisine",
+          "loc": "第716页"
+        },
+        {
+          "w": "cfep-yunnan",
+          "loc": "第3页"
+        }
+      ]
+    },
+    {
+      "from": "sichuan",
+      "to": "qianbei",
+      "refs": [
+        {
+          "w": "ecph-cuisine",
+          "loc": "第197页"
+        }
+      ]
+    },
+    {
+      "from": "sichuan",
+      "to": "shannan",
+      "city": "cn:610700",
+      "mild": true,
+      "refs": [
+        {
+          "w": "ecph-cuisine",
+          "loc": "第502页"
+        },
+        {
+          "w": "cfep-shaanxi",
+          "loc": "第5页"
+        }
+      ]
+    },
+    {
+      "from": "hubei",
+      "to": "shannan",
+      "city": "cn:610900",
+      "mild": true,
+      "refs": [
+        {
+          "w": "ecph-cuisine",
+          "loc": "第502页"
+        }
+      ]
+    },
+    {
+      "from": "hubei",
+      "to": "yunan",
+      "city": "cn:411500",
+      "mild": true
+    },
+    {
+      "from": "anhui",
+      "to": "yunan",
+      "city": "cn:411500",
+      "mild": true,
+      "plain": true
+    },
+    {
+      "from": "guangdong",
+      "to": "hainan",
+      "noted": true,
+      "framed": true,
+      "refs": [
+        {
+          "w": "ecph-cuisine",
+          "loc": "第211页"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "海南菜"
+        }
+      ]
+    },
+    {
+      "from": "guangdong",
+      "by": "guangfu",
+      "to": "guibinhai",
+      "refs": [
+        {
+          "w": "ecph-cuisine",
+          "loc": "第192页"
+        },
+        {
+          "w": "jindun-nanbei",
+          "loc": "第306页"
+        }
+      ]
+    },
+    {
+      "from": "guangdong",
+      "by": "guangfu",
+      "to": "guidongnan",
+      "refs": [
+        {
+          "w": "ecph-cuisine",
+          "loc": "第192页"
+        },
+        {
+          "w": "ecph-cuisine",
+          "loc": "第741页"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "广西菜"
+        }
+      ]
+    },
+    {
+      "from": "shandong",
+      "to": "xuhai",
+      "refs": [
+        {
+          "w": "zh-wikipedia",
+          "loc": "江苏菜"
+        }
+      ]
+    },
+    {
+      "from": "fujian",
+      "by": "minnan",
+      "to": "taiwan",
+      "refs": [
+        {
+          "w": "ecph-cuisine",
+          "loc": "第159页"
+        },
+        {
+          "w": "ecph-cuisine",
+          "loc": "第567至568页"
+        }
+      ]
+    },
+    {
+      "from": "jiangsu",
+      "by": "suxi",
+      "to": "shanghai",
+      "mild": true,
+      "plain": true,
+      "refs": [
+        {
+          "w": "ecph-cuisine",
+          "loc": "第281页"
+        },
+        {
+          "w": "ecph-cuisine",
+          "loc": "第323页"
+        },
+        {
+          "w": "ecph-cuisine",
+          "loc": "第741页"
+        }
+      ]
+    },
+    {
+      "from": "zhejiang",
+      "by": "ningbo",
+      "to": "shanghai",
+      "mild": true,
+      "plain": true,
+      "refs": [
+        {
+          "w": "ecph-cuisine",
+          "loc": "第323页"
+        }
+      ]
+    }
+  ],
+  "alike": [
+    {
+      "pages": [
+        "minnan",
+        "chaozhou"
+      ],
+      "how": "close",
+      "refs": [
+        {
+          "w": "ecph-cuisine",
+          "loc": "第192页"
+        }
+      ]
+    },
+    {
+      "pages": [
+        "kejia",
+        "minxi"
+      ],
+      "how": "hakka",
+      "refs": [
+        {
+          "w": "ecph-cuisine",
+          "loc": "第160页"
+        }
+      ]
+    },
+    {
+      "pages": [
+        "suxi",
+        "hangzhou"
+      ],
+      "how": "close",
+      "refs": [
+        {
+          "w": "ecph-cuisine",
+          "loc": "第289页"
+        },
+        {
+          "w": "ecph-cuisine",
+          "loc": "第639页"
+        },
+        {
+          "w": "zh-wikipedia",
+          "loc": "江浙菜"
+        }
+      ]
+    }
+  ]
+}

@@ -692,6 +692,9 @@
     "kinds": [
       "cuisine"
     ],
+    "cuisines": [
+      "kejia"
+    ],
     "level": "regional",
     "region": "cn:810000",
     "areas": [
@@ -713,6 +716,9 @@
     },
     "kinds": [
       "cuisine"
+    ],
+    "cuisines": [
+      "guangdong"
     ],
     "level": "regional",
     "region": "cn:810000",
@@ -757,6 +763,9 @@
     },
     "kinds": [
       "dish"
+    ],
+    "cuisines": [
+      "chaozhou"
     ],
     "level": "regional",
     "region": "cn:810000",

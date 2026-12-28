@@ -17,8 +17,13 @@ An ending is listed only where it says the kind. 茶 alone does not say which ty
 whose name gives no type has to be looked up. A few endings stand for the likeliest kind, and the
 others are set by hand: 羊肉 is mutton unless the notice or the page speaks of goats.
 
+CUISINES is a third tree, the regional cuisines and their branches. An entry of a cuisine has the
+smallest that fits in "cuisines", a list: a branch, or the cuisine where no branch is named. Most
+entries have none.
+
 What the endings get wrong or cannot place is set by hand in data/overrides/kinds.json: products
-and Agri-GIs by title, heritage and farm systems, whose names do not end in a product, by id.
+and Agri-GIs by title, heritage and farm systems, whose names do not end in a product, by id; and
+the cuisines of every entry, by id.
 After changing either file, write the kinds into the records in data/, then build:
 
     python3 scripts/kinds.py            list how the records sort, and what no rule places
@@ -74,7 +79,7 @@ FAMILIES = {
     "egg": {"chicken-egg": 3501, "duck-egg": 3505, "salted-egg": 3513, "century-egg": 3515},
     "dairy": {"cow-milk": 4001, "yak-milk": 4005, "goat-milk": 4007, "cheese": 4014},
     "fish": {"carp": 4501, "bighead-carp": 4507, "grass-carp": 4513, "crucian": 4517, "salmon": 4521, "culter": 4528,
-             "mandarin-fish": 4532, "catfish": 4535, "silver-carp": 4538, "icefish": 4541, "eel": 4544, "snakehead": 4549,
+             "mandarin-fish": 4532, "catfish": 4535, "silver-carp": 4538, "icefish": 4541, "eel": 4544, "loach": 4546, "snakehead": 4549,
              "black-carp": 4551, "other-freshwater-fish": 4553, "marine-fish": 4574, "fish-product": 4589, "mitten-crab": 4601,
              "shrimp": 4607, "sea-crab": 4616, "crayfish": 4623, "clam": 4635, "oyster": 4646, "abalone": 4650, "snail": 4653,
              "scallop": 4658, "razor-clam": 4663, "octopus": 4665, "softshell-turtle": 4676, "sea-cucumber": 4681,
@@ -345,8 +350,9 @@ ENDINGS = {
     "fish-product": "鱼圆 鱼糕 鱼子",
     "catfish": "鲶 鲶鱼 鲇鱼 黄颡鱼",
     "icefish": "银鱼",
-    "eel": "鳅 泥鳅 鳝 黄鳝 鳝鱼 鳗 鳗鱼",
-    "other-freshwater-fish": "鱼 鲈 鲈鱼 花鲈 河豚 河鲀 池沼公鱼 罗非鱼 鳊 武昌鱼 江鳕 冷水鱼 鲥鱼 刀鱼 长江刀鱼 鲂 鳡鱼",
+    "eel": "鳗 鳗鱼",
+    "loach": "鳅 泥鳅",
+    "other-freshwater-fish": "鱼 鲈 鲈鱼 花鲈 河豚 河鲀 池沼公鱼 罗非鱼 鳊 武昌鱼 江鳕 冷水鱼 鲥鱼 刀鱼 长江刀鱼 鲂 鳡鱼 鳝 黄鳝 鳝鱼",
     "marine-fish": """大黄鱼 黄鱼 小黄鱼 带鱼 鲳 鲳鱼 金鲳鱼 银鲳 鲐鱼 鲅鱼 马鲛鱼 石斑鱼 石斑 东方鲀 多宝鱼 大菱鲆 牙鲆 鳕鱼 黑鲷 真鲷 鲷鱼 鲻鱼 梭鱼 海鲈鱼 海鱼 鳀鱼 舌鳎 半滑舌鳎 海鳗 弹涂鱼 跳鱼 鮸鱼 鳓鱼 鳎 黄姑鱼 咸鱼 黑头鱼
         美国红鱼 沙丁鱼 红鱼 旗鱼""",
     "shrimp": "虾 对虾 大虾 青虾 白虾 海虾 虾米 海米 虾皮 虾仁 明虾 基围虾 虾干 金钩",
@@ -586,11 +592,84 @@ def _numbered(families, former, moved, size, top, what):
     return found
 
 
+# The regional cuisines, in the order the page lists them, each with its branches.
+# Names are in data/text.json (cuisine.sichuan, cuisine.shanghe); the areas, the characteristics and
+# the sources are in data/cuisines.json. Each cuisine and each branch has a page of its own, named by
+# its word (collection=cuisine:sichuan, collection=cuisine:shanghe), so no two may have the same. It is
+# one word: in pinyin, but in English for the cuisines of one or more peoples (CUISINE_ETHNIC) that one
+# English word can name (collection=cuisine:tibetan, collection=cuisine:halal).
+# A cuisine may have branches for all of its area, for some of it (the rest is in none), or none.
+CUISINES = {
+    "shandong": ("jinan", "jiaodong", "kongfu"),
+    "sichuan": ("shanghe", "xiahe", "xiaohe"),
+    "guangdong": ("guangfu", "chaozhou", "kejia"),
+    "huaiyang": (),
+    "fujian": ("fuzhou", "minnan", "minxi"),
+    "zhejiang": ("hangzhou", "ningbo", "shaoxing", "wenzhou"),
+    "hunan": ("xiangjiang", "dongting", "xiangxi"),
+    "huizhou": (),
+    "anhui": ("yanjiang", "huaibei"),
+    "jiangsu": ("jinling", "suxi", "xuhai"),
+    "dongbei": ("longjiang", "jilin", "korean"),
+    "beijing": (),
+    "hebei": ("jizhongnan", "saiwai", "jingdong"),
+    "shanxi": ("jinzhong", "jinnan", "jindongnan", "jinbei"),
+    "liaoning": (),
+    "shanghai": (),
+    "henan": ("yudong", "yuxi", "yunan", "yubei"),
+    "hubei": ("hanmian", "jingnan", "xiangyun", "edongnan"),
+    "yunnan": ("diandongbei", "diannan", "dianxibei", "dianxinan", "yi"),
+    "guizhou": ("guiyang", "qianbei", "qiannan"),
+    "guangxi": ("guibei", "guidongnan", "guibinhai", "zhuang"),
+    "hainan": ("li",),
+    "jiangxi": (),
+    "shaanxi": ("guanzhong", "shanbei", "shannan"),
+    "tianjin": (),
+    "neimenggu": ("mongolian",),
+    "xibei": ("halal",),
+    "xinjiang": ("uyghur", "kazakh"),
+    "tibetan": (),
+    "taiwan": (),
+    "macanese": (),
+}
+# The eight great cuisines, with 淮扬菜 where most lists have 苏菜. The others come after them on the overview of them all, in a
+# group of their own, and are left out of its counts.
+# The four great cuisines, an older grouping the eight build on, listed first among them.
+CUISINE_FOUR = ("shandong", "sichuan", "guangdong", "huaiyang")
+CUISINE_EIGHT = ("shandong", "sichuan", "guangdong", "huaiyang", "fujian", "zhejiang", "hunan", "huizhou")
+# Those of one or more peoples rather than of a province, in a section of their own on that overview,
+# after the others: a cuisine is listed there alone, a branch there and in the row of its cuisine, as the
+# last of its branches. The build puts the section in the order of the provinces, as it does the others.
+CUISINE_ETHNIC = ("mongolian", "korean", "xiangxi", "zhuang", "li", "qiannan", "dianxibei", "dianxinan", "yi", "tibetan", "halal", "uyghur", "kazakh", "macanese")
+# A cuisine beyond the eight, with the one of them that is also a branch of it, its first: 安徽菜,
+# the cooking of all of Anhui, holds 徽菜, that of old Huizhou; 苏菜, that of all of Jiangsu, holds
+# 淮扬菜, that of Yangzhou, Huai'an and Zhenjiang; 东北菜, that of the three north-eastern provinces, holds 辽菜,
+# that of Liaoning, which is not one of the eight.
+CUISINE_AROUND = {"anhui": "huizhou", "jiangsu": "huaiyang", "dongbei": "liaoning"}
+CUISINE_OF = {branch: cuisine for cuisine, branches in CUISINES.items() for branch in branches}
+# The regional lists of the China Cuisine Association, one for each province, whose dishes are of
+# the province's cuisine unless data/overrides/kinds.json says otherwise.
+ASSOCIATION = "dish:cca2018-"
+CUISINE_OF_LIST = {
+    "cn:370000": "shandong", "cn:510000": "sichuan", "cn:500000": "xiahe", "cn:440000": "guangdong", "cn:810000": "guangdong", "cn:820000": "guangdong", "cn:460000": "hainan",
+    "cn:320000": "jiangsu", "cn:350000": "fujian", "cn:330000": "zhejiang", "cn:430000": "hunan", "cn:340000": "anhui",
+    "cn:110000": "beijing", "cn:130000": "hebei", "cn:210000": "liaoning", "cn:310000": "shanghai", "cn:410000": "henan",
+    "cn:420000": "hubei", "cn:530000": "yunnan", "cn:220000": "jilin", "cn:230000": "longjiang",
+    "cn:520000": "guizhou", "cn:450000": "guangxi", "cn:360000": "jiangxi",
+    "cn:140000": "shanxi", "cn:610000": "shaanxi",
+    "cn:120000": "tianjin", "cn:150000": "neimenggu", "cn:620000": "xibei", "cn:640000": "xibei",
+    "cn:630000": "xibei", "cn:650000": "xinjiang", "cn:540000": "tibetan", "cn:710000": "taiwan",
+}
+
 KIND_OF_NUMBER = _numbered(FAMILIES, FORMER, MOVED, 500, 9999, "kind")
 FARMING_OF_NUMBER = _numbered(FARMING_FAMILIES, FARMING_FORMER, FARMING_MOVED, 100, 999, "way")
+_words = list(CUISINES) + [branch for branches in CUISINES.values() for branch in branches]
+if len(set(_words)) != len(_words):
+    raise ValueError("two cuisines or branches have the same id: %s" % sorted({one for one in _words if _words.count(one) > 1}))
 
 # A family of kinds, or a sector of ways of farming, holds two or more of them, so that it says
-# something beside its one kind or way; a kind or a way may have a single entry.
+# something beside its one kind or way; a kind or a way may have a single entry. A cuisine may have a
+# single branch, as what is outside that is the cuisine's too.
 for _families, _what in ((FAMILIES, "family of kinds"), (FARMING_FAMILIES, "sector of ways of farming")):
     for _family, _members in _families.items():
         if len(_members) < 2:
@@ -648,6 +727,30 @@ def of_entry(rid, overrides=None):
     return {key: entry[key] for key in ("kinds", "farmingWays") if key in entry} if entry else {}
 
 
+def cuisines_of(record, overrides=None):
+    """The cuisines or branches of an entry: those set for its id, or for a dish on the list of one
+    of the association's provinces (CUISINE_OF_LIST), the province's; [] for an entry of none."""
+    entry = (load_overrides() if overrides is None else overrides)["cuisines"].get(record["id"])
+    if entry:
+        return entry["cuisines"]
+    if record["id"].startswith(ASSOCIATION) and record["region"] in CUISINE_OF_LIST:
+        return [CUISINE_OF_LIST[record["region"]]]
+    return []
+
+
+def check_cuisines(record, label):
+    """What is wrong with an entry's cuisines, as a list of messages."""
+    found = record.get("cuisines")
+    if found is None:
+        return []
+    where = "%s %s (%s)" % (label, record.get("id"), record.get("title"))
+    if not isinstance(found, list) or not found or len(set(found)) != len(found):
+        return ["%s: cuisines must be a list of different cuisines or branches, not empty" % where]
+    problems = ["%s: %r is not a cuisine or a branch in scripts/kinds.py" % (where, one) for one in found if one not in CUISINES and one not in CUISINE_OF]
+    problems += ["%s: has both %s and its cuisine" % (where, one) for one in found if CUISINE_OF.get(one) in found or any(one == inner and around in found for around, inner in CUISINE_AROUND.items())]
+    return problems
+
+
 def check(record, label):
     """What is wrong with how a record is sorted, as a list of messages."""
     kinds, farming = record.get("kinds"), record.get("farmingWays")
@@ -673,26 +776,34 @@ def _files():
         yield path, True
     for path in sorted(glob.glob(os.path.join(DATA_DIR, "heritage*.json"))) + [os.path.join(DATA_DIR, "farm_heritage.json")]:
         yield path, False
+    yield os.path.join(DATA_DIR, "dishes.json"), None  # dishes have cuisines only
 
 
 def main(write):
     overrides = load_overrides()
     by_kind, titles, ids, unplaced = {}, set(), {}, set()
+    by_cuisine, everyone = {}, {}  # each cuisine's and branch's records; every record's title by id
     for path, by_title in _files():
         records = read_json(path)
         done = []
         for record in records:
-            found = of_title(record["title"], overrides) if by_title else of_entry(record["id"], overrides)
+            found = {} if by_title is None else of_title(record["title"], overrides) if by_title else of_entry(record["id"], overrides)
+            everyone[record["id"]] = record["title"]
             if by_title:
                 titles.add(record["title"])
-            else:
+            elif by_title is not None:
                 ids[record["id"]] = record["title"]
-            if not found:
+            if not found and by_title is not None:
                 unplaced.add(record["title"])
+            cuisines = cuisines_of(record, overrides)
+            if cuisines:
+                found = dict(found, cuisines=cuisines)
+            for one in cuisines:
+                by_cuisine[one] = by_cuisine.get(one, 0) + 1
             for kind in found.get("kinds", []):
                 by_kind.setdefault(kind, set()).add(record["title"])
             # The sorting goes right after the title, where it was before if it was there.
-            rest = [(key, value) for key, value in record.items() if key not in ("kinds", "farming", "farmingWays")]
+            rest = [(key, value) for key, value in record.items() if key not in ("kinds", "farming", "farmingWays", "cuisines")]
             at = next(n for n, (key, _v) in enumerate(rest) if key == "title") + 1
             if len(rest) > at and rest[at][0] in ("own", "hant"):
                 at += 1
@@ -705,6 +816,9 @@ def main(write):
     print("no rule places (%d): %s" % (len(unplaced), " ".join(sorted(unplaced))))
     stale = [title for title in overrides["titles"] if title not in titles]
     stale += [rid for rid, entry in overrides["entries"].items() if ids.get(rid) != entry["title"]]
+    stale += [rid for rid, entry in overrides["cuisines"].items() if everyone.get(rid) != entry["title"]]
+    for cuisine, branches in CUISINES.items():
+        print("cuisine %s: %d; %s" % (cuisine, by_cuisine.get(cuisine, 0), ", ".join("%s %d" % (one, by_cuisine.get(one, 0)) for one in branches)))
     print("corrections for a name or id no record has (%d): %s" % (len(stale), " ".join(stale)))
 
 

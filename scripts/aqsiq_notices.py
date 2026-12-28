@@ -26,7 +26,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import DOWNLOADS_DIR, PROVINCES, province_code  # noqa: E402
+from common import DOWNLOADS_DIR, PROVINCES, mend_marks, province_code  # noqa: E402
 
 FOLDER = os.path.join(DOWNLOADS_DIR, "cnipa-gi-notices")
 INDEX = os.path.join(FOLDER, "aqsiq", "index.json")
@@ -39,8 +39,13 @@ NAME_NOTES = re.compile(r"（(?:以此件为准|扩大产地范围|扩大保护�
 # 2017年第108号 publishes it again as 于都梾木油, "以此件为准".
 SAME = {"于都梾木果油": "于都梾木油"}
 # Characters a notice's PDF does not carry as text, put back by notice: 2014年第13号 writes 文㞧鲤
-# and 文㞧鲩, but its text layer drops 㞧.
-DROPPED = {"2014-13": [("文鲤", "文㞧鲤"), ("文鲩", "文㞧鲩")]}
+# and 文㞧鲩, but its text layer drops 㞧. Others print "?" for it: 埇桥区 of 宿州市 in 2005年第121号,
+# and 崾崄乡 of 黄龙县 in 2005年第209号.
+DROPPED = {
+    "2014-13": [("文鲤", "文㞧鲤"), ("文鲩", "文㞧鲩")],
+    "2005-121": [("宿州市?桥区", "宿州市埇桥区")],
+    "2005-209": [("崾?等8个乡镇", "崾崄等8个乡镇")],
+}
 
 SECTION = re.compile(r"(?:^|。|）|\))([" + NUMERALS + r"]{1,3})、([^。]{2,60}?)（一）(?:地域)?(?:产地|保护)范围[。：:]?(.*?)（[二三]）")
 SINGLE_AREA = re.compile(r"一、(?:地域)?(?:原产地域)?(?:产地|保护)范围[。：:]?(.*?)二、")
@@ -60,7 +65,7 @@ def text_of(path):
     text = re.sub(r"[—-]\s*\d+\s*[—-]", "", text)  # page numbers
     # A character the notice could not type, written as its two parts: 䢺 (䢺江镇 of 大邑县) as 出阝.
     text = re.sub(r"出\s*阝", "䢺", text)
-    return re.sub(r"\s+", "", text)
+    return mend_marks(re.sub(r"\s+", "", text))
 
 
 def first_province(text):

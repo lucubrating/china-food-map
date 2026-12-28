@@ -1,9 +1,12 @@
-"""Shapes of administrative units, read from the boundary files, for finding the unit at a point.
+"""Shapes of administrative units, read from the boundary files, for finding the unit at a point
+and a point for a label.
 
 The files are the ones in research/downloads/datav-geoatlas/. They are read only when needed:
 the second-level file once, and a third-level file the first time a point falls in its parent.
 Standard library only.
 """
+import heapq
+import math
 import os
 
 from common import DOWNLOADS_DIR, read_json
@@ -32,6 +35,62 @@ def _in_polygon(lon, lat, rings):
     return inside
 
 
+def _area(ring):
+    return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring, ring[1:]))) / 2
+
+
+def label_point(geometry, seat):
+    """A point for a unit's label where the boundary file gives no middle, which is mostly where
+    the middle falls outside the unit: 潮安区 lies in a crescent around 湘桥区.
+
+    It is the point of the largest piece that is farthest from any border. The seat of government
+    is kept where it is inside and at least three quarters as far from the borders, or where the
+    largest piece is less than a third of the unit (the islets of 西沙区).
+    """
+    polygons = _rings(geometry)
+    main = max(polygons, key=lambda rings: _area(rings[0]))
+    if _area(main[0]) * 3 < sum(_area(rings[0]) for rings in polygons):
+        return seat
+    # Degrees of longitude are shortened to the length of those of latitude.
+    narrow = math.cos(math.radians(sum(p[1] for p in main[0]) / len(main[0])))
+    rings = [[(p[0] * narrow, p[1]) for p in ring] for ring in main]
+    sides = [(a, b) for ring in rings for a, b in zip(ring, ring[1:])]
+
+    def room(x, y):
+        """The distance to the nearest border, below zero outside."""
+        least = float("inf")
+        for (ax, ay), (bx, by) in sides:
+            dx, dy = bx - ax, by - ay
+            length = dx * dx + dy * dy
+            t = min(1, max(0, ((x - ax) * dx + (y - ay) * dy) / length)) if length else 0
+            least = min(least, (ax + t * dx - x) ** 2 + (ay + t * dy - y) ** 2)
+        return math.sqrt(least) * (1 if _in_polygon(x, y, rings) else -1)
+
+    # Squares over the piece, the most promising split in four until none can hold a better point.
+    left, right = min(p[0] for p in rings[0]), max(p[0] for p in rings[0])
+    low, high = min(p[1] for p in rings[0]), max(p[1] for p in rings[0])
+    half = min(right - left, high - low) / 2
+    best = (room(seat[0] * narrow, seat[1]), seat[0] * narrow, seat[1])
+    at_seat = best[0]
+    squares = []
+
+    def add(x, y, half):
+        nonlocal best
+        found = room(x, y)
+        best = max(best, (found, x, y))
+        heapq.heappush(squares, (-found - half * math.sqrt(2), x, y, half))
+
+    for i in range(math.ceil((right - left) / half / 2)):
+        for j in range(math.ceil((high - low) / half / 2)):
+            add(left + half * (2 * i + 1), low + half * (2 * j + 1), half)
+    while -squares[0][0] - best[0] > 0.002:
+        _, x, y, half = heapq.heappop(squares)
+        for dx in (-half / 2, half / 2):
+            for dy in (-half / 2, half / 2):
+                add(x + dx, y + dy, half / 2)
+    return seat if at_seat * 4 >= best[0] * 3 else [best[1] / narrow, best[2]]
+
+
 class Shapes:
     def __init__(self, divisions):
         self.divisions = divisions
@@ -42,6 +101,7 @@ class Shapes:
             self.by_source[code] = unit["id"]
         self.source_of = {unit_id: code for code, unit_id in self.by_source.items()}
         self._loaded = {}   # parent id -> {unit id: (bbox, polygons)}
+        self._no_middle = set()  # units the files give no middle, whose centre label_point() chose
         self._second = None
 
     def _features(self, parent_id):
@@ -63,6 +123,8 @@ class Shapes:
                 geometry = feature.get("geometry")
                 if not unit_id or not geometry:
                     continue
+                if not feature["properties"].get("centroid"):
+                    self._no_middle.add(unit_id)
                 polygons = _rings(geometry)
                 xs = [p[0] for poly in polygons for p in poly[0]]
                 ys = [p[1] for poly in polygons for p in poly[0]]
@@ -112,8 +174,16 @@ class Shapes:
         the dot does not sit on the border: `margin` degrees (about 2 km), or a quarter of the
         way that is left to the centre if that is less. Returns the new point, or None if no
         unit has a centre or the line never enters a unit with the margin to spare.
+
+        A centre chosen by label_point() can lie at the far end of its unit and lead the point a
+        long way from where it was, so the seat of government takes its place here.
         """
-        centres = [self.divisions.get(u)["centre"] for u in unit_ids if self.divisions.get(u).get("centre")]
+        centres = []
+        for unit in map(self.divisions.get, unit_ids):
+            if unit["parent"]:
+                self.children(unit["parent"])
+            if unit.get("centre"):
+                centres.append(unit["seat"] if unit["id"] in self._no_middle else unit["centre"])
         if not centres:
             return None
         cx, cy = min(centres, key=lambda c: (c[0] - lon) ** 2 + (c[1] - lat) ** 2)

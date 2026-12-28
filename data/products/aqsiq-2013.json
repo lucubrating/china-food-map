@@ -187,6 +187,9 @@
     "kinds": [
       "fish-product"
     ],
+    "cuisines": [
+      "jingnan"
+    ],
     "region": "cn:420000",
     "areas": [
       "cn:421003",
@@ -1643,8 +1646,8 @@
       }
     ],
     "coord": [
-      105.714,
-      30.775
+      105.665,
+      30.749
     ],
     "approx": true
   },
@@ -2985,6 +2988,9 @@
     "title": "东坡肘子（眉山产区）",
     "kinds": [
       "pork"
+    ],
+    "cuisines": [
+      "shanghe"
     ],
     "region": "cn:510000",
     "areas": [

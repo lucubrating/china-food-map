@@ -1,0 +1,1518 @@
+[
+  {
+    "id": "gi:2003-4-1",
+    "title": "莱芜大蒜",
+    "kinds": [
+      "garlic"
+    ],
+    "region": "cn:370000",
+    "areas": [
+      "cn:370116",
+      "cn:370117"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-4"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      117.727,
+      36.222
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-4-2",
+    "title": "莱芜花椒",
+    "kinds": [
+      "sichuan-pepper"
+    ],
+    "region": "cn:370000",
+    "areas": [
+      "cn:370116",
+      "cn:370117"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-4"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      117.727,
+      36.222
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-4-3",
+    "title": "德清花鳖",
+    "kinds": [
+      "softshell-turtle"
+    ],
+    "region": "cn:330000",
+    "areas": [
+      "cn:330521"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-4"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      120.044,
+      30.562
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-4-4",
+    "title": "赤峰羔羊肉",
+    "kinds": [
+      "sheep"
+    ],
+    "region": "cn:150000",
+    "areas": [
+      "cn:150400"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-4"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      118.878,
+      43.239
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-5-3",
+    "title": "丹阳黄酒",
+    "kinds": [
+      "huangjiu"
+    ],
+    "region": "cn:320000",
+    "areas": [
+      "cn:321181"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-5"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      119.638,
+      31.955
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-5-4",
+    "title": "香格里拉松茸",
+    "kinds": [
+      "wild-mushroom"
+    ],
+    "region": "cn:530000",
+    "areas": [
+      "cn:533401"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-5"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      99.822,
+      27.902
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-5-5",
+    "title": "元江茉莉花茶",
+    "kinds": [
+      "scented-tea"
+    ],
+    "region": "cn:530000",
+    "areas": [
+      "cn:530428"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-5"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      102.011,
+      23.579
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-5-6",
+    "title": "安庆胡玉美蚕豆辣酱",
+    "kinds": [
+      "bean-paste"
+    ],
+    "region": "cn:340000",
+    "areas": [
+      "cn:340800"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-5"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      116.452,
+      30.575
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-20-1",
+    "title": "王朝葡萄酒",
+    "kinds": [
+      "wine"
+    ],
+    "region": "cn:120000",
+    "areas": [
+      "cn:120113"
+    ],
+    "placed_by": "sinogi",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-20"
+      },
+      {
+        "w": "caqi-notices"
+      },
+      {
+        "w": "sinogi"
+      }
+    ],
+    "coord": [
+      117.173,
+      39.253
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-20-2",
+    "title": "天津津酒",
+    "kinds": [
+      "baijiu"
+    ],
+    "region": "cn:120000",
+    "areas": [
+      "cn:120106"
+    ],
+    "placed_by": "sinogi",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-20"
+      },
+      {
+        "w": "caqi-notices"
+      },
+      {
+        "w": "sinogi"
+      }
+    ],
+    "coord": [
+      117.156,
+      39.165
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-20-3",
+    "title": "通许花生",
+    "kinds": [
+      "peanut"
+    ],
+    "region": "cn:410000",
+    "areas": [
+      "cn:410222"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-20"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      114.496,
+      34.435
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-20-4",
+    "title": "封丘金银花",
+    "kinds": [
+      "honeysuckle"
+    ],
+    "region": "cn:410000",
+    "areas": [
+      "cn:410727"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-20"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      114.484,
+      35.033
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-25-1",
+    "title": "獐子岛海参",
+    "kinds": [
+      "sea-cucumber"
+    ],
+    "region": "cn:210000",
+    "areas": [
+      "cn:210224"
+    ],
+    "placed_by": "sinogi",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-25"
+      },
+      {
+        "w": "caqi-notices"
+      },
+      {
+        "w": "sinogi"
+      }
+    ],
+    "coord": [
+      122.589,
+      39.28
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-25-2",
+    "title": "獐子岛鲍鱼",
+    "kinds": [
+      "abalone"
+    ],
+    "region": "cn:210000",
+    "areas": [
+      "cn:210224"
+    ],
+    "placed_by": "sinogi",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-25"
+      },
+      {
+        "w": "caqi-notices"
+      },
+      {
+        "w": "sinogi"
+      }
+    ],
+    "coord": [
+      122.589,
+      39.28
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-25-3",
+    "title": "獐子岛扇贝",
+    "kinds": [
+      "scallop"
+    ],
+    "region": "cn:210000",
+    "areas": [
+      "cn:210224"
+    ],
+    "placed_by": "sinogi",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-25"
+      },
+      {
+        "w": "caqi-notices"
+      },
+      {
+        "w": "sinogi"
+      }
+    ],
+    "coord": [
+      122.589,
+      39.28
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-25-4",
+    "title": "民权葡萄酒",
+    "kinds": [
+      "wine"
+    ],
+    "region": "cn:410000",
+    "areas": [
+      "cn:411421"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-25"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      115.171,
+      34.69
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-25-5",
+    "title": "潮汕橄榄菜",
+    "kinds": [
+      "pickle"
+    ],
+    "region": "cn:440000",
+    "areas": [
+      "cn:445100",
+      "cn:440500",
+      "cn:445200"
+    ],
+    "placed_by": "hand",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-25"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      116.496,
+      23.48
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-25-6",
+    "title": "潮汕贡菜",
+    "kinds": [
+      "pickle"
+    ],
+    "region": "cn:440000",
+    "areas": [
+      "cn:445100",
+      "cn:440500",
+      "cn:445200"
+    ],
+    "placed_by": "hand",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-25"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      116.496,
+      23.48
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-41-1",
+    "title": "淳安千岛玉叶茶",
+    "kinds": [
+      "green-tea"
+    ],
+    "region": "cn:330000",
+    "areas": [
+      "cn:330127"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-41"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      118.889,
+      29.609
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-41-2",
+    "title": "长兴白果",
+    "kinds": [
+      "ginkgo"
+    ],
+    "region": "cn:330000",
+    "areas": [
+      "cn:330522"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-41"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      119.813,
+      30.977
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-41-3",
+    "title": "嘉兴粽子",
+    "kinds": [
+      "dumpling"
+    ],
+    "region": "cn:330000",
+    "areas": [
+      "cn:330400"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-41"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      120.783,
+      30.62
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-41-4",
+    "title": "嘉善黄酒",
+    "kinds": [
+      "huangjiu"
+    ],
+    "region": "cn:330000",
+    "areas": [
+      "cn:330421"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-41"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      120.902,
+      30.9
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-59-1",
+    "title": "西湖莼菜",
+    "kinds": [
+      "water-shield"
+    ],
+    "region": "cn:330000",
+    "areas": [
+      "cn:330106"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-59"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      120.084,
+      30.201
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-60-1",
+    "title": "环江香猪",
+    "kinds": [
+      "pork"
+    ],
+    "region": "cn:450000",
+    "areas": [
+      "cn:451226"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-60"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      108.285,
+      25.099
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-66-1",
+    "title": "承德杏仁露",
+    "kinds": [
+      "juice"
+    ],
+    "region": "cn:130000",
+    "areas": [
+      "cn:130800"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-66"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      117.552,
+      41.356
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-67-1",
+    "title": "磐安中药材",
+    "kinds": [
+      "fritillary",
+      "yanhusuo",
+      "baizhu",
+      "figwort",
+      "peony-root"
+    ],
+    "region": "cn:330000",
+    "areas": [
+      "cn:330727"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-67"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      120.56,
+      29.038
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-67-2",
+    "title": "鳄鱼屿蚝汁",
+    "kinds": [
+      "seafood-sauce"
+    ],
+    "region": "cn:350000",
+    "areas": [
+      "cn:350200"
+    ],
+    "placed_by": "hand",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-67"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      118.124,
+      24.676
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-67-3",
+    "title": "鳄鱼屿蚝油",
+    "kinds": [
+      "seafood-sauce"
+    ],
+    "region": "cn:350000",
+    "areas": [
+      "cn:350200"
+    ],
+    "placed_by": "hand",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-67"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      118.124,
+      24.676
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-82-1",
+    "title": "仙居蜜梨",
+    "kinds": [
+      "pear"
+    ],
+    "region": "cn:330000",
+    "areas": [
+      "cn:331024"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-82"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      120.634,
+      28.733
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-82-2",
+    "title": "宽城板栗",
+    "kinds": [
+      "chestnut"
+    ],
+    "region": "cn:130000",
+    "areas": [
+      "cn:130827"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-82"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      118.63,
+      40.572
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-89-1",
+    "title": "萧山大青梅",
+    "kinds": [
+      "mei"
+    ],
+    "region": "cn:330000",
+    "areas": [
+      "cn:330109"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-89"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      120.233,
+      30.025
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-92-1",
+    "title": "上海奶糖",
+    "kinds": [
+      "sweet"
+    ],
+    "region": "cn:310000",
+    "areas": [
+      "cn:310000"
+    ],
+    "placed_by": "province",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-92"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-95-1",
+    "title": "慈城年糕",
+    "kinds": [
+      "rice-cake"
+    ],
+    "region": "cn:330000",
+    "areas": [
+      "cn:330205"
+    ],
+    "placed_by": "hand",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-95"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      121.489,
+      29.96
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-100-1",
+    "title": "千岛湖鱼",
+    "kinds": [
+      "other-freshwater-fish"
+    ],
+    "region": "cn:330000",
+    "areas": [
+      "cn:330127"
+    ],
+    "placed_by": "sinogi",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-100"
+      },
+      {
+        "w": "caqi-notices"
+      },
+      {
+        "w": "sinogi"
+      }
+    ],
+    "coord": [
+      118.889,
+      29.609
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-105-1",
+    "title": "四会贡柑",
+    "kinds": [
+      "mandarin"
+    ],
+    "region": "cn:440000",
+    "areas": [
+      "cn:441284"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-105"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      112.681,
+      23.424
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-108-2",
+    "title": "渭源马铃薯种薯",
+    "kinds": [
+      "potato"
+    ],
+    "region": "cn:620000",
+    "areas": [
+      "cn:621123"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-108"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      104.14,
+      35.136
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-111-1",
+    "title": "光山麻鸭",
+    "kinds": [
+      "duck",
+      "duck-egg"
+    ],
+    "region": "cn:410000",
+    "areas": [
+      "cn:411522"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-111"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      114.836,
+      31.936
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-111-2",
+    "title": "万载南酸枣糕",
+    "kinds": [
+      "preserved-fruit"
+    ],
+    "region": "cn:360000",
+    "areas": [
+      "cn:360922"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-111"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      114.33,
+      28.204
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-111-3",
+    "title": "丰城田螺辣酱",
+    "kinds": [
+      "bean-paste"
+    ],
+    "region": "cn:360000",
+    "areas": [
+      "cn:360981"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-111"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      115.817,
+      28.107
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-111-4",
+    "title": "丰城皮蛋",
+    "kinds": [
+      "century-egg"
+    ],
+    "region": "cn:360000",
+    "areas": [
+      "cn:360981"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-111"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      115.817,
+      28.107
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-111-5",
+    "title": "信丰脐橙",
+    "kinds": [
+      "orange"
+    ],
+    "region": "cn:360000",
+    "areas": [
+      "cn:360722"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-111"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      114.975,
+      25.281
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-112-1",
+    "title": "赤峰黄玉米",
+    "kinds": [
+      "maize"
+    ],
+    "region": "cn:150000",
+    "areas": [
+      "cn:150400"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-112"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      118.878,
+      43.239
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-112-2",
+    "title": "赤峰绿鸟鸡",
+    "kinds": [
+      "chicken"
+    ],
+    "region": "cn:150000",
+    "areas": [
+      "cn:150400"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-112"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      118.878,
+      43.239
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-112-3",
+    "title": "牙克石野果酒",
+    "kinds": [
+      "wine"
+    ],
+    "region": "cn:150000",
+    "areas": [
+      "cn:150782"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-112"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      121.507,
+      49.325
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-112-4",
+    "title": "呼伦贝尔蓝莓野果汁",
+    "kinds": [
+      "juice"
+    ],
+    "region": "cn:150000",
+    "areas": [
+      "cn:150700"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-112"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      120.907,
+      49.635
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-116-1",
+    "title": "洋马菊花",
+    "kinds": [
+      "chrysanthemum"
+    ],
+    "region": "cn:320000",
+    "areas": [
+      "cn:320924"
+    ],
+    "placed_by": "sinogi",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-116"
+      },
+      {
+        "w": "caqi-notices"
+      },
+      {
+        "w": "sinogi"
+      }
+    ],
+    "coord": [
+      120.263,
+      33.772
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-116-2",
+    "title": "马山黑山羊",
+    "kinds": [
+      "goat"
+    ],
+    "region": "cn:450000",
+    "areas": [
+      "cn:450124"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-116"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      108.163,
+      23.659
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-4-5",
+    "title": "通辽黄玉米",
+    "kinds": [
+      "maize"
+    ],
+    "region": "cn:150000",
+    "areas": [
+      "cn:150500"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-4"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      121.57,
+      43.834
+    ],
+    "approx": true,
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-41-5",
+    "title": "开化龙顶茶",
+    "kinds": [
+      "green-tea"
+    ],
+    "region": "cn:330000",
+    "areas": [
+      "cn:330824"
+    ],
+    "placed_by": "name and position",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-41"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "bbox": [
+      118.0208,
+      28.9083,
+      118.6306,
+      29.4997
+    ],
+    "coord": [
+      118.3257,
+      29.204
+    ],
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-59-2",
+    "title": "灵宝苹果",
+    "kinds": [
+      "apple"
+    ],
+    "region": "cn:410000",
+    "areas": [
+      "cn:411282"
+    ],
+    "placed_by": "text",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-59"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "bbox": [
+      110.355,
+      34.1194,
+      111.1931,
+      34.7392
+    ],
+    "coord": [
+      110.7741,
+      34.4293
+    ],
+    "scheme": "mark"
+  },
+  {
+    "id": "gi:2003-82-3",
+    "title": "仙居杨梅",
+    "kinds": [
+      "bayberry"
+    ],
+    "region": "cn:330000",
+    "areas": [
+      "cn:331024"
+    ],
+    "placed_by": "name",
+    "applicant": "",
+    "area": "",
+    "since": 2003,
+    "refs": [
+      {
+        "w": "aqsiq-mark-2003-82"
+      },
+      {
+        "w": "caqi-notices"
+      }
+    ],
+    "coord": [
+      120.634,
+      28.733
+    ],
+    "approx": true,
+    "scheme": "mark"
+  }
+]
